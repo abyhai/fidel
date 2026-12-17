@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-17 — Phase 07 matching consumers
+
+- Moved Detective and My practice through registry-created rounds and committed receipt acknowledgements while keeping the existing durable writer, retries and premium game controls.
+- Preserved deletion/expiry/stale-callback guards and due-first practice; Detective now uses shared age-specific defaults while retaining explicit choice overrides.
+- Validated 299 native tests, nine new real-SQL cases, analysis and 125-file formatting. Independent source review passed; actual browser/build/platform acceptance remains. See [the integration boundary](docs/matching-framework-integration.md).
+
 ## 2026-12-17 — Phase 07 pure game framework
 
 - Added an immutable game registry, shared age defaults, deterministic random generators and receipt-gated adapters for the four existing activities.

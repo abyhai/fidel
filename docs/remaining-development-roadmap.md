@@ -13,7 +13,7 @@ Phases 00–03 merged through PRs #23/#24/#25/[#26](https://github.com/abyhai/fi
 - [ ] [Phase 04 — Shared learning session and evidence](prompts/04-learning-evidence.md) — foundations/adapters merged in PRs #28/#29; [four-game/report integration](game-learning-evidence.md) passes 253 native tests, final report/analysis/format checks and real Chrome/Edge four-game/report/offline acceptance. Current platform CI and merge remain.
 - [ ] [Phase 05 — Curriculum and Fidel intelligence](prompts/05-fidel-intelligence.md) — [reference/validation foundation](curriculum-foundation.md) merged in PR #27; educational content, approvals and remaining intelligence features still required.
 - [ ] [Phase 06 — Native Amharic pronunciation](prompts/06-audio-engine.md)
-- [ ] [Phase 07 — Extensible educational game framework](prompts/07-game-framework.md) — pure registry/configuration/adapters pass 290 native/186 each browser tests; [guide and exact evidence](game-framework.md). Consumer migration, registry-driven UI and shared lifecycle remain.
+- [ ] [Phase 07 — Extensible educational game framework](prompts/07-game-framework.md) — pure framework passes 290 native/186 each browser tests; [matching consumer candidate](matching-framework-integration.md) passes 299 native tests. Actual browser/platform acceptance, remaining consumers, registry-driven UI and shared lifecycle remain.
 - [ ] [Phase 08 — Complete educational game collection](prompts/08-educational-games.md)
 - [ ] [Phase 09 — Reading Academy and Story Forest](prompts/09-reading-academy.md)
 - [ ] [Phase 10 — Adaptive learning and mastery](prompts/10-adaptive-learning.md)

@@ -1,0 +1,212 @@
+{
+  "schemaVersion": "1",
+  "generatedAt": "2026-12-17T22:46:06.874Z",
+  "purpose": "Read-only Phase 07 matching-consumer validation handoff; ignored evidence, not a release or post-merge certification.",
+  "worktree": "J:\\fidel\\fidel\\.tools\\worktrees\\phase07-matching",
+  "branch": "feature/phase-07-matching-consumers",
+  "baseCommit": "e33c93d61eca17062b2040600f02a636e7e00e54",
+  "sourceStatus": "Four production/new-test files are identical to their full-299-run source. Only two stronger deletion assertions were subsequently added to journey_flow_test.dart; its focused case then passed. No implementation change after full run.",
+  "ownedFiles": [
+    {
+      "path": "mobile/lib/features/games/game_screen.dart",
+      "workingTreeSha256": "1994602a3e21e567f987e880cbe0d8052c028b76c9c473dbe076704fe7133fee",
+      "normalizedLfSha256": "1994602a3e21e567f987e880cbe0d8052c028b76c9c473dbe076704fe7133fee",
+      "full299RunSourceUnchangedAfterRun": true
+    },
+    {
+      "path": "mobile/lib/features/games/personalized_practice.dart",
+      "workingTreeSha256": "4c17f347d19daea375f894c0fa054a22840666d887ba2dd6aaf4a605b881e821",
+      "normalizedLfSha256": "4c17f347d19daea375f894c0fa054a22840666d887ba2dd6aaf4a605b881e821",
+      "full299RunSourceUnchangedAfterRun": true
+    },
+    {
+      "path": "mobile/lib/features/games/matching_framework_providers.dart",
+      "workingTreeSha256": "2adfb31d573dce0bd270f39d2e9b72344e7ac1e2e6b83dd54392e53ff4a170f6",
+      "normalizedLfSha256": "2adfb31d573dce0bd270f39d2e9b72344e7ac1e2e6b83dd54392e53ff4a170f6",
+      "full299RunSourceUnchangedAfterRun": true
+    },
+    {
+      "path": "mobile/test/matching_framework_integration_test.dart",
+      "workingTreeSha256": "b4cfbb75c4a9ce8186608e7546463bcb319a1078a4b0abdbb4adc7e64f267666",
+      "normalizedLfSha256": "b4cfbb75c4a9ce8186608e7546463bcb319a1078a4b0abdbb4adc7e64f267666",
+      "full299RunSourceUnchangedAfterRun": true
+    },
+    {
+      "path": "mobile/test/journey_flow_test.dart",
+      "workingTreeSha256": "33038edab731c2aaf83ce32c9f5a8941bae42edc36a3c3826b9d80c0aa9ba656",
+      "normalizedLfSha256": "ecf86656c4af03db3f60a6ecc991843e5b58ccd19f9e3b08e428ba1100db00e5",
+      "full299RunNormalizedLfSha256": "0bb98eef77ae6823b9d3c41ba92c48af49d8a5982d70b11f1313d91f32f02161",
+      "subsequentChange": "Two added assertions (9 lines): all disabled deleted-round choices are neutral dots, and no assessed Target letter semantics remain. No old assertion removed or modified."
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "mobile/pubspec.yaml",
+      "workingTreeSha256": "a17a84ca151939db9400fb1e595c2ba87539ed44f58ca5e2911796f37ae97f3e",
+      "normalizedLfSha256": "d9fd92b422289d1d09eedceb052e6ab8f62a389168e709a262a62008c67e4463",
+      "headNormalizedLfSha256": "d9fd92b422289d1d09eedceb052e6ab8f62a389168e709a262a62008c67e4463",
+      "contentMatchesHeadAfterCrLfNormalization": true
+    },
+    {
+      "path": "mobile/pubspec.lock",
+      "workingTreeSha256": "fdfd4764dbdaa40d78dc229a2dc67299503c7a3e549e293968a9e9fab01e13ed",
+      "normalizedLfSha256": "267efe17ffe214275b0647f8de449b6883842d62d438183c8703ca105bcbd7e9",
+      "headNormalizedLfSha256": "267efe17ffe214275b0647f8de449b6883842d62d438183c8703ca105bcbd7e9",
+      "contentMatchesHeadAfterCrLfNormalization": true
+    }
+  ],
+  "toolchain": {
+    "frameworkVersion": "3.27.4",
+    "channel": "stable",
+    "repositoryUrl": "https://github.com/flutter/flutter.git",
+    "frameworkRevision": "d8a9f9a52e5af486f80d932e838ee93861ffd863",
+    "frameworkCommitDate": "2025-01-31 16:07:18 -0500",
+    "engineRevision": "82bd5b7209295a5b7ff8cae0df96e7870171e3a5",
+    "dartSdkVersion": "3.6.2",
+    "devToolsVersion": "2.40.3",
+    "flutterVersion": "3.27.4",
+    "flutterExecutable": "C:\\Users\\elias\\AppData\\Local\\Temp\\fidel-sdk\\flutter\\bin\\flutter.bat",
+    "dartExecutable": "C:\\Users\\elias\\AppData\\Local\\Temp\\fidel-sdk\\flutter\\bin\\dart.bat",
+    "pubCache": "J:/fidel/fidel/.tools/pub-cache",
+    "sqliteDllPath": "J:/fidel/fidel/.tools/native",
+    "platform": "win32",
+    "architecture": "x64",
+    "osRelease": "10.0.26300",
+    "metadataGeneratorNode": "v25.8.0"
+  },
+  "execution": {
+    "workingDirectory": "mobile",
+    "environment": {
+      "PUB_CACHE": "J:/fidel/fidel/.tools/pub-cache",
+      "PATHPrefix": "J:/fidel/fidel/.tools/native"
+    },
+    "checks": [
+      {
+        "command": "flutter pub get --offline --enforce-lockfile",
+        "exitCode": 0,
+        "result": "Dependencies resolved without changing pubspec.yaml or pubspec.lock.",
+        "artifact": "pub-get.txt"
+      },
+      {
+        "command": "flutter test --no-pub --reporter expanded test/matching_framework_integration_test.dart",
+        "exitCode": 0,
+        "passed": 9,
+        "failed": 0,
+        "artifact": "framework-widget-tests.txt"
+      },
+      {
+        "command": "flutter analyze --no-pub",
+        "exitCode": 0,
+        "result": "No issues found.",
+        "artifact": "analyze.txt"
+      },
+      {
+        "command": "flutter test --no-pub --reporter expanded",
+        "exitCode": 0,
+        "passed": 299,
+        "failed": 0,
+        "artifact": "native-tests.txt",
+        "sourceBoundary": "Before the two extra deletion assertions, with identical final production source and the final nine new consumer cases."
+      },
+      {
+        "command": "flutter test --no-pub --reporter expanded test/journey_flow_test.dart --plain-name 'deleting a bound practice learner blocks advancement and requires a new round'",
+        "exitCode": 0,
+        "passed": 1,
+        "failed": 0,
+        "artifact": "deletion-shell-tests.txt",
+        "sourceBoundary": "After the assertion-only refinement; all final five owned files."
+      },
+      {
+        "command": "dart format --output=none --set-exit-if-changed lib test tool",
+        "exitCode": 0,
+        "files": 125,
+        "changed": 0,
+        "artifact": "format.txt"
+      },
+      {
+        "command": "git diff --check",
+        "workingDirectory": "repository root",
+        "exitCode": 0,
+        "result": "No whitespace errors; Git emitted only expected LF-to-CRLF notices."
+      },
+      {
+        "command": "git diff --exit-code -- mobile/pubspec.yaml mobile/pubspec.lock",
+        "workingDirectory": "repository root",
+        "exitCode": 0,
+        "result": "No dependency changes."
+      }
+    ]
+  },
+  "diagnosticHistory": [
+    {
+      "artifact": "analyze-diagnostic.txt",
+      "result": "Initial diagnostics, resolved before final clean analysis."
+    },
+    {
+      "artifact": "matching-diagnostic.txt",
+      "passed": 50,
+      "failed": 1,
+      "result": "Initial selector also matched a preserved decorative Detective glyph (42px). New selector refined to assessed target size/semantics; nine new cases subsequently passed. All 42 prior strict matching/recovery/navigation/flow cases passed in this diagnostic. No old assertion weakened."
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "mobile/build/phase07-matching-validation/pub-get.txt",
+      "sha256": "c083f9ce64654caa4975b431c9e24916bd2b0af137a60f0e49f45dfb26fee81c",
+      "bytes": 71,
+      "lastModifiedUtc": "2026-12-17T22:37:53.941Z"
+    },
+    {
+      "path": "mobile/build/phase07-matching-validation/analyze-diagnostic.txt",
+      "sha256": "f3ec043566c24bdd0cd6fbffa562b049e2f1aa8133af6859ac428f39cdbcbc3d",
+      "bytes": 2954,
+      "lastModifiedUtc": "2026-12-17T22:38:05.664Z"
+    },
+    {
+      "path": "mobile/build/phase07-matching-validation/matching-diagnostic.txt",
+      "sha256": "a598c9bb6195f52b76b582895238ab3f815b61c160e363551c2d3dac71a16ace",
+      "bytes": 11129,
+      "lastModifiedUtc": "2026-12-17T22:39:57.495Z"
+    },
+    {
+      "path": "mobile/build/phase07-matching-validation/framework-widget-tests.txt",
+      "sha256": "d6a2ff104bff4b7c14da9ffe111de9029fc6e7572ade99652f0b9e81c56e56be",
+      "bytes": 963,
+      "lastModifiedUtc": "2026-12-17T22:40:24.903Z"
+    },
+    {
+      "path": "mobile/build/phase07-matching-validation/analyze.txt",
+      "sha256": "9408af859bf22e23e8897c009b2cd7a5bcf6e030e7001e7c786057ee27627b47",
+      "bytes": 98,
+      "lastModifiedUtc": "2026-12-17T22:40:51.135Z"
+    },
+    {
+      "path": "mobile/build/phase07-matching-validation/native-tests.txt",
+      "sha256": "0a36445f5450ad2094b820bdf4ee6eea10e53ce66ff914fb278a010b066a83bf",
+      "bytes": 46229,
+      "lastModifiedUtc": "2026-12-17T22:41:41.088Z"
+    },
+    {
+      "path": "mobile/build/phase07-matching-validation/deletion-shell-tests.txt",
+      "sha256": "420f6042f402876197e56c4acaa016172dd4c40242f2d3ad90b9ea789471a3ee",
+      "bytes": 221,
+      "lastModifiedUtc": "2026-12-17T22:42:37.966Z"
+    },
+    {
+      "path": "mobile/build/phase07-matching-validation/format.txt",
+      "sha256": "e2309b0092417f88c8509383321c0dc7408885c7deaae3e6033357a2461e490e",
+      "bytes": 50,
+      "lastModifiedUtc": "2026-12-17T22:42:47.003Z"
+    }
+  ],
+  "limitations": [
+    "No browser, build, screenshot or native-device result is claimed for this consumer slice.",
+    "Phase 06 audio and the Phase 07 pure-foundation PRs have not yet been merged into this consumer branch; root will reconcile onto both and run final integrated checks.",
+    "Full 299 was not rerun after the final assertion-only refinement; the changed deletion case passed on the exact final source.",
+    "No runtime instrumentation, dependency, persisted field, evidence queue, backend or educational rule was added."
+  ],
+  "review": {
+    "independentReviewer": "/root/phase00_architecture_audit",
+    "result": "Source approved; no confirmed blocker. Receipt order, stale snapshots, answered view lifecycle, deletion neutral shell, approved age defaults and manual override checked. Independent reviewer ran no SDK."
+  }
+}
