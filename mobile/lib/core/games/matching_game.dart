@@ -7,12 +7,14 @@ class MatchingQuestion {
   final String target;
   final List<String> choices;
 
-  factory MatchingQuestion.generate(Random random, {int choiceCount = 3}) {
+  factory MatchingQuestion.generate(Random random, {int choiceCount = 3, String? reviewTarget}) {
     if (choiceCount < 2 || choiceCount > 4) {
       throw ArgumentError.value(choiceCount);
     }
-    final family = FidelCatalog.families[random.nextInt(FidelCatalog.families.length)];
-    final target = family.orders[random.nextInt(7)];
+    final family = reviewTarget == null
+        ? FidelCatalog.families[random.nextInt(FidelCatalog.families.length)]
+        : FidelCatalog.families.firstWhere((f) => f.orders.contains(reviewTarget));
+    final target = reviewTarget ?? family.orders[random.nextInt(7)];
     final distractors = family.orders.where((glyph) => glyph != target).toList()
       ..shuffle(random);
     final choices = [target, ...distractors.take(choiceCount - 1)]..shuffle(random);
@@ -21,10 +23,14 @@ class MatchingQuestion {
 }
 
 class MatchingSession {
-  MatchingSession({required this.random, this.length = 5, this.choiceCount = 3}) {
+  MatchingSession({required this.random, this.length = 5, this.choiceCount = 3, Iterable<String> reviewTargets = const []})
+      : _review = reviewTargets.toSet().toList() {
     if (length < 1) throw ArgumentError.value(length);
-    question = MatchingQuestion.generate(random, choiceCount: choiceCount);
+    question = _generate();
   }
+  final List<String> _review;
+  MatchingQuestion _generate() => MatchingQuestion.generate(random,
+    choiceCount: choiceCount, reviewTarget: _review.isEmpty ? null : _review.removeAt(0));
   final Random random;
   final int length;
   final int choiceCount;
@@ -53,7 +59,7 @@ class MatchingSession {
 
   void next() {
     if (!answered || finished) return;
-    question = MatchingQuestion.generate(random, choiceCount: choiceCount);
+    question = _generate();
     assisted = false;
     answered = false;
   }
