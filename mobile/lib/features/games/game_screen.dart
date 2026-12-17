@@ -2,6 +2,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import '../../core/games/matching_game.dart';
 import 'family_train_screen.dart';
+import 'personalized_practice.dart';
 
 class GameScreen extends StatefulWidget {
   const GameScreen({super.key, required this.amharic});
@@ -22,6 +23,9 @@ class _GameScreenState extends State<GameScreen> {
       Text(tr('Fidel Detective', 'ፊደል ፈልግ'), style: Theme.of(context).textTheme.headlineMedium),
       const SizedBox(height: 16),
       if (game == null) ...[
+        OutlinedButton(onPressed: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => const PersonalizedPractice())),
+          child: Text(tr('My practice', 'የእኔ ልምምድ'))),
         OutlinedButton.icon(onPressed: () => Navigator.of(context).push(
           MaterialPageRoute<void>(builder: (_) => FamilyTrainScreen(amharic: widget.amharic))),
           icon: const Icon(Icons.train), label: Text(tr('Family Train', 'የፊደል ባቡር'))),

@@ -1,0 +1,2 @@
+# Personalized practice first increment
+Selected profile determines 2/3/4 choices and 3/5/7 questions. Due glyphs are prioritized once per session. Each submitted answer is saved to existing SQLite mastery before UI advances; retries and hints count as assisted. Free play remains unchanged. Active profile selection is session-only. English-only practice screen, no daily plan or reading/Family Train tracking yet. Visual matching is a limited proxy for recognition, not pronunciation or reading mastery. Educator review and widget/device integration tests pending.
