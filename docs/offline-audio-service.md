@@ -103,6 +103,11 @@ attaches to or terminates the family's running browser.
 
 ## Recording handoff and remaining gates
 
+This engineering slice merged through PR #32 at `b8ff833` after all six exact-head
+checks, 316 native tests, 211 each browser tests and 3/3 iOS tests passed.
+[Accepted CI](evidence/phase-06/merged-ci.json) is separate from the still-gated
+recording and physical-device playback requirements.
+
 Use [the existing recording plan](../mobile/lib/core/audio/pronunciation_catalog.dart)
 as the core-glyph inventory, retaining stable Unicode filenames and references.
 The owner confirmed that reviewed materials are not yet available and authorized

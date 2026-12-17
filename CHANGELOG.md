@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-17 — Clear browser update guidance
+
+- Added a compact bilingual waiting-update notice with instructions to finish the activity, close all Fidel tabs and reopen. It performs no forced activation, reload or storage operation.
+- Validated 54 Node tests, real two-version Chrome/Edge fixtures with preserved synthetic data, both Flutter builds and both full app/offline flows. A test-only repair accounts for cancelled HTTP responses without changing timeouts/assertions. Added those fixtures to browser CI; exact final-head checks remain.
+- Recorded accepted audio #32 and pure-framework #31 CI/merges. Reviewed recordings and remaining consumer/lifecycle work stay gated or partial; see [update behavior and limits](docs/browser-update-guidance.md).
+
 ## 2026-12-17 — Phase 07 matching consumers
 
 - Moved Detective and My practice through registry-created rounds and committed receipt acknowledgements while keeping the existing durable writer, retries and premium game controls.

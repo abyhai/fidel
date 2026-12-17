@@ -1,0 +1,35 @@
+✔ all build assets support offline navigation and queries at / (53.7546ms)
+✔ all build assets support offline navigation and queries at /fidel/ (24.3242ms)
+✔ unrelated origins, scopes, methods and unknown assets are not intercepted (23.8237ms)
+✔ an asset failure rejects installation and removes only the new version cache (41.0615ms)
+✔ successful activation cleans only obsolete versions at the exact scope (80.8065ms)
+✔ update messages require a same-origin client inside the registration scope (18.2054ms)
+✔ registration at an unexpected scope rejects installation (20.4232ms)
+✔ output is deterministic across separate build directories (27.7924ms)
+✔ a modified or unsupported generated template is not executed or overwritten (10.1882ms)
+✔ missing, modified and unsafe resources fail before changing the worker (35.0005ms)
+✔ missing builds, already finalized workers and relative base paths fail closed (25.9349ms)
+✔ literal dollar sequences in asset names remain data in emitted JavaScript (16.2566ms)
+✔ Windows cross-drive and sibling paths cannot escape the build boundary (0.2946ms)
+✔ preview serves only build assets at /fidel/, including offline worker MIME (85.3813ms)
+✔ already-waiting update is discovered at the exact app scope (2.9329ms)
+✔ updatefound watches installation, including a late waiting-slot assignment (0.4588ms)
+✔ a first installation is not described as a pending update (0.3386ms)
+✔ a redundant or failed installation leaves active A untouched and shows no false update (0.3008ms)
+✔ a first registration created after observation is covered by ready (0.4006ms)
+✔ unavailable, rejected or indefinitely pending registration never blocks startup (0.5972ms)
+✔ a parent-scope or unrelated registration cannot show a Fidel update (0.3474ms)
+✔ a denied ready getter does not throw or interfere with startup (0.289ms)
+✔ controllerchange only rediscovers state; no worker message, update or reload occurs (0.5902ms)
+✔ the compact bilingual notice is nonmodal, explicit about all tabs and has an accessible dismissal (1.6996ms)
+✔ dismissal persists for the same waiting worker and permits a different later update (0.2811ms)
+✔ disposal removes observers and ignores late registration promises (0.2946ms)
+✔ the shipped advisory contains no activation, navigation, cache or database operations (0.8993ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 484.7108
