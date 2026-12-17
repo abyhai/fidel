@@ -18,6 +18,12 @@ import 'game_configuration_test.dart' as game_configuration;
 import 'seeded_game_random_test.dart' as game_random;
 import 'game_registry_test.dart' as game_registry;
 import 'game_round_test.dart' as game_round;
+import 'audio_manifest_test.dart' as audio_manifest;
+import 'audio_asset_validation_test.dart' as audio_assets;
+import 'offline_audio_service_test.dart' as audio_service;
+import 'just_audio_transport_test.dart' as audio_transport;
+import 'audio_widget_test.dart' as audio_widgets;
+import 'pronunciation_catalog_test.dart' as pronunciation;
 
 void main() {
   group('IndexedDB backend', indexeddb.main);
@@ -33,4 +39,10 @@ void main() {
   group('Game framework seeded randomness', game_random.main);
   group('Game framework registration', game_registry.main);
   group('Game framework receipt-gated rounds', game_round.main);
+  group('Audio manifest wire and review gate', audio_manifest.main);
+  group('Audio generated bundle and byte validation', audio_assets.main);
+  group('Offline audio ownership and lifecycle', audio_service.main);
+  group('Audio transport ordering', audio_transport.main);
+  group('Audio widget owner and context gates', audio_widgets.main);
+  group('Compiled pronunciation availability', pronunciation.main);
 }

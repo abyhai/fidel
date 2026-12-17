@@ -117,7 +117,10 @@ The [wide report](evidence/phase-04-games/learning-report.png),
 [word completion](evidence/phase-04-games/word-builder-complete.png) are actual
 browser captures. The report and completion views were visually inspected;
 the [gallery](../design/premium-preview.html) includes the new report layouts.
-Current platform CI and merge remain the final integration gate. The earlier
+All six exact-head checks passed on `2dfc421`, and [PR #30](https://github.com/abyhai/fidel/pull/30)
+merged at `f9218dcf8c776cf13aa8f6abe1f2188c7e3e1e4b`. Current CI passes 253 native,
+149 each browser repository tests, both full game/offline smokes and 3/3 hosted
+iOS tests; [accepted CI](evidence/phase-04-games/merged-ci.json). The earlier
 [merged adapter record](evidence/phase-04-durable/merged-ci.json) separately
 certifies that storage slice; it is not substituted for this UI acceptance.
 

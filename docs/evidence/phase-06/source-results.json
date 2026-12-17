@@ -1,0 +1,170 @@
+{
+  "boundary": {
+    "browserRealBundle": "Application smoke belongs to root; unit host has no asset delivery",
+    "nativeRealBundle": "Mascot inventory + actual bytes and empty reviewed manifest/inventory",
+    "mediaDecodeTested": false,
+    "fixtureMedia": "Synthetic header-shaped bytes and review records, not recordings or human approval",
+    "approvedRecordings": 0
+  },
+  "schemaVersion": 1,
+  "files": [
+    {
+      "path": "lib/app.dart",
+      "sha256": "5a1684bd02ad94b6c8a861976a9c903c238f3f8edad1bd3fc2f0a67b5b6b636e"
+    },
+    {
+      "path": "lib/core/audio/audio_manifest.dart",
+      "sha256": "70399a25051105e0d9b913ebe6f2a84868e3e85c1ef77ac170aa7c4f70095a28"
+    },
+    {
+      "path": "lib/core/audio/audio_preference_scope.dart",
+      "sha256": "53c1913cfeb7b91a80f27777c255d866aa867240a16654c79b2cb1115f1fbd26"
+    },
+    {
+      "path": "lib/core/audio/audio_providers.dart",
+      "sha256": "06fec0c79e1b6716c612f6d6c377c6da0e5ace25e4bb7667172913a4f1fbd99d"
+    },
+    {
+      "path": "lib/core/audio/just_audio_transport.dart",
+      "sha256": "d1b169a39e0e165c3ccd3290bf08f91d9305408c8ec454fd290f51d60fcdfa62"
+    },
+    {
+      "path": "lib/core/audio/offline_audio_service.dart",
+      "sha256": "24f84605f37a06124ac43f49f61a0e5c3813bcda855b420ee6b8b286929e6d9f"
+    },
+    {
+      "path": "lib/core/audio/pronunciation_button.dart",
+      "sha256": "ed5f0502e3c157db3b3478fff30c5df3b30744ec4aa46c7093de8f49278877e6"
+    },
+    {
+      "path": "lib/core/audio/pronunciation_catalog.dart",
+      "sha256": "768459ecefb955ef801c7940bf31691b45e5127b9f0ac1762f2e7820b2991178"
+    },
+    {
+      "path": "test/audio_app_integration_test.dart",
+      "sha256": "d5b0114f8a745539552425679eeb42785d7c6fbe61551dce6216d5d8bced5f72"
+    },
+    {
+      "path": "test/audio_asset_validation_test.dart",
+      "sha256": "96a5b4e61ad722f59efcba23d85f17cf202a7ff4e68a2ca806fe871697e08eb3"
+    },
+    {
+      "path": "test/audio_bundle_integration_test.dart",
+      "sha256": "039c78cc4f85f15bb6e171487590652cc40dc01abfe042000cf4b44775d0bdfb"
+    },
+    {
+      "path": "test/audio_manifest_test.dart",
+      "sha256": "77b63cb34e2d2a12a1463c68ba813b6271b132df61ccccc897d05759e40ffd41"
+    },
+    {
+      "path": "test/audio_widget_test.dart",
+      "sha256": "72b8317bf4c815f9e729e1f1eee89d4f49c9ca8ea4f34142fc7d55624af3f0a7"
+    },
+    {
+      "path": "test/browser_repository_test.dart",
+      "sha256": "7d94d790d957b423bd856431230787fe843bc9bb811e850e62d815bd29ecc40e"
+    },
+    {
+      "path": "test/fidel_classroom_test.dart",
+      "sha256": "c46b34eb893f15a11b6d3eaa828815ecddb828fd5a1a30bcd0b669924ef0ede2"
+    },
+    {
+      "path": "test/just_audio_transport_test.dart",
+      "sha256": "d52fdf2bec5b6a4e4bd1f2b69b2b1b5d3a814ce72d7a094ab725fa637c298e00"
+    },
+    {
+      "path": "test/offline_audio_service_test.dart",
+      "sha256": "f76a7bf708f4ef09b4be744bb8cbaf9b1e46824783687f4095c0058772750189"
+    },
+    {
+      "path": "test/pronunciation_catalog_test.dart",
+      "sha256": "0b350b5bae317aa2c621b592535c31c65fd195cf2c0638c8df400d18712684e1"
+    },
+    {
+      "path": "test/support/audio_asset_validation.dart",
+      "sha256": "0774ef6e262d8ce848680e825bddc2333690d46d52ed52c9d2f4becbd4537766"
+    },
+    {
+      "path": "test/support/audio_manifest_fixture.dart",
+      "sha256": "8c0812d23e277d8bba592b9a891990d25dbf7999162308acee023fb6900da4b8"
+    },
+    {
+      "path": "test/support/audio_widget_fixture.dart",
+      "sha256": "5e4902dca6c21eb2ab3626daa09378efd456f8a13b875b342c260b74e917a6a3"
+    },
+    {
+      "path": "tool/validate_audio_assets.dart",
+      "sha256": "b1b33ba61271b14e33e203f8de9f49968d69c1fe306b65a48362bfb985aab0f6"
+    }
+  ],
+  "sdk": {
+    "dart": "3.6.2",
+    "flutter": "3.27.4",
+    "revision": "d8a9f9a52e5af486f80d932e838ee93861ffd863"
+  },
+  "baseline": "f9218dcf8c776cf13aa8f6abe1f2188c7e3e1e4b",
+  "recordedAtUtc": "2026-12-17T22:26:19.7675936Z",
+  "lockSha256": "fdfd4764dbdaa40d78dc229a2dc67299503c7a3e549e293968a9e9fab01e13ed",
+  "dependenciesUnchanged": true,
+  "validation": {
+    "browserCommand": "flutter test --no-pub --platform chrome --web-renderer html test/browser_repository_test.dart --reporter expanded",
+    "analysis": "No issues",
+    "bundlePositiveControl": {
+      "command": "flutter test --no-pub test/audio_bundle_integration_test.dart --reporter expanded",
+      "count": 1,
+      "note": "Strengthened after full run with exact compiled-inventory equality; focused pass"
+    },
+    "format": {
+      "files": 130,
+      "changes": 0
+    },
+    "browserVersionSource": "Executable VersionInfo, not CDP",
+    "native": {
+      "command": "flutter test --no-pub --reporter expanded",
+      "count": 316,
+      "concurrency": "SDK default"
+    },
+    "edge": {
+      "version": "159.0.4402.55",
+      "count": 211
+    },
+    "chrome": {
+      "version": "158.0.8127.108",
+      "count": 211
+    },
+    "assetGateRefinement": {
+      "recordedAtUtc": "2026-12-17T22:26:19.7491409Z",
+      "scope": "Two development-only scanner/test files changed after full 316/211/211 baseline; all seven original cases rerun unchanged on VM, Chrome and Edge, with stronger inventory assertions. No production source or dependencies changed.",
+      "native": {
+        "count": 7,
+        "command": "flutter test --no-pub test/audio_asset_validation_test.dart --reporter expanded",
+        "log": "asset-gate-native.txt"
+      },
+      "chrome": {
+        "executable": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+        "count": 7,
+        "command": "flutter test --no-pub --platform chrome --web-renderer html test/audio_asset_validation_test.dart --reporter expanded",
+        "version": "158.0.8127.108",
+        "log": "asset-gate-chrome.txt"
+      },
+      "edge": {
+        "executable": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+        "count": 7,
+        "command": "flutter test --no-pub --platform chrome --web-renderer html test/audio_asset_validation_test.dart --reporter expanded",
+        "version": "159.0.4402.55",
+        "log": "asset-gate-edge.txt"
+      },
+      "analysis": {
+        "log": "asset-gate-analysis.txt",
+        "result": "No issues",
+        "files": 3
+      },
+      "format": {
+        "log": "asset-gate-format.txt",
+        "changes": 0,
+        "files": 3
+      },
+      "limitation": "Filename/inventory gate only; no arbitrary renamed-byte MIME detection, media decoding, pronunciation, or human approval evidence."
+    }
+  }
+}

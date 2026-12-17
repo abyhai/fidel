@@ -1,12 +1,14 @@
 import 'package:fidel_kids/core/localization/fidel_strings.dart';
 import 'package:fidel_kids/features/library/fidel_library.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   testWidgets('search by non-root glyph and explore orders', (tester) async {
-    await tester.pumpWidget(const MaterialApp(
-        home: Scaffold(body: FidelLibrary(strings: FidelStrings(false)))));
+    await tester.pumpWidget(const ProviderScope(
+        child: MaterialApp(
+            home: Scaffold(body: FidelLibrary(strings: FidelStrings(false))))));
     expect(find.text('33 Fidel families'), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'ሙ');
     await tester.pumpAndSettle();
