@@ -304,6 +304,9 @@ class EvidenceGameDriver extends ChangeNotifier with WidgetsBindingObserver {
     required bool correct,
     required VoidCallback onCommitted,
   }) {
+    if (session?.session.status != LearningSessionStatus.active) {
+      return Future.value(false);
+    }
     DurableEvidenceCommand? begin, answer, finish;
     EvidenceReduction? assessed;
     return _run(_PendingAction((repository) async {
@@ -352,6 +355,9 @@ class EvidenceGameDriver extends ChangeNotifier with WidgetsBindingObserver {
     required String target,
     required VoidCallback onCommitted,
   }) {
+    if (session?.session.status != LearningSessionStatus.active) {
+      return Future.value(false);
+    }
     DurableEvidenceCommand? begin, hint;
     return _run(_PendingAction((repository) async {
       final current = session ?? (throw StateError('Start a round first'));
@@ -372,6 +378,55 @@ class EvidenceGameDriver extends ChangeNotifier with WidgetsBindingObserver {
           sessionId: session!.session.id,
           expectedRevision: session!.session.revision);
       await _apply(repository, hint!);
+    }, onCommitted));
+  }
+
+  /// Explicit user actions only. An observer/disposal never submits these.
+  /// A failed acknowledgement stays in the same queue as answers and hints;
+  /// retry reuses this exact command even after reconciling committed storage.
+  Future<bool> pause({VoidCallback? onCommitted}) =>
+      _transition(DurableEvidenceCommandKind.pause, onCommitted);
+
+  Future<bool> interrupt({VoidCallback? onCommitted}) =>
+      _transition(DurableEvidenceCommandKind.interrupt, onCommitted);
+
+  Future<bool> resume({VoidCallback? onCommitted}) =>
+      _transition(DurableEvidenceCommandKind.resume, onCommitted);
+
+  Future<bool> abandon({VoidCallback? onCommitted}) =>
+      _transition(DurableEvidenceCommandKind.abandon, onCommitted);
+
+  Future<bool> _transition(
+      DurableEvidenceCommandKind kind, VoidCallback? onCommitted) {
+    final current = session?.session;
+    if (current == null || current.terminal) return Future.value(false);
+    final status = current.status;
+    final allowed = switch (kind) {
+      DurableEvidenceCommandKind.pause =>
+        status == LearningSessionStatus.active,
+      DurableEvidenceCommandKind.interrupt =>
+        status == LearningSessionStatus.active ||
+            status == LearningSessionStatus.paused,
+      DurableEvidenceCommandKind.resume =>
+        status == LearningSessionStatus.paused ||
+            status == LearningSessionStatus.interrupted,
+      DurableEvidenceCommandKind.abandon => true,
+      _ => false,
+    };
+    if (!allowed) return Future.value(false);
+    final command = switch (kind) {
+      DurableEvidenceCommandKind.pause => DurableEvidenceCommand.pause(
+          sessionId: current.id, expectedRevision: current.revision),
+      DurableEvidenceCommandKind.interrupt => DurableEvidenceCommand.interrupt(
+          sessionId: current.id, expectedRevision: current.revision),
+      DurableEvidenceCommandKind.resume => DurableEvidenceCommand.resume(
+          sessionId: current.id, expectedRevision: current.revision),
+      DurableEvidenceCommandKind.abandon => DurableEvidenceCommand.abandon(
+          sessionId: current.id, expectedRevision: current.revision),
+      _ => throw StateError('Expected an explicit lifecycle action'),
+    };
+    return _run(_PendingAction((repository) async {
+      await _apply(repository, command);
     }, onCommitted));
   }
 

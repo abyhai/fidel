@@ -90,6 +90,28 @@ DurableEvidenceSession _hint(
       .next;
 }
 
+DurableEvidenceSession _lifecycle(
+    DurableEvidenceSession current, DurableEvidenceCommandKind kind) {
+  final command = switch (kind) {
+    DurableEvidenceCommandKind.pause => DurableEvidenceCommand.pause(
+        sessionId: current.session.id,
+        expectedRevision: current.session.revision),
+    DurableEvidenceCommandKind.interrupt => DurableEvidenceCommand.interrupt(
+        sessionId: current.session.id,
+        expectedRevision: current.session.revision),
+    DurableEvidenceCommandKind.resume => DurableEvidenceCommand.resume(
+        sessionId: current.session.id,
+        expectedRevision: current.session.revision),
+    DurableEvidenceCommandKind.abandon => DurableEvidenceCommand.abandon(
+        sessionId: current.session.id,
+        expectedRevision: current.session.revision),
+    _ =>
+      throw ArgumentError.value(kind, 'kind', 'Expected a lifecycle command'),
+  };
+  return DurableEvidenceSession.fromJson(
+      reduceEvidenceCommand(current, command).next.toJson());
+}
+
 GameAnswerEvaluation _correct(GameRound round) {
   final prompt = round.currentPrompt!;
   final choice = prompt.choices.firstWhere(
@@ -643,5 +665,358 @@ void main() {
       expect(round.completedItemCount, 0);
       expect(() => round.bind(initial), throwsStateError);
     }
+  });
+
+  group('explicit lifecycle acknowledgements', () {
+    test('active pause hides controls without recording an outcome', () {
+      final round = _round();
+      final initial = _issued(round);
+      round.bind(initial);
+      final before = round.currentPrompt!;
+      final evaluated = _correct(round);
+      final paused = _lifecycle(initial, DurableEvidenceCommandKind.pause);
+      round.acknowledgeLifecycle(DurableEvidenceCommandKind.pause,
+          committed: paused);
+      expect(round.session!.status, LearningSessionStatus.paused);
+      expect(round.session!.revision, 1);
+      expect(round.currentPrompt, isNull);
+      expect(round.evaluate(evaluated.choice.id, prompt: before), isNull);
+      expect(round.advance(), isFalse);
+      expect(
+          () =>
+              round.acknowledgeHint(before, committed: _hint(initial, before)),
+          throwsStateError);
+      expect(round.completedItemCount, 0);
+      expect(round.independentCorrect, 0);
+      expect(round.completion, isNull);
+      expect(paused.attempts, isEmpty);
+    });
+
+    test('paused interrupt is explicit and does not resume the prompt', () {
+      final round = _round();
+      var committed = _issued(round);
+      round.bind(committed);
+      final before = round.currentPrompt!;
+      committed = _lifecycle(committed, DurableEvidenceCommandKind.pause);
+      round.acknowledgeLifecycle(DurableEvidenceCommandKind.pause,
+          committed: committed);
+      committed = _lifecycle(committed, DurableEvidenceCommandKind.interrupt);
+      round.acknowledgeLifecycle(DurableEvidenceCommandKind.interrupt,
+          committed: committed);
+      expect(round.session!.status, LearningSessionStatus.interrupted);
+      expect(round.session!.revision, 2);
+      expect(round.currentPrompt, isNull);
+      expect(round.evaluate(before.choices.first.id, prompt: before), isNull);
+      expect(round.advance(), isFalse);
+      expect(committed.attempts, isEmpty);
+      expect(round.completion, isNull);
+    });
+
+    for (final suspended in [
+      DurableEvidenceCommandKind.pause,
+      DurableEvidenceCommandKind.interrupt
+    ]) {
+      test('resume from $suspended refreshes identity and rejects stale input',
+          () {
+        final round = _round();
+        var committed = _issued(round);
+        round.bind(committed);
+        final before = round.currentPrompt!;
+        final stale = _correct(round);
+        committed = _lifecycle(committed, suspended);
+        round.acknowledgeLifecycle(suspended, committed: committed);
+        committed = _lifecycle(committed, DurableEvidenceCommandKind.resume);
+        round.acknowledgeLifecycle(DurableEvidenceCommandKind.resume,
+            committed: committed);
+        final resumed = round.currentPrompt!;
+        expect(resumed, isNot(same(before)));
+        expect(resumed.id, before.id);
+        expect(resumed.target, before.target);
+        expect(resumed.choices.map((choice) => choice.id),
+            before.choices.map((choice) => choice.id));
+        expect(round.evaluate(stale.choice.id, prompt: before), isNull);
+        final outcome = _submit(committed, resumed, true);
+        expect(() => round.acknowledgeAnswer(stale, committed: outcome),
+            throwsStateError);
+        expect(round.completedItemCount, 0);
+        expect(round.session!.revision, committed.session.revision);
+        round.acknowledgeAnswer(_correct(round), committed: outcome);
+        expect(round.completedItemCount, 1);
+        expect(round.independentCorrect, 1);
+      });
+    }
+
+    test('wrong and hint support survive pause, interruption and resume', () {
+      final round = _round(length: 1);
+      var committed = _issued(round);
+      round.bind(committed);
+      final prompt = round.currentPrompt!;
+      final wrong = round.evaluate(
+          prompt.choices.firstWhere((c) => c.glyph != prompt.targetGlyph).id,
+          prompt: prompt)!;
+      committed = _submit(committed, prompt, false);
+      round.acknowledgeAnswer(wrong, committed: committed);
+      final afterWrong = round.currentPrompt!;
+      committed = _hint(committed, afterWrong);
+      round.acknowledgeHint(afterWrong, committed: committed);
+      final support = committed.prompt!.toJson();
+      for (final kind in [
+        DurableEvidenceCommandKind.pause,
+        DurableEvidenceCommandKind.interrupt,
+        DurableEvidenceCommandKind.resume
+      ]) {
+        committed = _lifecycle(committed, kind);
+        round.acknowledgeLifecycle(kind, committed: committed);
+        expect(committed.prompt!.toJson(), support);
+        expect(committed.attempts, hasLength(1));
+        expect(round.completedItemCount, 0);
+        expect(round.independentCorrect, 0);
+      }
+      final correct = _correct(round);
+      committed = _submit(committed, correct.prompt, true);
+      round.acknowledgeAnswer(correct, committed: committed);
+      expect(committed.attempts.last.result.assistance,
+          AssistanceLevel.hintAndRetry);
+      expect(round.completion!.assistedCorrectCount, 1);
+      expect(round.completion!.independentCorrectCount, 0);
+      expect(round.completion!.attemptCount, 2);
+    });
+
+    test('pause at matching awaiting-Next keeps the engine position on resume',
+        () {
+      final round = _round();
+      var committed = _issued(round);
+      round.bind(committed);
+      final correct = _correct(round);
+      committed = _submit(committed, correct.prompt, true);
+      round.acknowledgeAnswer(correct, committed: committed);
+      expect(round.awaitingAdvance, isTrue);
+      for (final kind in [
+        DurableEvidenceCommandKind.pause,
+        DurableEvidenceCommandKind.interrupt
+      ]) {
+        committed = _lifecycle(committed, kind);
+        round.acknowledgeLifecycle(kind, committed: committed);
+        expect(round.advance(), isFalse);
+        expect(round.currentPrompt, isNull);
+        expect(round.awaitingAdvance, isTrue);
+        expect(round.completedItemCount, 1);
+      }
+      committed = _lifecycle(committed, DurableEvidenceCommandKind.resume);
+      round.acknowledgeLifecycle(DurableEvidenceCommandKind.resume,
+          committed: committed);
+      expect(round.currentPrompt, isNull);
+      expect(round.awaitingAdvance, isTrue);
+      expect(round.advance(), isTrue);
+      expect(round.currentPrompt!.id, 'slot.2');
+      expect(round.evaluate(correct.choice.id, prompt: correct.prompt), isNull);
+      expect(round.independentCorrect, 1);
+      expect(committed.attempts, hasLength(1));
+    });
+
+    for (final suspended in [
+      null,
+      DurableEvidenceCommandKind.pause,
+      DurableEvidenceCommandKind.interrupt
+    ]) {
+      test('abandon from $suspended releases views without a completion', () {
+        final round = _round();
+        var committed = _issued(round);
+        round.bind(committed);
+        final before = round.currentPrompt!;
+        if (suspended != null) {
+          committed = _lifecycle(committed, suspended);
+          round.acknowledgeLifecycle(suspended, committed: committed);
+        }
+        final abandoned =
+            _lifecycle(committed, DurableEvidenceCommandKind.abandon);
+        round.acknowledgeLifecycle(DurableEvidenceCommandKind.abandon,
+            committed: abandoned);
+        expect(abandoned.session.status, LearningSessionStatus.abandoned);
+        expect(abandoned.completion, isNull);
+        expect(abandoned.attempts, isEmpty);
+        expect(round.invalidated, isTrue);
+        expect(round.session, isNull);
+        expect(round.currentPrompt, isNull);
+        expect(round.completion, isNull);
+        expect(round.completedItemCount, 0);
+        expect(round.evaluate(before.choices.first.id, prompt: before), isNull);
+        expect(() => round.buildPrompt(), throwsStateError);
+        expect(
+            () => round.acknowledgeLifecycle(DurableEvidenceCommandKind.abandon,
+                committed: abandoned),
+            throwsStateError);
+      });
+    }
+
+    test('wrong-kind, unsupported, multiple and unchanged suffixes reject', () {
+      final round = _round();
+      final initial = _issued(round);
+      round.bind(initial);
+      final before = round.currentPrompt!;
+      final paused = _lifecycle(initial, DurableEvidenceCommandKind.pause);
+      final interrupted =
+          _lifecycle(initial, DurableEvidenceCommandKind.interrupt);
+      final multiple = _lifecycle(paused, DurableEvidenceCommandKind.resume);
+      for (final receipt in [initial, interrupted, multiple]) {
+        expect(
+            () => round.acknowledgeLifecycle(DurableEvidenceCommandKind.pause,
+                committed: receipt),
+            throwsStateError);
+        expect(round.session!.revision, 0);
+        expect(round.currentPrompt, same(before));
+      }
+      for (final kind in [
+        DurableEvidenceCommandKind.beginPrompt,
+        DurableEvidenceCommandKind.hint,
+        DurableEvidenceCommandKind.attempt,
+        DurableEvidenceCommandKind.finish,
+        DurableEvidenceCommandKind.resume
+      ]) {
+        expect(() => round.acknowledgeLifecycle(kind, committed: paused),
+            throwsStateError);
+      }
+      round.acknowledgeLifecycle(DurableEvidenceCommandKind.pause,
+          committed: paused);
+      expect(
+          () => round.acknowledgeLifecycle(DurableEvidenceCommandKind.pause,
+              committed: paused),
+          throwsStateError);
+      expect(round.session!.revision, 1);
+      expect(round.session!.status, LearningSessionStatus.paused);
+      expect(round.completedItemCount, 0);
+    });
+
+    test('different learner, issuance or start cannot acknowledge lifecycle',
+        () {
+      final round = _round();
+      final initial = _issued(round);
+      round.bind(initial);
+      final before = round.currentPrompt!;
+      for (final other in [
+        _issued(round, learnerId: 'child_b'),
+        _issued(round, ordinal: 2),
+        _issued(round, start: _started.add(const Duration(seconds: 1)))
+      ]) {
+        expect(
+            () => round.acknowledgeLifecycle(DurableEvidenceCommandKind.pause,
+                committed: _lifecycle(other, DurableEvidenceCommandKind.pause)),
+            throwsStateError);
+        expect(round.session!.id, initial.session.id);
+        expect(round.session!.revision, 0);
+        expect(round.currentPrompt, same(before));
+      }
+    });
+
+    test('single lifecycle suffix cannot conceal changed prompt or outcomes',
+        () {
+      for (final alternate in ['hint', 'correct', 'target']) {
+        final round = _round();
+        final initial = _issued(round);
+        round.bind(initial);
+        final prompt = round.currentPrompt!;
+        final wrong = round.evaluate(
+            prompt.choices.firstWhere((c) => c.glyph != prompt.targetGlyph).id,
+            prompt: prompt)!;
+        final confirmedWrong = _submit(initial, prompt, false);
+        round.acknowledgeAnswer(wrong, committed: confirmedWrong);
+        final checkpointPrompt = round.currentPrompt!;
+        final alternative = switch (alternate) {
+          'hint' => _hint(initial, prompt),
+          'correct' => _submit(initial, prompt, true),
+          _ => _submit(
+              initial,
+              GamePrompt(
+                  ordinal: prompt.ordinal,
+                  target: gameGlyphReference(prompt.choices
+                      .firstWhere((c) => c.glyph != prompt.targetGlyph)
+                      .glyph),
+                  choices: prompt.choices),
+              false),
+        };
+        // Both histories are valid reducer fixtures with the same revision;
+        // only the already-acknowledged scalar checkpoint must be preserved.
+        expect(alternative.session.revision, confirmedWrong.session.revision);
+        expect(
+            () => round.acknowledgeLifecycle(DurableEvidenceCommandKind.pause,
+                committed:
+                    _lifecycle(alternative, DurableEvidenceCommandKind.pause)),
+            throwsStateError);
+        expect(round.currentPrompt, same(checkpointPrompt));
+        expect(round.completedItemCount, 0);
+        expect(round.independentCorrect, 0);
+        round.acknowledgeLifecycle(DurableEvidenceCommandKind.pause,
+            committed:
+                _lifecycle(confirmedWrong, DurableEvidenceCommandKind.pause));
+        expect(round.session!.status, LearningSessionStatus.paused);
+      }
+    });
+
+    test('a completed round rejects lifecycle acknowledgements', () {
+      final round = _round(length: 1);
+      final initial = _issued(round);
+      round.bind(initial);
+      final correct = _correct(round);
+      final completed = _submit(initial, correct.prompt, true);
+      round.acknowledgeAnswer(correct, committed: completed);
+      for (final kind in [
+        DurableEvidenceCommandKind.pause,
+        DurableEvidenceCommandKind.interrupt,
+        DurableEvidenceCommandKind.resume,
+        DurableEvidenceCommandKind.abandon
+      ]) {
+        expect(() => round.acknowledgeLifecycle(kind, committed: completed),
+            throwsStateError);
+      }
+      expect(round.finished, isTrue);
+      expect(round.completion, same(completed.completion));
+      expect(round.independentCorrect, 1);
+    });
+
+    test('expiry at lifecycle receipt validation latches engine invalidation',
+        () {
+      var reads = 0;
+      var expireOnSecondRead = false;
+      final round = _round(clock: () {
+        reads++;
+        return expireOnSecondRead && reads == 2
+            ? _started.add(evidenceDetailRetention)
+            : _started;
+      });
+      final initial = _issued(round);
+      round.bind(initial);
+      final before = round.currentPrompt!;
+      final paused = _lifecycle(initial, DurableEvidenceCommandKind.pause);
+      reads = 0;
+      expireOnSecondRead = true;
+      expect(
+          () => round.acknowledgeLifecycle(DurableEvidenceCommandKind.pause,
+              committed: paused),
+          throwsA(isA<EvidenceExpired>()));
+      expireOnSecondRead = false;
+      expect(round.invalidated, isTrue);
+      expect(round.session, isNull);
+      expect(round.currentPrompt, isNull);
+      expect(round.completedItemCount, 0);
+      expect(round.evaluate(before.choices.first.id, prompt: before), isNull);
+      expect(() => round.bind(initial), throwsStateError);
+    });
+
+    test('unbound evaluation remains pure and cannot accept lifecycle receipts',
+        () {
+      final round = _round();
+      final before = round.currentPrompt!;
+      expect(_correct(round), isNotNull);
+      expect(round.currentPrompt, same(before));
+      expect(round.session, isNull);
+      expect(
+          () => round.acknowledgeLifecycle(DurableEvidenceCommandKind.pause,
+              committed:
+                  _lifecycle(_issued(round), DurableEvidenceCommandKind.pause)),
+          throwsStateError);
+      expect(round.currentPrompt, same(before));
+      expect(round.invalidated, isFalse);
+      expect(round.completedItemCount, 0);
+    });
   });
 }
