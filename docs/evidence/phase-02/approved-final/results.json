@@ -1,0 +1,30 @@
+{
+  "sourceCommit": "51422e157bfe53258d10b42ab3c6136ca1d28d72",
+  "reconciledMain": "dd043cce3e240d57276d57842623160f32eccc5d",
+  "date": "2026-12-17",
+  "approvedDecisions": {
+    "identifiers": "com.fidelkids.app on both platforms",
+    "nativeBackups": "OS-managed under parent/device-owner settings",
+    "detailedHistory": "90 days then summary progress only; future durable adapter implementation"
+  },
+  "localResults": {
+    "enforcedOfflineLock": "PASS",
+    "analysis": "PASS",
+    "formatting": {
+      "files": 84,
+      "changed": 0
+    },
+    "nativeTests": 113,
+    "nodeTests": 39,
+    "nativeGuard": {
+      "files": 75,
+      "status": "PASS"
+    },
+    "independentNativeSourceReview": "Manifest policy, guard/inverse cases, real support-directory resource eligibility XCTest reviewed."
+  },
+  "platformBoundary": {
+    "priorNativeCI": "Actual permanent-project builds, two metadata tests and clean CocoaPods deployment passed on previous bfb51bb head.",
+    "currentNativeCI": "Required on the new approved-policy candidate; includes third support-directory eligibility XCTest. Not yet claimed passed.",
+    "physicalBackupRestore": "Pending later device/privacy QA. Eligibility does not prove enabled/completed OS backups; app cannot erase existing system snapshots."
+  }
+}

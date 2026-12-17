@@ -1,0 +1,47 @@
+✔ reviewed native wrappers and brand manifest validate from an isolated checkout (260.1624ms)
+✔ Android OS-managed backup eligibility must be explicit on the application (472.9372ms)
+✔ Android custom backup overrides cannot silently replace the approved default policy (324.1916ms)
+✔ unapproved identities and minimums fail (154.658ms)
+✔ release debug signing, local paths and private files fail (180.1954ms)
+✔ wrapper binary or distribution checksum drift fails (180.6161ms)
+✔ missing or nonportable CocoaPods locks fail (414.7967ms)
+✔ Podfile changes require an updated dependency lock (162.7458ms)
+✔ missing native assets fail (141.6939ms)
+✔ nonopaque iOS app icons and changed asset bytes fail (153.7587ms)
+✔ brand manifest checks dimensions, hashes, coverage and path boundaries (178.6571ms)
+✔ orientation locks and unbranded launch images fail (160.6141ms)
+✔ invalid PNG headers fail before interpreting dimensions (0.6482ms)
+✔ a complete fixture validates all twenty phases and local links (45.7699ms)
+✔ a missing roadmap phase is rejected (40.556ms)
+✔ a duplicate roadmap phase is rejected (68.133ms)
+✔ missing or duplicate status rows are rejected (41.4604ms)
+✔ a broken local Markdown link is rejected (38.0855ms)
+✔ a missing phase prompt is rejected (31.1003ms)
+✔ a unchecked complete phase is rejected (33.7034ms)
+✔ a checked incomplete phase is rejected (32.3443ms)
+✔ a Complete status requires an evidence link (31.7493ms)
+✔ an invalid status is rejected (29.4627ms)
+✔ Complete rows may cite a defined reference-style evidence link (31.5791ms)
+✔ local paths may be encoded, root-relative, reference links or angle-wrapped (28.1932ms)
+✔ all build assets support offline navigation and queries at / (56.3225ms)
+✔ all build assets support offline navigation and queries at /fidel/ (31.1635ms)
+✔ unrelated origins, scopes, methods and unknown assets are not intercepted (28.588ms)
+✔ an asset failure rejects installation and removes only the new version cache (49.8178ms)
+✔ successful activation cleans only obsolete versions at the exact scope (65.7432ms)
+✔ update messages require a same-origin client inside the registration scope (18.0935ms)
+✔ registration at an unexpected scope rejects installation (16.083ms)
+✔ output is deterministic across separate build directories (29.4217ms)
+✔ a modified or unsupported generated template is not executed or overwritten (9.4034ms)
+✔ missing, modified and unsafe resources fail before changing the worker (33.8583ms)
+✔ missing builds, already finalized workers and relative base paths fail closed (28.3696ms)
+✔ literal dollar sequences in asset names remain data in emitted JavaScript (17.3168ms)
+✔ Windows cross-drive and sibling paths cannot escape the build boundary (0.1969ms)
+✔ preview serves only build assets at /fidel/, including offline worker MIME (96.9181ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2879.5783
