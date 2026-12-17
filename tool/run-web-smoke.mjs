@@ -166,6 +166,28 @@ async function ready(previousBoot) {
 
 async function inspect() { return JSON.parse(await evaluate('window.fidelSmoke.inspect()')); }
 
+async function storedSessionCount() {
+  // Read only the owned synthetic database. Never open a production database
+  // or upgrade/create a schema from this acceptance harness.
+  return evaluate(`(async () => {
+    const name = window.fidelSmoke.databaseName;
+    if (!/^fidel_smoke_[a-z0-9_]+$/.test(name)) throw new Error('Not an owned synthetic database');
+    return new Promise((resolveCount, reject) => {
+      const request = indexedDB.open(name);
+      request.onupgradeneeded = () => { request.transaction.abort(); reject(new Error('Synthetic database must already exist')); };
+      request.onerror = () => reject(request.error);
+      request.onsuccess = () => {
+        const database = request.result;
+        if (!database.objectStoreNames.contains('learning_sessions')) { database.close(); reject(new Error('Missing evidence store')); return; }
+        const transaction = database.transaction('learning_sessions', 'readonly');
+        const count = transaction.objectStore('learning_sessions').count();
+        transaction.oncomplete = () => { database.close(); resolveCount(count.result); };
+        transaction.onabort = transaction.onerror = () => { database.close(); reject(transaction.error); };
+      };
+    });
+  })()`);
+}
+
 function activitySummary(data, kind, learner = 'smoke-a') {
   return data.evidence[learner].activities.find(entry => entry.activity.kind === kind);
 }
@@ -190,9 +212,9 @@ async function matchingTarget() {
       element.getAttribute('aria-disabled') !== 'true' &&
       (element.getAttribute('aria-label') ?? element.innerText ?? '').trim() === 'Next');
     if (nextEnabled) return null;
-    const label = elements.map(element => element.getAttribute('aria-label') ?? '')
-      .find(text => /^Target letter: [\\u1200-\\u137f]$/u.test(text));
-    return label?.slice('Target letter: '.length) ?? null;
+    const labels = document.body.innerText + '\\n' + elements.map(element => element.getAttribute('aria-label') ?? '').join('\\n');
+    const target = labels.match(/(?:^|\\n)Target letter: ([\\u1200-\\u137f])(?:$|\\n)/u);
+    return target?.[1] ?? null;
   })()`), 'the current visible matching target');
 }
 
@@ -227,6 +249,7 @@ async function playMatchingRound(kind) {
 async function playEvidenceActivities() {
   await clickLabel('Play'); await waitForText('Fidel Detective');
   assert.deepEqual((await inspect()).evidence['smoke-a'].activities, [], 'Browsing creates no assessed evidence.');
+  assert.equal(await storedSessionCount(), 0, 'Exploration and browsing must not even reserve a session.');
   await clickLabel('Let’s play');
   await playMatchingRound('detective');
   await waitForText('Great work!'); await screenshot('detective-complete');
@@ -272,6 +295,7 @@ async function playEvidenceActivities() {
   assert.equal(played.reportAttemptsA, 9, 'Only six My practice answers project onto the three inherited matching answers.');
   assert.deepEqual(played.evidence['smoke-b'].activities, [], 'The sibling receives none of the four rounds.');
   assert.equal(played.attemptsB, 1, 'The sibling legacy aggregate is preserved.');
+  assert.equal(await storedSessionCount(), 4, 'Exactly four explicit starts produce four retained session envelopes.');
   await clickLabel('Family profiles'); await waitForText('Every little explorer');
   await clickLabel('12'); await clickLabel('Learning report: Explorer 1');
   await waitForText('Recorded activities'); await waitForText('Copying visible word tiles');
@@ -384,6 +408,7 @@ try {
   });
   await client.send('Page.reload', {}, sessionId); boot = await ready(boot);
   assert.deepEqual(await inspect(), selected, 'The selected learner, all preferences and isolated aggregates must survive an offline full reload.');
+  assert.equal(await storedSessionCount(), 4, 'All four committed detail envelopes survive the origin-stopped offline reload.');
   await waitForText('Let’s play'); await screenshot('offline-home');
   await clickLabel('Learn'); await waitForText('Hello, letters!');
   await clickLabel('Play'); await waitForText('Fidel Detective');

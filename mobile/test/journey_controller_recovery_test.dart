@@ -464,6 +464,8 @@ void main() {
     expect(fixture.opens, 2);
     expect(fresh.closeCount, 0);
     expect(fixture.state.busy, isTrue);
+    await tester.scrollUntilVisible(find.text('0 / 3'), -180,
+        scrollable: find.byType(Scrollable).first);
     expect(find.text('0 / 3'), findsOneWidget);
     expect(fixture.rows('SELECT attempts FROM mastery').single['attempts'], 1);
 

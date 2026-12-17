@@ -4,13 +4,13 @@ Audited baseline 2026-12-17: main `061a49fccc2854ea723567da1bc6d2bea0f864cd` inc
 
 Use AGENTS.md first, then one phase prompt at a time. Reconcile PR21 rather than blindly merge. Prioritize browser preview, native baseline, learning journey and shared evidence before game expansion. P0 phases 00–02; P1 03–14; P2 15; 16–19 mandatory before relevant commercial release. Track acceptance evidence, not arbitrary completion percentages.
 
-Phases 00–02 merged through PRs #23/#24/[#25](https://github.com/abyhai/fidel/pull/25); the native candidate passed all six checks and 3/3 hosted tests. Reference/pure evidence foundations merged through PRs #27/#28. Onboarding [PR #26](https://github.com/abyhai/fidel/pull/26) is reconciled to native main with 175 local native tests passed; current CI remains. Owner-approved IDs, OS-managed backups and 90-day detail retention are [recorded](privacy-decisions.md). Continue durable adapters/four-game integration under that policy. Reviewed educational/audio and commercial/release gates remain separate.
+Phases 00–03 merged through PRs #23/#24/#25/[#26](https://github.com/abyhai/fidel/pull/26), with all six current checks passed. Reference/pure foundations merged through PRs #27/#28; durable adapters merged through [#29](https://github.com/abyhai/fidel/pull/29) after 219 native/149 each browser tests and six checks. The four-game/report candidate passes 253 native tests; complete browser/runtime and platform acceptance next. Owner-approved IDs, OS-managed backups and 90-day detail retention are [recorded](privacy-decisions.md). Reviewed educational/audio and commercial/release gates remain separate.
 
 - [x] [Phase 00 — Repository reconciliation and technical audit](prompts/00-repository-audit.md)
 - [x] [Phase 01 — Actual Flutter browser preview](prompts/01-browser-preview.md)
 - [x] [Phase 02 — Permanent native configuration and reproducible builds](prompts/02-native-configuration.md)
-- [ ] [Phase 03 — Onboarding and continuous learning](prompts/03-learning-journey.md)
-- [ ] [Phase 04 — Shared learning session and evidence](prompts/04-learning-evidence.md) — [pure foundation](learning-evidence-foundation.md) merged in PR #28; [durable adapters](durable-learning-evidence.md) pass 219 native/149 each browser tests locally. Current adapter CI/merge and four-game/report integration remain under the approved 90-day policy.
+- [x] [Phase 03 — Onboarding and continuous learning](prompts/03-learning-journey.md)
+- [ ] [Phase 04 — Shared learning session and evidence](prompts/04-learning-evidence.md) — foundations/adapters merged in PRs #28/#29; [four-game/report integration](game-learning-evidence.md) passes 253 native tests, final report/analysis/format checks and real Chrome/Edge four-game/report/offline acceptance. Current platform CI and merge remain.
 - [ ] [Phase 05 — Curriculum and Fidel intelligence](prompts/05-fidel-intelligence.md) — [reference/validation foundation](curriculum-foundation.md) merged in PR #27; educational content, approvals and remaining intelligence features still required.
 - [ ] [Phase 06 — Native Amharic pronunciation](prompts/06-audio-engine.md)
 - [ ] [Phase 07 — Extensible educational game framework](prompts/07-game-framework.md)

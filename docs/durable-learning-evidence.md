@@ -1,8 +1,8 @@
 # Durable local learning evidence
 
-This incremental Phase 04 slice implements the storage contract beneath the
-[pure foundation](learning-evidence-foundation.md). It does not yet connect the
-four game screens or replace the parent report. The owner-approved policy is
+This records the storage slice merged in [PR #29](https://github.com/abyhai/fidel/pull/29),
+beneath the [pure foundation](learning-evidence-foundation.md). The subsequent
+[game/report integration](game-learning-evidence.md) is a separate change. The owner-approved policy is
 **90 days of detailed sessions/answers, then cumulative progress only**;
 [OS-managed backups](privacy-decisions.md) follow device-owner settings.
 
@@ -78,7 +78,10 @@ Implementation checkpoint **`11b2cbaa6da0cdf9165596c7629e352ca1aa5e7f`** was
 validated on base `7d2e71e5b575abd8927724bcc1b8040f57013de6` (reviewed journey
 and merged pure foundations). Reconciliation checkpoint `a91a851d422d1967d0956dc56e569d264e382d2b`
 adds the approved native policy and latest journey documentation; adapter/test
-hashes are checked against the captured metadata. Final candidate CI is separate.
+hashes are checked against the captured metadata. All six exact-head checks
+passed on `9a32d5b`, and PR #29 merged at `c01507c98c73366beaab94b02fada68dfdc9efce`.
+The [accepted CI record](evidence/phase-04-durable/merged-ci.json) includes 219
+native tests, 149 each Chrome/Edge tests and 3/3 hosted iOS tests.
 
 | Check | Actual local result |
 | --- | --- |

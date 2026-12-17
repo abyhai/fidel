@@ -1,0 +1,9 @@
+00:00 +0: loading J:/fidel/fidel/.tools/worktrees/phase04-game-integration/mobile/test/learning_report_screen_test.dart
+00:00 +0: separates observed skill/activity outcomes from preserved matching totals
+00:00 +1: empty activity coverage stays empty and profile updates never show sibling totals
+00:01 +2: summary failure is visible and explicit retry reopens without resetting evidence
+00:01 +3: stale report retry cannot close a pending preference write
+00:01 +4: stale report retry cannot close an actual pending game answer
+00:01 +5: report supports narrow large-text layout and locale false
+00:01 +6: report supports narrow large-text layout and locale true
+00:01 +7: All tests passed!

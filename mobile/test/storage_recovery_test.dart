@@ -268,6 +268,7 @@ void main() {
         scroll: -180);
     expect(
         find.text('Your turn is waiting. Try saving again.'), findsOneWidget);
+    await _reveal(tester, find.text('0 / 3'), scroll: -180);
     expect(find.text('0 / 3'), findsOneWidget);
     expect(find.text('Next'), findsNothing);
     expect(fixture.store.savedAttempts, isEmpty);

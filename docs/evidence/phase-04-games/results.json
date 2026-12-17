@@ -1,0 +1,486 @@
+{
+  "implementationCheckpoint": "ab90d8d",
+  "reconciledCheckpoint": "479a2c15147a3308f4474caf64ae350021027f48",
+  "flutter": "3.27.4",
+  "dart": "3.6.2",
+  "nativeTests": 253,
+  "fullNativeBoundary": "Full suite passed after two test-only scrolling corrections; final bilingual report coverage sentence was then rechecked with all seven report widgets plus analysis/format/builds/both complete browser smokes.",
+  "reportTestsAfterCopy": 7,
+  "formatFiles": 115,
+  "formatChanges": 0,
+  "analysisIssues": 0,
+  "nodeTests": 39,
+  "normalRenderer": "canvaskit",
+  "smokeRenderer": "html",
+  "productionBridgeAbsent": true,
+  "fourGameSmokes": [
+    "Chrome 158.0.8127.108",
+    "Edge 159.0.4402.55"
+  ],
+  "productionOfflineRevision": "7cae9ea6f60cdd7a830a1fe0e8f86e4b57cf0163136d3a2d77184a677c6b5e74",
+  "smokeOfflineRevision": "0284b015194174b39d403f0386b652a93cd7d0f009012053c42a6e9709726ff2",
+  "assetsCachedEach": 39,
+  "lockSha256": "fdfd4764dbdaa40d78dc229a2dc67299503c7a3e549e293968a9e9fab01e13ed",
+  "sourceHashes": [
+    {
+      "path": "mobile/lib/app.dart",
+      "sha256": "3dc96255cee2a277c5506e1d16db624ec681b9bcbc8e97d4fe9e047afd46cde9"
+    },
+    {
+      "path": "mobile/lib/core/audio/audio_preference_scope.dart",
+      "sha256": "d66e74c23e4a1e1229d00b16bd38085fdba0a1565c97c98491d52fffcd1f2f68"
+    },
+    {
+      "path": "mobile/lib/core/audio/pronunciation_button.dart",
+      "sha256": "486c9b2e83e48d4d2de1b9b720a3d0e3bff788ab64c1189f344e20132fb1c7b5"
+    },
+    {
+      "path": "mobile/lib/core/audio/pronunciation_catalog.dart",
+      "sha256": "a1801b5d76204f06944a58158ee7e37fdeeb5ab375f1ffab926610babcd7fb7b"
+    },
+    {
+      "path": "mobile/lib/core/curriculum/curriculum_metadata.dart",
+      "sha256": "6d3e745b98c85fb2b670bb452bc0f99959fe7d783526d375e969341fba8e5b87"
+    },
+    {
+      "path": "mobile/lib/core/curriculum/curriculum_reference.dart",
+      "sha256": "2038055166e6159a1b4230de5ddefbfdf6632a53b83446196471c49d300bda46"
+    },
+    {
+      "path": "mobile/lib/core/curriculum/fidel_catalog.dart",
+      "sha256": "e890e315f46b397caead6747ccb47b536a9d5b4134f2c336d59e89c9fcade58f"
+    },
+    {
+      "path": "mobile/lib/core/curriculum/versioned_fidel_catalog.dart",
+      "sha256": "f9771eee5b640935673e7d88cd9c3a0052f4a1ec89a8063f1c4b0f3266f92162"
+    },
+    {
+      "path": "mobile/lib/core/design/adventure_card.dart",
+      "sha256": "916e2dc518029a815b177a3edacafa44d85f40e1a9f46dcdbb2d5df533cf2651"
+    },
+    {
+      "path": "mobile/lib/core/design/celebration_frame.dart",
+      "sha256": "d19b63ff7da3dde5cbcb9b6c409fa0023abfd619e650a95948216e0cce8eb089"
+    },
+    {
+      "path": "mobile/lib/core/design/fidel_brand.dart",
+      "sha256": "b3437b1d8e09c59eb60a2a0ed2c167541a532362b79e3bc0a6e485dd8fe7a982"
+    },
+    {
+      "path": "mobile/lib/core/design/fidel_icon.dart",
+      "sha256": "809b91ce6cab05b6be39f6cc99209493d0596428f6090a789ad2779390ec63b1"
+    },
+    {
+      "path": "mobile/lib/core/design/fidel_scene.dart",
+      "sha256": "9bab243ad391468b0bc089ef641c1885545d932103c4e5ef6a4e8ec78eac91eb"
+    },
+    {
+      "path": "mobile/lib/core/design/fidel_theme.dart",
+      "sha256": "42f461ad99e03ba061303356b4ab1fc5f05b2928c11fbc26fbcb66ce8a7c5e41"
+    },
+    {
+      "path": "mobile/lib/core/design/mascot.dart",
+      "sha256": "393b774d71e13bfb7075b0fbb5ef3e9bfb6f7b5a32537c1654a414e7aaa0053c"
+    },
+    {
+      "path": "mobile/lib/core/entitlements/lifetime_entitlement.dart",
+      "sha256": "ed48f01d6721370c1ba70fc02553984555c7f03efaf29fae50c6497fa9158ed2"
+    },
+    {
+      "path": "mobile/lib/core/entitlements/purchase_gateway.dart",
+      "sha256": "6a9c0132ba5af82e068189e34416f8bb635bc90ac51e6423a1226ab93c2f4669"
+    },
+    {
+      "path": "mobile/lib/core/games/family_train.dart",
+      "sha256": "89bc540b4fef97293b2600efd4a8378dd6fdb16739e0edfade22b28ea5e3be3d"
+    },
+    {
+      "path": "mobile/lib/core/games/matching_game.dart",
+      "sha256": "12652c2eea170271c55da442994af745bc71e33de5c24a5866b18cc8e8f543a1"
+    },
+    {
+      "path": "mobile/lib/core/grownups/grown_up_gate.dart",
+      "sha256": "848e4a3ea4c48bbe21064475cda781787af471ce7d8fa332a0662c34b2746849"
+    },
+    {
+      "path": "mobile/lib/core/journey/journey_controller.dart",
+      "sha256": "ac5f4c596e67c26450e91f8279ec3a1f270517a9952a7ef97245d4ac46a7e843"
+    },
+    {
+      "path": "mobile/lib/core/journey/journey_preferences_repository.dart",
+      "sha256": "c37091dc1a96c8ea8ef9be371b91bf7d5b4c079a05549ac88ed41e717efa1091"
+    },
+    {
+      "path": "mobile/lib/core/journey/journey_preferences.dart",
+      "sha256": "975beb177ce54ab4069bd658ec487a70ecd999f22a5418f663b55f60984ec112"
+    },
+    {
+      "path": "mobile/lib/core/learning/durable_evidence.dart",
+      "sha256": "9e928c1db133aa7755a9e957b9dd530641d552bc10dd5c651b88e3daf21d6a27"
+    },
+    {
+      "path": "mobile/lib/core/learning/evidence_commit_contract.dart",
+      "sha256": "2e38a4901374cbff6f519f73d5c4ea83b88eca813049273420fc79595ef6c386"
+    },
+    {
+      "path": "mobile/lib/core/learning/evidence_game_driver.dart",
+      "sha256": "2c97706c70fe4f3135958b46662917fd180b9ad3e17c5ead767901cc700b3cf8"
+    },
+    {
+      "path": "mobile/lib/core/learning/evidence_providers.dart",
+      "sha256": "3fc7d9e7a47b21785367b908519ab0f895e5a82b03bddbe4c6ccd0f5c0958b61"
+    },
+    {
+      "path": "mobile/lib/core/learning/evidence_write_lock.dart",
+      "sha256": "96b4d694552a07aa9a7efab78f79cbf94b45f7506aec3cef022fbb5702870496"
+    },
+    {
+      "path": "mobile/lib/core/learning/learning_evidence_repository.dart",
+      "sha256": "a61ce661377103ed9d86e0a3e449e61aa42970655d66b311f0fe533a30d2688f"
+    },
+    {
+      "path": "mobile/lib/core/learning/learning_evidence.dart",
+      "sha256": "9a3a8d4ae5c9c133486202746f5555ffdc0cdeadb0b84ab2bfca4a79021eafe7"
+    },
+    {
+      "path": "mobile/lib/core/learning/learning_lifecycle.dart",
+      "sha256": "d42620a73b91c90b92eff3876790e68a7939f04a767ca00842d9ec66a07fd91c"
+    },
+    {
+      "path": "mobile/lib/core/localization/fidel_strings.dart",
+      "sha256": "2fb422fcfc206ff0dfc860cb614a123f1edc21b0f6c0a067f3e2d97675325f55"
+    },
+    {
+      "path": "mobile/lib/core/profiles/child_profile.dart",
+      "sha256": "a73514da87170aababa8ca157800d73a547eb53b4133e17165d1d0950644e966"
+    },
+    {
+      "path": "mobile/lib/core/profiles/learning_repository.dart",
+      "sha256": "a6a418d4a9da28d032f45ada37aa93970b51bfdabaea33bba065b1655b52027a"
+    },
+    {
+      "path": "mobile/lib/core/profiles/profile_repository.dart",
+      "sha256": "67ec79cfe8548caecf7b90232f957fbfbc5e325742076fff4e7fad639de63456"
+    },
+    {
+      "path": "mobile/lib/core/progress/learning_report.dart",
+      "sha256": "5bbc17ccc7ac80a2dacb9f2c8e45b74639c77bdad4f599f3478745c2a958fb95"
+    },
+    {
+      "path": "mobile/lib/core/progress/mastery.dart",
+      "sha256": "7624ce34a0c8e94c718a8be6a5c94cc02ef8ff589a81ad9e0cd55a0bd6d8854b"
+    },
+    {
+      "path": "mobile/lib/core/progress/practice_plan.dart",
+      "sha256": "959803383b8cc37c907296a2ab3c415ca716bab786eeaabebd65721e0d40ba42"
+    },
+    {
+      "path": "mobile/lib/core/reading/vocabulary.dart",
+      "sha256": "970af7a7c4c52e9aa4187049f7917d2e1e698eca58358f7c3ea682d26f0941aa"
+    },
+    {
+      "path": "mobile/lib/core/reading/word_builder.dart",
+      "sha256": "c8ca3dce5d98afb604741a3f523ad77699697a9a14fb095cd6de04faa2bbe412"
+    },
+    {
+      "path": "mobile/lib/core/storage/indexeddb_learning_repository.dart",
+      "sha256": "c0ef288c8ba9d8b890f67138d119ae93fa0e733a4866c406459fe10d3e462248"
+    },
+    {
+      "path": "mobile/lib/core/storage/learning_repository_factory_native.dart",
+      "sha256": "3fbd019038b74f6fdacc0e28d5eacdb51b22890e99b1e04990523be335c2f179"
+    },
+    {
+      "path": "mobile/lib/core/storage/learning_repository_factory_unsupported.dart",
+      "sha256": "f7c5be6a674bb64a9a0a86ae9f4f0d651a12aa83d75186af1693093362d7eedd"
+    },
+    {
+      "path": "mobile/lib/core/storage/learning_repository_factory_web.dart",
+      "sha256": "e6ad911f001f94e052ed45623877fb3f5fdef66969cd5010ebc419a9ade9aeba"
+    },
+    {
+      "path": "mobile/lib/core/storage/learning_repository_factory.dart",
+      "sha256": "bdd188535e4e0bc4796416d6e801cbcfea1ccd2fb3d3875f4ed16aa2b58cfbdd"
+    },
+    {
+      "path": "mobile/lib/core/storage/profile_database.dart",
+      "sha256": "22fc0cb1a9e04ab5ff9e851c292f7903058091a67218857cebb5a3ff6e04b2a6"
+    },
+    {
+      "path": "mobile/lib/core/storage/profile_providers.dart",
+      "sha256": "0d6a1130eaeda7d732f5c2f72fb8c3a030907344ff31c33d14c3cca9523d2bbd"
+    },
+    {
+      "path": "mobile/lib/core/storage/sqlite_learning_evidence.dart",
+      "sha256": "c4c32c66641680ec364eb6904ce47bdabfbc7e65bca3e9fb33d90d1d687469f9"
+    },
+    {
+      "path": "mobile/lib/features/games/family_train_screen.dart",
+      "sha256": "c214587350b82d7ed9ca53e114da8f1ebdd2b70840372cc63d5a1c02b86e86ac"
+    },
+    {
+      "path": "mobile/lib/features/games/game_evidence_status.dart",
+      "sha256": "31fc614106ed9e1cf7562d15b312b7114c98e1ba5a44710bc94c0bb09e0111cb"
+    },
+    {
+      "path": "mobile/lib/features/games/game_screen.dart",
+      "sha256": "1f006712c2d5c81c80de029d7ad8b6c73e3e67c986d28408032d260257353f24"
+    },
+    {
+      "path": "mobile/lib/features/games/personalized_practice.dart",
+      "sha256": "020011da7b7aaed72b45fa3ae2701803e3708127875aa9f804e68d28d98c99ee"
+    },
+    {
+      "path": "mobile/lib/features/home/adventure_home.dart",
+      "sha256": "1bf6881d1fd479514e6f062db29cc99d4832770fee3d987390767f28fa78daa1"
+    },
+    {
+      "path": "mobile/lib/features/journey/companion_picker.dart",
+      "sha256": "7f214b8bc38c0315f0359c4bf09241ea8114ce36ceab7d3c678aad1597b4e11f"
+    },
+    {
+      "path": "mobile/lib/features/journey/journey_landing.dart",
+      "sha256": "8fd843c8b178ef617818438fd20f709bd4e98fa3541caca6376996527412f3c0"
+    },
+    {
+      "path": "mobile/lib/features/library/fidel_library.dart",
+      "sha256": "510d990a940fc11c106add1fba9d5b4020348736a413d867ce241ed925ba6c40"
+    },
+    {
+      "path": "mobile/lib/features/profiles/learning_report_screen.dart",
+      "sha256": "0b107e394eaa22c3390ea7e3156e288409bfb50abb7bdfee7eeaf46f833e34ce"
+    },
+    {
+      "path": "mobile/lib/features/profiles/profile_screen.dart",
+      "sha256": "c4e8ed72e8ecc421796d16102da11ee93dde84523f5cdf9057cc969f544e075a"
+    },
+    {
+      "path": "mobile/lib/features/reading/reading_screen.dart",
+      "sha256": "a496ef04cfc6320070e1bc55d8144a7c4cb78484a72d6486eefdbade7c284bf4"
+    },
+    {
+      "path": "mobile/lib/main.dart",
+      "sha256": "40c4e8f6f92ea1703c8fb9a89129c418c9250f7e614d0912604623a5bd793ee5"
+    },
+    {
+      "path": "mobile/test/adventure_home_test.dart",
+      "sha256": "35301a3df6b7ccb339234d02a5794bd59daa5d8f1e3f9c506baa30e10516cf83"
+    },
+    {
+      "path": "mobile/test/app_test.dart",
+      "sha256": "638c682d87dedb9bef2c9c1b0791147bdc9fd9c56f3471529ec7f6da51d3227c"
+    },
+    {
+      "path": "mobile/test/browser_repository_test.dart",
+      "sha256": "979c87768ff71144eea99612d40754195f8a1192b800f41711c0866e4986f0d2"
+    },
+    {
+      "path": "mobile/test/browser/durable_evidence_repository_test.dart",
+      "sha256": "d594449c4b98d151ec732920483577a100b2ca084a980304d6f7f16df1e57cab"
+    },
+    {
+      "path": "mobile/test/browser/indexeddb_learning_repository_test.dart",
+      "sha256": "d937218a49a0c9ed80be07213743787e2712915da7fd615f2a0cf93871a1dd42"
+    },
+    {
+      "path": "mobile/test/browser/learning_repository_contract_test.dart",
+      "sha256": "92ed6619583b4d60d8b43f2c74044fc8bddd2f309cebeca960f253fa0c4bc328"
+    },
+    {
+      "path": "mobile/test/curriculum_reference_test.dart",
+      "sha256": "3335348d5165a4815adaf546f038e6f712809900f0939a3fcc6def75b733d97c"
+    },
+    {
+      "path": "mobile/test/detective_train_evidence_test.dart",
+      "sha256": "c58f82ff7c22b86dca3c63e22fa108d478576df1b6b0a3bf83638454d3b76178"
+    },
+    {
+      "path": "mobile/test/durable_evidence_database_test.dart",
+      "sha256": "9e51fca56ef4f4cb9086e483c5eb5cfb644a6f9e19934d5f72bc7477400697e7"
+    },
+    {
+      "path": "mobile/test/durable_evidence_test.dart",
+      "sha256": "5799fd5ae95c2650d8fe21e075635a1eb0d44889dfbc3de64108d1f61efcf579"
+    },
+    {
+      "path": "mobile/test/evidence_commit_contract_test.dart",
+      "sha256": "53386ed2b71425b261ff55a9eaf785cdfd3267a47e4ec157d5b2ed9fb470a23d"
+    },
+    {
+      "path": "mobile/test/evidence_game_driver_test.dart",
+      "sha256": "159e4b9c53ad8d201df0da3ffd4c80905c09903f7733267f4bd6cad2d8d15479"
+    },
+    {
+      "path": "mobile/test/family_train_test.dart",
+      "sha256": "5f9c97e3eebc9bd49237751447fdc7f79e1f40c64b12e83d869f59e73c878a6d"
+    },
+    {
+      "path": "mobile/test/fidel_catalog_test.dart",
+      "sha256": "d06e7df556b0e6c88120b0e42b4468a25e489eb47e9d414062a204859ffe7b9c"
+    },
+    {
+      "path": "mobile/test/fidel_classroom_test.dart",
+      "sha256": "528a3934039a456d16ab76605864ec159577a185e7342c288dd4aa2de23646e6"
+    },
+    {
+      "path": "mobile/test/game_screen_test.dart",
+      "sha256": "5c5cda6854993d45094325cddfede3dd4c0d33a690aa618109cf58eeecdc4cac"
+    },
+    {
+      "path": "mobile/test/journey_controller_recovery_test.dart",
+      "sha256": "92376f4a70c0d666cec3b29cc84bb5b5a3c694b25ce23268518a2d51ce6ec37d"
+    },
+    {
+      "path": "mobile/test/journey_controller_test.dart",
+      "sha256": "7e67ebbf7e2e10430f4d93d4d41a765657cb4a66f146b76a0cee7e5a95e302af"
+    },
+    {
+      "path": "mobile/test/journey_database_test.dart",
+      "sha256": "af75514d5b70992784439726e8ddfa2ffecc9d8b97bddccae1fb5062a0b80b65"
+    },
+    {
+      "path": "mobile/test/journey_flow_test.dart",
+      "sha256": "e64482eca71db4cbc2b6a73cf9aa3d16cc2b184a98043ed052c512144404d6e2"
+    },
+    {
+      "path": "mobile/test/journey_preferences_test.dart",
+      "sha256": "80d65344b5466dc8cce19bebca26c1e096c5092699cff83f02ac30f8f21a8045"
+    },
+    {
+      "path": "mobile/test/learning_activity_flow_test.dart",
+      "sha256": "87ef2edaf07c691a08724a36a7d6d79014051cf30f23219c000a4fe137913a67"
+    },
+    {
+      "path": "mobile/test/learning_evidence_test.dart",
+      "sha256": "88cd4a4b4e9845cdc7f866a8d4e12ddf8d6c7809bc6dacb07695049637adf4e9"
+    },
+    {
+      "path": "mobile/test/learning_integrity_test.dart",
+      "sha256": "6ff1febb0ca7c698ca6bed175647b01194b461dd9d046f00a2742f057fad2e20"
+    },
+    {
+      "path": "mobile/test/learning_lifecycle_test.dart",
+      "sha256": "39c5f256a575f00778afd9f314afd7cca0597d0adf4c58136fbb8e3040599e7a"
+    },
+    {
+      "path": "mobile/test/learning_report_screen_test.dart",
+      "sha256": "6319ae8b8d54ebe2a94c7f60aef72dc3a0479a4594e616d17a7cf5183e4419e1"
+    },
+    {
+      "path": "mobile/test/learning_report_test.dart",
+      "sha256": "b1b52a945cef49f382f42955f5fc81e5774b7b4cd5da40a7237accb243a03c0d"
+    },
+    {
+      "path": "mobile/test/lifetime_entitlement_test.dart",
+      "sha256": "713b2cde87a44522ca46a8591f70322af44be8cc2c5b4db5606a79ea21d3efc7"
+    },
+    {
+      "path": "mobile/test/mascot_assets_test.dart",
+      "sha256": "b362daed6076b7885533686f0f7247f4f57c9a8c36475a74d5d213c7dca47bfd"
+    },
+    {
+      "path": "mobile/test/mastery_test.dart",
+      "sha256": "e0566ea2344ba21ecadfa7cb99cba90b87b9746c9b202b4a8b3f0e73d84a81a3"
+    },
+    {
+      "path": "mobile/test/matching_game_test.dart",
+      "sha256": "89ad5127c00bf6fe3cefe606c8f15b88022d71f1ee7cce0c0c0dda3555e472ca"
+    },
+    {
+      "path": "mobile/test/native_learning_repository_contract_test.dart",
+      "sha256": "e813acd1c8de0489991a570dcffe8d46b53fa43ff06495f4a52e94522e2288c2"
+    },
+    {
+      "path": "mobile/test/navigation_test.dart",
+      "sha256": "15d3640c240532be25acc9341962b6fd441c585badf773b0130f152346c14ace"
+    },
+    {
+      "path": "mobile/test/practice_plan_test.dart",
+      "sha256": "9e7dddc36db2f04d62f5804fd3840f2ed26c047973f18bd247a08fab4b4089e8"
+    },
+    {
+      "path": "mobile/test/profile_database_test.dart",
+      "sha256": "553dbb804dde9fc9767ef93880f2c037b2eb70d5e72cf6655c31378ae880cd4d"
+    },
+    {
+      "path": "mobile/test/profile_repository_test.dart",
+      "sha256": "1c27292c88d8c13dee99e24940094de4f7466a45d8ea6055c30680da541c2ae8"
+    },
+    {
+      "path": "mobile/test/profile_screen_test.dart",
+      "sha256": "0b5534340a9cbdef36d4c10744afc050d2ecd88daf8fa15d060671022d9a42ab"
+    },
+    {
+      "path": "mobile/test/progress_database_test.dart",
+      "sha256": "945a1f687b209630c87dc0e50817b71a2ce341277b607c3a210d8317ca528f8d"
+    },
+    {
+      "path": "mobile/test/pronunciation_catalog_test.dart",
+      "sha256": "2536be8810c33901bb681610388b114c3a69101633acd2fcf90a64f8f6cd5bce"
+    },
+    {
+      "path": "mobile/test/reading_evidence_test.dart",
+      "sha256": "efda45d7fd3090f9cc9b905b5cbd4378d78bdf6c3bdafb320dc0cfa2a19263a0"
+    },
+    {
+      "path": "mobile/test/reading_screen_test.dart",
+      "sha256": "0ad984e293d05f592e300fca9176a00eed85b19f228a766d7db52e89fcaeaa0b"
+    },
+    {
+      "path": "mobile/test/session_navigation_test.dart",
+      "sha256": "9edabeb0baf339670f3b270ac03145dc4bfc89d4c5185e8db2188cfd98af178f"
+    },
+    {
+      "path": "mobile/test/storage_provider_lifecycle_test.dart",
+      "sha256": "4d0663ba3deb0c1aa73f4b0340ea52f73c36e91d60b99a1ee1c2b3a996dc647c"
+    },
+    {
+      "path": "mobile/test/storage_recovery_test.dart",
+      "sha256": "4f95250ec27a9a41b9039d1551ad5038a07e16239ec4fab6f2a251886990b2c0"
+    },
+    {
+      "path": "mobile/test/support/durable_evidence_repository_contract.dart",
+      "sha256": "c8449cd120da814095b65460b28b424f4a64b2bf28e118b431822ab2abb5ad4e"
+    },
+    {
+      "path": "mobile/test/support/evidence_fixture.dart",
+      "sha256": "1d03db4198dace1a15ccb073694b486cec469ebeb61e511c0ca5092cc9ecadc7"
+    },
+    {
+      "path": "mobile/test/support/fault_learning_repository.dart",
+      "sha256": "a39d09f90a00ca3028490c1fa73d8a5ca44808efc477a5686e551f0b18f2242c"
+    },
+    {
+      "path": "mobile/test/support/journey_app_fixture.dart",
+      "sha256": "f3c622f185d6f71068e0d8658686d1ae0b062251675b280f2d9c96d7d1428ccb"
+    },
+    {
+      "path": "mobile/test/support/journey_preferences_contract.dart",
+      "sha256": "52893b0908cff8e895f50d82572264e0f8d3071436c226bc7c1c372d0d4873f4"
+    },
+    {
+      "path": "mobile/test/support/learning_repository_contract.dart",
+      "sha256": "73453b3c4d05e296cecf431d6fa7c6ebe19f6daedf64a9cbc864c7b2e11f6ebb"
+    },
+    {
+      "path": "mobile/test/versioned_fidel_catalog_test.dart",
+      "sha256": "087ee1e5e7cae6d663f4433529519223192c1ddd5f3ee287176f60ec17a73373"
+    },
+    {
+      "path": "mobile/test/word_builder_test.dart",
+      "sha256": "453b143524bfb193ecd9b1932855d437e7cfe833a66319c55bbffedf5f948956"
+    },
+    {
+      "path": "mobile/tool/browser_smoke.dart",
+      "sha256": "72d3b2b46d5eca81ba2d55fd8e42d967f8a7dbdb15ce64c5001a663fd1fbb89a"
+    },
+    {
+      "path": "mobile/tool/capture_design_test.dart",
+      "sha256": "a3e4f041960abcfad7bb6a95c5d9f8a4d9c23d864ff554270a130a155b5bc6cb"
+    },
+    {
+      "path": "mobile/tool/export_brand_assets_test.dart",
+      "sha256": "81190d068e8453d256fcb089c6949b0aeb537b1f1778966eea3ca6883e03d683"
+    }
+  ]
+}

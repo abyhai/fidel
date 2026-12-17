@@ -113,8 +113,8 @@ class _LearningReportScreenState extends ConsumerState<LearningReportScreen> {
                           style: Theme.of(context).textTheme.titleLarge),
                       const SizedBox(height: 10),
                       Text(
-                          tr('These activity totals start with this recording feature. Earlier matching progress is preserved in the separate matching section below.',
-                              'እነዚህ የልምምድ ድምሮች ከዚህ የመመዝገቢያ ባህሪ ጀምረው ናቸው። የቀድሞው የማዛመድ እድገት ከታች በተለየ ክፍል ተጠብቋል።'),
+                          tr('These totals cover activities played after this update. Earlier matching progress is preserved below.',
+                              'እነዚህ ድምሮች ከዚህ ማሻሻያ በኋላ የተጫወቱ ልምምዶችን ያካትታሉ። የቀድሞው የማዛመድ እድገት ከታች ተጠብቋል።'),
                           style: const TextStyle(
                               color: FidelColors.muted, height: 1.5)),
                       const SizedBox(height: 16),

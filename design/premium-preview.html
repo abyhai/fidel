@@ -27,6 +27,8 @@
     <button type="button" data-screen="word-complete" aria-pressed="false">Word complete</button>
     <button type="button" data-screen="happy-finish" aria-pressed="false">A happy finish</button>
     <button type="button" data-screen="family-space" aria-pressed="false">Family space</button>
+    <button type="button" data-screen="learning-report-tablet" aria-pressed="false">Learning report · tablet</button>
+    <button type="button" data-screen="learning-report-phone" aria-pressed="false">Learning report · phone</button>
   </nav>
   <div class="stage"><img id="preview" src="previews/home-tablet.png" alt="Redesigned Fidel home on a tablet, with highland scenery and three adventure worlds."></div>
   <div class="note"><p>Design gallery · use the Flutter app to interact with the learning activities.</p><a href="../docs/premium-redesign.md">Implementation review &amp; roadmap</a></div>
@@ -45,7 +47,9 @@
     'reading-studio':'Reading studio with illustrated vocabulary, word selection, and a word-building action.',
     'word-complete':'A completed word-building activity with Buna, colorful letter tiles and decorative celebration stars.',
     'happy-finish':'Anbessa celebrates a completed matching session, with a large Play again action and gentle stars.',
-    'family-space':'Family profiles with the selected explorer and grown-up controls for local preferences.'
+    'family-space':'Family profiles with the selected explorer and grown-up controls for local preferences.',
+    'learning-report-tablet':'Actual browser report with synthetic demonstration rounds, four distinct activity cards and preserved earlier matching progress.',
+    'learning-report-phone':'The same actual learning report at 320 pixels, with colorful activity cards stacked for a narrow screen.'
   };
   document.querySelectorAll('button[data-screen]').forEach(button=>button.addEventListener('click',()=>{
     document.querySelectorAll('button[data-screen]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
