@@ -16,8 +16,9 @@ final profileRepositoryProvider = FutureProvider<SqliteProfileRepository>((ref) 
   if (disposed) throw StateError('Storage provider disposed');
   final db = sqlite3.open(p.join(directory.path, 'fidel_profiles.sqlite'));
   try {
-    repository = SqliteProfileRepository(db);
-    return repository!;
+    final opened = SqliteProfileRepository(db);
+    repository = opened;
+    return opened;
   } catch (_) {
     db.dispose();
     rethrow;
