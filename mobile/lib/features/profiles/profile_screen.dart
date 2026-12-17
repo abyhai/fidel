@@ -73,7 +73,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         builder: (context) => AlertDialog(
                 title: const Text('Delete this profile?'),
                 content: const Text(
-                    'All learning progress for this child will be permanently deleted.'),
+                    'This removes the learner and their learning from this app on this device. Manage device backups separately in your device settings.'),
                 actions: [
                   TextButton(
                       onPressed: () => Navigator.pop(context, false),

@@ -1,0 +1,66 @@
+{
+  "phase": "05 — reference/validation foundation only",
+  "implementationCommit": "6e1ad5894f94fd8e82517c97c53e25b65cc86a95",
+  "baseCommit": "0a8f43a3ceba57cca271fb74f49fc3c4fcb7c1c1",
+  "date": "2026-12-17",
+  "scope": {
+    "families": 33,
+    "glyphs": 231,
+    "orders": 7,
+    "records": 271,
+    "reviewState": "All inherited records draft",
+    "approvedLessons": 0,
+    "productionRuntimeChanges": false,
+    "storageMigrations": false,
+    "dependencyChanges": false,
+    "newLearningDataCollection": false
+  },
+  "localResults": {
+    "nativeTests": {
+      "passed": 90,
+      "existing": 70,
+      "new": 20
+    },
+    "chromeTests": {
+      "passed": 51,
+      "existingRepositoryCases": 31,
+      "newCurriculumCases": 20
+    },
+    "edgeTests": {
+      "passed": 51,
+      "existingRepositoryCases": 31,
+      "newCurriculumCases": 20
+    },
+    "analysis": "PASS",
+    "formatting": {
+      "files": 6,
+      "changed": 0
+    },
+    "enforcedOfflineLock": "PASS, unchanged pubspec/lock",
+    "nodeTests": {
+      "passed": 26
+    },
+    "diffCheck": "PASS"
+  },
+  "corrections": [
+    {
+      "finding": "Counts alone did not prove core inventory retention",
+      "fix": "Compare exact inherited roots/glyph sets; a self-consistent replacement fixture rejects despite equal counts."
+    },
+    {
+      "finding": "Actual Chrome accepted numeric schemaVersion1.0 while native typed validation rejected it",
+      "reproduction": "19 pass / 1 fail before correction; retained in chrome-before-string-tags.txt",
+      "fix": "New unshipped reference codec uses exact String '1'; numeric1/1.0 and malformed/future tags reject on native and web. Existing deployed DB record formats unchanged."
+    }
+  ],
+  "reviews": [
+    "Independent source review of reference, inventory, metadata and lesson dependency validation approved.",
+    "Independent source review of exact string tags and additive browser test registration approved."
+  ],
+  "boundaries": {
+    "nativePlatforms": "Applicable CI pending. Main's original native CI generates temporary SDK projects; permanent reviewed wrappers and native metadata acceptance are separate PR25.",
+    "educational": "No approved rules, pronunciation, extensions or teaching sequence added; full Phase05 remains incomplete.",
+    "privacy": "Owner detailed-history retention and native OS-backup choices remain pending; no policy or new runtime collection enabled.",
+    "formatting": "Six changed/new Dart files checked. Older main baseline formatting debt is handled separately in Phase02."
+  }
+}

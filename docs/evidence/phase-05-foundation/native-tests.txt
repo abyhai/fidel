@@ -1,0 +1,92 @@
+00:00 +0: loading J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/adventure_home_test.dart
+00:00 +0: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/adventure_home_test.dart: a high-five gets a friendly response without leaving home
+00:00 +1: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/adventure_home_test.dart: adventure dashboard at 320.0
+00:01 +2: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/adventure_home_test.dart: adventure dashboard at 1024.0
+00:01 +3: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/app_test.dart: library opens seven orders
+00:01 +4: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/app_test.dart: library opens seven orders
+00:01 +5: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/app_test.dart: library opens seven orders
+00:01 +6: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/app_test.dart: library opens seven orders
+00:01 +7: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/app_test.dart: library opens seven orders
+00:02 +8: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/app_test.dart: library opens seven orders
+00:02 +9: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/app_test.dart: library opens seven orders
+00:03 +10: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/fidel_classroom_test.dart: search by non-root glyph and explore orders
+00:05 +11: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:06 +12: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:06 +13: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:06 +14: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:06 +15: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:06 +16: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:06 +17: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:06 +18: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:07 +19: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:07 +20: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:07 +21: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:07 +22: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/learning_activity_flow_test.dart: practice opens profiles and resumes after choosing an explorer
+00:07 +23: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/game_screen_test.dart: narrow game scales text and remains playable in English
+00:07 +24: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/learning_activity_flow_test.dart: train and practice fit narrow phones with large text, Amharic: false
+00:07 +25: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/learning_activity_flow_test.dart: train and practice fit narrow phones with large text, Amharic: false
+00:07 +26: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/learning_activity_flow_test.dart: train and practice fit narrow phones with large text, Amharic: false
+00:07 +27: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/game_screen_test.dart: narrow game scales text and remains playable in Amharic
+00:08 +28: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/game_screen_test.dart: narrow game scales text and remains playable in Amharic
+00:08 +29: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/matching_game_test.dart: generated choices are unique and include target
+00:08 +30: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/matching_game_test.dart: assistance and retries do not inflate independent score
+00:09 +31: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/native_learning_repository_contract_test.dart: SQLite file learning repository contract new learners have no fabricated matching evidence
+00:09 +32: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/native_learning_repository_contract_test.dart: SQLite file learning repository contract profiles and saved evidence remain isolated
+00:09 +33: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/native_learning_repository_contract_test.dart: SQLite file learning repository contract reordering and changing age preserve retained evidence
+00:09 +34: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/native_learning_repository_contract_test.dart: SQLite file learning repository contract deletion cascades and a reused id starts without old progress
+00:10 +35: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/native_learning_repository_contract_test.dart: SQLite file learning repository contract wrong and assisted retries remain evidence without independent streak
+00:10 +36: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/native_learning_repository_contract_test.dart: SQLite file learning repository contract due review uses the boundary and sorts by due time then glyph
+00:10 +37: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/native_learning_repository_contract_test.dart: SQLite file learning repository contract invalid replacement collections preserve profiles and progress
+00:10 +38: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/native_learning_repository_contract_test.dart: SQLite file learning repository contract invalid targets fail without creating learners or progress
+00:10 +39: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:10 +40: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:10 +41: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:10 +42: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:10 +43: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:10 +44: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:10 +45: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:10 +46: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:11 +47: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:11 +48: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:11 +49: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:11 +50: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:11 +51: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:11 +52: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:11 +53: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:12 +54: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/profile_screen_test.dart: parent gate controls profile creation
+00:12 +55: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/profile_screen_test.dart: parent gate controls profile creation
+00:12 +56: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/profile_screen_test.dart: parent gate controls profile creation
+00:12 +57: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/profile_screen_test.dart: parent gate controls profile creation
+00:12 +58: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/reading_screen_test.dart: word building retries without consuming a tile and completes
+00:13 +59: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/reading_screen_test.dart: word building retries without consuming a tile and completes
+00:13 +60: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/reading_screen_test.dart: word building retries without consuming a tile and completes
+00:14 +61: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:14 +62: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:14 +63: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:14 +64: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:14 +65: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:15 +66: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:15 +67: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:15 +68: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:15 +69: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:15 +70: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:16 +71: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/session_navigation_test.dart: shell and home support large text in locale false
+00:16 +72: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/session_navigation_test.dart: shell and home support large text in locale true
+00:16 +73: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/session_navigation_test.dart: shell and home support large text in locale true
+00:16 +74: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/session_navigation_test.dart: shell and home support large text in locale true
+00:16 +75: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/session_navigation_test.dart: shell and home support large text in locale true
+00:16 +76: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/session_navigation_test.dart: shell and home support large text in locale true
+00:16 +77: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/session_navigation_test.dart: shell and home support large text in locale true
+00:16 +78: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/session_navigation_test.dart: shell and home support large text in locale true
+00:16 +79: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/session_navigation_test.dart: shell and home support large text in locale true
+00:16 +80: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/session_navigation_test.dart: shell and home support large text in locale true
+00:16 +81: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/session_navigation_test.dart: shell and home support large text in locale true
+00:16 +82: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/session_navigation_test.dart: shell and home support large text in locale true
+00:16 +83: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/session_navigation_test.dart: shell and home support large text in locale true
+00:16 +84: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/session_navigation_test.dart: shell and home support large text in locale true
+00:16 +85: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/session_navigation_test.dart: shell and home support large text in locale true
+00:16 +86: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/session_navigation_test.dart: shell and home support large text in locale true
+00:16 +87: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/session_navigation_test.dart: shell and home support large text in locale true
+00:16 +88: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/session_navigation_test.dart: shell and home support large text in locale true
+00:16 +89: J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/session_navigation_test.dart: shell and home support large text in locale true
+00:16 +90: All tests passed!
