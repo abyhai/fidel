@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/audio/pronunciation_button.dart';
 import '../../core/curriculum/fidel_catalog.dart';
 import '../../core/localization/fidel_strings.dart';
 
@@ -78,6 +79,7 @@ class _FamilyDialogState extends State<_FamilyDialog> {
         Text('${fidelOrderNames[selected]} · ${selected + 1}/7'),
         Text(am ? 'የድምፅ ምልክት: ${fidelOrderSounds[selected]}' :
           'Vowel guide: ${fidelOrderSounds[selected]}'),
+        PronunciationButton(glyph: widget.family.orders[selected], amharic: am),
         const SizedBox(height: 12),
         Wrap(spacing: 8, runSpacing: 8, children: [
           for (var i = 0; i < 7; i++)
