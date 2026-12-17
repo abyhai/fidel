@@ -1,0 +1,6 @@
+chrome: opening isolated fixture A
+chrome: testing failed installation
+chrome: testing waiting B with two active A tabs
+chrome: waiting for natural activation after both Fidel tabs close
+chrome: adopted B; verifying migration and offline reload
+chrome: failed install preserves A; B waits for both scoped tabs, then naturally activates, preserves synthetic data and reloads offline.
