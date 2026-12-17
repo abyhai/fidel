@@ -35,6 +35,19 @@ offline enforced. Independent source review approved the ACK, expiry, deletion,
 configuration and stale-callback boundaries.
 
 [Exact hashes, commands and logs](evidence/phase-07-matching/results.json) record
-that this checkpoint excludes the parallel audio branch. Real browser flows,
-release builds, captures and exact-head hosted checks remain before acceptance.
-No physical-device, reviewed-content or release result is claimed.
+that this original checkpoint excludes the parallel audio branch.
+
+The reconciled runtime checkpoint `585f070be419c5e94ab99e9cca3b0623376b14a7`
+includes audio and both browser test groups. It passes **362 native tests**,
+**248 each in actual Chrome/Edge**, whole analysis, 140-file formatting and both
+release builds. Both complete app smoke commands exit 0: four activities,
+independent/assisted reports, siblings, full reload, origin-stopped offline
+reload, bundled fonts, real audio-bundle validation and zero media requests.
+Actual browser exits and isolated profile cleanup are confirmed. Inspected
+completion and 320-pixel report captures preserve the premium design.
+
+[Combined commands, 155 unchanged source hashes and captures](evidence/phase-07-matching/combined/validation-results.json)
+record this acceptance boundary. Subsequent changes reconcile review documents
+and add this evidence; runtime/test/tool/web source is unchanged. Exact-head
+hosted checks remain required before merge. No physical-device, reviewed-content
+or release result is claimed.

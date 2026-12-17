@@ -4,7 +4,7 @@
 
 - Moved Detective and My practice through registry-created rounds and committed receipt acknowledgements while keeping the existing durable writer, retries and premium game controls.
 - Preserved deletion/expiry/stale-callback guards and due-first practice; Detective now uses shared age-specific defaults while retaining explicit choice overrides.
-- Validated 299 native tests, nine new real-SQL cases, analysis and 125-file formatting. Independent source review passed; actual browser/build/platform acceptance remains. See [the integration boundary](docs/matching-framework-integration.md).
+- Validated the original 299 native tests and nine new real-SQL cases, then reconciled audio/framework consumers: 362 native/248 each browser tests, analysis, 140-file formatting, both release builds and complete browser/offline flows pass. Independent source review passed; hosted acceptance remains. See [the integration boundary](docs/matching-framework-integration.md).
 
 ## 2026-12-17 — Phase 07 pure game framework
 
