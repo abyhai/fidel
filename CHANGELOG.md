@@ -1,16 +1,22 @@
 # Changelog
 
+## 2026-12-17 — Phase 07 explicit lifecycle API
+
+- Added pause, interrupt, resume and abandon through the existing exact-retry driver and receipt-gated round checkpoint.
+- Suspended rounds reject stale actions; resume preserves support and refreshes prompt identity; acknowledged abandon clears views without manufacturing completion.
+- Validated 380 native/263 each browser tests, 63 focused cases, full analysis and 139-file formatting on the documented foundation base. Both source reviews passed. Shared controls and final combined/platform acceptance remain; see [the API boundary](docs/game-lifecycle-api.md).
+
+## 2026-12-17 — Clear browser update guidance
+
+- Added a compact bilingual waiting-update notice with instructions to finish the activity, close all Fidel tabs and reopen. It performs no forced activation, reload or storage operation.
+- Validated 54 Node tests, real two-version Chrome/Edge fixtures with preserved synthetic data, both Flutter builds and both full app/offline flows. A test-only repair accounts for cancelled HTTP responses without changing timeouts/assertions. Added those fixtures to browser CI; exact final-head checks remain.
+- Recorded accepted audio #32 and pure-framework #31 CI/merges. Reviewed recordings and remaining consumer/lifecycle work stay gated or partial; see [update behavior and limits](docs/browser-update-guidance.md).
+
 ## 2026-12-17 — Phase 07 matching consumers
 
 - Moved Detective and My practice through registry-created rounds and committed receipt acknowledgements while keeping the existing durable writer, retries and premium game controls.
 - Preserved deletion/expiry/stale-callback guards and due-first practice; Detective now uses shared age-specific defaults while retaining explicit choice overrides.
 - Validated the original 299 native tests and nine new real-SQL cases, then reconciled audio/framework consumers: 362 native/248 each browser tests, analysis, 140-file formatting, both release builds and complete browser/offline flows pass. Independent source review passed; hosted acceptance remains. See [the integration boundary](docs/matching-framework-integration.md).
-
-## 2026-12-17 — Clear browser update guidance
-
-- Added a compact bilingual waiting-update notice with instructions to finish the activity, close all Fidel tabs and reopen. It performs no forced activation, reload or storage operation.
-- Validated 52 Node tests, real two-version Chrome/Edge fixtures with preserved synthetic data, both Flutter builds and both full app/offline flows. Added those fixtures to browser CI; exact final-head checks remain.
-- Recorded accepted audio #32 and pure-framework #31 CI/merges. Reviewed recordings and remaining consumer/lifecycle work stay gated or partial; see [update behavior and limits](docs/browser-update-guidance.md).
 
 ## 2026-12-17 — Phase 07 pure game framework
 

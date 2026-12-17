@@ -1,0 +1,13 @@
+{
+  "pid": 7196,
+  "profile": "C:\\Users\\elias\\AppData\\Local\\Temp\\fidel-update-fixture-UBPYhT\\profile",
+  "events": [
+    {
+      "event": "exit",
+      "code": 0,
+      "signal": null
+    }
+  ],
+  "profileRemoved": true,
+  "exited": true
+}
