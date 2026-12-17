@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-17 — Phase 07 pure game framework
+
+- Added an immutable game registry, shared age defaults, deterministic random generators and receipt-gated adapters for the four existing activities.
+- Preserved the existing evidence driver, storage schemas, game screens, content and premium design; no new assessed activity or dependency was introduced.
+- Validated 37 focused cases, 290 native tests and 186 each in actual Chrome/Edge, whole analysis, 123-file formatting and unchanged offline-enforced dependencies. Consumer migrations and hosted acceptance remain; see [the developer guide](docs/game-framework.md).
+
 ## 2026-12-17 — Phase 04 game recording and skill reports
 
 - Connected explicit Detective, Train, My practice and Word Builder rounds to durable outcomes; browsing remains exploration. Preserved original game engines, artwork, tactile controls and reduced motion.

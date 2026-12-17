@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "1",
+  "recordedAtUtc": "2026-12-17T22:38:26.003Z",
+  "testedRuntimeCheckpoint": "e33c93d61eca17062b2040600f02a636e7e00e54",
+  "checkpointTree": "c62b1b055b3734a17d514e207678d3b84c3c1816",
+  "currentHead": "e33c93d61eca17062b2040600f02a636e7e00e54",
+  "workingTreeStatus": "M ../docs/game-framework.md",
+  "runtimeSourceDiffFromCheckpoint": [],
+  "sourceScope": "Phase 07 pure foundation plus identical PracticePlan age-default delegation; excludes parallel Phase 06 audio work",
+  "toolchain": {
+    "flutter": "3.27.4",
+    "dart": "3.6.2",
+    "frameworkRevision": "d8a9f9a52e5af486f80d932e838ee93861ffd863",
+    "engineRevision": "82bd5b7209295a5b7ff8cae0df96e7870171e3a5"
+  },
+  "browserVersions": {
+    "chrome": "158.0.8127.108",
+    "edge": "159.0.4402.55"
+  },
+  "results": {
+    "offlineEnforcedPubGet": true,
+    "initialFocusedDiagnostic": 37,
+    "fullNative": 290,
+    "chromeHtml": 186,
+    "edgeHtml": 186,
+    "fullAnalysis": "No issues found",
+    "formattedFiles": 123,
+    "formatChanges": 0
+  },
+  "commands": [
+    "flutter pub get --offline --enforce-lockfile",
+    "flutter test --no-pub",
+    "flutter analyze --no-pub",
+    "dart format --output=none --set-exit-if-changed lib test tool",
+    "CHROME_EXECUTABLE=<actual Chrome executable> flutter test --no-pub --platform chrome --web-renderer html test/browser_repository_test.dart",
+    "CHROME_EXECUTABLE=<actual Edge executable> flutter test --no-pub --platform chrome --web-renderer html test/browser_repository_test.dart"
+  ],
+  "bootstrapAttempt": {
+    "log": "chrome-tests.txt",
+    "testsStarted": 0,
+    "cause": "Initial command omitted documented HTML renderer; isolated test host returned CanvasKit JS/WASM404; stopped only verified test-owned Chrome PID33920 and reran unchanged suite."
+  },
+  "boundaries": [
+    "No new game-screen consumer or registry-driven UI in this slice",
+    "No new data schema/content/media/dependency",
+    "No local Android/iOS build or physical-device evidence claimed",
+    "Guide browser command corrected after checkpoint; runtime/test source unchanged"
+  ],
+  "sha256": {
+    "lib/core/games/framework/game_configuration.dart": "366c2cd41c03ea170190292f6e9393e02835664832e9f43cb856bcdb98c4e0a4",
+    "lib/core/games/framework/game_registry.dart": "6fd2fcf2bcfe4c9869e4cf91474a3d21ae202cceae2c47fff25388d361d3e6db",
+    "lib/core/games/framework/game_round.dart": "7e1ed414857a3f5a8092a7645f52615534970ab540e7dfa7a4414a718dc5fde7",
+    "lib/core/games/framework/seeded_game_random.dart": "e1bd2ce8fa426cd4ef8dfb65e7287a4efc783264380e3cb4a1300509f9fc7e80",
+    "lib/core/progress/practice_plan.dart": "a1889447fccafdcabcb92ca10739be8bd368c86c3a6446a2826960585243d6bc",
+    "test/browser_repository_test.dart": "4605807de3daaf32737af34303b9b403a0d0006a7e7bfdfdae10b1682c302d6a",
+    "test/game_configuration_test.dart": "2c6e84ddb8f076cf0339f25f5e47d50a457766ba800a2563224cfbc0fc7b8ff2",
+    "test/game_registry_test.dart": "86fbdc28622f8f030dc1dec0ea270049dec1e969839e6a53c7a3f6477e36aef6",
+    "test/game_round_test.dart": "35bde61d4cee22471a68f3874f11ba53bb838d0a9c2c54dc7379d334095e822f",
+    "test/seeded_game_random_test.dart": "8404354c584aac5aec3fff866bb81e65db150c747aec570f800b41bbab8c460f",
+    "pubspec.yaml": "a17a84ca151939db9400fb1e595c2ba87539ed44f58ca5e2911796f37ae97f3e",
+    "pubspec.lock": "fdfd4764dbdaa40d78dc229a2dc67299503c7a3e549e293968a9e9fab01e13ed",
+    "../docs/game-framework.md": "173a37275447286a8e6d1929a151a9a7250bcfba826e8a8b6a1fc387df58e8f0"
+  },
+  "archive": {
+    "runtimeCheckpoint": "e33c93d61eca17062b2040600f02a636e7e00e54",
+    "history": "Checkpoint e33c93d is the pure-source commit; subsequent changes only correct the guide command and add this validation/status record.",
+    "platformAcceptance": "Hosted CI pending; no local release build or device result claimed."
+  }
+}
