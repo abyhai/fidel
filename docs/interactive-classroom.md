@@ -1,0 +1,2 @@
+# Interactive Fidel classroom
+Search all 33 core families by any of their 231 glyphs. Selecting a matching family opens the matching order; all seven orders are selectable with traditional order names and approximate vowel guides. Vowel notation is provisional and not a complete pronunciation guide; sixth order can be consonantal. Generic shape comparison only, no validated family-specific rules. Audio, mastery recording, extended forms, bundled Ethiopic font and educator review remain pending. No changes to database or native wrappers.
