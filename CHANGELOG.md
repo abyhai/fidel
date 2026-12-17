@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-17 — Phase 05 curriculum reference foundation (candidate)
+
+- Added stable snapshot-qualified IDs for the unchanged 33 families, 231 glyphs and seven orders, with immutable references, provenance and review metadata.
+- Added strict core membership, reciprocal mapping, duplicate/reference and review-evidence validation. Draft lessons/dependencies cannot enter approved selection; the inherited inventory remains draft with no approved lessons.
+- Preserved all app/game/storage behavior, glyph progress keys, assets and dependencies. Structural/pronunciation rules, extended forms and teaching sequences require real reviews; see [remaining curriculum acceptance](docs/curriculum-foundation.md).
+- Validated 90 native tests, 51 each in Chrome/Edge, full analysis, six-file formatting, unchanged enforced lock and 26 Node tests. Actual browser reproduction led to an exact string version tag for this new codec; prior malformed-version cases remain covered. Independent source reviews passed; PR CI remains required.
+- Reconciled merged browser evidence and separate native/onboarding PR gates without importing their unmerged changes.
+
 ## 2026-12-17 — Phase 01 browser foundation
 
 - Added the actual Flutter web wrapper, matching Fidel brand icons, local renderer assets and `/fidel/` base-path build configuration.
