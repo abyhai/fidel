@@ -1,0 +1,1 @@
+chrome smoke passed: production onboarding, four assessed activities, skill reports, real audio-bundle gate with zero approved recordings/media requests, persistence, origin-stopped offline reload and 320px rendering.

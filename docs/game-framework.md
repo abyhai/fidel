@@ -1,5 +1,10 @@
 # Game framework: pure foundation
 
+The foundation merged through PR #31 at `144349d` after all six exact-head checks,
+353 native tests, 248 each browser tests, both full app/offline flows and 3/3 iOS
+tests passed. [Accepted CI](evidence/phase-07-foundation/merged-ci.json) includes
+the reconciled audio foundation. Full Phase 07 remains partial as described below.
+
 Phase 07 is **partial**. This slice adds a registry, shared matching configuration,
 seeded engine factories, immutable prompt snapshots, pure evaluation and
 receipt-gated adapters. The four game screens still use their existing engines
