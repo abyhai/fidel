@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-17 — Phase 04 durable evidence adapters
+
+- Added the shared durable evidence capability to existing SQLite/IndexedDB connections, with additive schema 4/database 3 migrations preserving profiles, preferences and matching aggregates.
+- Added atomic outcome/receipt/lifecycle/summary commits, practice-only matching projection, exact replay, conflicts and learner deletion/re-add fences.
+- Implemented owner-approved fixed 90-day detail expiry, restored-data pruning and summary retention until learner deletion; no new game collection is enabled by this storage-only slice.
+- Validated 219 native tests, 149 each in actual Chrome/Edge, analysis, 106-file formatting and unchanged enforced offline dependencies. See [evidence and remaining integration](docs/durable-learning-evidence.md).
+
 ## 2026-12-17 — Phase 03 learning journey (in progress)
 
 - Added Buna-led bilingual setup, grown-up settings, age-band and companion selection without requesting names/photos/accounts.

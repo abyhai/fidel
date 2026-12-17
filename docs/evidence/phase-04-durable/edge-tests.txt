@@ -1,0 +1,153 @@
+The HTML Renderer is deprecated. Do not use "--web-renderer=html".
+See: https://docs.flutter.dev/to/web-html-renderer-deprecation
+00:00 +0: loading J:/fidel/fidel/.tools/worktrees/phase04-runtime/mobile/test/browser_repository_test.dart
+00:00 +0: IndexedDB backend schema 1 migrates without rewriting profiles or mastery record 1
+00:00 +1: IndexedDB backend an empty schema 1 store needs first setup after migration
+00:00 +2: IndexedDB backend schema 2 preserves every deployed profile/mastery/preference field
+00:00 +3: IndexedDB backend invalid schema 2 preference aborts all evidence store creation: {schemaVersion: 2, id: app, activeProfileId: null, language: en, soundEnabled: true, reduceMotion: false, setupComplete: true}
+00:00 +4: IndexedDB backend invalid schema 2 preference aborts all evidence store creation: {schemaVersion: 1, id: app, activeProfileId: null, language: en, soundEnabled: true, reduceMotion: true, setupComplete: true}
+00:00 +5: IndexedDB backend future legacy profile aborts the entire schema migration
+00:00 +6: IndexedDB backend future legacy mastery aborts the entire schema migration
+00:00 +7: IndexedDB backend corrupt legacy counter aborts the entire schema migration
+00:00 +8: IndexedDB backend orphaned legacy mastery aborts the entire schema migration
+00:00 +9: IndexedDB backend a blocked migration aborts when released and leaks no connection
+00:00 +10: IndexedDB backend two tabs patch independent fields without replacing other choices
+00:00 +11: IndexedDB backend concurrent first setups create exactly one consistent learner
+00:00 +12: IndexedDB backend concurrent selection and deletion leave no active deleted learner
+00:00 +13: IndexedDB backend a syntactically valid missing active learner is cleared durably
+00:00 +14: IndexedDB backend invalid companion coverage rolls back a missing-active repair
+00:00 +15: IndexedDB backend two connections atomically increment the same learner and glyph
+00:00 +16: IndexedDB backend two tabs acknowledge the same assessed command once
+00:00 +17: IndexedDB backend live incarnation corruption cannot allocate or repair evidence: {schemaVersion: 1, profileId: learnerA, generation: 999}
+00:00 +18: IndexedDB backend live incarnation corruption cannot allocate or repair evidence: {schemaVersion: 1, profileId: missing, generation: 1}
+00:00 +19: IndexedDB backend competing assessed payloads cannot both occupy one revision
+00:00 +20: IndexedDB backend projection overflow rolls back already queued session and summary writes
+00:00 +21: IndexedDB backend rejected expired command still commits deletion and monotonic clock
+00:00 +22: IndexedDB backend opening a restored database prunes more than one bounded batch
+00:00 +23: IndexedDB backend a corrupt indexed session wrapper is rejected without changing old records
+00:00 +24: IndexedDB backend close is idempotent and a closed connection cannot accept work
+00:00 +25: IndexedDB backend stale profile edits reject without deleting another tab learner
+00:00 +26: IndexedDB backend version changes close the old connection and future versions survive
+00:00 +27: IndexedDB backend unknown schema stores are rejected without recreating the database
+00:00 +28: IndexedDB backend future app preference record fails without resetting learner data
+00:00 +29: IndexedDB backend unknown app preference field fails without resetting learner data
+00:01 +30: IndexedDB backend unknown preference language fails without resetting learner data
+00:01 +31: IndexedDB backend invalid sound preference fails without resetting learner data
+00:01 +32: IndexedDB backend invalid motion preference fails without resetting learner data
+00:01 +33: IndexedDB backend malformed active learner fails without resetting learner data
+00:01 +34: IndexedDB backend future learner preference record fails without resetting learner data
+00:01 +35: IndexedDB backend unknown companion fails without resetting learner data
+00:01 +36: IndexedDB backend orphaned learner preference fails without resetting learner data
+00:01 +37: IndexedDB backend future profile record fails without resetting stored data
+00:01 +38: IndexedDB backend unknown profile field fails without resetting stored data
+00:01 +39: IndexedDB backend unknown age band fails without resetting stored data
+00:01 +40: IndexedDB backend invalid identifier fails without resetting stored data
+00:01 +41: IndexedDB backend noncontiguous ordering fails without resetting stored data
+00:01 +42: IndexedDB backend future mastery record fails without resetting stored data
+00:01 +43: IndexedDB backend unknown glyph fails without resetting stored data
+00:01 +44: IndexedDB backend orphaned mastery fails without resetting stored data
+00:01 +45: IndexedDB backend negative attempts fails without resetting stored data
+00:01 +46: IndexedDB backend fractional counter fails without resetting stored data
+00:01 +47: IndexedDB backend correct exceeds attempts fails without resetting stored data
+00:01 +48: IndexedDB backend streak exceeds correct fails without resetting stored data
+00:01 +49: IndexedDB backend missing due date fails without resetting stored data
+00:01 +50: IndexedDB backend invalid due date fails without resetting stored data
+00:01 +51: IndexedDB backend counter overflow rejects the attempt and preserves previous evidence
+00:01 +52: IndexedDB backend an abandoned queued open cannot leak a later database connection
+00:11 +53: Shared browser repository contract IndexedDB learning repository contract new learners have no fabricated matching evidence
+00:11 +54: Shared browser repository contract IndexedDB learning repository contract profiles and saved evidence remain isolated
+00:11 +55: Shared browser repository contract IndexedDB learning repository contract reordering and changing age preserve retained evidence
+00:11 +56: Shared browser repository contract IndexedDB learning repository contract deletion cascades and a reused id starts without old progress
+00:11 +57: Shared browser repository contract IndexedDB learning repository contract wrong and assisted retries remain evidence without independent streak
+00:11 +58: Shared browser repository contract IndexedDB learning repository contract due review uses the boundary and sorts by due time then glyph
+00:11 +59: Shared browser repository contract IndexedDB learning repository contract invalid replacement collections preserve profiles and progress
+00:11 +60: Shared browser repository contract IndexedDB learning repository contract invalid targets fail without creating learners or progress
+00:11 +61: Shared browser repository contract IndexedDB learning repository contract concurrent distinct attempts atomically update aggregates
+00:11 +62: Shared browser repository contract IndexedDB learning repository contract closing and reopening preserves profile order and aggregate values
+00:11 +63: Shared browser repository contract IndexedDB journey preferences a fresh store has no selected learner or invented setup
+00:12 +64: Shared browser repository contract IndexedDB journey preferences initial setup creates one learner and all preferences atomically
+00:12 +65: Shared browser repository contract IndexedDB journey preferences setup never replaces existing learners
+00:12 +66: Shared browser repository contract IndexedDB journey preferences field patches preserve selection and independently saved fields
+00:12 +67: Shared browser repository contract IndexedDB journey preferences companions stay isolated when profiles reorder or change age
+00:12 +68: Shared browser repository contract IndexedDB journey preferences deletion clears active and child data while retaining app choices
+00:12 +69: Shared browser repository contract IndexedDB journey preferences invalid selection and companion targets leave preferences unchanged
+00:12 +70: Shared browser repository contract IndexedDB journey preferences clearing selection never chooses a sibling automatically
+00:12 +71: Shared browser repository contract IndexedDB journey preferences preferences and real aggregates survive closing and reopening
+00:12 +72: Curriculum reference wire contract reference roundtrip retains snapshot, kind and stable identity
+00:12 +73: Curriculum reference wire contract all three kinds decode with their own ID namespace
+00:12 +74: Curriculum reference wire contract malformed or future serialized records are rejected
+00:12 +75: Curriculum reference wire contract invalid const references fail before encoding
+00:12 +76: Versioned curriculum validation snapshot preserves the exact inherited roots, order and glyph keys
+00:12 +77: Versioned curriculum validation identity derives from Unicode rather than mutable display position
+00:12 +78: Versioned curriculum validation all inherited metadata is draft with recorded repository provenance
+00:12 +79: Versioned curriculum validation collections cannot mutate catalog inventory or review metadata
+00:12 +80: Versioned curriculum validation lookup rejects malformed syntax and does not resolve another snapshot
+00:12 +81: Versioned curriculum validation duplicate IDs in each core collection are reported
+00:12 +82: Versioned curriculum validation missing core inventory, duplicated glyphs and order mismatches are rejected
+00:12 +83: Versioned curriculum validation unknown, cross-kind and cross-version relationships are rejected
+00:12 +84: Versioned curriculum validation self-consistent non-core family replacement cannot pass by preserving counts
+00:12 +85: Versioned curriculum validation family membership must preserve all seven reciprocal legacy positions
+00:12 +86: Versioned curriculum validation approval without review evidence cannot reach lesson selection
+00:12 +87: Versioned curriculum validation approval evidence must identify reviewer, reference, snapshot and UTC date
+00:12 +88: Versioned curriculum validation provenance needs a revision and unique nonempty source records
+00:12 +89: Versioned curriculum validation draft lessons remain excluded even when evidence records are present
+00:12 +90: Versioned curriculum validation approved lessons reject draft dependencies, including family members
+00:12 +91: Versioned curriculum validation lesson IDs and references cannot duplicate or target unknown items
+00:12 +92: Learning evidence models activity identities describe only the existing observed skills
+00:12 +93: Learning evidence models observed correctness and support classify independently
+00:12 +94: Learning evidence models session and attempt schema round trips preserve bound identity
+00:12 +95: Learning evidence models timestamps use UTC milliseconds without judging time or speed
+00:12 +96: Learning evidence models unknown fields, versions, skills and malformed IDs fail closed
+00:12 +97: Learning evidence models exploration and non-glyph references cannot produce assessed attempts
+00:12 +98: Learning evidence models structural and rules versions require exact String tags, including nested records
+00:12 +99: Learning evidence models count codecs accept integral values consistently within JS-safe bounds
+00:12 +100: Learning evidence models timestamp codecs reject fractional, nonfinite and out-of-range values
+00:12 +101: Learning evidence models completion counts are consistent and never imply a mastery threshold
+00:12 +102: Learning session lifecycle a failed wrong submission stays pending and cannot be skipped
+00:12 +103: Learning session lifecycle transport retry of a correct answer stays independent and commits once
+00:12 +104: Learning session lifecycle hint and wrong-choice support combine and reset only at the next item
+00:12 +105: Learning session lifecycle pauses and interruptions preserve binding and never imply completion
+00:12 +106: Learning session lifecycle a receipt for another learner cannot acknowledge the pending attempt
+00:12 +107: Learning session lifecycle completion is derived, idempotent and terminal
+00:12 +108: Learning session lifecycle abandonment is distinct from completing a learning session
+00:12 +109: Learning attempt replay contract an exact replay returns its receipt without adding evidence
+00:12 +110: Learning attempt replay contract reusing an ID with changed evidence is a conflict
+00:12 +111: Learning attempt replay contract session, learner, activity and curriculum cannot be reassigned
+00:12 +112: Learning attempt replay contract wrong attempts remain and a corrected retry is assisted exactly once
+00:12 +113: Learning attempt replay contract stale ordinals, gaps, changed prompts and extra completions fail
+00:12 +114: Learning attempt replay contract later retries cannot forget a hint already observed for the prompt
+00:12 +115: Durable browser evidence contract IndexedDB durable evidence migration does not manufacture sessions or summary outcomes
+00:12 +116: Durable browser evidence contract IndexedDB durable evidence reservation, activation and exact issuance replay survive reopen
+00:12 +117: Durable browser evidence contract IndexedDB durable evidence wrong and assisted retry commit once with matching projection parity
+00:12 +118: Durable browser evidence contract IndexedDB durable evidence hints are sticky and stale alternate commands cannot erase support
+00:12 +119: Durable browser evidence contract IndexedDB durable evidence conflicting replay and stale revision preserve committed evidence
+00:12 +120: Durable browser evidence contract IndexedDB durable evidence other observed skills never alter the existing practice projection
+00:12 +121: Durable browser evidence contract IndexedDB durable evidence pause, interruption and active learner switch never rebind a session
+00:12 +122: Durable browser evidence contract IndexedDB durable evidence completion counts are derived and exact terminal replay is idempotent
+00:12 +123: Durable browser evidence contract IndexedDB durable evidence deletion cascades evidence and summaries and readd changes incarnation
+00:12 +124: Durable browser evidence contract IndexedDB durable evidence expiry is absolute at ninety days and retains cumulative summaries only
+00:12 +125: Durable browser evidence contract IndexedDB durable evidence expired unactivated reservation and forged unknown tickets cannot issue
+00:12 +126: Durable browser evidence contract IndexedDB durable evidence legacy aggregates survive new outcomes and detail pruning without double count
+00:12 +127: Durable evidence models metadata counters, observation and incarnation codecs are immutable and durable
+00:12 +128: Durable evidence models ticket binding distinguishes a reused profile ID with a fresh incarnation
+00:12 +129: Durable evidence models reservation and session detail expire at the exact absolute 90-day boundary
+00:12 +130: Durable evidence models observed clock rollback and session activity never renew retention
+00:12 +131: Durable evidence models new records use exact string tags and reject malformed future versions
+00:12 +132: Durable evidence models identity, counters, nonfinite values and clock ranges fail closed
+00:12 +133: Durable evidence models commands preserve exact kind-specific payload and deterministic slots
+00:12 +134: Durable evidence models only known current glyphs and observed non-exploration activities issue
+00:12 +135: Durable evidence models each committed command advances once and exact replay does not rewind
+00:12 +136: Durable evidence models duplicate assessed command returns exact original evidence only once
+00:12 +137: Durable evidence models conflicting slots, stale gaps and foreign session commands reject unchanged
+00:12 +138: Durable evidence models wrong and hint support stay sticky and reset only for the next prompt
+00:12 +139: Durable evidence models new no-op support commands reject while their exact receipts replay
+00:12 +140: Durable evidence models unresolved, repeated and over-plan prompts never become evidence
+00:12 +141: Durable evidence models pause, interruption and resumption preserve binding and prompt support
+00:12 +142: Durable evidence models completion is derived, replayable and terminal without double outcomes
+00:12 +143: Durable evidence models abandonment retains observed wrong evidence but never fabricates completion
+00:12 +144: Durable evidence models strict envelope decoding rejects forged bindings, support, receipts and outcomes
+00:12 +145: Durable evidence models receipt map order is immaterial and timestamps never determine assessment order
+00:12 +146: Durable evidence models only fresh personalized practice outcomes route the existing mastery projection
+00:12 +147: Durable evidence models summaries partition actual outcomes and completion without replay inflation
+00:12 +148: Durable evidence models activity summaries remain separate and pruning details cannot rewrite totals
+00:12 +149: All tests passed!

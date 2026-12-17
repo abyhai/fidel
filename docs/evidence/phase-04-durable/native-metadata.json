@@ -1,0 +1,74 @@
+{
+  "sourceBase": "7d2e71e5b575abd8927724bcc1b8040f57013de6",
+  "branch": "feature/phase-04-durable-evidence",
+  "checkedAtUtc": "2026-12-17T21:08:11.2910361Z",
+  "flutter": "3.27.4",
+  "dart": "3.6.2",
+  "nativeTests": 219,
+  "analysisIssues": 0,
+  "formatFiles": 106,
+  "formatChanges": 0,
+  "lockSha256": "fdfd4764dbdaa40d78dc229a2dc67299503c7a3e549e293968a9e9fab01e13ed",
+  "commands": [
+    "flutter.bat pub get --offline --enforce-lockfile",
+    "flutter.bat test --no-pub --reporter expanded",
+    "flutter.bat analyze --no-pub",
+    "dart.bat format --output=none --set-exit-if-changed lib test tool",
+    "git diff --check",
+    "git diff --exit-code -- pubspec.lock"
+  ],
+  "sourceHashes": [
+    {
+      "path": "lib/core/learning/learning_evidence_repository.dart",
+      "sha256": "b2cab4af9c24087303ed3782c307089bce56bb86c6c7c8445fefbd045649851b"
+    },
+    {
+      "path": "lib/core/learning/durable_evidence.dart",
+      "sha256": "9e928c1db133aa7755a9e957b9dd530641d552bc10dd5c651b88e3daf21d6a27"
+    },
+    {
+      "path": "lib/core/storage/profile_database.dart",
+      "sha256": "22fc0cb1a9e04ab5ff9e851c292f7903058091a67218857cebb5a3ff6e04b2a6"
+    },
+    {
+      "path": "lib/core/storage/sqlite_learning_evidence.dart",
+      "sha256": "7ff87b084629459a919fe5ee32aa999870dd8c158cc0ccc92a6c81d2aaedf050"
+    },
+    {
+      "path": "lib/core/storage/indexeddb_learning_repository.dart",
+      "sha256": "c0ef288c8ba9d8b890f67138d119ae93fa0e733a4866c406459fe10d3e462248"
+    },
+    {
+      "path": "test/support/durable_evidence_repository_contract.dart",
+      "sha256": "475f96645c994e94a8af9037712341eecc33728a06015c62d6f52c7e85a79388"
+    },
+    {
+      "path": "test/durable_evidence_database_test.dart",
+      "sha256": "aaa185ec038367f7fd3505fa575dec4b2462e93408a50ff2d5ae732d3031205d"
+    },
+    {
+      "path": "test/durable_evidence_test.dart",
+      "sha256": "e68e70d0e10e75d4f4ed51b36f63412eb4b72d0d7b8e6448b17e48fdc6cb7e57"
+    },
+    {
+      "path": "test/journey_database_test.dart",
+      "sha256": "af75514d5b70992784439726e8ddfa2ffecc9d8b97bddccae1fb5062a0b80b65"
+    },
+    {
+      "path": "test/progress_database_test.dart",
+      "sha256": "945a1f687b209630c87dc0e50817b71a2ce341277b607c3a210d8317ca528f8d"
+    },
+    {
+      "path": "test/browser/durable_evidence_repository_test.dart",
+      "sha256": "dfb9a56580155d7ff96f3916e75724cb9e8109a5cebf73c9e400fbb3c3d40d45"
+    },
+    {
+      "path": "test/browser/indexeddb_learning_repository_test.dart",
+      "sha256": "d937218a49a0c9ed80be07213743787e2712915da7fd615f2a0cf93871a1dd42"
+    },
+    {
+      "path": "test/browser_repository_test.dart",
+      "sha256": "979c87768ff71144eea99612d40754195f8a1192b800f41711c0866e4986f0d2"
+    }
+  ]
+}

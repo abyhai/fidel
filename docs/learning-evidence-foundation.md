@@ -1,6 +1,9 @@
 # Shared learning evidence: pure foundation
 
-This is an incremental Phase 04 domain foundation. Production screens, game
+This records the original incremental Phase 04 domain foundation merged in
+PR #28. The subsequent [durable adapter slice](durable-learning-evidence.md)
+implements migrations, transactions and approved 90-day expiry; game/report
+integration remains separate. In the original foundation, production screens, game
 engines, repository interfaces, SQLite, IndexedDB and existing aggregates remain
 unchanged. No production code imports these types. Nothing in this slice starts
 collecting sessions or attempts, sets a retention period, or changes mastery.
@@ -136,6 +139,7 @@ fetch failure passed a targeted unchanged-head retry; no assertions/dependencies
 changed. This slice adds no UI or platform integration and claims no physical
 device, durable-store or commercial-release acceptance.
 
-Durable migrations, transactions, pruning, deletion cascades, production game
-integration, per-skill reports and native/browser integration tests remain
-unimplemented. The full Phase 04 acceptance criteria are therefore incomplete.
+The [subsequent adapter slice](durable-learning-evidence.md) adds durable
+migrations, transactions, pruning, cascades and native/browser integration tests.
+Production game integration and per-skill reports remain; full Phase 04
+acceptance is therefore incomplete.
