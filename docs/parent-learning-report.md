@@ -1,0 +1,2 @@
+# Parent learning report
+First increment of Parent and Teacher Academy. Existing adult gate exposes a per-child report of saved visual matching attempts, accuracy including assisted answers, practiced glyphs, mastery threshold and due review letters. No invented weekly history. English only; teacher worksheets, exports, placement tests, reading progress and widget/device validation remain pending. Adult arithmetic gate is not authentication.
