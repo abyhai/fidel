@@ -4,6 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   testWidgets('library opens seven orders', (tester) async {
     await tester.pumpWidget(const FidelKidsApp());
+    await tester.tap(find.text('Explore Fidel'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('ሀ'));
     await tester.pumpAndSettle();
     expect(find.text('ሁ'), findsOneWidget);

@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'core/curriculum/fidel_catalog.dart';
+import 'core/design/adventure_card.dart';
+import 'core/design/fidel_theme.dart';
+import 'core/localization/fidel_strings.dart';
+import 'features/library/fidel_library.dart';
 
 class FidelKidsApp extends StatefulWidget {
   const FidelKidsApp({super.key});
@@ -10,44 +13,66 @@ class FidelKidsApp extends StatefulWidget {
 
 class _FidelKidsAppState extends State<FidelKidsApp> {
   bool amharic = false;
+  int selected = 0;
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    title: 'Fidel Kids',
-    locale: Locale(amharic ? 'am' : 'en'),
-    supportedLocales: const [Locale('en'), Locale('am')],
-    localizationsDelegates: GlobalMaterialLocalizations.delegates,
-    theme: ThemeData(
-      useMaterial3: true,
-      colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF7954C9)),
-      scaffoldBackgroundColor: const Color(0xFFFFF9EE),
-    ),
-    home: Scaffold(
-      appBar: AppBar(title: const Text('Fidel Kids · ፊደል ልጆች'),
-        actions: [TextButton(onPressed: () => setState(() => amharic = !amharic),
-          child: Text(amharic ? 'English' : 'አማርኛ'))]),
-      body: SafeArea(child: LayoutBuilder(builder: (context, constraints) {
-        return GridView.builder(
-          padding: const EdgeInsets.all(16),
-          gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-            maxCrossAxisExtent: 180, mainAxisExtent: 100,
-            crossAxisSpacing: 12, mainAxisSpacing: 12),
-          itemCount: FidelCatalog.families.length,
-          itemBuilder: (context, index) {
-            final family = FidelCatalog.families[index];
-            return Card(child: InkWell(
-              onTap: () => showDialog<void>(context: context, builder: (context) =>
-                AlertDialog(title: Text(family.orders.first),
-                  content: Wrap(spacing: 16, runSpacing: 16,
-                    children: [for (final glyph in family.orders)
-                      Text(glyph, style: const TextStyle(fontSize: 32))]),
-                  actions: [TextButton(onPressed: () => Navigator.pop(context),
-                    child: Text(amharic ? 'ዝጋ' : 'Close'))])),
-              child: Center(child: Text(family.orders.first,
-                style: const TextStyle(fontSize: 40))),
-            ));
-          },
-        );
-      })),
-    ),
-  );
+  Widget build(BuildContext context) {
+    final strings = FidelStrings(amharic);
+    final labels = [strings.home, strings.learn, strings.play, strings.read];
+    const icons = [Icons.home_rounded, Icons.school_rounded,
+      Icons.sports_esports_rounded, Icons.auto_stories_rounded];
+    void select(int index) => setState(() => selected = index);
+    return MaterialApp(
+      title: 'Fidel Kids',
+      locale: Locale(amharic ? 'am' : 'en'),
+      supportedLocales: const [Locale('en'), Locale('am')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      theme: fidelTheme(),
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Fidel Kids · ፊደል ልጆች'),
+          actions: [TextButton(onPressed: () => setState(() => amharic = !amharic),
+            child: Text(amharic ? 'English' : 'አማርኛ'))]),
+        body: SafeArea(child: LayoutBuilder(builder: (context, constraints) {
+          final wide = constraints.maxWidth >= 800;
+          final page = switch (selected) {
+            0 => ListView(padding: const EdgeInsets.all(20), children: [
+              Text(strings.welcome, style: Theme.of(context).textTheme.headlineMedium),
+              const SizedBox(height: 16),
+              GridView(
+                shrinkWrap: true, physics: const NeverScrollableScrollPhysics(),
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: wide ? 3 : (constraints.maxWidth < 360 ? 1 : 2),
+                  mainAxisExtent: 220.0 * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 3.0).toDouble(),
+                  crossAxisSpacing: 12, mainAxisSpacing: 12,
+                ),
+                children: [
+                  AdventureCard(title: strings.explore, icon: icons[1],
+                    color: FidelColors.lavender, onTap: () => select(1)),
+                  AdventureCard(title: strings.play, icon: icons[2],
+                    color: FidelColors.sunshine, onTap: () => select(2)),
+                  AdventureCard(title: strings.read, icon: icons[3],
+                    color: FidelColors.green, onTap: () => select(3)),
+                ]),
+            ]),
+            1 => FidelLibrary(strings: strings),
+            _ => Center(child: Text(strings.pending)),
+          };
+          if (!wide) return page;
+          return Row(children: [
+            NavigationRail(selectedIndex: selected, onDestinationSelected: select,
+              labelType: NavigationRailLabelType.all,
+              destinations: [for (var i = 0; i < labels.length; i++)
+                NavigationRailDestination(icon: Icon(icons[i]), label: Text(labels[i]))]),
+            Expanded(child: page),
+          ]);
+        })),
+        bottomNavigationBar: LayoutBuilder(builder: (context, constraints) {
+          if (constraints.maxWidth >= 800) return const SizedBox.shrink();
+          return NavigationBar(selectedIndex: selected, onDestinationSelected: select,
+            destinations: [for (var i = 0; i < labels.length; i++)
+              NavigationDestination(icon: Icon(icons[i]), label: labels[i])]);
+        }),
+      ),
+    );
+  }
 }
