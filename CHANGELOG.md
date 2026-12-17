@@ -12,7 +12,23 @@
 - Imported reviewed Android/iOS projects with approved `com.fidelkids.app` identifiers, matching Fidel launcher/launch-screen branding and the existing responsive orientation support.
 - Added verified Gradle 8.3 launchers/distribution checksum, locked-wrapper bootstrap/config checks and native CI using committed projects, Java 17 and reviewed Mac tools. Imported the genuine Mac CocoaPods lock/integration and added checksum/line-ending guards. All six exact-head CI checks pass, including clean locked Mac integration and 2/2 native metadata tests.
 - Added a reproducible 34-asset brand manifest and opaque RGB iOS icons, supplied the platform Cupertino font, and reconciled remaining Dart formatting debt while preserving learning/storage behavior.
-- Documented development version `0.3.0+2`, unsigned native validation and pending OS-backup policy. No production signing or release is approved. See [native acceptance status](docs/native-configuration.md).
+- Documented development version `0.3.0+2`, unsigned native validation and the owner's approved OS-managed backup policy. Added explicit Android eligibility, inverse guards and a hosted iOS support-directory eligibility test. Current validation is in progress; production signing/release remains gated. See [native status](docs/native-configuration.md).
+
+## 2026-12-17 — Phase 04 pure evidence foundation
+
+- Added immutable versioned session/activity/attempt/skill/result/completion models using the shared curriculum references, a learner-bound lifecycle and explicit hint/incorrect-retry classification.
+- Added pending same-ID transport retry and immutable replay/binding/sequence conformance. Committed synthetic outcomes derive completion without turning interruption or abandonment into success; raw selected-answer payloads are absent.
+- Validated 23 focused/113 full native tests, 74 each in actual Chrome/Edge, full analysis, eight-file formatting and unchanged enforced lock. Source and cross-platform numeric/version reviews passed.
+- Kept this slice unreferenced by production UI/repositories. Detailed storage, migrations, retention, game integration and reports remain; see [full Phase 04 boundaries](docs/learning-evidence-foundation.md).
+- All six exact-head checks passed; the Android artifact-fetch failure passed a targeted unchanged-head retry. PR #28 merged. The owner subsequently approved 90-day detail retention and OS-managed backups, enabling the next adapter work.
+
+## 2026-12-17 — Phase 05 curriculum reference foundation
+
+- Added stable snapshot-qualified IDs for the unchanged 33 families, 231 glyphs and seven orders, with immutable references, provenance and review metadata.
+- Added strict core membership, reciprocal mapping, duplicate/reference and review-evidence validation. Draft lessons/dependencies cannot enter approved selection; the inherited inventory remains draft with no approved lessons.
+- Preserved all app/game/storage behavior, glyph progress keys, assets and dependencies. Structural/pronunciation rules, extended forms and teaching sequences require real reviews; see [remaining curriculum acceptance](docs/curriculum-foundation.md).
+- Validated 90 native tests, 51 each in Chrome/Edge, full analysis, six-file formatting, unchanged enforced lock and 26 Node tests. Actual browser reproduction led to an exact string version tag for this new codec; prior malformed-version cases remain covered. Independent reviews and all six exact-head checks passed; PR #27 merged. Full Phase 05 remains partial.
+- Reconciled merged browser evidence and separate native/onboarding PR gates without importing their unmerged changes.
 
 ## 2026-12-17 — Phase 01 browser foundation
 

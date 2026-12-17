@@ -1,0 +1,17 @@
+# Approved local-data and backup decisions
+
+The owner explicitly confirmed these decisions on **2026-12-17**. They are implementation requirements; do not ask for the same approvals again.
+
+| Decision | Approved behavior |
+| --- | --- |
+| Native identity | Android and iOS use `com.fidelkids.app`. |
+| Detailed learning history | Keep individual answers and session records for **90 days**, then retain summary progress only. Profiles and summaries remain until the parent deletes the learner. |
+| Native OS backups | Allow OS-managed backups under the parent's/device owner's settings. |
+
+Android explicitly declares `android:allowBackup="true"` and retains the standard system backup rules. iOS learning data remains in Application Support with normal backup eligibility. Backup availability, scheduling, quotas, transfer and snapshot retention are controlled by the platform and device/account settings. This creates no application-operated cloud synchronization service.
+
+The 90-day policy governs detailed records in active application storage. Durable evidence adapters must expire details, remove expired rows during app operations and prune restored data before exposing or using it. Summaries must not reconstruct deleted detailed history. The policy is approved; durable collection/pruning is still being implemented and is not supplied by the pure model foundation.
+
+App deletion/pruning cannot retroactively erase existing OS-managed snapshots. Restoring a device backup can restore earlier app state; the app must reapply local expiration when it opens. Parent-facing deletion/backup explanations and final disclosures must state these boundaries accurately. Physical backup/restore tests and privacy/store review remain release requirements.
+
+No new tracking, application backend, analytics, child names/photos or selected-wrong-answer payloads are approved by these choices. Existing matching aggregates remain intact; migrations must not invent dated attempts or sessions from them.

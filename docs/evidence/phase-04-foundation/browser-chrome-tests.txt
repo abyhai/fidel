@@ -1,0 +1,78 @@
+The HTML Renderer is deprecated. Do not use "--web-renderer=html".
+See: https://docs.flutter.dev/to/web-html-renderer-deprecation
+00:00 +0: loading J:/fidel/fidel/.tools/worktrees/phase04/mobile/test/browser_repository_test.dart
+00:00 +0: IndexedDB backend two connections atomically increment the same learner and glyph
+00:00 +1: IndexedDB backend close is idempotent and a closed connection cannot accept work
+00:00 +2: IndexedDB backend stale profile edits reject without deleting another tab learner
+00:00 +3: IndexedDB backend version changes close the old connection and future versions survive
+00:00 +4: IndexedDB backend unknown schema stores are rejected without recreating the database
+00:00 +5: IndexedDB backend future profile record fails without resetting stored data
+00:00 +6: IndexedDB backend unknown profile field fails without resetting stored data
+00:00 +7: IndexedDB backend unknown age band fails without resetting stored data
+00:00 +8: IndexedDB backend invalid identifier fails without resetting stored data
+00:00 +9: IndexedDB backend noncontiguous ordering fails without resetting stored data
+00:00 +10: IndexedDB backend future mastery record fails without resetting stored data
+00:00 +11: IndexedDB backend unknown glyph fails without resetting stored data
+00:00 +12: IndexedDB backend orphaned mastery fails without resetting stored data
+00:00 +13: IndexedDB backend negative attempts fails without resetting stored data
+00:00 +14: IndexedDB backend fractional counter fails without resetting stored data
+00:00 +15: IndexedDB backend correct exceeds attempts fails without resetting stored data
+00:00 +16: IndexedDB backend streak exceeds correct fails without resetting stored data
+00:00 +17: IndexedDB backend missing due date fails without resetting stored data
+00:00 +18: IndexedDB backend invalid due date fails without resetting stored data
+00:00 +19: IndexedDB backend counter overflow rejects the attempt and preserves previous evidence
+00:00 +20: IndexedDB backend an abandoned queued open cannot leak a later database connection
+00:10 +21: Shared browser repository contract IndexedDB learning repository contract new learners have no fabricated matching evidence
+00:10 +22: Shared browser repository contract IndexedDB learning repository contract profiles and saved evidence remain isolated
+00:10 +23: Shared browser repository contract IndexedDB learning repository contract reordering and changing age preserve retained evidence
+00:10 +24: Shared browser repository contract IndexedDB learning repository contract deletion cascades and a reused id starts without old progress
+00:10 +25: Shared browser repository contract IndexedDB learning repository contract wrong and assisted retries remain evidence without independent streak
+00:10 +26: Shared browser repository contract IndexedDB learning repository contract due review uses the boundary and sorts by due time then glyph
+00:10 +27: Shared browser repository contract IndexedDB learning repository contract invalid replacement collections preserve profiles and progress
+00:10 +28: Shared browser repository contract IndexedDB learning repository contract invalid targets fail without creating learners or progress
+00:10 +29: Shared browser repository contract IndexedDB learning repository contract concurrent distinct attempts atomically update aggregates
+00:10 +30: Shared browser repository contract IndexedDB learning repository contract closing and reopening preserves profile order and aggregate values
+00:10 +31: Curriculum reference wire contract reference roundtrip retains snapshot, kind and stable identity
+00:10 +32: Curriculum reference wire contract all three kinds decode with their own ID namespace
+00:10 +33: Curriculum reference wire contract malformed or future serialized records are rejected
+00:10 +34: Curriculum reference wire contract invalid const references fail before encoding
+00:10 +35: Versioned curriculum validation snapshot preserves the exact inherited roots, order and glyph keys
+00:10 +36: Versioned curriculum validation identity derives from Unicode rather than mutable display position
+00:10 +37: Versioned curriculum validation all inherited metadata is draft with recorded repository provenance
+00:10 +38: Versioned curriculum validation collections cannot mutate catalog inventory or review metadata
+00:10 +39: Versioned curriculum validation lookup rejects malformed syntax and does not resolve another snapshot
+00:10 +40: Versioned curriculum validation duplicate IDs in each core collection are reported
+00:10 +41: Versioned curriculum validation missing core inventory, duplicated glyphs and order mismatches are rejected
+00:10 +42: Versioned curriculum validation unknown, cross-kind and cross-version relationships are rejected
+00:10 +43: Versioned curriculum validation self-consistent non-core family replacement cannot pass by preserving counts
+00:10 +44: Versioned curriculum validation family membership must preserve all seven reciprocal legacy positions
+00:10 +45: Versioned curriculum validation approval without review evidence cannot reach lesson selection
+00:10 +46: Versioned curriculum validation approval evidence must identify reviewer, reference, snapshot and UTC date
+00:10 +47: Versioned curriculum validation provenance needs a revision and unique nonempty source records
+00:10 +48: Versioned curriculum validation draft lessons remain excluded even when evidence records are present
+00:10 +49: Versioned curriculum validation approved lessons reject draft dependencies, including family members
+00:10 +50: Versioned curriculum validation lesson IDs and references cannot duplicate or target unknown items
+00:10 +51: Learning evidence models activity identities describe only the existing observed skills
+00:10 +52: Learning evidence models observed correctness and support classify independently
+00:10 +53: Learning evidence models session and attempt schema round trips preserve bound identity
+00:10 +54: Learning evidence models timestamps use UTC milliseconds without judging time or speed
+00:10 +55: Learning evidence models unknown fields, versions, skills and malformed IDs fail closed
+00:10 +56: Learning evidence models exploration and non-glyph references cannot produce assessed attempts
+00:10 +57: Learning evidence models structural and rules versions require exact String tags, including nested records
+00:10 +58: Learning evidence models count codecs accept integral values consistently within JS-safe bounds
+00:10 +59: Learning evidence models timestamp codecs reject fractional, nonfinite and out-of-range values
+00:10 +60: Learning evidence models completion counts are consistent and never imply a mastery threshold
+00:10 +61: Learning session lifecycle a failed wrong submission stays pending and cannot be skipped
+00:10 +62: Learning session lifecycle transport retry of a correct answer stays independent and commits once
+00:10 +63: Learning session lifecycle hint and wrong-choice support combine and reset only at the next item
+00:10 +64: Learning session lifecycle pauses and interruptions preserve binding and never imply completion
+00:10 +65: Learning session lifecycle a receipt for another learner cannot acknowledge the pending attempt
+00:10 +66: Learning session lifecycle completion is derived, idempotent and terminal
+00:10 +67: Learning session lifecycle abandonment is distinct from completing a learning session
+00:10 +68: Learning attempt replay contract an exact replay returns its receipt without adding evidence
+00:10 +69: Learning attempt replay contract reusing an ID with changed evidence is a conflict
+00:10 +70: Learning attempt replay contract session, learner, activity and curriculum cannot be reassigned
+00:10 +71: Learning attempt replay contract wrong attempts remain and a corrected retry is assisted exactly once
+00:10 +72: Learning attempt replay contract stale ordinals, gaps, changed prompts and extra completions fail
+00:10 +73: Learning attempt replay contract later retries cannot forget a hint already observed for the prompt
+00:10 +74: All tests passed!

@@ -1,0 +1,20 @@
+✔ a complete fixture validates all twenty phases and local links (31.977ms)
+✔ a missing roadmap phase is rejected (26.5434ms)
+✔ a duplicate roadmap phase is rejected (27.8368ms)
+✔ missing or duplicate status rows are rejected (29.2955ms)
+✔ a broken local Markdown link is rejected (26.6645ms)
+✔ a missing phase prompt is rejected (25.324ms)
+✔ a unchecked complete phase is rejected (25.7091ms)
+✔ a checked incomplete phase is rejected (26.3547ms)
+✔ a Complete status requires an evidence link (26.703ms)
+✔ an invalid status is rejected (25.437ms)
+✔ Complete rows may cite a defined reference-style evidence link (25.868ms)
+✔ local paths may be encoded, root-relative, reference links or angle-wrapped (26.3632ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 408.6764

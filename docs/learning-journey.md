@@ -1,6 +1,6 @@
 # Onboarding and continuous learning
 
-Phase 03 extends the existing premium application with a character-led first run and durable local preferences. Its branch, `feature/phase-03-learning-journey`, is stacked on Phase 02 while the owner's OS-backup choice remains pending. This document distinguishes implemented behavior from outstanding CI and release evidence.
+Phase 03 extends the existing premium application with character-led first run and durable local preferences. Its branch, `feature/phase-03-learning-journey`, is reconciled with the native baseline and merged evidence/reference foundations. The owner approved OS-managed backups and 90-day detailed history; [decisions](privacy-decisions.md) govern subsequent data work. This record distinguishes implemented behavior from current CI/release gates.
 
 ## First run and returning learners
 
@@ -64,4 +64,4 @@ Independent source review approved the final retry, learner-label and error-noti
 
 Actual first-run, companion, Home and Family renders are in the [interactive gallery](../design/premium-preview.html). The [production Home](evidence/phase-03/production-home.png) and [320px browser render](evidence/phase-03/home-320.png) were visually inspected. These are Flutter renders/browser captures, not physical-device, screen-reader, educator or family-beta certification. The normal production entry is served locally at `http://127.0.0.1:4873/fidel/` (HTTP 200), separately from the earlier preview/data origin. The Windows helper could not activate the existing Chrome window; visible loading of this latest preview is not claimed.
 
-English/Amharic copy needs native-speaker review. Full centralized localization remains Phase 14; some existing Family/error/report copy remains English. Audio, educational approval, devices, privacy, signing and commercial release remain later requirements. Owner choices on native OS backups and Phase 04 detailed-history retention remain pending. This phase adds neither detailed history collection nor a backup/export service.
+English/Amharic copy needs native-speaker review. Full localization remains Phase 14; some Family/error/report copy is English. Audio, educational approval, devices, final privacy review, signing and commercial release remain later requirements. OS-managed backups and 90-day detail retention are owner-approved. This phase adds no detailed collection or application-operated backup service; durable evidence adapters are the next implementation slice.
