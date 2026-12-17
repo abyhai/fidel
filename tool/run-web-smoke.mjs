@@ -54,9 +54,38 @@ let browserLog = '';
 browser.stdout.on('data', (chunk) => { browserLog += chunk.toString(); });
 browser.stderr.on('data', (chunk) => { browserLog += chunk.toString(); });
 let browserExited = false;
-browser.on('exit', () => { browserExited = true; });
-browser.on('error', (error) => { browserExited = true; browserLog += `\n${error.stack ?? error.message}`; });
+const browserLifecycle = { pid: browser.pid, executable, profileDirectory, events: [], profileRemoved: false };
+let resolveBrowserExit;
+// Register once, before sending any close/kill request. A CDP reply acknowledges
+// the command; only the child process exit event confirms native shutdown.
+const browserExit = new Promise((resolveExit) => { resolveBrowserExit = resolveExit; });
+browser.once('exit', (code, signal) => {
+  browserExited = true;
+  browserLifecycle.events.push({ event: 'exit', at: new Date().toISOString(), code, signal });
+  resolveBrowserExit();
+});
+browser.once('close', (code, signal) => {
+  browserLifecycle.events.push({ event: 'close', at: new Date().toISOString(), code, signal });
+});
+browser.on('error', (error) => {
+  browserLog += `\n${error.stack ?? error.message}`;
+  browserLifecycle.events.push({ event: 'error', at: new Date().toISOString(), message: error.message });
+  // A failed kill must not masquerade as exit or authorize profile deletion.
+  if (browser.pid === undefined) { browserExited = true; resolveBrowserExit(); }
+});
+
+async function waitForBrowserExit(milliseconds) {
+  if (browserExited) return true;
+  let timeout;
+  try {
+    return await Promise.race([
+      browserExit.then(() => true),
+      new Promise((resolveTimeout) => { timeout = setTimeout(() => resolveTimeout(false), milliseconds); }),
+    ]);
+  } finally { clearTimeout(timeout); }
+}
 const exceptions = [];
+const mediaRequests = [];
 let client;
 let sessionId;
 let bridgeReady = false;
@@ -83,6 +112,9 @@ class CdpClient {
         else pending.resolve(message.result);
       } else if (message.method === 'Runtime.exceptionThrown') {
         exceptions.push(message.params.exceptionDetails.exception?.description ?? message.params.exceptionDetails.text);
+      } else if (message.method === 'Network.requestWillBeSent') {
+        const url = message.params.request.url;
+        if (/\.(mp3|m4a|wav|ogg|aac)(?:[?#]|$)|\/assets\/audio\//i.test(url)) mediaRequests.push(url);
       }
     });
   }
@@ -116,6 +148,9 @@ async function waitFor(operation, label, milliseconds = 45000) {
 }
 
 async function evaluate(expression) {
+  // A machine-managed extension can open a tab even in a fresh owned profile.
+  // Keep this attached test page visible so its frames/input are not suspended.
+  await client.send('Page.bringToFront', {}, sessionId);
   const result = await client.send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }, sessionId);
   if (result.exceptionDetails) throw new Error(result.exceptionDetails.exception?.description ?? result.exceptionDetails.text);
   return result.result.value;
@@ -126,7 +161,7 @@ async function waitForText(text) {
 }
 
 async function clickLabel(label) {
-  const rectangle = await waitFor(() => evaluate(`(() => {
+  const rectangle = await waitFor(() => evaluate(`(async () => {
     const label = ${JSON.stringify(label)};
     const candidates = ${deepElements}.filter(element => element.matches('[flt-tappable], [role="button"], [role="tab"], button')).map(element => {
       const text = [element.getAttribute('aria-label') ?? '', element.innerText ?? '', element.getAttribute('title') ?? ''].join(' ').trim();
@@ -135,8 +170,17 @@ async function clickLabel(label) {
     }).filter(({element, text, rectangle}) => element.getAttribute('aria-disabled') !== 'true' && rectangle.width > 0 && rectangle.height > 0 && (text === label || text.startsWith(label + ' ') || text.startsWith(label + '\\n')));
     candidates.sort((a,b) => a.rectangle.width*a.rectangle.height-b.rectangle.width*b.rectangle.height);
     if (!candidates.length) return null;
-    const target = candidates[0].element; target.scrollIntoView({block:'center'});
+    const target = candidates[0].element;
+    const initial = target.getBoundingClientRect();
+    if (initial.x + initial.width/2 < 0 || initial.x + initial.width/2 > innerWidth ||
+        initial.y + initial.height/2 < 0 || initial.y + initial.height/2 > innerHeight) {
+      target.scrollIntoView({block:'center'});
+    }
+    const first = target.getBoundingClientRect();
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    if (!target.isConnected || target.getAttribute('aria-disabled') === 'true') return null;
     const box = target.getBoundingClientRect();
+    if ([box.x-first.x,box.y-first.y,box.width-first.width,box.height-first.height].some(value => Math.abs(value) > 0.5)) return null;
     return { x:box.x+box.width/2, y:box.y+box.height/2 };
   })()`), `click target: ${label}`);
   await client.send('Input.dispatchMouseEvent', { type: 'mousePressed', ...rectangle, button: 'left', clickCount: 1 }, sessionId);
@@ -366,6 +410,7 @@ try {
   // Seed before inspecting Home or navigating: a fresh real app correctly
   // presents onboarding until this isolated synthetic setup is committed.
   const seeded = JSON.parse(await evaluate('window.fidelSmoke.seed()'));
+  assert.deepEqual(seeded.audioBundleGate, { realGeneratedBundle: true, bundledMascotBytesRead: true, approvedRecordings: 0, validatedAudioAssets: 0 }, 'The real browser app must audit its generated bundle; absent recordings never count as playback.');
   assert.deepEqual(seeded.preferences, { activeProfileId: 'smoke-a', language: 'en', soundEnabled: false, reduceMotion: true, setupComplete: true });
   assert.deepEqual(seeded.learnerPreferences, { 'smoke-a': { profileId: 'smoke-a', companion: 'tera' }, 'smoke-b': { profileId: 'smoke-b', companion: 'anbessa' } });
   assert.equal(seeded.attemptsA, 3); assert.equal(seeded.streakA, 3); assert.equal(seeded.attemptsB, 1); assert.equal(seeded.streakB, 0);
@@ -423,8 +468,9 @@ try {
   await client.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] }, sessionId);
   await waitForText('Let’s play'); await screenshot('home-320');
   assert.deepEqual(exceptions, [], 'Browser must not report uncaught JavaScript/Dart exceptions.');
-  await writeFile(join(artifactDirectory, 'result.json'), JSON.stringify({ browser: browserName, browserVersion, urlPath: '/fidel/', productionEntry: { origin: productionAddress, separateFromSmokeOrigin: new URL(productionAddress).origin !== new URL(address).origin, onboarding: true, fullReload: true, navigation: true, rendererBuilds: productionRenderers, smokeBridgeAbsent: true }, testEntryRenderer: 'html', fullReload: true, preferencesPersisted: true, learnerSwitchPersisted: true, fourActivitiesPlayed: true, wrongAndHintAssistance: true, skillReports: true, offlineReload: true, originStoppedDuringOffline: true, fonts, initialSyntheticData: seeded, syntheticData: selected, uncaughtExceptions: exceptions }, null, 2));
-  console.log(`${browserName} smoke passed: production onboarding, four assessed activities, wrong/hint classification, skill reports, persistence, sibling isolation, origin-stopped offline reload and 320px rendering.`);
+  assert.deepEqual(mediaRequests, [], 'The empty approved recording catalog must make no media requests.');
+  await writeFile(join(artifactDirectory, 'result.json'), JSON.stringify({ browser: browserName, browserVersion, urlPath: '/fidel/', productionEntry: { origin: productionAddress, separateFromSmokeOrigin: new URL(productionAddress).origin !== new URL(address).origin, onboarding: true, fullReload: true, navigation: true, rendererBuilds: productionRenderers, smokeBridgeAbsent: true }, testEntryRenderer: 'html', fullReload: true, preferencesPersisted: true, learnerSwitchPersisted: true, fourActivitiesPlayed: true, wrongAndHintAssistance: true, skillReports: true, realAudioBundleGate: true, mediaRequests, offlineReload: true, originStoppedDuringOffline: true, fonts, initialSyntheticData: seeded, syntheticData: selected, uncaughtExceptions: exceptions }, null, 2));
+  console.log(`${browserName} smoke passed: production onboarding, four assessed activities, skill reports, real audio-bundle gate with zero approved recordings/media requests, persistence, origin-stopped offline reload and 320px rendering.`);
 } catch (error) {
   if (client && sessionId) { try { await screenshot('failure'); } catch {} }
   let page;
@@ -441,15 +487,33 @@ try {
     } catch (error) { console.error(`Synthetic database cleanup: ${error.message}`); process.exitCode = 1; }
   }
   if (client && !browserExited) {
-    await Promise.race([client.send('Browser.close').catch(() => {}), once(browser, 'exit'), pause(5000)]);
+    browserLifecycle.events.push({ event: 'close-requested', at: new Date().toISOString() });
+    // Do not race the acknowledgement against native exit: it can arrive while
+    // the browser is still flushing the owned profile and shutting down.
+    void client.send('Browser.close').then(() => {
+      browserLifecycle.events.push({ event: 'close-acknowledged', at: new Date().toISOString() });
+    }).catch((error) => {
+      browserLifecycle.events.push({ event: 'close-request-ended', at: new Date().toISOString(), message: error.message });
+    });
+    await waitForBrowserExit(5000);
   }
   client?.close();
-  if (!browserExited) { browser.kill(); await Promise.race([once(browser, 'exit'), pause(5000)]); }
+  if (!browserExited) {
+    // This ChildProcess handle identifies only the browser spawned above. Never
+    // terminate by image name, discover/kill other browsers, or delete a live profile.
+    const sent = browser.kill();
+    browserLifecycle.events.push({ event: 'kill-requested', at: new Date().toISOString(), sent });
+    await waitForBrowserExit(5000);
+  }
   if (server.listening) await new Promise((resolveClose) => server.close(resolveClose));
   if (productionServer.listening) await new Promise((resolveClose) => productionServer.close(resolveClose));
   await writeFile(join(artifactDirectory, 'browser.log'), browserLog);
+  browserLifecycle.exited = browserExited;
+  await writeFile(join(artifactDirectory, 'teardown.json'), JSON.stringify(browserLifecycle, null, 2));
   const absoluteProfile = await realpath(profileDirectory);
   if (dirname(absoluteProfile) !== temporaryBase || !basename(absoluteProfile).startsWith('fidel-browser-smoke-')) throw new Error('Refusing to clean up a path outside the owned test profile root.');
   if (!browserExited) throw new Error('Owned browser did not exit; preserving its profile for safe cleanup.');
   await rm(absoluteProfile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  browserLifecycle.profileRemoved = true;
+  await writeFile(join(artifactDirectory, 'teardown.json'), JSON.stringify(browserLifecycle, null, 2));
 }

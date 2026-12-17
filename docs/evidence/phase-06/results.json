@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1",
+  "recordedAtUtc": "2026-12-17T22:48:45.041Z",
+  "baseline": "f9218dcf8c776cf13aa8f6abe1f2188c7e3e1e4b",
+  "sourceEvidence": "source-results.json",
+  "sourceBoundary": "316/211/211 full baseline; strengthened bundle-positive control and seven asset-gate contracts then rechecked unchanged production source; both final real-browser flows run against final scanner and runner.",
+  "nativeTests": 316,
+  "browserUnitTestsEach": 211,
+  "analysis": "No issues",
+  "format": {
+    "files": 130,
+    "changes": 0
+  },
+  "nodeTests": 39,
+  "builds": {
+    "normalRenderer": "canvaskit",
+    "testRenderer": "html",
+    "normalRevision": "c148dc27773d035d0ea5dedf38f124948b71ce1094d7fb6aff672239c8cb75c7",
+    "testRevision": "d99cc188f498dc68cc0de34acbf112f435f3e43e76204278709a6774afd5c7b0",
+    "assetsEach": 39
+  },
+  "browserAcceptance": [
+    {
+      "browser": "chrome",
+      "result": "chrome-result.json",
+      "teardown": "chrome-teardown.json",
+      "exitCode": 0
+    },
+    {
+      "browser": "edge",
+      "result": "edge-result.json",
+      "teardown": "edge-teardown.json",
+      "exitCode": 0
+    }
+  ],
+  "testHarnessHashes": [
+    {
+      "path": "mobile/tool/browser_smoke.dart",
+      "sha256": "ecb383f3c1ebe4f35962650a68888314bef74b13acc1f648e7f55317f9be4683"
+    },
+    {
+      "path": "tool/run-web-smoke.mjs",
+      "sha256": "2c9e089ec3f037c2471a99eef1d8046b03a9237c2f1045a6aa6392bf5d7ea0fb"
+    }
+  ],
+  "ownerDecision": "No reviewed materials yet; continue engineering with those features gated",
+  "approvedRecordings": 0,
+  "physicalPlaybackTested": false,
+  "hostedCI": "Pending exact submitted head; all six checks required before merge",
+  "limitations": [
+    "No approved media/linguistic/real device decoding claim",
+    "No new audio-dependent game enabled",
+    "Current target support is reviewed core glyph narration; future reviewed content identities remain gated"
+  ],
+  "review": "Service/transport and widget/manifest source reviewed independently; current runner independently reviewed. Browser focus and native exit are separate from app assertions."
+}
