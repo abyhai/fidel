@@ -192,5 +192,11 @@ The pure-source checkpoint `e33c93d` passes 37 focused cases, 290 full native
 tests and 186 each in actual Chrome and Edge using the HTML test renderer.
 Whole analysis, 123-file formatting and unchanged offline-enforced dependencies
 pass. [Exact hashes, commands and logs](evidence/phase-07-foundation/results.json)
-record that this snapshot excludes the parallel audio branch. Hosted platform
-checks and later combined-source reconciliation remain separate acceptance.
+record that this original snapshot excludes the parallel audio branch. The
+candidate now reconciles that audio foundation and retains every audio and
+framework browser group. The original hosted Chrome unit suite passed 186
+tests, but its older smoke wrapper missed report navigation; the reconciled
+candidate uses the independently validated owned-page focus, stable-target and
+actual-process-exit guards. [The CI diagnostic](evidence/phase-07-foundation/initial-ci-diagnostic.json)
+records that failure rather than treating a blind retry as acceptance. Current
+exact-head platform checks remain required before merge.

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1",
+  "head": "d5219f62e993805d40473526e1eb0574c613de47",
+  "failedCheck": "browser (chrome)",
+  "url": "https://github.com/abyhai/fidel/actions/runs/50176213923/job/154736895126",
+  "browserUnitTests": {
+    "passed": 186
+  },
+  "failure": "Timed out waiting for visible text: Recorded activities",
+  "scope": "Original pure source used older headless harness; production engine/default behavior unchanged. The failure is a navigation assertion timeout, not an educational outcome or unit failure.",
+  "response": "Reconciled tested audio foundation and its independently reviewed owned-page focus, stable-target and actual-process-exit harness; preserved every original app assertion and timeout. Exact new-head six-check CI required.",
+  "limits": "Local focus-stealing and native ACK/exit defects were proven separately; this hosted log alone does not establish which mechanism caused its missed navigation."
+}
