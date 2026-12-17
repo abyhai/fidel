@@ -1,0 +1,62 @@
+{
+  "pr": 30,
+  "head": "2dfc4214d015a37739f6e26161febf9fc0b7ce5b",
+  "merge": "f9218dcf8c776cf13aa8f6abe1f2188c7e3e1e4b",
+  "checks": [
+    {
+      "name": "android",
+      "head": "2dfc4214d015a37739f6e26161febf9fc0b7ce5b",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50168242459/job/154709073813"
+    },
+    {
+      "name": "browser (edge)",
+      "head": "2dfc4214d015a37739f6e26161febf9fc0b7ce5b",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50168242411/job/154709073297"
+    },
+    {
+      "name": "ios",
+      "head": "2dfc4214d015a37739f6e26161febf9fc0b7ce5b",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50168242459/job/154709073185"
+    },
+    {
+      "name": "test",
+      "head": "2dfc4214d015a37739f6e26161febf9fc0b7ce5b",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50168242657/job/154709073015"
+    },
+    {
+      "name": "planning-docs",
+      "head": "2dfc4214d015a37739f6e26161febf9fc0b7ce5b",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50168242665/job/154709072844"
+    },
+    {
+      "name": "browser (chrome)",
+      "head": "2dfc4214d015a37739f6e26161febf9fc0b7ce5b",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50168242411/job/154709072750"
+    }
+  ],
+  "results": {
+    "nativeTests": 253,
+    "chromeRepositoryTests": 149,
+    "edgeRepositoryTests": 149,
+    "chromeFullGameOfflineSmoke": true,
+    "edgeFullGameOfflineSmoke": true,
+    "iosTests": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0
+    }
+  },
+  "source": "Completed exact-head check API and workflow logs, retrieved 2026-12-17; physical-device/media/actual OS backup behavior remains later QA."
+}

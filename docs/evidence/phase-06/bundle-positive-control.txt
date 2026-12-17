@@ -1,0 +1,3 @@
+00:00 +0: loading J:/fidel/fidel/.tools/worktrees/phase06/mobile/test/audio_bundle_integration_test.dart
+00:00 +0: actual generated bundle contains mascots and zero approved audio
+00:00 +1: All tests passed!

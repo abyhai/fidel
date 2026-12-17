@@ -1,0 +1,9 @@
+00:00 +0: loading J:/fidel/fidel/.tools/worktrees/phase06/mobile/test/audio_asset_validation_test.dart
+00:00 +0: tool compares actual bytes/hash/length and exact generated inventory
+00:00 +1: changed bytes, truncated files and incorrect reviewed lengths fail closed
+00:00 +2: approved missing/unbundled assets and undeclared audio reject before playback
+00:00 +3: actual inventory rejects aliases, variants, traversal and malformed maps
+00:00 +4: header-shaped MPEG1/2/2.5 and variable bitrate frames are plausible only
+00:00 +5: ID3v2 tag sizes, reserved flags, footer and following frames are checked
+00:00 +6: extension/hash alone cannot pass malformed or unsupported MP3 headers
+00:00 +7: All tests passed!

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/audio/audio_preference_scope.dart';
+import 'core/audio/audio_providers.dart';
 import 'core/journey/journey_controller.dart';
 import 'core/journey/journey_preferences.dart';
 import 'core/learning/evidence_providers.dart';
@@ -24,6 +25,7 @@ class FidelKidsApp extends ConsumerStatefulWidget {
 }
 
 class _FidelKidsAppState extends ConsumerState<FidelKidsApp> {
+  late final AudioContextController audioContext;
   bool get amharic =>
       ref.read(journeyProvider).snapshot?.preferences.language ==
       AppLanguage.am;
@@ -31,13 +33,40 @@ class _FidelKidsAppState extends ConsumerState<FidelKidsApp> {
   final visited = <int>{0};
   final journeyKey = GlobalKey(debugLabel: 'learning-journey');
 
-  void select(int index) => setState(() {
-        selected = index;
-        visited.add(index);
-      });
+  @override
+  void initState() {
+    super.initState();
+    audioContext = ref.read(audioContextControllerProvider);
+    audioContext.setSoundEnabled(
+        ref.read(journeyProvider).snapshot?.preferences.soundEnabled ?? true);
+  }
+
+  @override
+  void dispose() {
+    audioContext.contextChanged();
+    super.dispose();
+  }
+
+  void select(int index) {
+    if (!mounted || selected == index) return;
+    audioContext.contextChanged();
+    setState(() {
+      selected = index;
+      visited.add(index);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(
+        journeyProvider.select((state) => state.snapshot?.activeProfile?.id),
+        (previous, next) {
+      if (previous != next) audioContext.contextChanged();
+    });
+    ref.listen(
+        journeyProvider
+            .select((state) => state.snapshot?.preferences.soundEnabled),
+        (_, enabled) => audioContext.setSoundEnabled(enabled ?? true));
     final journey = ref.watch(journeyProvider);
     final storageBusy = ref.watch(learningStorageBusyProvider);
     final preferences = journey.snapshot?.preferences ?? const AppPreferences();
@@ -56,6 +85,7 @@ class _FidelKidsAppState extends ConsumerState<FidelKidsApp> {
       supportedLocales: const [Locale('en'), Locale('am')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       theme: fidelTheme(),
+      navigatorObservers: [audioContext.navigatorObserver],
       builder: (context, child) => MediaQuery(
           data: MediaQuery.of(context).copyWith(
               disableAnimations: preferences.effectiveReduceMotion(
@@ -66,45 +96,54 @@ class _FidelKidsAppState extends ConsumerState<FidelKidsApp> {
           JourneyLanding(child: LayoutBuilder(builder: (context, constraints) {
         final wide = constraints.maxWidth >= 900;
         final stack = IndexedStack(key: journeyKey, index: selected, children: [
-          AdventureHome(
-              strings: strings,
-              onSelect: select,
-              companion: mascotFor(
-                  journey.snapshot?.activeLearnerPreferences?.companion ??
-                      JourneyCompanion.buna),
-              onCompanionSelected: storageBusy
-                  ? null
-                  : (friend) {
-                      final id = journey.snapshot?.activeProfile?.id;
-                      if (id != null) {
-                        ref.read(journeyProvider.notifier).companion(
-                            id, JourneyCompanion.values.byName(friend.name));
-                      }
-                    },
-              recommendation: ref.watch(homeRecommendationProvider),
-              onRetryRecommendation: storageBusy
-                  ? null
-                  : () async {
-                      if (ref.read(learningStorageBusyProvider)) return;
-                      await ref
-                          .read(journeyProvider.notifier)
-                          .retry(reopen: true);
-                      if (mounted) ref.invalidate(homeRecommendationProvider);
-                    }),
+          AudioVisibilityScope(
+              visible: selected == 0,
+              child: AdventureHome(
+                  strings: strings,
+                  onSelect: select,
+                  companion: mascotFor(
+                      journey.snapshot?.activeLearnerPreferences?.companion ??
+                          JourneyCompanion.buna),
+                  onCompanionSelected: storageBusy
+                      ? null
+                      : (friend) {
+                          final id = journey.snapshot?.activeProfile?.id;
+                          if (id != null) {
+                            ref.read(journeyProvider.notifier).companion(id,
+                                JourneyCompanion.values.byName(friend.name));
+                          }
+                        },
+                  recommendation: ref.watch(homeRecommendationProvider),
+                  onRetryRecommendation: storageBusy
+                      ? null
+                      : () async {
+                          if (ref.read(learningStorageBusyProvider)) return;
+                          await ref
+                              .read(journeyProvider.notifier)
+                              .retry(reopen: true);
+                          if (mounted) {
+                            ref.invalidate(homeRecommendationProvider);
+                          }
+                        })),
           if (visited.contains(1))
-            FidelLibrary(strings: strings)
+            AudioVisibilityScope(
+                visible: selected == 1, child: FidelLibrary(strings: strings))
           else
             const SizedBox.shrink(),
           if (visited.contains(2))
-            GameScreen(
-                key: ValueKey('games-${preferences.activeProfileId}'),
-                amharic: amharic)
+            AudioVisibilityScope(
+                visible: selected == 2,
+                child: GameScreen(
+                    key: ValueKey('games-${preferences.activeProfileId}'),
+                    amharic: amharic))
           else
             const SizedBox.shrink(),
           if (visited.contains(3))
-            ReadingScreen(
-                key: ValueKey('reading-${preferences.activeProfileId}'),
-                amharic: amharic)
+            AudioVisibilityScope(
+                visible: selected == 3,
+                child: ReadingScreen(
+                    key: ValueKey('reading-${preferences.activeProfileId}'),
+                    amharic: amharic))
           else
             const SizedBox.shrink(),
         ]);

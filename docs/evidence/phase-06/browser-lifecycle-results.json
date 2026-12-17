@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2026-12-17T22:48:17.168Z",
+  "node": "v25.8.0",
+  "source": "tool/run-web-smoke.mjs",
+  "sourceSha256": "2c9e089ec3f037c2471a99eef1d8046b03a9237c2f1045a6aa6392bf5d7ea0fb",
+  "scope": "Native browser lifecycle and owned-page visibility only; application assertions, anti-stale Next check, original timeout budgets and sandbox flags preserved.",
+  "runs": [
+    {
+      "browser": "chrome",
+      "command": "node tool/run-web-smoke.mjs --browser=chrome --artifacts=mobile/build/web-smoke-artifacts/chrome-lifecycle-final",
+      "exitCode": 0,
+      "product": "Chrome/158.0.8127.108",
+      "revision": "@5ff9b21a37fbc784561076fb23670ae4694bb605",
+      "result": "mobile/build/web-smoke-artifacts/chrome-lifecycle-final/result.json",
+      "teardown": "mobile/build/web-smoke-artifacts/chrome-lifecycle-final/teardown.json",
+      "nativeExitCode": 0,
+      "nativeExitSignal": null,
+      "ackBeforeNativeExitMs": 1760,
+      "forcedKill": false,
+      "profileRemoved": true,
+      "exited": true
+    },
+    {
+      "browser": "edge",
+      "command": "node tool/run-web-smoke.mjs --browser=edge --artifacts=mobile/build/web-smoke-artifacts/edge-lifecycle-final",
+      "exitCode": 0,
+      "product": "Edg/159.0.4402.55",
+      "revision": "@981554cd2b984e60274c04ab7a6cbaaa34d644c7",
+      "result": "mobile/build/web-smoke-artifacts/edge-lifecycle-final/result.json",
+      "teardown": "mobile/build/web-smoke-artifacts/edge-lifecycle-final/teardown.json",
+      "nativeExitCode": 0,
+      "nativeExitSignal": null,
+      "ackBeforeNativeExitMs": 391,
+      "forcedKill": false,
+      "profileRemoved": true,
+      "exited": true
+    }
+  ],
+  "diagnostics": {
+    "lifecycleChecks": "mobile/build/phase06-validation/teardown-lifecycle-checks.txt",
+    "firstEdge": "mobile/build/web-smoke-artifacts/edge-teardown/failure.json",
+    "repeatedEdge": "mobile/build/web-smoke-artifacts/edge-teardown-repeat/failure.json",
+    "visibility": "mobile/build/phase06-validation/edge-visibility-diagnostic.json",
+    "note": "Prior Edge app failures retained separately. Repeated-run read-only CDP confirmed document hidden/no focus after auto-opened extension/sync tabs; no extension, global browser or security settings were changed. Their native teardown still passed."
+  }
+}
