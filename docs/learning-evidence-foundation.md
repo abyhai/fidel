@@ -1,6 +1,9 @@
 # Shared learning evidence: pure foundation
 
-This is an incremental Phase 04 domain foundation. Production screens, game
+This records the original incremental Phase 04 domain foundation merged in
+PR #28. The subsequent [durable adapter slice](durable-learning-evidence.md)
+implements migrations, transactions and approved 90-day expiry; game/report
+integration remains separate. In the original foundation, production screens, game
 engines, repository interfaces, SQLite, IndexedDB and existing aggregates remain
 unchanged. No production code imports these types. Nothing in this slice starts
 collecting sessions or attempts, sets a retention period, or changes mastery.
@@ -57,7 +60,7 @@ are conflicts. A retry cannot forget earlier wrong choices or hints. The
 lifecycle controls availability; this value separately checks binding, ordering
 and replay. It promises no persistence or cross-process transaction by itself.
 
-## Durable implementation after the privacy decision
+## Durable implementation under the approved policy
 
 The future adapter operation must load the bound session inside one write
 transaction, validate its lifecycle/revision and resolve the curriculum reference
@@ -84,17 +87,13 @@ event-derived count to an aggregate that already includes that same event.
 The existing direct aggregate mutation API must be retired from production call
 sites after all four activities use the atomic evidence path.
 
-These product/privacy choices remain pending owner approval before runtime
-collection:
-
-- Detailed assessed-outcome and session retention duration. The initial payload
-  is limited to the required references, outcome/support, ordinal, time and
-  binding fields; optional additional data needs its own privacy review.
-- Whether later confusion reports may retain the wrong selected curriculum-item
-  reference. The current model contains no selected-answer payload and cannot
-  reconstruct confusion pairs.
-- OS backup behavior and corresponding data inventory/disclosures. This slice
-  does not change native backup configuration or assume its pending answer.
+The owner approved **90 days for detailed answers/session records, then summary
+progress only**, plus **OS-managed backups under parent/device settings** on
+2026-12-17. See [the decision record](privacy-decisions.md). Collection/pruning is
+authorized for the next adapter slice but is not implemented by these pure types.
+The payload remains limited to required binding/reference/outcome/support/time
+fields. Selected-wrong-item payloads are absent; adding optional collection
+beyond this scope would need its own privacy review.
 
 Within the approved policy, engineering must define and test receipt pruning,
 the supported replay horizon, pending-work reconciliation and interruption
@@ -133,10 +132,14 @@ shared native/web safe bounds; timestamps have the narrower DateTime bound.
 | Planning documents | PASS, current link/status checker plus 12 guard regression tests. [Output](evidence/phase-04-foundation/planning-tests.txt). |
 | Independent source review | Models, lifecycle, replay, privacy boundary, string tags and bounded cross-platform numeric decoding approved; no unresolved source blocker. |
 
-Browser tools were Chrome 158.0.8127.108 and Edge 159.0.4402.55. Applicable PR CI
-remains required. This slice adds no UI or platform integration, so it claims no
-new screenshot, physical-device, durable-store or release acceptance.
+Browser tools were Chrome 158.0.8127.108 and Edge 159.0.4402.55. All six exact-head
+checks passed on `a7438a1`, and [PR #28](https://github.com/abyhai/fidel/pull/28)
+merged at `dd043cce3e240d57276d57842623160f32eccc5d`. Android's initial dependency
+fetch failure passed a targeted unchanged-head retry; no assertions/dependencies
+changed. This slice adds no UI or platform integration and claims no physical
+device, durable-store or commercial-release acceptance.
 
-Durable migrations, transactions, pruning, deletion cascades, production game
-integration, per-skill reports and native/browser integration tests remain
-unimplemented. The full Phase 04 acceptance criteria are therefore incomplete.
+The [subsequent adapter slice](durable-learning-evidence.md) adds durable
+migrations, transactions, pruning, cascades and native/browser integration tests.
+Production game integration and per-skill reports remain; full Phase 04
+acceptance is therefore incomplete.

@@ -48,6 +48,10 @@ export function checkNativeConfig({ root = process.cwd(), candidatePaths } = {})
   require(!/signingConfig\s*(?:=\s*)?signingConfigs\.debug/.test(gradle), 'Release must not reuse Android debug signing');
   require(/package com\.fidelkids\.app\b/.test(read('mobile/android/app/src/main/kotlin/com/fidelkids/app/MainActivity.kt')), 'MainActivity package must match the approved ID');
   const android = read('mobile/android/app/src/main/AndroidManifest.xml');
+  const application = android.replace(/<!--[\s\S]*?-->/g, '').match(/<application\b[^>]*>/)?.[0] ?? '';
+  const backupAttributes = [...application.matchAll(/\bandroid:allowBackup\s*=\s*(["'])(.*?)\1/g)];
+  require(backupAttributes.length === 1 && backupAttributes[0][2] === 'true', 'Android application must explicitly allow OS-managed backups');
+  require(!/\bandroid:(?:backupAgent|fullBackupContent|dataExtractionRules)\s*=/.test(application), 'Android must retain standard OS-managed backup rules without custom overrides');
   require(/android:label="Fidel Kids"/.test(android), 'Android display name must be Fidel Kids');
   require(/android:icon="@mipmap\/ic_launcher"/.test(android), 'Android must reference the branded launcher');
   require(!/android:screenOrientation\s*=/.test(android), 'Android must preserve responsive orientations');
