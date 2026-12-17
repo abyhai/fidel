@@ -1,0 +1,115 @@
+00:00 +0: loading J:/fidel/fidel/mobile/test/adventure_home_test.dart
+00:00 +0: J:/fidel/fidel/mobile/test/adventure_home_test.dart: a high-five gets a friendly response without leaving home
+00:00 +1: J:/fidel/fidel/mobile/test/adventure_home_test.dart: adventure dashboard at 320.0
+00:01 +2: J:/fidel/fidel/mobile/test/adventure_home_test.dart: adventure dashboard at 1024.0
+00:01 +3: J:/fidel/fidel/mobile/test/app_test.dart: library opens seven orders
+00:01 +4: J:/fidel/fidel/mobile/test/app_test.dart: library opens seven orders
+00:01 +5: J:/fidel/fidel/mobile/test/app_test.dart: library opens seven orders
+00:01 +6: J:/fidel/fidel/mobile/test/app_test.dart: library opens seven orders
+00:01 +7: J:/fidel/fidel/mobile/test/app_test.dart: library opens seven orders
+00:02 +8: J:/fidel/fidel/mobile/test/app_test.dart: library opens seven orders
+00:02 +9: J:/fidel/fidel/mobile/test/app_test.dart: library opens seven orders
+00:02 +10: J:/fidel/fidel/mobile/test/app_test.dart: library opens seven orders
+00:02 +11: J:/fidel/fidel/mobile/test/app_test.dart: library opens seven orders
+00:02 +12: J:/fidel/fidel/mobile/test/app_test.dart: library opens seven orders
+00:02 +13: J:/fidel/fidel/mobile/test/app_test.dart: library opens seven orders
+00:02 +14: J:/fidel/fidel/mobile/test/app_test.dart: library opens seven orders
+00:02 +15: J:/fidel/fidel/mobile/test/app_test.dart: library opens seven orders
+00:04 +16: J:/fidel/fidel/mobile/test/fidel_classroom_test.dart: search by non-root glyph and explore orders
+00:05 +17: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:06 +18: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:06 +19: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:06 +20: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:06 +21: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:06 +22: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:06 +23: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:06 +24: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:06 +25: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:06 +26: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:06 +27: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:06 +28: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:06 +29: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:07 +30: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:07 +31: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:07 +32: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:07 +33: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:07 +34: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:07 +35: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:07 +36: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:07 +37: J:/fidel/fidel/mobile/test/learning_activity_flow_test.dart: practice opens profiles and resumes after choosing an explorer
+00:07 +38: J:/fidel/fidel/mobile/test/learning_activity_flow_test.dart: practice opens profiles and resumes after choosing an explorer
+00:07 +39: J:/fidel/fidel/mobile/test/learning_activity_flow_test.dart: practice opens profiles and resumes after choosing an explorer
+00:07 +40: J:/fidel/fidel/mobile/test/game_screen_test.dart: narrow game scales text and remains playable in English
+00:07 +41: J:/fidel/fidel/mobile/test/learning_activity_flow_test.dart: train and practice fit narrow phones with large text, Amharic: false
+00:08 +42: J:/fidel/fidel/mobile/test/learning_activity_flow_test.dart: train and practice fit narrow phones with large text, Amharic: false
+00:08 +43: J:/fidel/fidel/mobile/test/learning_activity_flow_test.dart: train and practice fit narrow phones with large text, Amharic: false
+00:08 +44: J:/fidel/fidel/mobile/test/game_screen_test.dart: narrow game scales text and remains playable in Amharic
+00:08 +45: J:/fidel/fidel/mobile/test/game_screen_test.dart: narrow game scales text and remains playable in Amharic
+00:08 +46: J:/fidel/fidel/mobile/test/learning_activity_flow_test.dart: train and practice fit narrow phones with large text, Amharic: true
+00:08 +47: J:/fidel/fidel/mobile/test/mascot_assets_test.dart: bundled buna artwork decodes
+00:08 +48: J:/fidel/fidel/mobile/test/mascot_assets_test.dart: bundled tera artwork decodes
+00:08 +49: J:/fidel/fidel/mobile/test/mascot_assets_test.dart: bundled anbessa artwork decodes
+00:08 +50: J:/fidel/fidel/mobile/test/mastery_test.dart: three independent successes establish mastery
+00:08 +51: J:/fidel/fidel/mobile/test/mastery_test.dart: assisted success does not establish mastery
+00:09 +52: J:/fidel/fidel/mobile/test/matching_game_test.dart: generated choices are unique and include target
+00:09 +53: J:/fidel/fidel/mobile/test/matching_game_test.dart: assistance and retries do not inflate independent score
+00:10 +54: J:/fidel/fidel/mobile/test/native_learning_repository_contract_test.dart: SQLite file learning repository contract new learners have no fabricated matching evidence
+00:10 +55: J:/fidel/fidel/mobile/test/native_learning_repository_contract_test.dart: SQLite file learning repository contract profiles and saved evidence remain isolated
+00:10 +56: J:/fidel/fidel/mobile/test/native_learning_repository_contract_test.dart: SQLite file learning repository contract reordering and changing age preserve retained evidence
+00:10 +57: J:/fidel/fidel/mobile/test/native_learning_repository_contract_test.dart: SQLite file learning repository contract deletion cascades and a reused id starts without old progress
+00:10 +58: J:/fidel/fidel/mobile/test/native_learning_repository_contract_test.dart: SQLite file learning repository contract wrong and assisted retries remain evidence without independent streak
+00:10 +59: J:/fidel/fidel/mobile/test/native_learning_repository_contract_test.dart: SQLite file learning repository contract due review uses the boundary and sorts by due time then glyph
+00:10 +60: J:/fidel/fidel/mobile/test/native_learning_repository_contract_test.dart: SQLite file learning repository contract invalid replacement collections preserve profiles and progress
+00:10 +61: J:/fidel/fidel/mobile/test/native_learning_repository_contract_test.dart: SQLite file learning repository contract invalid targets fail without creating learners or progress
+00:10 +62: J:/fidel/fidel/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:10 +63: J:/fidel/fidel/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:11 +64: J:/fidel/fidel/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:11 +65: J:/fidel/fidel/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:11 +66: J:/fidel/fidel/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:11 +67: J:/fidel/fidel/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:11 +68: J:/fidel/fidel/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:11 +69: J:/fidel/fidel/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:11 +70: J:/fidel/fidel/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:11 +71: J:/fidel/fidel/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:11 +72: J:/fidel/fidel/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:12 +73: J:/fidel/fidel/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:12 +74: J:/fidel/fidel/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:12 +75: J:/fidel/fidel/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:13 +76: J:/fidel/fidel/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:13 +77: J:/fidel/fidel/mobile/test/profile_screen_test.dart: parent gate controls profile creation
+00:13 +78: J:/fidel/fidel/mobile/test/profile_screen_test.dart: parent gate controls profile creation
+00:13 +79: J:/fidel/fidel/mobile/test/profile_screen_test.dart: parent gate controls profile creation
+00:13 +80: J:/fidel/fidel/mobile/test/profile_screen_test.dart: parent gate controls profile creation
+00:13 +81: J:/fidel/fidel/mobile/test/reading_screen_test.dart: word building retries without consuming a tile and completes
+00:14 +82: J:/fidel/fidel/mobile/test/reading_screen_test.dart: word building retries without consuming a tile and completes
+00:14 +83: J:/fidel/fidel/mobile/test/reading_screen_test.dart: word building retries without consuming a tile and completes
+00:15 +84: J:/fidel/fidel/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:15 +85: J:/fidel/fidel/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:15 +86: J:/fidel/fidel/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:15 +87: J:/fidel/fidel/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:16 +88: J:/fidel/fidel/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:16 +89: J:/fidel/fidel/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:16 +90: J:/fidel/fidel/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:16 +91: J:/fidel/fidel/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:16 +92: J:/fidel/fidel/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:16 +93: J:/fidel/fidel/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:17 +94: J:/fidel/fidel/mobile/test/session_navigation_test.dart: shell and home support large text in locale false
+00:17 +95: J:/fidel/fidel/mobile/test/session_navigation_test.dart: shell and home support large text in locale true
+00:17 +96: J:/fidel/fidel/mobile/test/versioned_fidel_catalog_test.dart: snapshot preserves the exact inherited roots, order and glyph keys
+00:17 +97: J:/fidel/fidel/mobile/test/versioned_fidel_catalog_test.dart: identity derives from Unicode rather than mutable display position
+00:17 +98: J:/fidel/fidel/mobile/test/versioned_fidel_catalog_test.dart: all inherited metadata is draft with recorded repository provenance
+00:17 +99: J:/fidel/fidel/mobile/test/versioned_fidel_catalog_test.dart: collections cannot mutate catalog inventory or review metadata
+00:17 +100: J:/fidel/fidel/mobile/test/versioned_fidel_catalog_test.dart: lookup rejects malformed syntax and does not resolve another snapshot
+00:17 +101: J:/fidel/fidel/mobile/test/versioned_fidel_catalog_test.dart: duplicate IDs in each core collection are reported
+00:17 +102: J:/fidel/fidel/mobile/test/versioned_fidel_catalog_test.dart: missing core inventory, duplicated glyphs and order mismatches are rejected
+00:17 +103: J:/fidel/fidel/mobile/test/versioned_fidel_catalog_test.dart: unknown, cross-kind and cross-version relationships are rejected
+00:17 +104: J:/fidel/fidel/mobile/test/versioned_fidel_catalog_test.dart: self-consistent non-core family replacement cannot pass by preserving counts
+00:17 +105: J:/fidel/fidel/mobile/test/versioned_fidel_catalog_test.dart: family membership must preserve all seven reciprocal legacy positions
+00:17 +106: J:/fidel/fidel/mobile/test/versioned_fidel_catalog_test.dart: approval without review evidence cannot reach lesson selection
+00:17 +107: J:/fidel/fidel/mobile/test/versioned_fidel_catalog_test.dart: approval evidence must identify reviewer, reference, snapshot and UTC date
+00:17 +108: J:/fidel/fidel/mobile/test/versioned_fidel_catalog_test.dart: provenance needs a revision and unique nonempty source records
+00:17 +109: J:/fidel/fidel/mobile/test/versioned_fidel_catalog_test.dart: draft lessons remain excluded even when evidence records are present
+00:17 +110: J:/fidel/fidel/mobile/test/versioned_fidel_catalog_test.dart: approved lessons reject draft dependencies, including family members
+00:18 +111: J:/fidel/fidel/mobile/test/versioned_fidel_catalog_test.dart: lesson IDs and references cannot duplicate or target unknown items
+00:18 +112: J:/fidel/fidel/mobile/test/word_builder_test.dart: all vocabulary words can be built including repeated letters
+00:18 +113: All tests passed!

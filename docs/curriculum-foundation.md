@@ -49,4 +49,4 @@ All six applicable PR checks passed: [Flutter](https://github.com/abyhai/fidel/a
 
 Phase 05 still needs reviewed extended forms, vocabulary IDs/provenance, pronunciation and structural rules, family-specific comparisons/highlights, confusion-aware distractors, progressive hints and an approved beginner sequence. Content-package/editor/import/rollback tooling remains Phase 15. This foundation supplies shared references without approving new educational or commercial decisions.
 
-Permanent native integration and onboarding are separate [PR #25](https://github.com/abyhai/fidel/pull/25) and [PR #26](https://github.com/abyhai/fidel/pull/26). The owner native OS-backup and detailed-attempt retention choices remain pending. This slice adds no learning-data collection or backup policy.
+Permanent native integration and onboarding are separate [PR #25](https://github.com/abyhai/fidel/pull/25) and [PR #26](https://github.com/abyhai/fidel/pull/26). The owner approved OS-managed backups and 90-day detailed history; [decisions](privacy-decisions.md) now govern the next evidence adapters. This reference slice adds no collection or backup service.

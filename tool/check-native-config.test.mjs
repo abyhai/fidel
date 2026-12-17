@@ -52,6 +52,36 @@ test('reviewed native wrappers and brand manifest validate from an isolated chec
   assert.deepEqual(check().errors, []);
 }));
 
+test('Android OS-managed backup eligibility must be explicit on the application', () => fixture(({ mutate, check }) => {
+  const path = 'mobile/android/app/src/main/AndroidManifest.xml';
+  let approved;
+  mutate(path, (text) => { approved = text; return text; });
+  for (const invalid of [
+    approved.replace('android:allowBackup="true"', 'android:allowBackup="false"'),
+    approved.replace('android:allowBackup="true"', ''),
+    approved.replace('android:allowBackup="true"', '<!-- android:allowBackup="true" -->'),
+    approved.replace('android:allowBackup="true"', '').replace('<activity', '<activity android:allowBackup="true"'),
+    approved.replace('android:allowBackup="true"', 'android:allowBackup="true" android:allowBackup="false"'),
+  ]) {
+    mutate(path, () => invalid);
+    assert.match(check().errors.join('\n'), /explicitly allow OS-managed backups/);
+  }
+  mutate(path, () => approved);
+  assert.deepEqual(check().errors, []);
+}));
+
+test('Android custom backup overrides cannot silently replace the approved default policy', () => fixture(({ mutate, check }) => {
+  const path = 'mobile/android/app/src/main/AndroidManifest.xml';
+  let approved;
+  mutate(path, (text) => { approved = text; return text; });
+  for (const override of ['fullBackupContent="false"', 'dataExtractionRules="@xml/exclude_learning"', 'backupAgent=".CustomBackupAgent"']) {
+    mutate(path, () => approved.replace('<application', `<application android:${override}`));
+    assert.match(check().errors.join('\n'), /standard OS-managed backup rules/);
+  }
+  mutate(path, () => approved);
+  assert.deepEqual(check().errors, []);
+}));
+
 test('unapproved identities and minimums fail', () => fixture(({ mutate, check }) => {
   mutate('mobile/android/app/build.gradle', (text) => text.replaceAll('com.fidelkids.app', 'com.example.app').replace('minSdk = 21', 'minSdk = 19'));
   mutate('mobile/ios/Runner.xcodeproj/project.pbxproj', (text) => text.replaceAll('com.fidelkids.app', 'com.example.app').replaceAll('IPHONEOS_DEPLOYMENT_TARGET = 12.0;', 'IPHONEOS_DEPLOYMENT_TARGET = 11.0;'));

@@ -4,11 +4,11 @@ Audited baseline 2026-12-17: main `061a49fccc2854ea723567da1bc6d2bea0f864cd` inc
 
 Use AGENTS.md first, then one phase prompt at a time. Reconcile PR21 rather than blindly merge. Prioritize browser preview, native baseline, learning journey and shared evidence before game expansion. P0 phases 00–02; P1 03–14; P2 15; 16–19 mandatory before relevant commercial release. Track acceptance evidence, not arbitrary completion percentages.
 
-Phases 00/01 merged through PRs #23/#24. Reference and pure evidence foundations merged through PRs #27/#28. Native [PR #25](https://github.com/abyhai/fidel/pull/25) and onboarding [PR #26](https://github.com/abyhai/fidel/pull/26) are being reconciled with those foundations. The owner approved `com.fidelkids.app`, OS-managed backups under parent/device settings, and 90-day detailed history followed by summaries only; see [decisions](privacy-decisions.md). Complete current platform checks, merge native/onboarding, then implement durable evidence under that policy. Reviewed educational/audio content and commercial/release gates remain separate.
+Phases 00–02 merged through PRs #23/#24/[#25](https://github.com/abyhai/fidel/pull/25); the native candidate passed all six checks and 3/3 hosted tests. Reference/pure evidence foundations merged through PRs #27/#28. Onboarding [PR #26](https://github.com/abyhai/fidel/pull/26) is reconciled to native main with 175 local native tests passed; current CI remains. Owner-approved IDs, OS-managed backups and 90-day detail retention are [recorded](privacy-decisions.md). Continue durable adapters/four-game integration under that policy. Reviewed educational/audio and commercial/release gates remain separate.
 
 - [x] [Phase 00 — Repository reconciliation and technical audit](prompts/00-repository-audit.md)
 - [x] [Phase 01 — Actual Flutter browser preview](prompts/01-browser-preview.md)
-- [ ] [Phase 02 — Permanent native configuration and reproducible builds](prompts/02-native-configuration.md)
+- [x] [Phase 02 — Permanent native configuration and reproducible builds](prompts/02-native-configuration.md)
 - [ ] [Phase 03 — Onboarding and continuous learning](prompts/03-learning-journey.md)
 - [ ] [Phase 04 — Shared learning session and evidence](prompts/04-learning-evidence.md) — [pure foundation](learning-evidence-foundation.md) merged in PR #28; implement detailed collection, migrations and game integration with the approved 90-day policy.
 - [ ] [Phase 05 — Curriculum and Fidel intelligence](prompts/05-fidel-intelligence.md) — [reference/validation foundation](curriculum-foundation.md) merged in PR #27; educational content, approvals and remaining intelligence features still required.
