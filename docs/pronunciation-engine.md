@@ -1,0 +1,2 @@
+# Offline pronunciation foundation
+Uses just_audio for local approved assets only. Recording plan covers all 231 core glyphs with stable Unicode-based filenames. No recordings are approved or bundled yet; controls explicitly show unavailable and never substitute synthetic speech. To activate recordings, add reviewed MP3 files, register their asset directory in pubspec, and add approved glyph/path entries to the catalog. Native speaker and educator review, playback/device tests, interruption handling and game/reading audio remain pending. No remote audio or microphone access.
