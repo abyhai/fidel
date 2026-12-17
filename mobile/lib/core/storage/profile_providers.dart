@@ -1,28 +1,27 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
-import 'package:sqlite3/sqlite3.dart';
 import '../profiles/child_profile.dart';
-import 'profile_database.dart';
+import '../profiles/learning_repository.dart';
+import 'learning_repository_factory.dart';
 
-final profileRepositoryProvider = FutureProvider<SqliteProfileRepository>((ref) async {
+final learningRepositoryOpenerProvider =
+    Provider<Future<LearningRepository> Function()>(
+        (ref) => openLearningRepository);
+
+final profileRepositoryProvider =
+    FutureProvider<LearningRepository>((ref) async {
   var disposed = false;
-  SqliteProfileRepository? repository;
+  LearningRepository? repository;
   ref.onDispose(() {
     disposed = true;
     repository?.close();
   });
-  final directory = await getApplicationSupportDirectory();
-  if (disposed) throw StateError('Storage provider disposed');
-  final db = sqlite3.open(p.join(directory.path, 'fidel_profiles.sqlite'));
-  try {
-    final opened = SqliteProfileRepository(db);
-    repository = opened;
-    return opened;
-  } catch (_) {
-    db.dispose();
-    rethrow;
+  final opened = await ref.watch(learningRepositoryOpenerProvider)();
+  if (disposed) {
+    opened.close();
+    throw StateError('Storage provider disposed');
   }
+  repository = opened;
+  return opened;
 });
 
 final childProfilesProvider = FutureProvider<List<ChildProfile>>((ref) async {

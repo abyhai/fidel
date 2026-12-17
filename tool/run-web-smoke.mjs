@@ -1,0 +1,268 @@
+// Automated smoke test for an owned headless browser and a synthetic IDB.
+// Requires Node 22+ and a TEST ENTRY build from mobile/tool/browser_smoke.dart.
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
+import { once } from 'node:events';
+import { existsSync } from 'node:fs';
+import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { basename, dirname, join, resolve } from 'node:path';
+import { setTimeout as pause } from 'node:timers/promises';
+import { createPreviewServer } from './serve-web.mjs';
+
+const options = Object.fromEntries(process.argv.slice(2).map((argument) => {
+  const position = argument.indexOf('=');
+  if (position === -1 || !argument.startsWith('--')) throw new Error('Use --name=value arguments.');
+  return [argument.slice(2, position), argument.slice(position + 1)];
+}));
+const browserName = options.browser ?? 'chrome';
+assert.ok(['chrome', 'edge'].includes(browserName), 'Browser must be chrome or edge.');
+const buildDirectory = resolve(options.build ?? 'mobile/build/web-smoke');
+const productionDirectory = resolve(options['production-build'] ?? 'mobile/build/web');
+const artifactDirectory = resolve(options.artifacts ?? `mobile/build/web-smoke-artifacts/${browserName}`);
+const candidates = browserName === 'edge'
+  ? ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', '/usr/bin/microsoft-edge', '/usr/bin/microsoft-edge-stable']
+  : ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe', '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium'];
+const executable = options.executable ?? process.env.CHROME_EXECUTABLE ?? candidates.find((candidate) => existsSync(candidate));
+assert.ok(executable && existsSync(executable), `No ${browserName} executable found. Use --executable=path.`);
+assert.ok(existsSync(join(buildDirectory, 'main.dart.js')), 'Build the test-only smoke entry first.');
+assert.ok(existsSync(join(productionDirectory, 'main.dart.js')), 'Build the standard production entry first.');
+await mkdir(artifactDirectory, { recursive: true });
+for (const filename of ['result.json', 'failure.json', 'failure.png']) {
+  await rm(join(artifactDirectory, filename), { force: true });
+}
+
+const server = await createPreviewServer(buildDirectory);
+const productionServer = await createPreviewServer(productionDirectory);
+server.listen(0, '127.0.0.1');
+await once(server, 'listening');
+productionServer.listen(0, '127.0.0.1');
+await once(productionServer, 'listening');
+const port = server.address().port;
+const productionAddress = `http://127.0.0.1:${productionServer.address().port}/fidel/`;
+const databaseName = `fidel_smoke_${randomUUID().replaceAll('-', '_')}`;
+const address = `http://127.0.0.1:${port}/fidel/?smokeDatabase=${databaseName}`;
+const temporaryBase = await realpath(tmpdir());
+const profileDirectory = await mkdtemp(join(temporaryBase, 'fidel-browser-smoke-'));
+const browser = spawn(executable, [
+  '--headless=new', '--no-first-run', '--no-default-browser-check',
+  '--remote-debugging-address=127.0.0.1', '--remote-debugging-port=0',
+  `--user-data-dir=${profileDirectory}`, '--window-size=1280,900', 'about:blank',
+], { stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
+let browserLog = '';
+browser.stdout.on('data', (chunk) => { browserLog += chunk.toString(); });
+browser.stderr.on('data', (chunk) => { browserLog += chunk.toString(); });
+let browserExited = false;
+browser.on('exit', () => { browserExited = true; });
+browser.on('error', (error) => { browserExited = true; browserLog += `\n${error.stack ?? error.message}`; });
+const exceptions = [];
+let client;
+let sessionId;
+let bridgeReady = false;
+let productionRenderers = [];
+let browserVersion;
+// Flutter's semantics may live in an open shadow root (notably CanvasKit).
+const deepElements = `(function collect(root = document) {
+  const elements = [...root.querySelectorAll('*')];
+  return elements.flatMap(element => element.shadowRoot ? [element, ...collect(element.shadowRoot)] : [element]);
+})()`;
+
+class CdpClient {
+  constructor(socket) {
+    this.socket = socket;
+    this.nextId = 0;
+    this.pending = new Map();
+    socket.addEventListener('message', (event) => {
+      const message = JSON.parse(String(event.data));
+      if (message.id) {
+        const pending = this.pending.get(message.id);
+        if (!pending) return;
+        clearTimeout(pending.timeout); this.pending.delete(message.id);
+        if (message.error) pending.reject(new Error(JSON.stringify(message.error)));
+        else pending.resolve(message.result);
+      } else if (message.method === 'Runtime.exceptionThrown') {
+        exceptions.push(message.params.exceptionDetails.exception?.description ?? message.params.exceptionDetails.text);
+      }
+    });
+  }
+  send(method, params = {}, session) {
+    const id = ++this.nextId;
+    return new Promise((resolvePromise, reject) => {
+      const timeout = setTimeout(() => { this.pending.delete(id); reject(new Error(`CDP timed out: ${method}`)); }, 20000);
+      this.pending.set(id, { resolve: resolvePromise, reject, timeout });
+      this.socket.send(JSON.stringify({ id, method, params, ...(session ? { sessionId: session } : {}) }));
+    });
+  }
+  close() {
+    for (const pending of this.pending.values()) {
+      clearTimeout(pending.timeout);
+      pending.reject(new Error('Owned browser connection closed.'));
+    }
+    this.pending.clear();
+    this.socket.close();
+  }
+}
+
+async function waitFor(operation, label, milliseconds = 45000) {
+  const deadline = Date.now() + milliseconds;
+  let lastError;
+  while (Date.now() < deadline) {
+    if (browserExited) throw new Error(`Owned browser exited while waiting for ${label}.`);
+    try { const result = await operation(); if (result) return result; } catch (error) { lastError = error; }
+    await pause(150);
+  }
+  throw new Error(`Timed out waiting for ${label}.${lastError ? ` ${lastError.message}` : ''}`);
+}
+
+async function evaluate(expression) {
+  const result = await client.send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }, sessionId);
+  if (result.exceptionDetails) throw new Error(result.exceptionDetails.exception?.description ?? result.exceptionDetails.text);
+  return result.result.value;
+}
+
+async function waitForText(text) {
+  await waitFor(() => evaluate(`(document.body.innerText + '\\n' + ${deepElements}.map(element => element.getAttribute('aria-label') ?? '').join('\\n')).includes(${JSON.stringify(text)})`), `visible text: ${text}`);
+}
+
+async function clickLabel(label) {
+  const rectangle = await waitFor(() => evaluate(`(() => {
+    const label = ${JSON.stringify(label)};
+    const candidates = ${deepElements}.filter(element => element.matches('[flt-tappable], [role="button"], [role="tab"], button')).map(element => {
+      const text = [element.getAttribute('aria-label') ?? '', element.innerText ?? '', element.getAttribute('title') ?? ''].join(' ').trim();
+      const rectangle = element.getBoundingClientRect();
+      return { element, text, rectangle };
+    }).filter(({element, text, rectangle}) => element.getAttribute('aria-disabled') !== 'true' && rectangle.width > 0 && rectangle.height > 0 && (text === label || text.startsWith(label + ' ') || text.startsWith(label + '\\n')));
+    candidates.sort((a,b) => a.rectangle.width*a.rectangle.height-b.rectangle.width*b.rectangle.height);
+    if (!candidates.length) return null;
+    const target = candidates[0].element; target.scrollIntoView({block:'center'});
+    const box = target.getBoundingClientRect();
+    return { x:box.x+box.width/2, y:box.y+box.height/2 };
+  })()`), `click target: ${label}`);
+  await client.send('Input.dispatchMouseEvent', { type: 'mousePressed', ...rectangle, button: 'left', clickCount: 1 }, sessionId);
+  await client.send('Input.dispatchMouseEvent', { type: 'mouseReleased', ...rectangle, button: 'left', clickCount: 1 }, sessionId);
+}
+
+async function screenshot(name) {
+  const result = await client.send('Page.captureScreenshot', { format: 'png' }, sessionId);
+  await writeFile(join(artifactDirectory, `${name}.png`), Buffer.from(result.data, 'base64'));
+}
+
+async function ready(previousBoot) {
+  await waitFor(() => evaluate(`Boolean(window.fidelSmoke?.ready && window.fidelSmoke.bootId !== ${JSON.stringify(previousBoot ?? '')})`), 'the actual Flutter smoke entry');
+  bridgeReady = true;
+  return evaluate('window.fidelSmoke.bootId');
+}
+
+async function inspect() { return JSON.parse(await evaluate('window.fidelSmoke.inspect()')); }
+
+try {
+  const activePort = await waitFor(async () => {
+    const content = await readFile(join(profileDirectory, 'DevToolsActivePort'), 'utf8');
+    return content.trim().split(/\r?\n/);
+  }, 'owned browser debugging endpoint', 20000);
+  const socket = new WebSocket(`ws://127.0.0.1:${Number(activePort[0])}${activePort[1]}`);
+  await once(socket, 'open');
+  client = new CdpClient(socket);
+  browserVersion = await client.send('Browser.getVersion');
+  const target = await client.send('Target.createTarget', { url: 'about:blank' });
+  sessionId = (await client.send('Target.attachToTarget', { targetId: target.targetId, flatten: true })).sessionId;
+  await client.send('Runtime.enable', {}, sessionId);
+  await client.send('Page.enable', {}, sessionId);
+  await client.send('Network.enable', {}, sessionId);
+  await client.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false }, sessionId);
+  // First verify the real production entry with standard renderer selection.
+  // It is served on a separate origin so its worker cannot mask the test build.
+  await client.send('Page.navigate', { url: productionAddress }, sessionId);
+  await waitFor(() => evaluate(`Boolean(document.querySelector('flutter-view, flt-glass-pane') && !document.getElementById('fidel-loading'))`), 'standard production first frame');
+  await evaluate(`(() => {
+    const placeholder = ${deepElements}.find(element => element.localName === 'flt-semantics-placeholder' || element.getAttribute('aria-label') === 'Enable accessibility');
+    // Flutter deliberately places this assistive-technology control outside
+    // the viewport, so activate its public DOM click rather than screen pixels.
+    placeholder?.dispatchEvent(new MouseEvent('click', {bubbles:true}));
+    return Boolean(placeholder);
+  })()`);
+  await waitForText('Let’s play');
+  assert.equal(await evaluate('typeof window.fidelSmoke'), 'undefined', 'Production build must not contain the smoke bridge.');
+  productionRenderers = await evaluate('(window._flutter?.buildConfig?.builds ?? []).map(build => build.renderer)');
+  await screenshot('production-home');
+  await clickLabel('Learn'); await waitForText('Hello, letters!');
+  await clickLabel('Play'); await waitForText('Fidel Detective');
+  await clickLabel('Read'); await waitForText('Reading Academy');
+  await clickLabel('Family profiles'); await waitForText('Every little explorer');
+  await screenshot('production-family');
+  await client.send('Page.navigate', { url: address }, sessionId);
+  let boot = await ready();
+  await waitForText('Let’s play');
+  await screenshot('home-desktop');
+  await clickLabel('Learn'); await waitForText('Hello, letters!');
+  await clickLabel('ሀ family, seven letters'); await waitForText('Recording coming soon');
+  assert.equal(await evaluate(`${deepElements}.some(element => element.matches('[role="button"]') && (element.getAttribute('aria-label') ?? element.innerText ?? '').includes('Listen') && element.getAttribute('aria-disabled') === 'true')`), true, 'Unapproved audio must stay disabled.');
+  await clickLabel('Close');
+  await screenshot('learn');
+  await clickLabel('Play'); await waitForText('Fidel Detective'); await screenshot('play');
+  await clickLabel('Read'); await waitForText('Reading Academy'); await screenshot('read');
+  const fonts = await evaluate(`(async () => {await document.fonts.ready; return [...document.fonts].map(font => ({family:font.family.replace(/['"]/g,''),status:font.status}));})()`);
+  assert.ok(fonts.some((font) => font.family === 'Nunito' && font.status === 'loaded'), 'Bundled Nunito must load.');
+  assert.ok(fonts.some((font) => font.family === 'NotoSansEthiopic' && font.status === 'loaded'), 'Bundled Ethiopic font must load.');
+  const seeded = JSON.parse(await evaluate('window.fidelSmoke.seed()'));
+  assert.equal(seeded.attemptsA, 3); assert.equal(seeded.streakA, 3); assert.equal(seeded.attemptsB, 1); assert.equal(seeded.streakB, 0);
+  await clickLabel('Family profiles'); await waitForText('Explorer 1'); await screenshot('family');
+  await clickLabel('Explorer 1');
+  await client.send('Page.reload', {}, sessionId); boot = await ready(boot);
+  assert.deepEqual(await inspect(), seeded, 'IndexedDB data must survive a complete browser page reload.');
+  await clickLabel('Family profiles'); await waitForText('Explorer 1'); await clickLabel('Explorer 1');
+  await client.send('Page.reload', {}, sessionId); boot = await ready(boot);
+  await evaluate('(async () => {await navigator.serviceWorker.ready; if (!navigator.serviceWorker.controller) throw new Error("No service worker controls /fidel/"); return true;})()');
+  await client.send('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 }, sessionId);
+  // Stop the owned origin too: a service-worker request must not escape a
+  // target-scoped browser emulation setting and silently fetch from the server.
+  await new Promise((resolveClose) => {
+    server.close(resolveClose);
+    server.closeAllConnections();
+  });
+  await client.send('Page.reload', {}, sessionId); boot = await ready(boot);
+  assert.deepEqual(await inspect(), seeded, 'IndexedDB data must survive an offline full reload.');
+  await waitForText('Let’s play'); await screenshot('offline-home');
+  await clickLabel('Learn'); await waitForText('Hello, letters!');
+  await clickLabel('Play'); await waitForText('Fidel Detective');
+  await clickLabel('Read'); await waitForText('Reading Academy');
+  await clickLabel('Family profiles'); await waitForText('Explorer 1');
+  server.listen(port, '127.0.0.1');
+  await once(server, 'listening');
+  await client.send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 }, sessionId);
+  await client.send('Page.reload', {}, sessionId); boot = await ready(boot);
+  await client.send('Emulation.setDeviceMetricsOverride', { width: 320, height: 740, deviceScaleFactor: 1, mobile: true }, sessionId);
+  await client.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] }, sessionId);
+  await waitForText('Let’s play'); await screenshot('home-320');
+  assert.deepEqual(exceptions, [], 'Browser must not report uncaught JavaScript/Dart exceptions.');
+  await writeFile(join(artifactDirectory, 'result.json'), JSON.stringify({ browser: browserName, browserVersion, urlPath: '/fidel/', productionEntry: { origin: productionAddress, separateFromSmokeOrigin: new URL(productionAddress).origin !== new URL(address).origin, navigation: true, rendererBuilds: productionRenderers, smokeBridgeAbsent: true }, testEntryRenderer: 'html', fullReload: true, offlineReload: true, originStoppedDuringOffline: true, fonts, syntheticData: seeded, uncaughtExceptions: exceptions }, null, 2));
+  console.log(`${browserName} smoke passed: Home/Learn/Play/Read/Family, fonts, missing audio, full reload, IndexedDB durability, offline reload and 320px rendering.`);
+} catch (error) {
+  if (client && sessionId) { try { await screenshot('failure'); } catch {} }
+  let page;
+  if (client && sessionId) {
+    try { page = await evaluate(`({url:location.href,text:document.body.innerText,semantics:${deepElements}.map(element => element.getAttribute('aria-label')).filter(Boolean)})`); } catch {}
+  }
+  await writeFile(join(artifactDirectory, 'failure.json'), JSON.stringify({ browser: browserName, browserVersion, error: error.stack ?? error.message, uncaughtExceptions: exceptions, page }, null, 2));
+  console.error(error);
+  process.exitCode = 1;
+} finally {
+  if (bridgeReady && client && sessionId) {
+    try {
+      await evaluate(`(async () => { window.fidelSmoke.close(); const name = ${JSON.stringify(databaseName)}; if (!/^fidel_smoke_[a-z0-9_]+$/.test(name)) throw new Error('Invalid synthetic database'); await new Promise((resolve,reject) => { const request=indexedDB.deleteDatabase(name); request.onsuccess=resolve; request.onerror=()=>reject(request.error); request.onblocked=()=>reject(new Error('Synthetic database remains open')); }); return true; })()`);
+    } catch (error) { console.error(`Synthetic database cleanup: ${error.message}`); process.exitCode = 1; }
+  }
+  if (client && !browserExited) {
+    await Promise.race([client.send('Browser.close').catch(() => {}), once(browser, 'exit'), pause(5000)]);
+  }
+  client?.close();
+  if (!browserExited) { browser.kill(); await Promise.race([once(browser, 'exit'), pause(5000)]); }
+  if (server.listening) await new Promise((resolveClose) => server.close(resolveClose));
+  if (productionServer.listening) await new Promise((resolveClose) => productionServer.close(resolveClose));
+  await writeFile(join(artifactDirectory, 'browser.log'), browserLog);
+  const absoluteProfile = await realpath(profileDirectory);
+  if (dirname(absoluteProfile) !== temporaryBase || !basename(absoluteProfile).startsWith('fidel-browser-smoke-')) throw new Error('Refusing to clean up a path outside the owned test profile root.');
+  if (!browserExited) throw new Error('Owned browser did not exit; preserving its profile for safe cleanup.');
+  await rm(absoluteProfile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+}

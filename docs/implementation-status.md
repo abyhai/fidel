@@ -1,12 +1,12 @@
 # Implementation status
 
-Last audited main: `061a49fccc2854ea723567da1bc6d2bea0f864cd` (2026-12-17). Current milestone: **Phase 00 — repository reconciliation and technical audit**. See the [audit](current-implementation-audit.md) for the exact source/CI boundaries and [roadmap](remaining-development-roadmap.md) for requirements. Completion records acceptance evidence; it is not a release-readiness percentage.
+Phase 00 audited main `061a49fccc2854ea723567da1bc6d2bea0f864cd` and merged through [PR #23](https://github.com/abyhai/fidel/pull/23), merge `7630f57bdd9a9c5ef4196a6aadc891c78bc66143` (2026-12-17). Current milestone: **Phase 01 — actual Flutter browser preview**. See the [audit](current-implementation-audit.md) for the original source/CI boundaries and [roadmap](remaining-development-roadmap.md) for requirements. Completion records acceptance evidence; it is not a release-readiness percentage.
 
 | Phase | Status | Implemented scope / remaining acceptance | Evidence |
 | --- | --- | --- | --- |
 | 00 | Complete | Fresh inventory, baseline, UI inspection and PR #21 supersession decision; delivered through the audit PR. No app migration. | [Audit](current-implementation-audit.md), [baseline results](evidence/phase-00/baseline-results.json) |
-| 01 | Partial | Ignored interactive preview exists. Commit web wrappers/contracts and durable validated IndexedDB/SQLite Web; verify Chrome/Edge, refresh, failures, offline and CI. | [Browser findings](current-implementation-audit.md), [provider](../mobile/lib/core/storage/profile_providers.dart) |
-| 02 | Partial | SDK pin/lockfile/build bootstrap exist. Permanent platform projects, final identifier approval, current native builds and reproducibility enforcement remain. | [Lockfile](../mobile/pubspec.lock), [native workflow](../.github/workflows/native-build.yml) |
+| 01 | Complete | Actual web wrappers, shared contracts, validated transactional IndexedDB, native preservation, scoped offline cache, Chrome/Edge navigation/refresh/failure tests and browser CI. Local acceptance and cross-review pass; exact-head CI gates PR merge. No public deployment. | [Browser architecture and validation](browser-preview.md), [Chrome evidence](evidence/phase-01/chrome-smoke.json), [Edge evidence](evidence/phase-01/edge-smoke.json) |
+| 02 | Partial | SDK pin/lockfile/build bootstrap exist; owner approved `com.fidelkids.app` for both platforms on 2026-12-17. Permanent projects, current native builds and reproducibility enforcement remain. | [Lockfile](../mobile/pubspec.lock), [native workflow](../.github/workflows/native-build.yml) |
 | 03 | Partial | Profiles and retained tabs work; first-run flow, durable preferences/learner/companion and process recovery remain. | [Profiles](../mobile/lib/features/profiles/profile_screen.dart), [navigation tests](../mobile/test/session_navigation_test.dart) |
 | 04 | Not started | Aggregate matching data exists, but the shared versioned session/attempt/skill evidence layer and migration are not implemented. | [Current SQLite schema](../mobile/lib/core/storage/profile_database.dart) |
 | 05 | Partial | 33 families/231 glyphs and order exploration exist. Stable versioned references, review/provenance validation and reviewed intelligence content remain. | [Catalog](../mobile/lib/core/curriculum/fidel_catalog.dart), [catalog tests](../mobile/test/fidel_catalog_test.dart) |
@@ -22,19 +22,21 @@ Last audited main: `061a49fccc2854ea723567da1bc6d2bea0f864cd` (2026-12-17). Curr
 | 15 | Not started | Compiled Dart content exists; versioned content packages and maintainer review/import/export/rollback tooling are absent. | [Content-management requirements](prompts/15-content-management.md) |
 | 16 | Blocked | Entitlement policy/contracts exist. Owner commercial decisions, store IDs/sandbox access and trusted store integration are pending. | [Entitlement policy](../mobile/lib/core/entitlements/lifetime_entitlement.dart), [gateway](../mobile/lib/core/entitlements/purchase_gateway.dart) |
 | 17 | Partial | Preliminary inventory/minimal profiles/deletion integrity exist. Binary/browser/network/retention/backup review and accurate reviewed disclosures remain. | [Privacy inventory](privacy-data-inventory.md) |
-| 18 | Partial | 53 baseline tests and actual Flutter captures pass. Current platform E2E, physical accessibility/device matrix, educator and supervised beta evidence remain. | [Baseline test output](evidence/phase-00/flutter-tests.txt), [QA requirements](prompts/18-quality-assurance.md) |
+| 18 | Partial | 70 native tests, 31 browser tests per Chrome/Edge and scoped offline/runtime smoke pass. Current native device E2E, physical accessibility/device matrix, educator and supervised beta evidence remain. | [Browser evidence](browser-preview.md), [QA requirements](prompts/18-quality-assurance.md) |
 | 19 | Blocked | Release gates are documented; final IDs/signing, approved content/privacy/commercial evidence and owner release approval are pending. | [Release readiness](release-readiness.md), [release requirements](prompts/19-commercial-release.md) |
 
 ## Current results and limitations
 
-- Flutter 3.27.4 / Dart 3.6.2: analysis passes and **53 tests pass** on audited main. The non-writing format check fails on 25 older files; see [format evidence](evidence/phase-00/format-check.txt). No source files were reformatted during the audit.
+- Flutter 3.27.4 / Dart 3.6.2: Phase 00's 53-test baseline is preserved. Phase 01 passes analysis, **70 native tests**, **31 browser tests per Chrome/Edge**, both release builds and real offline reload. Changed/new Dart files pass formatting; unrelated formatting debt remains for Phase 02. See [the current browser record](browser-preview.md) and original [audit format evidence](evidence/phase-00/format-check.txt).
 - Latest inspected Flutter CI passed on `9be4579`; `061a49f` changes only planning documents. The older successful Android/iOS CI is not proof for the current candidate. Exact run URLs are in the audit.
 - Current UI was rendered with the committed capture helper into ignored audit artifacts. Existing committed design captures remain the reference. A widget capture is not a physical-device, screen-reader or family-beta result.
-- PR #21 has no executed checks and adds only a manual generation workflow/review note. Its lockfile-missing claim is stale; supersede it with Phase 02 rather than merging unchanged.
-- The currently running browser preview is an ignored experimental copy with localStorage. It does not complete Phase 01. Production native SQLite and existing data remain authoritative.
+- PR #21 had no executed checks and added only a manual generation workflow/review note. It was closed without merge as superseded by the audited Phase 02 plan; its lockfile-missing claim was stale.
+- The reviewed production-entry browser build was served and opened locally at `http://127.0.0.1:4872/fidel/`. It uses IndexedDB, separately from mobile SQLite. The earlier ignored localStorage experiment remains untouched as reference; its data is not silently imported. No public deployment is claimed.
 
 ## Next milestone and decisions
 
-Next: **Phase 01 — Actual Flutter browser preview**, after the Phase 00 PR review/check/merge. Use the documented repository interfaces and a durable IndexedDB/SQLite Web backend, retaining native SQLite and the premium UI. No public Pages deployment is approved.
+Next: **Phase 02 — permanent native configuration**, after Phase 01 exact-head checks/merge. Retain native SQLite, the premium UI and the new web contracts. No public Pages deployment is approved.
 
-Final platform identifiers have been requested from the owner for Phase 02. Continue independent approved engineering while that decision is pending; do not declare final identifiers approved by inference. Later content, native-speaker/educator, privacy, commercial, device/beta and release dependencies are tracked in the audit and phase prompts.
+The owner explicitly approved `com.fidelkids.app` for both Android and iOS on 2026-12-17. Later content, native-speaker/educator, privacy, commercial, device/beta and release dependencies remain tracked in the audit and phase prompts.
+
+Phase 04 detailed-history retention has been requested from the owner. Until answered, do not infer approval for a retention duration or enable newly collected detailed history under an invented policy.

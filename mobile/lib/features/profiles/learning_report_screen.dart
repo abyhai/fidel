@@ -30,6 +30,7 @@ class _LearningReportScreenState extends ConsumerState<LearningReportScreen> {
               return Center(
                   child: FilledButton(
                       onPressed: () => setState(() {
+                            ref.invalidate(profileRepositoryProvider);
                             report = load();
                           }),
                       child: const Text('Retry report')));
