@@ -1,0 +1,15 @@
+# Release readiness gates
+
+Status: development foundation, NOT approved for commercial distribution.
+
+Required evidence before release:
+- Feature parity: remaining approved games, complete reading curriculum, teacher tools, age-specific experience and premium artwork.
+- Educational review: core and extended Fidel, structural hints, translations and native pronunciation recordings; record reviewer and version.
+- Privacy: inventory actual data flows and dependencies, review child-directed platform policies, parental controls, deletion and retention, publish accurate privacy disclosures. No ads or tracking planned; verify actual binaries.
+- Accessibility: screen readers, text scaling, contrast, touch targets, reduced motion and Ethiopic font rendering on physical phones and tablets.
+- Reliability: offline cold start, database migration and recovery, profile isolation, interrupted audio and purchase flows, low-memory and lifecycle tests.
+- Commerce: explicit owner approval of pricing and model; sandbox purchases, verification, restore, refunds and secure offline entitlement.
+- Native release: permanent reviewed platform wrappers, lockfile, signing, identifiers, release builds, store assets, internal testing and owner approval.
+- CI: required checks on exact release commit; no skipped tests or bypassed branch protection.
+
+Record each gate with evidence, date and reviewer. Unknown or untested means not passed. A merged PR is not a release approval.
