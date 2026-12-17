@@ -1,0 +1,65 @@
+
+> fidel-kids-prototype@0.1.18 test
+> node scripts/test-prototype.cjs
+
+Built 480489 bytes
+PASS advanced games, hints, first attempts, mistakes, handwriting markup, report gate and persistence
+PASS: home, map, family detail, train retry and completion, word, detective, balloon, duplicate reward, reader, language
+PASS: age selection, tracing completion, treasure unlock
+PASS: memory, market, missing voice fallback
+PASS adult profile creation, storage warning, confirmed local progress reset
+PASS strict nested validation, individual deletion, history cap, pending audio excluded
+PASS migration copy, corrupt startup preservation, reset recovery
+PASS onboarding, adult beta gate, issue lifecycle, language persistence
+PASS: home, map, family detail, train retry and completion, word, detective, balloon, duplicate reward, reader, language
+PASS: age selection, tracing completion, treasure unlock
+PASS: memory, market, missing voice fallback
+PASS: 33 families, 231 unique characters, search, scoped questions, first-attempt tracking, mastery reset
+PASS: gate, plan totals, placement, worksheet, teacher, settings, backup validation, lock
+PASS: 25 artwork assets, vocabulary and story integration, translated heading
+PASS: gate, plan totals, placement, worksheet, teacher, settings, backup validation, lock
+PASS: home, map, family detail, train retry and completion, word, detective, balloon, duplicate reward, reader, language
+PASS: age selection, tracing completion, treasure unlock
+PASS: memory, market, missing voice fallback
+PASS: 33 families, 231 unique characters, search, scoped questions, first-attempt tracking, mastery reset
+PASS: shape screen, build challenge, review intervals, profile isolation, reading and order checks
+PASS: reading assembly, meaning check, story comprehension
+PASS: 231 glyphs, family order, reading references, story answer bounds, 325 recording IDs; linguistic review not performed
+PASS: extended inventory, similarity candidates, shape records, new reading fallbacks, gated review and recording status
+PASS adult profile creation, storage warning, confirmed local progress reset
+PASS: home, map, family detail, train retry and completion, word, detective, balloon, duplicate reward, reader, language
+PASS: home, map, family detail, train retry and completion, word, detective, balloon, duplicate reward, reader, language
+PASS: age selection, tracing completion, treasure unlock
+PASS: memory, market, missing voice fallback
+PASS: 33 families, 231 unique characters, search, scoped questions, first-attempt tracking, mastery reset
+PASS: shape screen, build challenge, review intervals, profile isolation, reading and order checks
+PASS daily completion, recovery retirement, awards, unlocks, difficulty, report gate, backup, profile isolation and reload
+PASS: home, map, family detail, train retry and completion, word, detective, balloon, duplicate reward, reader, language
+PASS: age selection, tracing completion, treasure unlock
+PASS: home, map, family detail, train retry and completion, word, detective, balloon, duplicate reward, reader, language
+PASS: age selection, tracing completion, treasure unlock
+PASS: memory, market, missing voice fallback
+PASS: 33 families, 231 unique characters, search, scoped questions, first-attempt tracking, mastery reset
+PASS: shape screen, build challenge, review intervals, profile isolation, reading and order checks
+PASS: reading assembly, meaning check, story comprehension
+PASS: gate, plan totals, placement, worksheet, teacher, settings, backup validation, lock
+PASS: screen rendering, family selection, three games, duplicate completion guard, language toggle (mock DOM)
+PASS adaptive recommendation, recovery, ordered tasks, hints, duplicate prevention, profile isolation, analytics gate and backup validation
+PASS: home, map, family detail, train retry and completion, word, detective, balloon, duplicate reward, reader, language
+PASS: age selection, tracing completion, treasure unlock
+PASS: memory, market, missing voice fallback
+PASS: 33 families, 231 unique characters, search, scoped questions, first-attempt tracking, mastery reset
+PASS: shape screen, build challenge, review intervals, profile isolation, reading and order checks
+PASS: reading assembly, meaning check, story comprehension
+PASS adult profile creation, storage warning, confirmed local progress reset
+PASS strict nested validation, individual deletion, history cap, pending audio excluded
+PASS: gate, plan totals, placement, worksheet, teacher, settings, backup validation, lock
+PASS: 25 artwork assets, vocabulary and story integration, translated heading
+PASS: gate, plan totals, placement, worksheet, teacher, settings, backup validation, lock
+PASS: home, map, family detail, train retry and completion, word, detective, balloon, duplicate reward, reader, language
+PASS: age selection, tracing completion, treasure unlock
+PASS: memory, market, missing voice fallback
+PASS: 33 families, 231 unique characters, search, scoped questions, first-attempt tracking, mastery reset
+PASS: shape screen, build challenge, review intervals, profile isolation, reading and order checks
+PASS: reading assembly, meaning check, story comprehension
+24 test scripts passed
