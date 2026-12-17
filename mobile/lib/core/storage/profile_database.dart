@@ -5,13 +5,21 @@ import '../progress/mastery.dart';
 import '../progress/learning_report.dart';
 import '../profiles/learning_repository.dart';
 import '../journey/journey_preferences.dart';
+import '../learning/durable_evidence.dart';
+import '../learning/learning_evidence.dart';
+import '../learning/learning_evidence_repository.dart';
+import 'sqlite_learning_evidence.dart';
 
 /// SQLite adapter. Owns its connection; callers must close it.
-final class SqliteProfileRepository implements LearningRepository {
-  SqliteProfileRepository(this._db) {
+final class SqliteProfileRepository
+    implements LearningRepository, LearningEvidenceRepository {
+  SqliteProfileRepository(this._db, {DateTime Function()? clock})
+      : _clock = clock ?? (() => DateTime.now().toUtc()) {
     _db.execute('PRAGMA foreign_keys = ON');
+    // Clears deleted SQLite cells. This cannot erase device backup snapshots.
+    _db.execute('PRAGMA secure_delete = ON');
     final version = _db.select('PRAGMA user_version').single['user_version'];
-    if (version is! int || version < 0 || version > 3) {
+    if (version is! int || version < 0 || version > 4) {
       throw StateError('Unsupported database schema version');
     }
     _transaction(() {
@@ -51,14 +59,27 @@ final class SqliteProfileRepository implements LearningRepository {
       }
       final snapshot = _readJourney();
       _validateMasteryRecords(snapshot.profiles);
+      _evidence = SqliteLearningEvidence(_db, _clock);
+      _evidence!.initialize(migrate: version < 4);
+      _db.execute('PRAGMA user_version = 4');
     });
   }
 
   final Database _db;
+  final DateTime Function() _clock;
+  SqliteLearningEvidence? _evidence;
   bool _closed = false;
 
-  T _transaction<T>(T Function() action) {
+  T _transaction<T>(T Function() action, {bool maintenance = true}) {
     if (_closed) throw StateError('Learning storage connection is closed');
+    if (_evidence != null &&
+        _db.select('PRAGMA user_version').single['user_version'] != 4) {
+      throw StateError('Unsupported database schema version');
+    }
+    // Commit expiry even when a later stale/invalid command is rejected.
+    if (maintenance && _evidence != null) {
+      _transaction(() => _evidence!.maintain(), maintenance: false);
+    }
     _db.execute('BEGIN IMMEDIATE');
     try {
       final result = action();
@@ -71,7 +92,8 @@ final class SqliteProfileRepository implements LearningRepository {
   }
 
   @override
-  Future<List<ChildProfile>> load() async => List.unmodifiable(_readProfiles());
+  Future<List<ChildProfile>> load() async =>
+      _transaction(() => List.unmodifiable(_readProfiles()));
 
   List<ChildProfile> _readProfiles() {
     final rows = _db.select(
@@ -118,11 +140,13 @@ final class SqliteProfileRepository implements LearningRepository {
         _db.execute(
             "UPDATE app_preferences SET setup_complete = 1 WHERE id = 'app'");
       }
+      _evidence!.ensureLearners();
     });
   }
 
   void _validatePreferenceSchema() {
-    if (_db.select('PRAGMA user_version').single['user_version'] != 3) {
+    final version = _db.select('PRAGMA user_version').single['user_version'];
+    if (version != 3 && version != 4) {
       throw StateError('Unsupported database schema version');
     }
     const columns = {
@@ -233,6 +257,7 @@ final class SqliteProfileRepository implements LearningRepository {
           [setup.profile.id, setup.profile.ageBand.name]);
       _db.execute('INSERT INTO learner_preferences VALUES (?, 1, ?)',
           [setup.profile.id, setup.companion.name]);
+      _evidence!.ensureLearners();
       _db.execute('''UPDATE app_preferences SET active_profile_id = ?,
           language = ?, sound_enabled = ?, reduce_motion = ?, setup_complete = 1
           WHERE id = 'app' ''', [
@@ -361,8 +386,10 @@ final class SqliteProfileRepository implements LearningRepository {
 
   @override
   Future<Mastery> loadMastery(String profileId, String glyph) async {
-    _validateTarget(profileId, glyph);
-    return _read(profileId, glyph);
+    return _transaction(() {
+      _validateTarget(profileId, glyph);
+      return _read(profileId, glyph);
+    });
   }
 
   @override
@@ -396,30 +423,82 @@ final class SqliteProfileRepository implements LearningRepository {
 
   @override
   Future<List<String>> dueGlyphs(String profileId, DateTime now) async {
-    if (_db
-        .select('SELECT id FROM profiles WHERE id = ?', [profileId]).isEmpty) {
-      throw const FormatException('Unknown profile');
-    }
-    return List.unmodifiable(_db.select(
-        'SELECT glyph FROM mastery WHERE profile_id = ? AND due_ms <= ? ORDER BY due_ms, glyph',
-        [
-          profileId,
-          now.millisecondsSinceEpoch
-        ]).map((row) => row['glyph'] as String));
+    return _transaction(() {
+      if (_db.select(
+          'SELECT id FROM profiles WHERE id = ?', [profileId]).isEmpty) {
+        throw const FormatException('Unknown profile');
+      }
+      return List.unmodifiable(_db.select(
+          'SELECT glyph FROM mastery WHERE profile_id = ? AND due_ms <= ? ORDER BY due_ms, glyph',
+          [
+            profileId,
+            now.millisecondsSinceEpoch
+          ]).map((row) => row['glyph'] as String));
+    });
   }
 
   @override
   Future<LearningReport> learningReport(String profileId, DateTime now) async {
-    if (_db
-        .select('SELECT id FROM profiles WHERE id = ?', [profileId]).isEmpty) {
-      throw const FormatException('Unknown profile');
-    }
-    final rows = _db.select(
-        'SELECT * FROM mastery WHERE profile_id = ? ORDER BY glyph',
-        [profileId]);
-    return LearningReport(
-        {for (final row in rows) row['glyph'] as String: _decode(row)}, now);
+    return _transaction(() {
+      if (_db.select(
+          'SELECT id FROM profiles WHERE id = ?', [profileId]).isEmpty) {
+        throw const FormatException('Unknown profile');
+      }
+      final rows = _db.select(
+          'SELECT * FROM mastery WHERE profile_id = ? ORDER BY glyph',
+          [profileId]);
+      return LearningReport(
+          {for (final row in rows) row['glyph'] as String: _decode(row)}, now);
+    });
   }
+
+  @override
+  Future<SessionIssueTicket> prepareEvidenceSession(String learnerId) async =>
+      _transaction(() => _evidence!.prepare(learnerId));
+
+  @override
+  Future<DurableEvidenceSession> issueEvidenceSession(
+          SessionIssueCommand command) async =>
+      _transaction(() => _evidence!.issue(command));
+
+  @override
+  Future<DurableEvidenceSession> loadEvidenceSession(String sessionId) async =>
+      _transaction(() => _evidence!.load(sessionId));
+
+  @override
+  Future<EvidenceReduction> applyEvidenceCommand(
+          DurableEvidenceCommand command) async =>
+      _transaction(() => _evidence!.apply(command, _projectEvidenceAttempt));
+
+  void _projectEvidenceAttempt(LearningAttempt attempt, String glyph) {
+    _validateTarget(attempt.learnerId, glyph);
+    final next = _read(attempt.learnerId, glyph).record(
+        correctAnswer: attempt.result.correct,
+        assisted: attempt.result.assistance != AssistanceLevel.none,
+        now: attempt.occurredAt);
+    _validateMasteryValues(next.attempts, next.correct, next.streak,
+        next.dueAt?.millisecondsSinceEpoch);
+    _db.execute(
+        '''INSERT INTO mastery VALUES (?, ?, ?, ?, ?, ?)
+        ON CONFLICT(profile_id, glyph) DO UPDATE SET attempts = excluded.attempts,
+        correct = excluded.correct, streak = excluded.streak, due_ms = excluded.due_ms''',
+        [
+          attempt.learnerId,
+          glyph,
+          next.attempts,
+          next.correct,
+          next.streak,
+          next.dueAt?.millisecondsSinceEpoch,
+        ]);
+  }
+
+  @override
+  Future<LearnerEvidenceSummary> evidenceSummary(String learnerId) async =>
+      _transaction(() => _evidence!.summary(learnerId));
+
+  @override
+  Future<int> pruneEvidence() async =>
+      _transaction(() => _evidence!.maintain(), maintenance: false);
 
   @override
   void close() {

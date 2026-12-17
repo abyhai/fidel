@@ -12,6 +12,8 @@ import 'versioned_fidel_catalog_test.dart' as versioned_catalog;
 import 'learning_evidence_test.dart' as learning_evidence;
 import 'learning_lifecycle_test.dart' as learning_lifecycle;
 import 'evidence_commit_contract_test.dart' as evidence_commit;
+import 'browser/durable_evidence_repository_test.dart' as durable_evidence;
+import 'durable_evidence_test.dart' as durable_models;
 
 void main() {
   group('IndexedDB backend', indexeddb.main);
@@ -21,4 +23,6 @@ void main() {
   group('Learning evidence models', learning_evidence.main);
   group('Learning session lifecycle', learning_lifecycle.main);
   group('Learning attempt replay contract', evidence_commit.main);
+  group('Durable browser evidence contract', durable_evidence.main);
+  group('Durable evidence models', durable_models.main);
 }
