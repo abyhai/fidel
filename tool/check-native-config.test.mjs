@@ -76,6 +76,22 @@ test('wrapper binary or distribution checksum drift fails', () => fixture(({ roo
   assert.match(errors, /wrapper JAR/); assert.match(errors, /distribution SHA-256/);
 }));
 
+test('missing or nonportable CocoaPods locks fail', () => fixture(({ root, mutate, check }) => {
+  mutate('mobile/ios/Podfile.lock', (text) => text.replace('COCOAPODS: 1.17.0', 'COCOAPODS: 0.0.0').replace(':path: Flutter', ':path: /outside/Flutter'));
+  const errors = check().errors.join('\n');
+  assert.match(errors, /reviewed 1\.17\.0 producer/);
+  assert.match(errors, /portable project-relative paths/);
+  mutate('mobile/ios/Podfile.lock', (text) => text.replace('/outside/Flutter', '../outside/Flutter'));
+  assert.match(check().errors.join('\n'), /portable project-relative paths/);
+  rmSync(join(root, 'mobile/ios/Podfile.lock'));
+  assert.match(check().errors.join('\n'), /Missing native source: mobile\/ios\/Podfile\.lock/);
+}));
+
+test('Podfile changes require an updated dependency lock', () => fixture(({ mutate, check }) => {
+  mutate('mobile/ios/Podfile', (text) => `${text}\n# Deliberately changed fixture source\n`);
+  assert.match(check().errors.join('\n'), /Podfile checksum differs/);
+}));
+
 test('missing native assets fail', () => fixture(({ root, check }) => {
   rmSync(join(root, 'mobile/android/app/src/main/res/mipmap-mdpi/ic_launcher.png'));
   assert.match(check().errors.join('\n'), /mipmap-mdpi\/ic_launcher\.png/);

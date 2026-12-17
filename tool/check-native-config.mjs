@@ -96,7 +96,17 @@ export function checkNativeConfig({ root = process.cwd(), candidatePaths } = {})
   const minimums = [...project.matchAll(/IPHONEOS_DEPLOYMENT_TARGET\s*=\s*([^;]+);/g)].map((match) => match[1]);
   require(minimums.length >= 3 && minimums.every((version) => version === '12.0'), 'iOS deployment targets must be 12.0');
   require(!/DEVELOPMENT_TEAM\s*=\s*[^;\s]+/.test(project) && !/PROVISIONING_PROFILE(?:_SPECIFIER)?\s*=\s*[^;\s]+/.test(project), 'Do not commit signing identities or provisioning profiles');
-  require(/platform :ios, '12\.0'/.test(read('mobile/ios/Podfile')), 'Podfile minimum must match iOS 12.0');
+  const podFile = read('mobile/ios/Podfile');
+  require(/platform :ios, '12\.0'/.test(podFile), 'Podfile minimum must match iOS 12.0');
+  const podLock = read('mobile/ios/Podfile.lock');
+  require(/^COCOAPODS: 1\.17\.0\s*$/m.test(podLock), 'CocoaPods lock must use the reviewed 1.17.0 producer');
+  require(/^PODFILE CHECKSUM: [a-f0-9]{40}\s*$/m.test(podLock), 'CocoaPods lock must contain its resolved Podfile checksum');
+  require(podLock.match(/^PODFILE CHECKSUM: ([a-f0-9]{40})\s*$/m)?.[1]
+    === createHash('sha1').update(podFile).digest('hex'), 'CocoaPods lock Podfile checksum differs from the reviewed source');
+  const podPaths = [...podLock.matchAll(/^\s+:path:\s*(.+?)\s*$/gm)]
+    .map((match) => match[1].replace(/^(["'])(.*)\1$/, '$2'));
+  require(podPaths.every((path) => !/^(?:\/|[A-Za-z]:|~)/.test(path)
+    && !path.includes('\\') && !path.split('/').includes('..')), 'CocoaPods sources must use portable project-relative paths');
   require(/<key>MinimumOSVersion<\/key>\s*<string>12\.0<\/string>/.test(read('mobile/ios/Flutter/AppFrameworkInfo.plist')), 'Framework minimum must match iOS 12.0');
   const storyboard = read('mobile/ios/Runner/Base.lproj/LaunchScreen.storyboard');
   require(/image="LaunchImage"/.test(storyboard) && /name="LaunchImage" width="168" height="168"/.test(storyboard), 'iOS launch image must be the centered 168-point mark');
