@@ -4,6 +4,7 @@ import 'core/design/adventure_card.dart';
 import 'core/design/fidel_theme.dart';
 import 'core/localization/fidel_strings.dart';
 import 'features/library/fidel_library.dart';
+import 'features/profiles/profile_screen.dart';
 
 class FidelKidsApp extends StatefulWidget {
   const FidelKidsApp({super.key});
@@ -30,7 +31,8 @@ class _FidelKidsAppState extends State<FidelKidsApp> {
       theme: fidelTheme(),
       home: Scaffold(
         appBar: AppBar(title: const Text('Fidel Kids · ፊደል ልጆች'),
-          actions: [TextButton(onPressed: () => setState(() => amharic = !amharic),
+          actions: [Builder(builder: (context) => IconButton(tooltip: 'Family profiles', icon: const Icon(Icons.people_outline),
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const ProfileScreen())))), TextButton(onPressed: () => setState(() => amharic = !amharic),
             child: Text(amharic ? 'English' : 'አማርኛ'))]),
         body: SafeArea(child: LayoutBuilder(builder: (context, constraints) {
           final wide = constraints.maxWidth >= 800;

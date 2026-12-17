@@ -1,0 +1,2 @@
+# Parent-gated profile management
+Family screen supports anonymous profiles, age selection, session-only active profile switching, confirmed deletion and local SQLite persistence. The arithmetic challenge is a child-deterrence mechanism, not authentication or a security boundary. It resets when the screen is closed. English-only initial screen; translation and accessibility review pending. Active selection is not persisted or connected to games yet. Progress summaries and age editing are deferred. Native device testing remains required.
