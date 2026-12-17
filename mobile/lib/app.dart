@@ -40,7 +40,7 @@ class _FidelKidsAppState extends State<FidelKidsApp> {
               const SizedBox(height: 16),
               GridView.count(crossAxisCount: wide ? 3 : (constraints.maxWidth < 360 ? 1 : 2),
                 shrinkWrap: true, physics: const NeverScrollableScrollPhysics(),
-                mainAxisExtent: 220 * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 3.0),
+                mainAxisExtent: 220.0 * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 3.0).toDouble(),
                 crossAxisSpacing: 12, mainAxisSpacing: 12,
                 children: [
                   AdventureCard(title: strings.explore, icon: icons[1],
