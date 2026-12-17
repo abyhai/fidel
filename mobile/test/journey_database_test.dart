@@ -56,7 +56,7 @@ void main() {
     final repository = SqliteProfileRepository(database);
     addTearDown(repository.close);
     final snapshot = await repository.loadJourney();
-    expect(database.select('PRAGMA user_version').single['user_version'], 3);
+    expect(database.select('PRAGMA user_version').single['user_version'], 4);
     expect(snapshot.profiles, isEmpty);
     expect(snapshot.preferences.setupComplete, isFalse);
     expect(snapshot.preferences.activeProfileId, isNull);
@@ -73,7 +73,7 @@ void main() {
       final repository = SqliteProfileRepository(database);
       addTearDown(repository.close);
       final snapshot = await repository.loadJourney();
-      expect(database.select('PRAGMA user_version').single['user_version'], 3);
+      expect(database.select('PRAGMA user_version').single['user_version'], 4);
       expect(_profileRows(database), profiles);
       expect(_masteryRows(database), mastery);
       expect(snapshot.preferences.setupComplete, isTrue);
@@ -319,7 +319,7 @@ void main() {
             .select('SELECT future_field FROM app_preferences')
             .single['future_field'],
         'preserve');
-    expect(database.select('PRAGMA user_version').single['user_version'], 3);
+    expect(database.select('PRAGMA user_version').single['user_version'], 4);
   });
 
   test('overflow rejection leaves legacy matching counters unchanged',

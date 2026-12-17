@@ -1,10 +1,15 @@
 import 'dart:async';
 import 'dart:js_interop';
+import 'dart:math';
 
 import 'package:web/web.dart' as web;
 
 import '../curriculum/fidel_catalog.dart';
 import '../journey/journey_preferences.dart';
+import '../learning/durable_evidence.dart';
+import '../learning/evidence_commit_contract.dart';
+import '../learning/learning_evidence.dart';
+import '../learning/learning_evidence_repository.dart';
 import '../profiles/child_profile.dart';
 import '../profiles/learning_repository.dart';
 import '../progress/learning_report.dart';
@@ -15,8 +20,9 @@ import '../progress/mastery.dart';
 /// The old preview's localStorage is deliberately neither read nor modified.
 /// Unknown schemas and invalid records fail visibly, without clearing data or
 /// falling back to an ephemeral repository.
-final class IndexedDbLearningRepository implements LearningRepository {
-  IndexedDbLearningRepository._(this._database) {
+final class IndexedDbLearningRepository
+    implements LearningRepository, LearningEvidenceRepository {
+  IndexedDbLearningRepository._(this._database, this._clock) {
     _database.onversionchange = ((web.Event _) {
       _invalidate(
           StateError('Browser storage changed; reopen the application'));
@@ -26,7 +32,7 @@ final class IndexedDbLearningRepository implements LearningRepository {
     }).toJS;
   }
 
-  static const _databaseVersion = 2;
+  static const _databaseVersion = 3;
   // Database upgrades do not rewrite the established learning record formats.
   static const _learningRecordVersion = 1;
   static const _preferencesRecordVersion = 1;
@@ -34,6 +40,11 @@ final class IndexedDbLearningRepository implements LearningRepository {
   static const _mastery = 'mastery';
   static const _appPreferences = 'app_preferences';
   static const _learnerPreferences = 'learner_preferences';
+  static const _evidenceMeta = 'evidence_meta';
+  static const _learnerIncarnations = 'learner_incarnations';
+  static const _learningSessions = 'learning_sessions';
+  static const _learningSummaries = 'learning_summaries';
+  static const _expiryIndex = 'expiresAtMs';
   static const _profileIndex = 'profileId';
   static const _maximumInteger = 9007199254740991;
   static const _maximumTimestamp = 8640000000000000;
@@ -41,19 +52,22 @@ final class IndexedDbLearningRepository implements LearningRepository {
   static final _identifier = RegExp(r'^[a-zA-Z0-9_-]{1,64}$');
 
   final web.IDBDatabase _database;
+  final DateTime Function() _clock;
   bool _closed = false;
   StateError? _closedReason;
   List<ChildProfile> _lastProfiles = const [];
 
-  /// Opens schema 2, additively migrating schema 1 without resetting learners.
+  /// Opens schema 3, additively migrating old schemas without resetting learners.
   static Future<IndexedDbLearningRepository> open({
     String databaseName = 'fidel_kids_learning_v1',
+    DateTime Function()? clock,
   }) async {
     if (databaseName.isEmpty) {
       throw ArgumentError.value(
           databaseName, 'databaseName', 'Must not be empty');
     }
     final factory = web.window.indexedDB;
+    final evidenceClock = clock ?? DateTime.now;
     if (factory.isUndefinedOrNull) {
       throw StateError('IndexedDB is unavailable in this browser');
     }
@@ -93,8 +107,8 @@ final class IndexedDbLearningRepository implements LearningRepository {
         request.transaction?.abort();
         return;
       }
-      unawaited(
-          _upgrade(request, event).catchError((Object error, StackTrace stack) {
+      unawaited(_upgrade(request, event, evidenceClock)
+          .catchError((Object error, StackTrace stack) {
         try {
           request.transaction?.abort();
         } catch (_) {
@@ -125,13 +139,18 @@ final class IndexedDbLearningRepository implements LearningRepository {
     } finally {
       timeout.cancel();
     }
-    final repository = IndexedDbLearningRepository._(database);
+    final repository = IndexedDbLearningRepository._(database, evidenceClock);
     try {
       final snapshot =
           await repository._transaction('readwrite', (transaction) async {
         _validateSchema(database, transaction);
-        return _journeySnapshot(transaction);
-      });
+        final journey = await _journeySnapshot(transaction);
+        await repository._validateEvidence(transaction, journey.profiles);
+        return journey;
+      }, maintainEvidence: false);
+      // Restored history is pruned before this connection is exposed. Each
+      // batch commits independently, so a later rejected command cannot undo it.
+      while (await repository._maintainEvidence() != 0) {}
       repository._ensureOpen();
       repository._lastProfiles = List.unmodifiable(snapshot.profiles);
       return repository;
@@ -141,9 +160,11 @@ final class IndexedDbLearningRepository implements LearningRepository {
     }
   }
 
-  static Future<void> _upgrade(
-      web.IDBOpenDBRequest request, web.IDBVersionChangeEvent event) async {
-    if ((event.oldVersion != 0 && event.oldVersion != 1) ||
+  static Future<void> _upgrade(web.IDBOpenDBRequest request,
+      web.IDBVersionChangeEvent event, DateTime Function() clock) async {
+    if ((event.oldVersion != 0 &&
+            event.oldVersion != 1 &&
+            event.oldVersion != 2) ||
         event.newVersion != _databaseVersion) {
       throw StateError('Unsupported browser storage schema');
     }
@@ -160,30 +181,49 @@ final class IndexedDbLearningRepository implements LearningRepository {
           .createIndex(_profileIndex, 'profileId'.toJS,
               web.IDBIndexParameters(unique: false));
     }
-    // Store creation and validation share the versionchange transaction. Any
-    // exception rolls back the new stores, preserving schema 1 and its records.
-    _validateSchema(database, transaction, legacy: true);
-    final appStore = database.createObjectStore(
-        _appPreferences, web.IDBObjectStoreParameters(keyPath: 'id'.toJS));
-    final learnerStore = database.createObjectStore(_learnerPreferences,
-        web.IDBObjectStoreParameters(keyPath: 'profileId'.toJS));
-    final existing = await _snapshot(transaction);
-    await _request(appStore.put({
-      'schemaVersion': _preferencesRecordVersion,
-      'id': 'app',
-      'activeProfileId': null,
-      'language': 'en',
-      'soundEnabled': true,
-      'reduceMotion': false,
-      'setupComplete': existing.profiles.isNotEmpty,
-    }.jsify()));
-    for (final profile in existing.profiles) {
-      await _request(learnerStore.put({
+    // Validate every inherited record before adding evidence. Any exception
+    // aborts this versionchange transaction, preserving the old schema and rows.
+    if (event.oldVersion < 2) {
+      _validateSchema(database, transaction, legacy: true);
+      final existing = await _snapshot(transaction);
+      final appStore = database.createObjectStore(
+          _appPreferences, web.IDBObjectStoreParameters(keyPath: 'id'.toJS));
+      final learnerStore = database.createObjectStore(_learnerPreferences,
+          web.IDBObjectStoreParameters(keyPath: 'profileId'.toJS));
+      await _request(appStore.put({
         'schemaVersion': _preferencesRecordVersion,
-        'profileId': profile.id,
-        'companion': 'buna',
+        'id': 'app',
+        'activeProfileId': null,
+        'language': 'en',
+        'soundEnabled': true,
+        'reduceMotion': false,
+        'setupComplete': existing.profiles.isNotEmpty,
       }.jsify()));
+      for (final profile in existing.profiles) {
+        await _request(learnerStore.put({
+          'schemaVersion': _preferencesRecordVersion,
+          'profileId': profile.id,
+          'companion': 'buna',
+        }.jsify()));
+      }
+    } else {
+      _validateSchema(database, transaction, beforeEvidence: true);
     }
+    final journey = await _journeySnapshot(transaction);
+    database.createObjectStore(
+        _evidenceMeta, web.IDBObjectStoreParameters(keyPath: 'id'.toJS));
+    database.createObjectStore(_learnerIncarnations,
+        web.IDBObjectStoreParameters(keyPath: 'profileId'.toJS));
+    database
+        .createObjectStore(
+            _learningSessions, web.IDBObjectStoreParameters(keyPath: 'id'.toJS))
+        .createIndex(_profileIndex, 'profileId'.toJS,
+            web.IDBIndexParameters(unique: false));
+    transaction.objectStore(_learningSessions).createIndex(
+        _expiryIndex, _expiryIndex.toJS, web.IDBIndexParameters(unique: false));
+    database.createObjectStore(_learningSummaries,
+        web.IDBObjectStoreParameters(keyPath: 'profileId'.toJS));
+    await _initializeEvidence(transaction, journey.profiles, clock());
   }
 
   void _ensureOpen() {
@@ -201,11 +241,22 @@ final class IndexedDbLearningRepository implements LearningRepository {
   /// a profile deletion. Only requests in this transaction are awaited inside.
   Future<T> _transaction<T>(
     String mode,
-    Future<T> Function(web.IDBTransaction transaction) action,
-  ) async {
+    Future<T> Function(web.IDBTransaction transaction) action, {
+    bool maintainEvidence = true,
+  }) async {
     _ensureOpen();
+    if (maintainEvidence) await _maintainEvidence();
     final transaction = _database.transaction(
-        [_profiles, _mastery, _appPreferences, _learnerPreferences].jsify()!,
+        [
+          _profiles,
+          _mastery,
+          _appPreferences,
+          _learnerPreferences,
+          _evidenceMeta,
+          _learnerIncarnations,
+          _learningSessions,
+          _learningSummaries,
+        ].jsify()!,
         mode);
     final completed = Completer<void>();
     void finish([Object? error]) {
@@ -247,10 +298,10 @@ final class IndexedDbLearningRepository implements LearningRepository {
 
   static void _validateSchema(
       web.IDBDatabase database, web.IDBTransaction transaction,
-      {bool legacy = false}) {
+      {bool legacy = false, bool beforeEvidence = false}) {
     final stores = database.objectStoreNames;
     if (database.version != _databaseVersion ||
-        stores.length != (legacy ? 2 : 4) ||
+        stores.length != (legacy ? 2 : (beforeEvidence ? 4 : 8)) ||
         !stores.contains(_profiles) ||
         !stores.contains(_mastery) ||
         (!legacy &&
@@ -289,6 +340,37 @@ final class IndexedDbLearningRepository implements LearningRepository {
             store.autoIncrement != false ||
             store.indexNames.length != 0) {
           throw StateError('Unsupported browser preferences schema');
+        }
+      }
+    }
+    if (!legacy && !beforeEvidence) {
+      for (final entry in [
+        (_evidenceMeta, 'id'),
+        (_learnerIncarnations, 'profileId'),
+        (_learningSessions, 'id'),
+        (_learningSummaries, 'profileId'),
+      ]) {
+        if (!stores.contains(entry.$1)) {
+          throw StateError('Missing browser evidence store');
+        }
+        final store = transaction.objectStore(entry.$1);
+        if (store.keyPath.dartify() != entry.$2 ||
+            store.autoIncrement != false ||
+            store.indexNames.length !=
+                (entry.$1 == _learningSessions ? 2 : 0)) {
+          throw StateError('Unsupported browser evidence schema');
+        }
+      }
+      final sessions = transaction.objectStore(_learningSessions);
+      for (final name in [_profileIndex, _expiryIndex]) {
+        if (!sessions.indexNames.contains(name)) {
+          throw StateError('Missing browser evidence index');
+        }
+        final index = sessions.index(name);
+        if (index.keyPath.dartify() != name ||
+            index.unique != false ||
+            index.multiEntry != false) {
+          throw StateError('Unsupported browser evidence index');
         }
       }
     }
@@ -448,12 +530,8 @@ final class IndexedDbLearningRepository implements LearningRepository {
     return List<Object?>.of(rows);
   }
 
-  static Future<_Snapshot> _snapshot(web.IDBTransaction transaction) async {
-    final rows = await Future.wait([
-      _rows(transaction.objectStore(_profiles).getAll()),
-      _rows(transaction.objectStore(_mastery).getAll()),
-    ]);
-    final profiles = rows[0].map(_decodeProfile).toList()
+  static List<ChildProfile> _profileCollection(List<Object?> rows) {
+    final profiles = rows.map(_decodeProfile).toList()
       ..sort((a, b) => a.position.compareTo(b.position));
     if (profiles.length > 8 ||
         profiles.map((p) => p.profile.id).toSet().length != profiles.length) {
@@ -464,12 +542,21 @@ final class IndexedDbLearningRepository implements LearningRepository {
         throw const FormatException('Invalid profile ordering');
       }
     }
-    final ids = profiles.map((p) => p.profile.id).toSet();
+    return profiles.map((p) => p.profile).toList();
+  }
+
+  static Future<_Snapshot> _snapshot(web.IDBTransaction transaction) async {
+    final rows = await Future.wait([
+      _rows(transaction.objectStore(_profiles).getAll()),
+      _rows(transaction.objectStore(_mastery).getAll()),
+    ]);
+    final profiles = _profileCollection(rows[0]);
+    final ids = profiles.map((p) => p.id).toSet();
     final mastery = rows[1].map(_decodeMastery).toList();
     if (mastery.any((m) => !ids.contains(m.profileId))) {
       throw const FormatException('Orphaned browser mastery record');
     }
-    return _Snapshot(profiles.map((p) => p.profile).toList(), mastery);
+    return _Snapshot(profiles, mastery);
   }
 
   static Future<JourneySnapshot> _journeySnapshot(
@@ -501,6 +588,405 @@ final class IndexedDbLearningRepository implements LearningRepository {
       },
     );
   }
+
+  static Map<String, Object?> _evidenceObject(Object? value) {
+    if (value is! Map || !value.keys.every((key) => key is String)) {
+      throw const FormatException('Invalid browser evidence object');
+    }
+    return Map<String, Object?>.from(value);
+  }
+
+  static Map<String, Object?> _evidenceRecord(Object? value, Set<String> keys) {
+    final record = _evidenceObject(value);
+    if (record.length != keys.length ||
+        !record.keys.every(keys.contains) ||
+        record['schemaVersion'] is! String ||
+        record['schemaVersion'] != '1') {
+      throw const FormatException(
+          'Invalid or unsupported browser evidence row');
+    }
+    return record;
+  }
+
+  static Future<EvidenceMetadata> _readEvidenceMetadata(
+      web.IDBTransaction transaction) async {
+    final rows = await _rows(transaction.objectStore(_evidenceMeta).getAll());
+    if (rows.length != 1) {
+      throw const FormatException(
+          'Missing or invalid browser evidence metadata');
+    }
+    return EvidenceMetadata.fromJson(_evidenceObject(rows.single));
+  }
+
+  static Future<void> _writeEvidenceMetadata(
+      web.IDBTransaction transaction, EvidenceMetadata metadata) async {
+    await _request(
+        transaction.objectStore(_evidenceMeta).put(metadata.toJson().jsify()));
+  }
+
+  static Future<void> _initializeEvidence(web.IDBTransaction transaction,
+      List<ChildProfile> profiles, DateTime now) async {
+    final random = Random.secure();
+    var metadata = EvidenceMetadata(
+        databaseNonce: List.generate(16,
+                (_) => random.nextInt(256).toRadixString(16).padLeft(2, '0'))
+            .join(),
+        observedNow: now.toUtc());
+    for (final profile in profiles) {
+      metadata = metadata.allocateLearner();
+      final incarnation = EvidenceLearnerIncarnation(
+          profileId: profile.id, generation: metadata.lastLearnerGeneration);
+      await _request(transaction
+          .objectStore(_learnerIncarnations)
+          .put(incarnation.toJson().jsify()));
+    }
+    await _writeEvidenceMetadata(transaction, metadata);
+  }
+
+  static Future<EvidenceLearnerIncarnation> _requireEvidenceLearner(
+      web.IDBTransaction transaction, String profileId) async {
+    if (!_identifier.hasMatch(profileId)) {
+      throw const FormatException('Invalid evidence learner identifier');
+    }
+    final raw = (await _request(
+            transaction.objectStore(_learnerIncarnations).get(profileId.toJS)))
+        .dartify();
+    if (raw == null) throw EvidenceLearnerMissing();
+    final incarnation =
+        EvidenceLearnerIncarnation.fromJson(_evidenceObject(raw));
+    final profile =
+        (await _request(transaction.objectStore(_profiles).get(profileId.toJS)))
+            .dartify();
+    if (profile == null) throw EvidenceLearnerMissing();
+    if (_decodeProfile(profile).profile.id != profileId ||
+        incarnation.profileId != profileId) {
+      throw const FormatException('Invalid evidence learner binding');
+    }
+    return incarnation;
+  }
+
+  static Future<void> _synchronizeEvidenceLearners(
+      web.IDBTransaction transaction, List<ChildProfile> profiles) async {
+    var metadata = await _readEvidenceMetadata(transaction);
+    final rows =
+        await _rows(transaction.objectStore(_learnerIncarnations).getAll());
+    final existing = rows
+        .map((row) => EvidenceLearnerIncarnation.fromJson(_evidenceObject(row)))
+        .toList();
+    final retained = profiles.map((profile) => profile.id).toSet();
+    for (final incarnation in existing) {
+      if (!retained.contains(incarnation.profileId)) {
+        final sessions = await _rows(transaction
+            .objectStore(_learningSessions)
+            .index(_profileIndex)
+            .getAll(incarnation.profileId.toJS));
+        for (final row in sessions) {
+          final stored = _StoredEvidence.fromRecord(row);
+          if (stored.profileId != incarnation.profileId) {
+            throw const FormatException('Invalid evidence cascade index');
+          }
+          await _request(transaction
+              .objectStore(_learningSessions)
+              .delete(stored.id.toJS));
+        }
+        await _request(transaction
+            .objectStore(_learningSummaries)
+            .delete(incarnation.profileId.toJS));
+        await _request(transaction
+            .objectStore(_learnerIncarnations)
+            .delete(incarnation.profileId.toJS));
+      }
+    }
+    final existingIds = existing.map((row) => row.profileId).toSet();
+    for (final profile in profiles) {
+      if (!existingIds.contains(profile.id)) {
+        metadata = metadata.allocateLearner();
+        final incarnation = EvidenceLearnerIncarnation(
+            profileId: profile.id, generation: metadata.lastLearnerGeneration);
+        await _request(transaction
+            .objectStore(_learnerIncarnations)
+            .put(incarnation.toJson().jsify()));
+      }
+    }
+    await _writeEvidenceMetadata(transaction, metadata);
+  }
+
+  static LearnerEvidenceSummary _decodeEvidenceSummary(Object? value) {
+    final row =
+        _evidenceRecord(value, {'schemaVersion', 'profileId', 'payload'});
+    final summary =
+        LearnerEvidenceSummary.fromJson(_evidenceObject(row['payload']));
+    if (summary.learnerId != row['profileId']) {
+      throw const FormatException('Invalid browser summary learner key');
+    }
+    return summary;
+  }
+
+  static Future<LearnerEvidenceSummary> _readEvidenceSummary(
+      web.IDBTransaction transaction, String profileId) async {
+    final raw = (await _request(
+            transaction.objectStore(_learningSummaries).get(profileId.toJS)))
+        .dartify();
+    return raw == null
+        ? LearnerEvidenceSummary(learnerId: profileId)
+        : _decodeEvidenceSummary(raw);
+  }
+
+  static Future<void> _writeEvidenceSummary(
+      web.IDBTransaction transaction, LearnerEvidenceSummary summary) async {
+    await _request(transaction.objectStore(_learningSummaries).put({
+          'schemaVersion': '1',
+          'profileId': summary.learnerId,
+          'payload': summary.toJson(),
+        }.jsify()));
+  }
+
+  Future<void> _validateEvidence(
+      web.IDBTransaction transaction, List<ChildProfile> profiles) async {
+    final rows = await Future.wait([
+      _rows(transaction.objectStore(_evidenceMeta).getAll()),
+      _rows(transaction.objectStore(_learnerIncarnations).getAll()),
+      _rows(transaction.objectStore(_learningSessions).getAll()),
+      _rows(transaction.objectStore(_learningSummaries).getAll()),
+    ]);
+    if (rows[0].length != 1) {
+      throw const FormatException(
+          'Missing or invalid browser evidence metadata');
+    }
+    final metadata = EvidenceMetadata.fromJson(_evidenceObject(rows[0].single));
+    final incarnations = _incarnationCollection(rows[1], profiles, metadata);
+    final ids = profiles.map((profile) => profile.id).toSet();
+    for (final row in rows[2]) {
+      final stored = _StoredEvidence.fromRecord(row);
+      _validateEvidenceBinding(
+          stored, metadata, incarnations[stored.profileId]);
+    }
+    for (final row in rows[3]) {
+      final summary = _decodeEvidenceSummary(row);
+      if (!ids.contains(summary.learnerId)) {
+        throw const FormatException('Orphaned browser evidence summary');
+      }
+    }
+  }
+
+  static Map<String, EvidenceLearnerIncarnation> _incarnationCollection(
+      List<Object?> rows,
+      List<ChildProfile> profiles,
+      EvidenceMetadata metadata) {
+    final incarnations = <String, EvidenceLearnerIncarnation>{};
+    for (final row in rows) {
+      final value = EvidenceLearnerIncarnation.fromJson(_evidenceObject(row));
+      if (incarnations.containsKey(value.profileId)) {
+        throw const FormatException('Duplicate browser learner incarnation');
+      }
+      incarnations[value.profileId] = value;
+    }
+    final ids = profiles.map((profile) => profile.id).toSet();
+    if (incarnations.length != ids.length ||
+        !incarnations.keys.toSet().containsAll(ids) ||
+        incarnations.values.map((row) => row.generation).toSet().length !=
+            incarnations.length ||
+        incarnations.values
+            .any((row) => row.generation > metadata.lastLearnerGeneration)) {
+      throw const FormatException(
+          'Invalid browser learner incarnation coverage');
+    }
+    return incarnations;
+  }
+
+  static void _validateEvidenceBinding(_StoredEvidence stored,
+      EvidenceMetadata metadata, EvidenceLearnerIncarnation? incarnation) {
+    if (incarnation == null ||
+        stored.ticket.databaseNonce != metadata.databaseNonce ||
+        stored.ticket.nextOrdinal > metadata.lastSessionOrdinal ||
+        stored.startedAt.isAfter(metadata.observedNow) ||
+        stored.ticket.learnerGeneration != incarnation.generation ||
+        stored.profileId != incarnation.profileId) {
+      throw const FormatException('Invalid browser evidence session binding');
+    }
+  }
+
+  Future<int> _maintainEvidence() =>
+      _transaction('readwrite', (transaction) async {
+        final metadata = (await _readEvidenceMetadata(transaction))
+            .observe(_clock().toUtc());
+        final learnerRows = await Future.wait([
+          _rows(transaction.objectStore(_profiles).getAll()),
+          _rows(transaction.objectStore(_learnerIncarnations).getAll()),
+        ]);
+        final incarnations = _incarnationCollection(
+            learnerRows[1], _profileCollection(learnerRows[0]), metadata);
+        final rows = await _rows(transaction
+            .objectStore(_learningSessions)
+            .index(_expiryIndex)
+            .getAll(
+                web.IDBKeyRange.upperBound(metadata.observedNowMs.toJS), 64));
+        for (final row in rows) {
+          final stored = _StoredEvidence.fromRecord(row);
+          _validateEvidenceBinding(
+              stored, metadata, incarnations[stored.profileId]);
+          if (stored.expiresAtMs > metadata.observedNowMs) {
+            throw const FormatException('Invalid browser session expiry index');
+          }
+          await _request(transaction
+              .objectStore(_learningSessions)
+              .delete(stored.id.toJS));
+        }
+        await _writeEvidenceMetadata(transaction, metadata);
+        return rows.length;
+      }, maintainEvidence: false);
+
+  static Future<_StoredEvidence> _readStoredEvidence(
+      web.IDBTransaction transaction, String sessionId) async {
+    validateLearningEvidenceId(sessionId);
+    final raw = (await _request(
+            transaction.objectStore(_learningSessions).get(sessionId.toJS)))
+        .dartify();
+    if (raw == null) throw EvidenceExpired();
+    final stored = _StoredEvidence.fromRecord(raw);
+    if (stored.id != sessionId) {
+      throw const FormatException('Invalid browser evidence session key');
+    }
+    return stored;
+  }
+
+  static Future<void> _writeStoredEvidence(
+      web.IDBTransaction transaction, _StoredEvidence stored) async {
+    await _request(transaction
+        .objectStore(_learningSessions)
+        .put(stored.toRecord().jsify()));
+  }
+
+  @override
+  Future<SessionIssueTicket> prepareEvidenceSession(String learnerId) =>
+      _transaction('readwrite', (transaction) async {
+        final learner = await _requireEvidenceLearner(transaction, learnerId);
+        final metadata = (await _readEvidenceMetadata(transaction)).issueNext();
+        final ticket = SessionIssueTicket(
+          databaseNonce: metadata.databaseNonce,
+          nextOrdinal: metadata.lastSessionOrdinal,
+          learnerId: learnerId,
+          learnerGeneration: learner.generation,
+        );
+        final reservation = EvidenceSessionReservation(
+            ticket: ticket, reservedAt: metadata.observedNow);
+        await _writeEvidenceMetadata(transaction, metadata);
+        await _writeStoredEvidence(
+            transaction, _StoredEvidence.forReservation(reservation));
+        return ticket;
+      });
+
+  @override
+  Future<DurableEvidenceSession> issueEvidenceSession(
+          SessionIssueCommand command) =>
+      _transaction('readwrite', (transaction) async {
+        final metadata = await _readEvidenceMetadata(transaction);
+        if (command.ticket.databaseNonce != metadata.databaseNonce) {
+          throw EvidenceConflict('Session ticket belongs to another database');
+        }
+        final learner = await _requireEvidenceLearner(
+            transaction, command.ticket.learnerId);
+        if (command.ticket.learnerGeneration != learner.generation) {
+          throw EvidenceConflict('Session ticket learner incarnation changed');
+        }
+        final stored =
+            await _readStoredEvidence(transaction, command.sessionId);
+        _validateEvidenceBinding(stored, metadata,
+            await _requireEvidenceLearner(transaction, stored.profileId));
+        stored.requireLive(metadata.observedNow);
+        final retained = stored.session;
+        if (retained != null) {
+          if (!retained.matchesIssue(command)) {
+            throw EvidenceConflict(
+                'Session ticket was reused with another issue');
+          }
+          return retained;
+        }
+        final reservation = stored.reservation!;
+        if (!reservation.ticket.matches(command.ticket)) {
+          throw EvidenceConflict('Session ticket differs from its reservation');
+        }
+        final session = createEvidenceSession(command, reservation.reservedAt);
+        await _writeStoredEvidence(
+            transaction, _StoredEvidence.forSession(session));
+        return session;
+      });
+
+  @override
+  Future<DurableEvidenceSession> loadEvidenceSession(String sessionId) =>
+      _transaction('readonly', (transaction) async {
+        final stored = await _readStoredEvidence(transaction, sessionId);
+        final metadata = await _readEvidenceMetadata(transaction);
+        final learner =
+            await _requireEvidenceLearner(transaction, stored.profileId);
+        _validateEvidenceBinding(stored, metadata, learner);
+        stored.requireLive(metadata.observedNow);
+        final session = stored.session;
+        if (session == null) {
+          throw EvidenceConflict('Session has not been issued');
+        }
+        return session;
+      });
+
+  @override
+  Future<EvidenceReduction> applyEvidenceCommand(
+          DurableEvidenceCommand command) =>
+      _transaction('readwrite', (transaction) async {
+        final stored =
+            await _readStoredEvidence(transaction, command.sessionId);
+        final metadata = await _readEvidenceMetadata(transaction);
+        final learner =
+            await _requireEvidenceLearner(transaction, stored.profileId);
+        _validateEvidenceBinding(stored, metadata, learner);
+        stored.requireLive(metadata.observedNow);
+        final current = stored.session;
+        if (current == null) {
+          throw EvidenceConflict('Session has not been issued');
+        }
+        final reduction = reduceEvidenceCommand(current, command);
+        if (!reduction.replayed) {
+          await _writeStoredEvidence(
+              transaction, _StoredEvidence.forSession(reduction.next));
+          if (reduction.attempt != null || reduction.completion != null) {
+            final summary =
+                await _readEvidenceSummary(transaction, stored.profileId);
+            await _writeEvidenceSummary(transaction, summary.record(reduction));
+          }
+          final glyph = reduction.legacyMasteryGlyph;
+          if (glyph != null) {
+            final attempt = reduction.attempt!;
+            final currentMastery =
+                await _readMastery(transaction, stored.profileId, glyph);
+            final next = currentMastery.record(
+                correctAnswer: attempt.result.correct,
+                assisted: !attempt.result.independentlyCorrect,
+                now: attempt.occurredAt);
+            final record = {
+              'schemaVersion': _learningRecordVersion,
+              'profileId': stored.profileId,
+              'glyph': glyph,
+              'attempts': next.attempts,
+              'correct': next.correct,
+              'streak': next.streak,
+              'dueMs': next.dueAt!.millisecondsSinceEpoch,
+            };
+            _decodeMastery(record);
+            await _request(
+                transaction.objectStore(_mastery).put(record.jsify()));
+          }
+        }
+        return reduction;
+      });
+
+  @override
+  Future<LearnerEvidenceSummary> evidenceSummary(String learnerId) =>
+      _transaction('readonly', (transaction) async {
+        await _requireEvidenceLearner(transaction, learnerId);
+        return _readEvidenceSummary(transaction, learnerId);
+      });
+
+  @override
+  Future<int> pruneEvidence() => _maintainEvidence();
 
   Future<void> _requireProfile(
       web.IDBTransaction transaction, String id) async {
@@ -574,6 +1060,7 @@ final class IndexedDbLearningRepository implements LearningRepository {
             reduceMotion: setup.reduceMotion,
             setupComplete: true,
           ));
+      await _synchronizeEvidenceLearners(t, [setup.profile]);
       return _journeySnapshot(t);
     });
     _lastProfiles = journey.profiles;
@@ -688,6 +1175,7 @@ final class IndexedDbLearningRepository implements LearningRepository {
               t, LearnerPreferences(profileId: profile.id));
         }
       }
+      await _synchronizeEvidenceLearners(t, replacement);
     });
     _lastProfiles = List.unmodifiable(replacement);
   }
@@ -798,4 +1286,59 @@ final class _Snapshot {
   const _Snapshot(this.profiles, this.mastery);
   final List<ChildProfile> profiles;
   final List<_StoredMastery> mastery;
+}
+
+/// The indexed wrapper is checked against its shared payload; it is never an
+/// alternate source of learner, expiry, incarnation, or session identity.
+final class _StoredEvidence {
+  const _StoredEvidence.forReservation(this.reservation) : session = null;
+  const _StoredEvidence.forSession(this.session) : reservation = null;
+
+  final EvidenceSessionReservation? reservation;
+  final DurableEvidenceSession? session;
+
+  SessionIssueTicket get ticket => reservation?.ticket ?? session!.issue.ticket;
+  String get id => ticket.sessionId;
+  String get profileId => ticket.learnerId;
+  int get expiresAtMs => reservation?.expiresAtMs ?? session!.expiresAtMs;
+  DateTime get startedAt =>
+      reservation?.reservedAt ?? session!.session.startedAt;
+  void requireLive(DateTime now) => reservation != null
+      ? reservation!.requireLive(now)
+      : session!.requireLive(now);
+
+  Map<String, Object> toRecord() => {
+        'schemaVersion': '1',
+        'id': id,
+        'profileId': profileId,
+        'expiresAtMs': expiresAtMs,
+        'recordType': reservation != null ? 'reservation' : 'session',
+        'payload': reservation?.toJson() ?? session!.toJson(),
+      };
+
+  factory _StoredEvidence.fromRecord(Object? value) {
+    final row = IndexedDbLearningRepository._evidenceRecord(value, {
+      'schemaVersion',
+      'id',
+      'profileId',
+      'expiresAtMs',
+      'recordType',
+      'payload',
+    });
+    final payload = IndexedDbLearningRepository._evidenceObject(row['payload']);
+    final stored = switch (row['recordType']) {
+      'reservation' => _StoredEvidence.forReservation(
+          EvidenceSessionReservation.fromJson(payload)),
+      'session' =>
+        _StoredEvidence.forSession(DurableEvidenceSession.fromJson(payload)),
+      _ => throw const FormatException('Unsupported browser evidence row type'),
+    };
+    if (row['id'] != stored.id ||
+        row['profileId'] != stored.profileId ||
+        row['expiresAtMs'] != stored.expiresAtMs) {
+      throw const FormatException(
+          'Browser session index differs from its payload');
+    }
+    return stored;
+  }
 }

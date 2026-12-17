@@ -5,10 +5,14 @@ import 'dart:async';
 import 'dart:js_interop';
 
 import 'package:fidel_kids/core/journey/journey_preferences.dart';
+import 'package:fidel_kids/core/learning/durable_evidence.dart';
+import 'package:fidel_kids/core/learning/evidence_commit_contract.dart';
+import 'package:fidel_kids/core/learning/learning_evidence.dart';
 import 'package:fidel_kids/core/profiles/child_profile.dart';
 import 'package:fidel_kids/core/storage/indexeddb_learning_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:web/web.dart' as web;
+import '../support/durable_evidence_repository_contract.dart';
 
 var _databaseNumber = 0;
 final _now = DateTime.utc(2026, 1, 1, 12);
@@ -46,9 +50,9 @@ void main() {
   late String name;
   late List<IndexedDbLearningRepository> connections;
 
-  Future<IndexedDbLearningRepository> open() async {
-    final repository =
-        await IndexedDbLearningRepository.open(databaseName: name);
+  Future<IndexedDbLearningRepository> open({DateTime Function()? clock}) async {
+    final repository = await IndexedDbLearningRepository.open(
+        databaseName: name, clock: clock);
     connections.add(repository);
     return repository;
   }
@@ -78,6 +82,24 @@ void main() {
     await _deleteRaw(name).timeout(const Duration(seconds: 5));
   });
 
+  Future<DurableEvidenceSession> begin(
+      IndexedDbLearningRepository repository) async {
+    final ticket = await repository.prepareEvidenceSession('learnerA');
+    final session = await repository.issueEvidenceSession(SessionIssueCommand(
+        ticket: ticket,
+        activity:
+            const LearningActivity(LearningActivityKind.personalizedPractice),
+        curriculumVersion: 'fidel-core-1',
+        plannedItemCount: 1));
+    return (await repository.applyEvidenceCommand(
+            DurableEvidenceCommand.beginPrompt(
+                sessionId: session.session.id,
+                expectedRevision: 0,
+                promptId: 'one',
+                item: evidenceTestGlyph)))
+        .next;
+  }
+
   test('schema 1 migrates without rewriting profiles or mastery record 1',
       () async {
     final other = {..._profile, 'id': 'learnerB', 'position': 1};
@@ -96,10 +118,14 @@ void main() {
     expect(await _rawRead(name, 'profiles', 'learnerB'), other);
     expect(await _rawRead(name, 'mastery', ['learnerA', 'ሀ']), _mastery);
     expect(await _schema(name), {
-      'version': 2,
+      'version': 3,
       'stores': [
         'app_preferences',
+        'evidence_meta',
+        'learner_incarnations',
         'learner_preferences',
+        'learning_sessions',
+        'learning_summaries',
         'mastery',
         'profiles'
       ],
@@ -118,6 +144,63 @@ void main() {
     expect(journey.preferences.setupComplete, isFalse);
     expect(journey.preferences.activeProfileId, isNull);
   });
+
+  test('schema 2 preserves every deployed profile/mastery/preference field',
+      () async {
+    final app = {
+      ..._appPreferences,
+      'activeProfileId': 'learnerA',
+      'language': 'am',
+      'soundEnabled': false,
+      'reduceMotion': true,
+    };
+    final learner = {..._learnerPreferences, 'companion': 'tera'};
+    await _seedVersion2(name, app: app, learner: learner);
+    final repository = await open();
+    final journey = await repository.loadJourney();
+    expect(journey.preferences.language, AppLanguage.am);
+    expect(journey.preferences.activeProfileId, 'learnerA');
+    expect(journey.activeLearnerPreferences?.companion, JourneyCompanion.tera);
+    expect(await _rawRead(name, 'profiles', 'learnerA'), _profile);
+    expect(await _rawRead(name, 'mastery', ['learnerA', 'ሀ']), _mastery);
+    expect(await _rawRead(name, 'app_preferences', 'app'), app);
+    expect(await _rawRead(name, 'learner_preferences', 'learnerA'), learner);
+    expect((await _schema(name))['version'], 3);
+    expect(await _rawAll(name, 'learning_sessions'), isEmpty);
+    expect(await _rawAll(name, 'learning_summaries'), isEmpty);
+    final incarnation =
+        await _rawRead(name, 'learner_incarnations', 'learnerA') as Map;
+    expect(incarnation['schemaVersion'], '1');
+    expect(incarnation['generation'], 1);
+    final metadata = await _rawRead(name, 'evidence_meta', 'evidence') as Map;
+    expect(metadata['schemaVersion'], '1');
+    expect(metadata['lastSessionOrdinal'], 0);
+    expect(metadata['lastLearnerGeneration'], 1);
+    expect(metadata['databaseNonce'], matches(RegExp(r'^[0-9a-f]{32}$')));
+  });
+
+  for (final invalid in [
+    {..._appPreferences, 'schemaVersion': 2},
+    {..._appPreferences, 'reduceMotion': 'true'},
+  ]) {
+    test(
+        'invalid schema 2 preference aborts all evidence store creation: $invalid',
+        () async {
+      await _seedVersion2(name, app: invalid);
+      await expectLater(open(), throwsFormatException);
+      expect(await _schema(name), {
+        'version': 2,
+        'stores': [
+          'app_preferences',
+          'learner_preferences',
+          'mastery',
+          'profiles',
+        ],
+      });
+      expect(await _rawRead(name, 'app_preferences', 'app'), invalid);
+      expect(await _rawRead(name, 'mastery', ['learnerA', 'ሀ']), _mastery);
+    });
+  }
 
   for (final invalid in [
     _InvalidRecord(
@@ -298,6 +381,188 @@ void main() {
     expect((await reopened.loadMastery('learnerA', 'ሀ')).attempts, 40);
   });
 
+  test('two tabs acknowledge the same assessed command once', () async {
+    final first = await open(clock: () => _now);
+    await first
+        .replaceAll([ChildProfile(id: 'learnerA', ageBand: AgeBand.preschool)]);
+    final session = await begin(first);
+    final second = await open(clock: () => _now);
+    final command = DurableEvidenceCommand.attempt(
+        sessionId: session.session.id,
+        expectedRevision: session.session.revision,
+        correct: true,
+        occurredAt: _now);
+    final results = await Future.wait([
+      first.applyEvidenceCommand(command),
+      second.applyEvidenceCommand(command),
+    ]);
+    expect(results.where((result) => result.replayed), hasLength(1));
+    expect((await first.loadMastery('learnerA', 'ሀ')).attempts, 1);
+    expect(
+        (await second.evidenceSummary('learnerA'))
+            .activities[LearningActivityKind.personalizedPractice]!
+            .attempts,
+        1);
+    expect((await second.loadEvidenceSession(session.session.id)).attempts,
+        hasLength(1));
+  });
+
+  for (final malformed in [
+    {'schemaVersion': '1', 'profileId': 'learnerA', 'generation': 999},
+    {'schemaVersion': '1', 'profileId': 'missing', 'generation': 1},
+  ]) {
+    test(
+        'live incarnation corruption cannot allocate or repair evidence: $malformed',
+        () async {
+      final repository = await open(clock: () => _now);
+      final profile = ChildProfile(id: 'learnerA', ageBand: AgeBand.preschool);
+      await repository.replaceAll([profile]);
+      final previousMetadata =
+          await _rawRead(name, 'evidence_meta', 'evidence');
+      await _rawReplace(name, 'learner_incarnations', malformed);
+      await expectLater(
+          repository.prepareEvidenceSession('learnerA'), throwsFormatException);
+      await expectLater(
+          repository.replaceAll([profile]), throwsFormatException);
+      expect(
+          await _rawRead(name, 'evidence_meta', 'evidence'), previousMetadata);
+      expect(await _rawAll(name, 'learning_sessions'), isEmpty);
+      expect(
+          await _rawRead(name, 'learner_incarnations', malformed['profileId']),
+          malformed);
+      expect(await _rawRead(name, 'profiles', 'learnerA'), _profile);
+    });
+  }
+
+  test('competing assessed payloads cannot both occupy one revision', () async {
+    final first = await open(clock: () => _now);
+    await first
+        .replaceAll([ChildProfile(id: 'learnerA', ageBand: AgeBand.preschool)]);
+    final session = await begin(first);
+    final second = await open(clock: () => _now);
+    Future<Object> settle(Future<EvidenceReduction> action) => action
+        .then<Object>((result) => result, onError: (Object error) => error);
+    final results = await Future.wait([
+      settle(first.applyEvidenceCommand(DurableEvidenceCommand.attempt(
+          sessionId: session.session.id,
+          expectedRevision: session.session.revision,
+          correct: true,
+          occurredAt: _now))),
+      settle(second.applyEvidenceCommand(DurableEvidenceCommand.attempt(
+          sessionId: session.session.id,
+          expectedRevision: session.session.revision,
+          correct: false,
+          occurredAt: _now))),
+    ]);
+    expect(results.whereType<EvidenceReduction>(), hasLength(1));
+    expect(results.whereType<EvidenceConflict>(), hasLength(1));
+    final winner = results.whereType<EvidenceReduction>().single.attempt!;
+    final summary = (await first.evidenceSummary('learnerA'))
+        .activities[LearningActivityKind.personalizedPractice]!;
+    expect(summary.attempts, 1);
+    expect(summary.incorrect, winner.result.correct ? 0 : 1);
+    expect((await first.loadMastery('learnerA', 'ሀ')).attempts, 1);
+  });
+
+  test(
+      'projection overflow rolls back already queued session and summary writes',
+      () async {
+    final repository = await open(clock: () => _now);
+    await repository
+        .replaceAll([ChildProfile(id: 'learnerA', ageBand: AgeBand.preschool)]);
+    final previousMastery = {..._mastery, 'attempts': 9007199254740991};
+    await _rawReplace(name, 'mastery', previousMastery);
+    final session = await begin(repository);
+    final previousSession =
+        await _rawRead(name, 'learning_sessions', session.session.id);
+    final previousSummary =
+        await _rawRead(name, 'learning_summaries', 'learnerA');
+    await expectLater(
+        repository.applyEvidenceCommand(DurableEvidenceCommand.attempt(
+            sessionId: session.session.id,
+            expectedRevision: session.session.revision,
+            correct: true,
+            occurredAt: _now)),
+        throwsFormatException);
+    expect(await _rawRead(name, 'learning_sessions', session.session.id),
+        previousSession);
+    expect(await _rawRead(name, 'learning_summaries', 'learnerA'),
+        previousSummary);
+    expect(await _rawRead(name, 'mastery', ['learnerA', 'ሀ']), previousMastery);
+    expect((await repository.loadEvidenceSession(session.session.id)).attempts,
+        isEmpty);
+  });
+
+  test('rejected expired command still commits deletion and monotonic clock',
+      () async {
+    var now = _now;
+    final repository = await open(clock: () => now);
+    await repository
+        .replaceAll([ChildProfile(id: 'learnerA', ageBand: AgeBand.preschool)]);
+    final session = await begin(repository);
+    now = session.expiresAt;
+    await expectLater(
+        repository.applyEvidenceCommand(DurableEvidenceCommand.hint(
+            sessionId: session.session.id,
+            expectedRevision: session.session.revision)),
+        throwsA(isA<EvidenceExpired>()));
+    expect(
+        await _rawRead(name, 'learning_sessions', session.session.id), isNull);
+    final metadata = await _rawRead(name, 'evidence_meta', 'evidence') as Map;
+    expect(metadata['observedNowMs'], now.millisecondsSinceEpoch);
+    now = _now;
+    await expectLater(repository.loadEvidenceSession(session.session.id),
+        throwsA(isA<EvidenceExpired>()));
+  });
+
+  test('opening a restored database prunes more than one bounded batch',
+      () async {
+    var now = _now;
+    final repository = await open(clock: () => now);
+    await repository
+        .replaceAll([ChildProfile(id: 'learnerA', ageBand: AgeBand.preschool)]);
+    SessionIssueTicket? last;
+    for (var index = 0; index < 65; index++) {
+      last = await repository.prepareEvidenceSession('learnerA');
+    }
+    expect(await _rawAll(name, 'learning_sessions'), hasLength(65));
+    repository.close();
+    now = _now.add(const Duration(days: 90));
+    final restored = await open(clock: () => now);
+    expect(await _rawAll(name, 'learning_sessions'), isEmpty);
+    expect(await _rawAll(name, 'learning_summaries'), isEmpty);
+    await expectLater(
+        restored.issueEvidenceSession(SessionIssueCommand(
+            ticket: last!,
+            activity: const LearningActivity(LearningActivityKind.detective),
+            curriculumVersion: 'fidel-core-1',
+            plannedItemCount: 1)),
+        throwsA(isA<EvidenceExpired>()));
+    expect((await restored.prepareEvidenceSession('learnerA')).nextOrdinal, 66);
+  });
+
+  test(
+      'a corrupt indexed session wrapper is rejected without changing old records',
+      () async {
+    final repository = await open(clock: () => _now);
+    await repository
+        .replaceAll([ChildProfile(id: 'learnerA', ageBand: AgeBand.preschool)]);
+    final session = await begin(repository);
+    repository.close();
+    final stored =
+        await _rawRead(name, 'learning_sessions', session.session.id) as Map;
+    final malformed = <String, Object?>{
+      ...Map<String, Object?>.from(stored),
+      'expiresAtMs': session.expiresAtMs + 1
+    };
+    await _rawReplace(name, 'learning_sessions', malformed);
+    await expectLater(open(clock: () => _now), throwsFormatException);
+    expect(await _rawRead(name, 'learning_sessions', session.session.id),
+        malformed);
+    expect(await _rawRead(name, 'profiles', 'learnerA'), _profile);
+    expect((await _schema(name))['version'], 3);
+  });
+
   test('close is idempotent and a closed connection cannot accept work',
       () async {
     final repository = await open();
@@ -344,7 +609,7 @@ void main() {
     await repository.replaceAll([
       ChildProfile(id: 'learnerA', ageBand: AgeBand.preschool),
     ]);
-    final upgraded = await _openRaw(name, version: 3);
+    final upgraded = await _openRaw(name, version: 4);
     upgraded.close();
     await expectLater(repository.load(), throwsStateError);
     await expectLater(
@@ -353,7 +618,7 @@ void main() {
             (error) => error.message, 'message', contains('VersionError'))));
     final retained = await _openRaw(name);
     try {
-      expect(retained.version, 3);
+      expect(retained.version, 4);
     } finally {
       retained.close();
     }
@@ -417,7 +682,7 @@ void main() {
       expect(await _rawRead(name, invalid.store, key), invalid.record);
       expect(await _rawRead(name, 'profiles', 'learnerA'), _profile);
       expect(await _rawRead(name, 'mastery', ['learnerA', 'ሀ']), _mastery);
-      expect((await _schema(name))['version'], 2);
+      expect((await _schema(name))['version'], 3);
     });
   }
 
@@ -525,6 +790,50 @@ Future<void> _seedLegacy(String name,
       await _request(transaction.objectStore('mastery').put(record.jsify()));
     }
     await completed;
+  } finally {
+    database.close();
+  }
+}
+
+Future<void> _seedVersion2(String name,
+    {Map<String, Object?> app = _appPreferences,
+    Map<String, Object?> learner = _learnerPreferences}) async {
+  final database = await _openRaw(name, version: 2, upgrade: (database) {
+    _createLegacyStores(database);
+    database.createObjectStore(
+        'app_preferences', web.IDBObjectStoreParameters(keyPath: 'id'.toJS));
+    database.createObjectStore('learner_preferences',
+        web.IDBObjectStoreParameters(keyPath: 'profileId'.toJS));
+  });
+  try {
+    final transaction = database.transaction(
+        ['profiles', 'mastery', 'app_preferences', 'learner_preferences']
+            .jsify()!,
+        'readwrite');
+    final completed = _completed(transaction);
+    for (final entry in [
+      ('profiles', _profile),
+      ('mastery', _mastery),
+      ('app_preferences', app),
+      ('learner_preferences', learner),
+    ]) {
+      await _request(transaction.objectStore(entry.$1).put(entry.$2.jsify()));
+    }
+    await completed;
+  } finally {
+    database.close();
+  }
+}
+
+Future<List<Object?>> _rawAll(String name, String storeName) async {
+  final database = await _openRaw(name);
+  try {
+    final transaction = database.transaction(storeName.toJS, 'readonly');
+    final completed = _completed(transaction);
+    final rows =
+        (await _request(transaction.objectStore(storeName).getAll())).dartify();
+    await completed;
+    return List<Object?>.from(rows! as List);
   } finally {
     database.close();
   }

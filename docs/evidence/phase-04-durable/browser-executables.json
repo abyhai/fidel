@@ -1,0 +1,12 @@
+{
+  "chrome": {
+    "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "version": "158.0.8127.108"
+  },
+  "source": "Executable VersionInfo read after Chrome run, before Edge run",
+  "edge": {
+    "path": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "version": "159.0.4402.55"
+  },
+  "schemaVersion": 1
+}

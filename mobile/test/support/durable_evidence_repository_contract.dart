@@ -1,0 +1,332 @@
+import 'package:fidel_kids/core/curriculum/curriculum_reference.dart';
+import 'package:fidel_kids/core/learning/durable_evidence.dart';
+import 'package:fidel_kids/core/learning/evidence_commit_contract.dart';
+import 'package:fidel_kids/core/learning/learning_evidence.dart';
+import 'package:fidel_kids/core/learning/learning_evidence_repository.dart';
+import 'package:fidel_kids/core/profiles/child_profile.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'learning_repository_contract.dart';
+
+final class EvidenceTestClock {
+  DateTime now = DateTime.utc(2026, 1, 1, 12);
+  DateTime call() => now;
+}
+
+const evidenceTestGlyph = CurriculumItemReference(
+    curriculumVersion: 'fidel-core-1',
+    kind: CurriculumItemKind.glyph,
+    itemId: 'fidel.glyph.u1200');
+
+/// Identical behavioral assertions against actual SQLite and IndexedDB stores.
+void registerDurableEvidenceRepositoryContract({
+  required String backend,
+  required Future<LearningRepositoryFixture> Function(EvidenceTestClock)
+      createFixture,
+}) {
+  group('$backend durable evidence', () {
+    late LearningRepositoryFixture fixture;
+    late EvidenceTestClock clock;
+    const practice =
+        LearningActivity(LearningActivityKind.personalizedPractice);
+    const detective = LearningActivity(LearningActivityKind.detective);
+    final a = ChildProfile(id: 'evidenceA', ageBand: AgeBand.preschool);
+    final b = ChildProfile(id: 'evidenceB', ageBand: AgeBand.toddler);
+    LearningEvidenceRepository evidence() =>
+        fixture.repository as LearningEvidenceRepository;
+
+    Future<DurableEvidenceSession> start(
+        {LearningActivity activity = practice, int count = 1}) async {
+      final ticket = await evidence().prepareEvidenceSession(a.id);
+      return evidence().issueEvidenceSession(SessionIssueCommand(
+          ticket: ticket,
+          activity: activity,
+          curriculumVersion: 'fidel-core-1',
+          plannedItemCount: count));
+    }
+
+    Future<DurableEvidenceSession> prompt(
+            DurableEvidenceSession session) async =>
+        (await evidence().applyEvidenceCommand(
+                DurableEvidenceCommand.beginPrompt(
+                    sessionId: session.session.id,
+                    expectedRevision: session.session.revision,
+                    promptId: 'prompt1',
+                    item: evidenceTestGlyph)))
+            .next;
+
+    DurableEvidenceCommand answer(
+            DurableEvidenceSession session, bool correct) =>
+        DurableEvidenceCommand.attempt(
+            sessionId: session.session.id,
+            expectedRevision: session.session.revision,
+            correct: correct,
+            occurredAt: clock.now);
+
+    setUp(() async {
+      clock = EvidenceTestClock();
+      fixture = await createFixture(clock);
+      await fixture.repository.replaceAll([a, b]);
+    });
+    tearDown(() async => fixture.dispose());
+
+    test('migration does not manufacture sessions or summary outcomes',
+        () async {
+      final summary = await evidence().evidenceSummary(a.id);
+      expect(summary.activities, isEmpty);
+      expect((await fixture.repository.loadMastery(a.id, 'ሀ')).attempts, 0);
+    });
+
+    test('reservation, activation and exact issuance replay survive reopen',
+        () async {
+      final ticket = await evidence().prepareEvidenceSession(a.id);
+      final command = SessionIssueCommand(
+          ticket: ticket,
+          activity: practice,
+          curriculumVersion: 'fidel-core-1',
+          plannedItemCount: 1);
+      await fixture.reopen();
+      final session = await evidence().issueEvidenceSession(command);
+      final replay = await evidence().issueEvidenceSession(command);
+      expect(replay.toJson(), session.toJson());
+      expect(session.session.revision, 0);
+      expect(session.session.startedAt, clock.now);
+      expect(session.expiresAt, clock.now.add(const Duration(days: 90)));
+    });
+
+    test('wrong and assisted retry commit once with matching projection parity',
+        () async {
+      var session = await prompt(await start());
+      final wrong = answer(session, false);
+      final first = await evidence().applyEvidenceCommand(wrong);
+      expect(first.attempt!.result.assistance, AssistanceLevel.none);
+      session = first.next;
+      final correct = answer(session, true);
+      final second = await evidence().applyEvidenceCommand(correct);
+      expect(second.attempt!.result.assistance, AssistanceLevel.retry);
+      await fixture.reopen();
+      expect((await evidence().applyEvidenceCommand(wrong)).replayed, isTrue);
+      expect((await evidence().applyEvidenceCommand(correct)).replayed, isTrue);
+      final mastery = await fixture.repository.loadMastery(a.id, 'ሀ');
+      expect([mastery.attempts, mastery.correct, mastery.streak], [2, 1, 0]);
+      final summary =
+          (await evidence().evidenceSummary(a.id)).activities[practice.kind]!;
+      expect([
+        summary.attempts,
+        summary.incorrect,
+        summary.independentCorrect,
+        summary.assistedCorrect
+      ], [
+        2,
+        1,
+        0,
+        1
+      ]);
+      expect((await fixture.repository.loadMastery(b.id, 'ሀ')).attempts, 0);
+    });
+
+    test('hints are sticky and stale alternate commands cannot erase support',
+        () async {
+      var session = await prompt(await start());
+      final staleAnswer = answer(session, true);
+      final hint = DurableEvidenceCommand.hint(
+          sessionId: session.session.id,
+          expectedRevision: session.session.revision);
+      session = (await evidence().applyEvidenceCommand(hint)).next;
+      expect((await evidence().applyEvidenceCommand(hint)).replayed, isTrue);
+      await expectLater(evidence().applyEvidenceCommand(staleAnswer),
+          throwsA(isA<EvidenceConflict>()));
+      final result =
+          await evidence().applyEvidenceCommand(answer(session, true));
+      expect(result.attempt!.result.assistance, AssistanceLevel.hint);
+      expect((await fixture.repository.loadMastery(a.id, 'ሀ')).streak, 0);
+    });
+
+    test('conflicting replay and stale revision preserve committed evidence',
+        () async {
+      final session = await prompt(await start());
+      final command = answer(session, true);
+      final saved = await evidence().applyEvidenceCommand(command);
+      await expectLater(evidence().applyEvidenceCommand(answer(session, false)),
+          throwsA(isA<EvidenceConflict>()));
+      expect(
+          (await evidence().loadEvidenceSession(session.session.id)).toJson(),
+          saved.next.toJson());
+      expect((await fixture.repository.loadMastery(a.id, 'ሀ')).attempts, 1);
+    });
+
+    test('other observed skills never alter the existing practice projection',
+        () async {
+      for (final activity in [
+        detective,
+        const LearningActivity(LearningActivityKind.familyTrain),
+        const LearningActivity(LearningActivityKind.wordBuilder)
+      ]) {
+        final session = await prompt(await start(activity: activity));
+        await evidence().applyEvidenceCommand(answer(session, true));
+      }
+      expect((await fixture.repository.loadMastery(a.id, 'ሀ')).attempts, 0);
+      final summary = await evidence().evidenceSummary(a.id);
+      expect(summary.activities.length, 3);
+      expect(summary.activities.values.map((row) => row.independentCorrect),
+          everyElement(1));
+    });
+
+    test('pause, interruption and active learner switch never rebind a session',
+        () async {
+      var session = await prompt(await start());
+      session = (await evidence().applyEvidenceCommand(
+              DurableEvidenceCommand.pause(
+                  sessionId: session.session.id,
+                  expectedRevision: session.session.revision)))
+          .next;
+      await fixture.repository.selectActiveProfile(b.id);
+      await expectLater(evidence().applyEvidenceCommand(answer(session, true)),
+          throwsStateError);
+      session = (await evidence().applyEvidenceCommand(
+              DurableEvidenceCommand.resume(
+                  sessionId: session.session.id,
+                  expectedRevision: session.session.revision)))
+          .next;
+      session = (await evidence().applyEvidenceCommand(
+              DurableEvidenceCommand.interrupt(
+                  sessionId: session.session.id,
+                  expectedRevision: session.session.revision)))
+          .next;
+      await fixture.reopen();
+      session = (await evidence().applyEvidenceCommand(
+              DurableEvidenceCommand.resume(
+                  sessionId: session.session.id,
+                  expectedRevision: session.session.revision)))
+          .next;
+      await evidence().applyEvidenceCommand(answer(session, true));
+      expect((await fixture.repository.loadJourney()).activeProfile!.id, b.id);
+      expect((await fixture.repository.loadMastery(a.id, 'ሀ')).attempts, 1);
+      expect((await fixture.repository.loadMastery(b.id, 'ሀ')).attempts, 0);
+    });
+
+    test(
+        'completion counts are derived and exact terminal replay is idempotent',
+        () async {
+      var session = await prompt(await start());
+      await expectLater(
+          evidence().applyEvidenceCommand(DurableEvidenceCommand.finish(
+              sessionId: session.session.id,
+              expectedRevision: session.session.revision,
+              completedAt: clock.now)),
+          throwsStateError);
+      session =
+          (await evidence().applyEvidenceCommand(answer(session, true))).next;
+      final finish = DurableEvidenceCommand.finish(
+          sessionId: session.session.id,
+          expectedRevision: session.session.revision,
+          completedAt: clock.now);
+      final result = await evidence().applyEvidenceCommand(finish);
+      expect(result.completion!.independentCorrectCount, 1);
+      expect((await evidence().applyEvidenceCommand(finish)).replayed, isTrue);
+      expect(
+          (await evidence().evidenceSummary(a.id))
+              .activities[practice.kind]!
+              .completedSessions,
+          1);
+      await expectLater(
+          evidence().applyEvidenceCommand(answer(result.next, true)),
+          throwsStateError);
+    });
+
+    test(
+        'deletion cascades evidence and summaries and readd changes incarnation',
+        () async {
+      final oldTicket = await evidence().prepareEvidenceSession(a.id);
+      final session = await prompt(await start());
+      await evidence().applyEvidenceCommand(answer(session, true));
+      await fixture.repository.replaceAll([b]);
+      await fixture.repository.replaceAll([a, b]);
+      final newTicket = await evidence().prepareEvidenceSession(a.id);
+      expect(newTicket.learnerGeneration, isNot(oldTicket.learnerGeneration));
+      expect(newTicket.nextOrdinal, greaterThan(oldTicket.nextOrdinal));
+      expect((await evidence().evidenceSummary(a.id)).activities, isEmpty);
+      await expectLater(evidence().loadEvidenceSession(session.session.id),
+          throwsA(isA<EvidenceExpired>()));
+      await expectLater(
+          evidence().issueEvidenceSession(SessionIssueCommand(
+              ticket: oldTicket,
+              activity: practice,
+              curriculumVersion: 'fidel-core-1',
+              plannedItemCount: 1)),
+          throwsStateError);
+    });
+
+    test(
+        'expiry is absolute at ninety days and retains cumulative summaries only',
+        () async {
+      var session = await prompt(await start());
+      final command = answer(session, true);
+      session = (await evidence().applyEvidenceCommand(command)).next;
+      clock.now = session.expiresAt.subtract(const Duration(milliseconds: 1));
+      expect((await evidence().applyEvidenceCommand(command)).replayed, isTrue);
+      clock.now = session.expiresAt;
+      await expectLater(evidence().loadEvidenceSession(session.session.id),
+          throwsA(isA<EvidenceExpired>()));
+      await expectLater(evidence().applyEvidenceCommand(command),
+          throwsA(isA<EvidenceExpired>()));
+      expect(
+          (await evidence().evidenceSummary(a.id))
+              .activities[practice.kind]!
+              .attempts,
+          1);
+      expect((await fixture.repository.loadMastery(a.id, 'ሀ')).attempts, 1);
+      clock.now = DateTime.utc(2026, 1, 1);
+      await fixture.reopen();
+      await expectLater(evidence().loadEvidenceSession(session.session.id),
+          throwsA(isA<EvidenceExpired>()));
+    });
+
+    test(
+        'expired unactivated reservation and forged unknown tickets cannot issue',
+        () async {
+      final ticket = await evidence().prepareEvidenceSession(a.id);
+      clock.now = clock.now.add(const Duration(days: 90));
+      await fixture.reopen();
+      await expectLater(
+          evidence().issueEvidenceSession(SessionIssueCommand(
+              ticket: ticket,
+              activity: practice,
+              curriculumVersion: 'fidel-core-1',
+              plannedItemCount: 1)),
+          throwsA(isA<EvidenceExpired>()));
+      final fresh = await evidence().prepareEvidenceSession(a.id);
+      final forged = SessionIssueTicket(
+          databaseNonce: fresh.databaseNonce,
+          nextOrdinal: fresh.nextOrdinal + 1,
+          learnerId: a.id,
+          learnerGeneration: fresh.learnerGeneration);
+      await expectLater(
+          evidence().issueEvidenceSession(SessionIssueCommand(
+              ticket: forged,
+              activity: practice,
+              curriculumVersion: 'fidel-core-1',
+              plannedItemCount: 1)),
+          throwsA(isA<EvidenceExpired>()));
+    });
+
+    test(
+        'legacy aggregates survive new outcomes and detail pruning without double count',
+        () async {
+      await fixture.repository.recordAttempt(a.id, 'ሀ',
+          correctAnswer: true, assisted: false, now: clock.now);
+      final session = await prompt(await start());
+      final command = answer(session, true);
+      await evidence().applyEvidenceCommand(command);
+      await evidence().applyEvidenceCommand(command);
+      clock.now = clock.now.add(const Duration(days: 91));
+      await evidence().pruneEvidence();
+      expect((await fixture.repository.loadMastery(a.id, 'ሀ')).attempts, 2);
+      expect(
+          (await evidence().evidenceSummary(a.id))
+              .activities[practice.kind]!
+              .attempts,
+          1);
+    });
+  });
+}

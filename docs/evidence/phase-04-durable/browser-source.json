@@ -1,0 +1,24 @@
+{
+  "baseline": "7d2e71e",
+  "renderer": "html",
+  "browserSelection": "CHROME_EXECUTABLE points to actual Chrome or Edge",
+  "files": [
+    {
+      "sha256": "c0ef288c8ba9d8b890f67138d119ae93fa0e733a4866c406459fe10d3e462248",
+      "path": "lib/core/storage/indexeddb_learning_repository.dart"
+    },
+    {
+      "sha256": "d937218a49a0c9ed80be07213743787e2712915da7fd615f2a0cf93871a1dd42",
+      "path": "test/browser/indexeddb_learning_repository_test.dart"
+    },
+    {
+      "sha256": "dfb9a56580155d7ff96f3916e75724cb9e8109a5cebf73c9e400fbb3c3d40d45",
+      "path": "test/browser/durable_evidence_repository_test.dart"
+    },
+    {
+      "sha256": "979c87768ff71144eea99612d40754195f8a1192b800f41711c0866e4986f0d2",
+      "path": "test/browser_repository_test.dart"
+    }
+  ],
+  "browserCommand": "flutter test --no-pub --platform chrome --web-renderer html test/browser_repository_test.dart --reporter expanded"
+}
