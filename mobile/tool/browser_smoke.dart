@@ -5,6 +5,7 @@ import 'dart:js_interop';
 import 'dart:js_interop_unsafe';
 
 import 'package:fidel_kids/app.dart';
+import 'package:fidel_kids/core/audio/audio_manifest.dart';
 import 'package:fidel_kids/core/journey/journey_controller.dart';
 import 'package:fidel_kids/core/journey/journey_preferences.dart';
 import 'package:fidel_kids/core/profiles/child_profile.dart';
@@ -12,7 +13,10 @@ import 'package:fidel_kids/core/storage/indexeddb_learning_repository.dart';
 import 'package:fidel_kids/core/storage/profile_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'validate_audio_assets.dart';
 
 SemanticsHandle? _semantics;
 
@@ -23,6 +27,29 @@ Future<void> main() async {
     throw StateError(
         'This test entry requires an isolated synthetic database.');
   }
+  // This is the real app asset host, unlike the pinned web-unit-test server.
+  // Validate the same generated bundle/byte gate here in both real browsers.
+  final generatedManifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+  final mascotPaths = generatedManifest
+      .listAssets()
+      .where((path) => path.startsWith('assets/mascots/'));
+  if (mascotPaths.isEmpty ||
+      (await rootBundle.load(mascotPaths.first)).lengthInBytes == 0) {
+    throw StateError('The real generated mascot bundle was not loaded');
+  }
+  final audioInventory = await validateCurrentAudioBundle();
+  if (AudioManifest.current.entries.isNotEmpty ||
+      audioInventory.assets.isNotEmpty ||
+      jsonEncode(audioInventory.toJson()) !=
+          jsonEncode(AudioBundleInventory.current.toJson())) {
+    throw StateError('The approved recording catalog must still be empty');
+  }
+  const audioBundleGate = {
+    'realGeneratedBundle': true,
+    'bundledMascotBytesRead': true,
+    'approvedRecordings': 0,
+    'validatedAudioAssets': 0,
+  };
   final repository = await IndexedDbLearningRepository.open(
     databaseName: databaseName,
   );
@@ -43,6 +70,7 @@ Future<void> main() async {
     final profiles = journey.profiles;
     final result = <String, Object?>{
       'databaseName': databaseName,
+      'audioBundleGate': audioBundleGate,
       'profiles': profiles.map((profile) => profile.toJson()).toList(),
       'preferences': journey.preferences.toJson(),
       'learnerPreferences': {

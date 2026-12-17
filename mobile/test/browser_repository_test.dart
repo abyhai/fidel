@@ -14,6 +14,12 @@ import 'learning_lifecycle_test.dart' as learning_lifecycle;
 import 'evidence_commit_contract_test.dart' as evidence_commit;
 import 'browser/durable_evidence_repository_test.dart' as durable_evidence;
 import 'durable_evidence_test.dart' as durable_models;
+import 'audio_manifest_test.dart' as audio_manifest;
+import 'audio_asset_validation_test.dart' as audio_assets;
+import 'offline_audio_service_test.dart' as audio_service;
+import 'just_audio_transport_test.dart' as audio_transport;
+import 'audio_widget_test.dart' as audio_widgets;
+import 'pronunciation_catalog_test.dart' as pronunciation;
 
 void main() {
   group('IndexedDB backend', indexeddb.main);
@@ -25,4 +31,10 @@ void main() {
   group('Learning attempt replay contract', evidence_commit.main);
   group('Durable browser evidence contract', durable_evidence.main);
   group('Durable evidence models', durable_models.main);
+  group('Audio manifest wire and review gate', audio_manifest.main);
+  group('Audio generated bundle and byte validation', audio_assets.main);
+  group('Offline audio ownership and lifecycle', audio_service.main);
+  group('Audio transport ordering', audio_transport.main);
+  group('Audio widget owner and context gates', audio_widgets.main);
+  group('Compiled pronunciation availability', pronunciation.main);
 }
