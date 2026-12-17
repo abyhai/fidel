@@ -6,6 +6,12 @@
 - Suspended rounds reject stale actions; resume preserves support and refreshes prompt identity; acknowledged abandon clears views without manufacturing completion.
 - Validated 380 native/263 each browser tests, 63 focused cases, full analysis and 139-file formatting on the documented foundation base. Both source reviews passed. Shared controls and final combined/platform acceptance remain; see [the API boundary](docs/game-lifecycle-api.md).
 
+## 2026-12-17 — Clear browser update guidance
+
+- Added a compact bilingual waiting-update notice with instructions to finish the activity, close all Fidel tabs and reopen. It performs no forced activation, reload or storage operation.
+- Validated 52 Node tests, real two-version Chrome/Edge fixtures with preserved synthetic data, both Flutter builds and both full app/offline flows. Added those fixtures to browser CI; exact final-head checks remain.
+- Recorded accepted audio #32 and pure-framework #31 CI/merges. Reviewed recordings and remaining consumer/lifecycle work stay gated or partial; see [update behavior and limits](docs/browser-update-guidance.md).
+
 ## 2026-12-17 — Phase 07 matching consumers
 
 - Moved Detective and My practice through registry-created rounds and committed receipt acknowledgements while keeping the existing durable writer, retries and premium game controls.

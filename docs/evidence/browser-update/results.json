@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "1",
+  "recordedAtUtc": "2026-12-17T23:09:05.861Z",
+  "localBuildBase": "28cb73a87e22f45317c7c584f4c679b4237727b8",
+  "sourceHashes": [
+    {
+      "path": "mobile/web/index.html",
+      "sha256": "d6d224c67a3920ab89e7a9862626640b6f4d39544410a75b861f1ccab832e507"
+    },
+    {
+      "path": "mobile/web/update_advisory.mjs",
+      "sha256": "93071024ec97f57d018e614d92a4705024bddd1d1bc1f3a85fd9b959ea3c7753"
+    },
+    {
+      "path": "mobile/web/update_advisory.css",
+      "sha256": "bbd1a38e76665006c77085c6e6c37281d6cd93229a218a9cafb850771264cb34"
+    },
+    {
+      "path": "tool/serve-web.mjs",
+      "sha256": "a9ce1885bc5d9d48107284693005cead2eef08226b023d46b2bcabdc76723f6f"
+    },
+    {
+      "path": "tool/serve-web.test.mjs",
+      "sha256": "6805c841f616910f6fc1e53f8f488092d63d122c699a96a7a6bd24ced6459c2e"
+    },
+    {
+      "path": "tool/update-advisory.test.mjs",
+      "sha256": "d859ecdebf11fac680348262ec0466dc6b2534c2d42d5c87cf1ff344a4da1f0d"
+    },
+    {
+      "path": "tool/browser-update-fixture.mjs",
+      "sha256": "3972a2ff7036d4d8522f3e109823a2492c1792815964549d4394321d090ec543"
+    },
+    {
+      "path": "tool/run-browser-update-smoke.mjs",
+      "sha256": "860fd09ca622b79a6575bdaf4f9a306f339532731000cd95f10c21e80a67bd8d"
+    },
+    {
+      "path": ".github/workflows/web.yml",
+      "sha256": "b26847895fb3afe0c01d546d3a686c0337ca768ac93edd16684275448909c5b4"
+    }
+  ],
+  "sourceReview": "Independent source review approved; root reviewed MIME and denied-ready handling, then added matrix CI integration.",
+  "nodeTests": 52,
+  "flutter": "3.27.4",
+  "dart": "3.6.2",
+  "dependenciesUnchanged": true,
+  "builds": {
+    "normal": {
+      "renderer": "canvaskit",
+      "seconds": 66.3,
+      "revision": "4f521e6407db67584c47d332f47532fee5db0008dfd2f19c524f1bfec765c582"
+    },
+    "smoke": {
+      "renderer": "html",
+      "seconds": 53.8,
+      "revision": "aab6155405bda4dfd83fcf295799fefd7270b68d3eed61c162b72e839ac88e0f"
+    },
+    "assetsEach": 41
+  },
+  "twoVersionFixtures": {
+    "browsers": [
+      "chrome",
+      "edge"
+    ],
+    "overallExitCodes": [
+      0,
+      0
+    ],
+    "fixtureOnly": true
+  },
+  "fullFlutterSmokes": {
+    "browsers": [
+      "chrome",
+      "edge"
+    ],
+    "overallExitCodes": [
+      0,
+      0
+    ],
+    "approvedRecordings": 0,
+    "mediaRequests": 0
+  },
+  "boundaries": [
+    "Minimal two-version fixtures use synthetic IDB; not actual Flutter schema migration proof.",
+    "Full Flutter flows use the audio foundation plus web patch; later main reconciliation adds unchanged pure framework. Exact final-head CI must validate the combination.",
+    "No local native or browser-unit rerun claimed for this web-only slice; existing audio foundation316/211each and new final CI remain distinct.",
+    "No automatic activation/reload/storage operations; first cached-old-build handoff still requires all scoped tabs close.",
+    "No physical-device, human translation review or release claim."
+  ],
+  "evidenceProcessing": "Archived copies of two Flutter build logs trim generated trailing spaces only; raw logs remain unchanged under ignored mobile/build/browser-update-validation. Results and source hashes unchanged.",
+  "reconciledMain": "d6fb1524805b861d2684ff4f02d1e3c3cbe19c6c",
+  "finalCandidateBoundary": "Includes accepted matching consumers from main after the recorded local web-only build boundary. Shipped advisory, server, harness and workflow hashes remain unchanged. Fresh exact-head CI must validate this combination."
+}
