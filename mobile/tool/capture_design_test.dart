@@ -66,6 +66,31 @@ void main() {
       snapshot.dispose();
     }
 
+    await save('onboarding-welcome-tablet');
+    await tester.binding.setSurfaceSize(const Size(320, 740));
+    await tester.pumpAndSettle();
+    await save('onboarding-welcome-phone');
+    await tester.binding.setSurfaceSize(const Size(1440, 1000));
+    await tester.pumpAndSettle();
+    Future<void> choose(String text) async {
+      await tester.ensureVisible(find.text(text));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(text));
+      await tester.pumpAndSettle();
+    }
+
+    await choose('Continue');
+    await save('onboarding-grown-up');
+    await choose('12');
+    await choose('Continue');
+    await choose('Ages 4–5');
+    await save('onboarding-age');
+    await choose('Continue');
+    await choose('Tera');
+    await save('onboarding-companion');
+    await choose('Buna');
+    await choose('Let’s explore');
+    expect((await repository.load()).length, 1);
     await save('home-tablet');
     await tester.tap(find.text('Learn'));
     await tester.pumpAndSettle();

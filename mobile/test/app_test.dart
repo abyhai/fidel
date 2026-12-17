@@ -1,9 +1,9 @@
-import 'package:fidel_kids/app.dart';
+import 'support/journey_app_fixture.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   testWidgets('library opens seven orders', (tester) async {
-    await tester.pumpWidget(const FidelKidsApp());
+    await pumpReadyJourney(tester);
     await tester.ensureVisible(find.text('Explore Fidel'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Explore Fidel'));

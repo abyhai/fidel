@@ -5,6 +5,8 @@ import 'dart:js_interop';
 import 'dart:js_interop_unsafe';
 
 import 'package:fidel_kids/app.dart';
+import 'package:fidel_kids/core/journey/journey_controller.dart';
+import 'package:fidel_kids/core/journey/journey_preferences.dart';
 import 'package:fidel_kids/core/profiles/child_profile.dart';
 import 'package:fidel_kids/core/storage/indexeddb_learning_repository.dart';
 import 'package:fidel_kids/core/storage/profile_providers.dart';
@@ -24,16 +26,32 @@ Future<void> main() async {
   final repository = await IndexedDbLearningRepository.open(
     databaseName: databaseName,
   );
+  final container = ProviderContainer(overrides: [
+    learningRepositoryOpenerProvider.overrideWithValue(() async => repository),
+  ]);
+  final controller = container.read(journeyProvider.notifier);
+  await controller.ready;
+  if (container.read(journeyProvider).snapshot == null) {
+    container.dispose();
+    throw StateError('The isolated smoke journey could not be hydrated.');
+  }
   _semantics = SemanticsBinding.instance.ensureSemantics();
   final now = DateTime.utc(2026, 1, 1);
 
   Future<Map<String, Object?>> inspect() async {
-    final profiles = await repository.load();
+    final journey = await repository.loadJourney();
+    final profiles = journey.profiles;
     final result = <String, Object?>{
       'databaseName': databaseName,
       'profiles': profiles.map((profile) => profile.toJson()).toList(),
+      'preferences': journey.preferences.toJson(),
+      'learnerPreferences': {
+        for (final entry in journey.learnerPreferences.entries)
+          entry.key: entry.value.toJson(),
+      },
     };
-    if (profiles.any((profile) => profile.id == 'smoke-a')) {
+    if (profiles.any((profile) => profile.id == 'smoke-a') &&
+        profiles.any((profile) => profile.id == 'smoke-b')) {
       final a = await repository.loadMastery('smoke-a', 'ሀ');
       final b = await repository.loadMastery('smoke-b', 'ሀ');
       final report = await repository.learningReport('smoke-a', now);
@@ -56,24 +74,32 @@ Future<void> main() async {
     if ((await repository.load()).isNotEmpty) {
       throw StateError('The synthetic smoke database must start empty.');
     }
-    await repository.replaceAll([
-      ChildProfile(id: 'smoke-a', ageBand: AgeBand.preschool),
-      ChildProfile(id: 'smoke-b', ageBand: AgeBand.toddler),
-    ]);
+    final a = ChildProfile(id: 'smoke-a', ageBand: AgeBand.preschool);
+    final b = ChildProfile(id: 'smoke-b', ageBand: AgeBand.toddler);
+    await repository.completeSetup(InitialJourneySetup(
+      profile: a,
+      language: AppLanguage.en,
+      companion: JourneyCompanion.tera,
+      soundEnabled: false,
+      reduceMotion: true,
+    ));
+    await repository.replaceAll([a, b]);
+    await repository.setCompanion(b.id, JourneyCompanion.anbessa);
     for (var index = 0; index < 3; index++) {
       await repository.recordAttempt('smoke-a', 'ሀ',
           correctAnswer: true, assisted: false, now: now);
     }
     await repository.recordAttempt('smoke-b', 'ሀ',
         correctAnswer: true, assisted: true, now: now);
+    if (!await controller.retry()) {
+      throw StateError('Synthetic setup could not be published to the app.');
+    }
+    await binding.endOfFrame;
     return inspect();
   }
 
-  runApp(ProviderScope(
-    overrides: [
-      learningRepositoryOpenerProvider
-          .overrideWithValue(() async => repository),
-    ],
+  runApp(UncontrolledProviderScope(
+    container: container,
     child: const FidelKidsApp(),
   ));
   await binding.endOfFrame;
@@ -89,7 +115,7 @@ Future<void> main() async {
   api.setProperty(
       'close'.toJS,
       (() {
-        repository.close();
+        container.dispose();
         _semantics?.dispose();
         _semantics = null;
         return true.toJS;

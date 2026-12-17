@@ -14,7 +14,7 @@ void main() {
     db.execute('PRAGMA user_version = 1');
     final repo = SqliteProfileRepository(db);
     expect((await repo.load()).single.id, 'one');
-    expect(db.select('PRAGMA user_version').single['user_version'], 2);
+    expect(db.select('PRAGMA user_version').single['user_version'], 3);
     expect((await repo.loadMastery('one', 'ሀ')).attempts, 0);
   });
 

@@ -6,6 +6,7 @@ import '../../core/design/fidel_theme.dart';
 import '../../core/games/matching_game.dart';
 import '../../core/progress/practice_plan.dart';
 import '../../core/storage/profile_providers.dart';
+import '../../core/journey/journey_controller.dart';
 import '../profiles/profile_screen.dart';
 
 class PersonalizedPractice extends ConsumerStatefulWidget {
@@ -23,9 +24,12 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
   String? picked;
   String message = '';
   bool busy = false;
+  bool get controlsBusy => busy || ref.read(journeyProvider).busy;
   bool needsProfile = false;
   bool failed = false;
   bool storageNeedsReopen = false;
+  bool boundLearnerMissing = false;
+  int? boundExplorer;
   bool? correct;
   String tr(String en, String am) => widget.amharic ? am : en;
 
@@ -41,7 +45,7 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
   }
 
   Future<void> start() async {
-    if (busy) return;
+    if (controlsBusy) return;
     reopenStorageIfNeeded();
     setState(() {
       busy = true;
@@ -70,6 +74,8 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
       final plan = PracticePlan(child.ageBand, due);
       setState(() {
         profileId = child.id;
+        boundExplorer = profiles.indexOf(child) + 1;
+        boundLearnerMissing = false;
         game = MatchingSession(
             random: Random(),
             length: plan.length,
@@ -92,7 +98,13 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
 
   Future<void> answer(String glyph) async {
     final session = game;
-    if (busy || session == null || session.answered || session.finished) return;
+    if (controlsBusy ||
+        session == null ||
+        session.answered ||
+        session.finished) {
+      return;
+    }
+    final summaryRevision = ref.read(matchingSummaryRevisionProvider.notifier);
     reopenStorageIfNeeded();
     setState(() {
       busy = true;
@@ -103,11 +115,23 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
     });
     try {
       final repo = await ref.read(profileRepositoryProvider.future);
+      if (!(await repo.load()).any((profile) => profile.id == profileId)) {
+        if (mounted) {
+          setState(() {
+            boundLearnerMissing = true;
+            failed = true;
+          });
+        }
+        return;
+      }
       final isCorrect = glyph == session.question.target;
+      final wasAssisted = session.assisted;
+      // A wrong choice was observed even if its persistence later fails. Keep
+      // that local retry assistance without advancing or inventing an attempt.
+      if (!isCorrect) session.hint();
       await repo.recordAttempt(profileId!, session.question.target,
-          correctAnswer: isCorrect,
-          assisted: session.assisted,
-          now: DateTime.now());
+          correctAnswer: isCorrect, assisted: wasAssisted, now: DateTime.now());
+      if (summaryRevision.mounted) summaryRevision.state++;
       if (!mounted) return;
       setState(() {
         session.answer(glyph);
@@ -140,10 +164,28 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
   @override
   Widget build(BuildContext context) {
     final session = game;
+    final snapshot = ref.watch(journeyProvider).snapshot;
+    final currentPosition =
+        snapshot?.profiles.indexWhere((profile) => profile.id == profileId);
+    final displayedExplorer = currentPosition != null && currentPosition >= 0
+        ? currentPosition + 1
+        : boundExplorer;
+    final missing = boundLearnerMissing ||
+        (session != null &&
+            snapshot != null &&
+            !snapshot.profiles.any((profile) => profile.id == profileId));
+    final switched =
+        session != null && ref.watch(activeChildProvider) != profileId;
     final childSelected =
         ref.watch(activeChildProvider) != null && !needsProfile;
     return Scaffold(
-      appBar: AppBar(title: Text(tr('My practice', 'የእኔ ልምምድ'))),
+      appBar: AppBar(title: Text(tr('My practice', 'የእኔ ልምምድ')), actions: [
+        IconButton(
+            tooltip: tr('Family profiles', 'የቤተሰብ መለያዎች'),
+            onPressed: controlsBusy ? null : openProfiles,
+            icon: const FidelIcon(FidelIconType.people,
+                color: FidelColors.primary)),
+      ]),
       body: SafeArea(
           child: Center(
               child: ConstrainedBox(
@@ -154,6 +196,41 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
               if (session == null)
                 _introduction(context, childSelected)
               else ...[
+                Text(
+                    tr('This round: Explorer $displayedExplorer',
+                        'ይህ ዙር፦ ተጫዋች $displayedExplorer'),
+                    style: const TextStyle(
+                        fontWeight: FontWeight.w800,
+                        color: FidelColors.primary)),
+                if (missing || switched) ...[
+                  const SizedBox(height: 10),
+                  _notice(
+                      missing
+                          ? tr(
+                              'This learner was removed. Start a new round to continue.',
+                              'ይህ መለያ ተሰርዟል። ለመቀጠል አዲስ ዙር ጀምር።')
+                          : tr(
+                              'You changed explorers. This round still belongs to the learner who started it.',
+                              'ተጫዋቹ ተቀይሯል። ይህ ዙር አሁንም ለጀመረው ተጫዋች ነው።'),
+                      error: missing),
+                  OutlinedButton(
+                      onPressed: controlsBusy
+                          ? null
+                          : () {
+                              setState(() {
+                                game = null;
+                                profileId = null;
+                                boundExplorer = null;
+                                boundLearnerMissing = false;
+                                message = '';
+                              });
+                              start();
+                            },
+                      child: Text(tr(
+                          'Start a new round for the selected explorer',
+                          'ለተመረጠው ተጫዋች አዲስ ዙር ጀምር'))),
+                  const SizedBox(height: 14),
+                ],
                 Text(tr('A LITTLE REVIEW, JUST FOR YOU', 'የእኔ ልምምድ'),
                     style: const TextStyle(
                         fontSize: 11,
@@ -224,9 +301,10 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
                               width: 92,
                               height: 94,
                               child: OutlinedButton(
-                                onPressed: busy || session.answered
-                                    ? null
-                                    : () => answer(glyph),
+                                onPressed:
+                                    controlsBusy || missing || session.answered
+                                        ? null
+                                        : () => answer(glyph),
                                 style: OutlinedButton.styleFrom(
                                     padding: const EdgeInsets.all(12),
                                     disabledForegroundColor:
@@ -256,7 +334,7 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
                   const SizedBox(height: 12),
                   if (session.answered)
                     FilledButton(
-                        onPressed: busy
+                        onPressed: controlsBusy || missing
                             ? null
                             : () => setState(() {
                                   session.next();
@@ -271,7 +349,7 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
                         child: TextButton.icon(
                             icon: const FidelIcon(FidelIconType.spark,
                                 size: 18, color: FidelColors.primary),
-                            onPressed: busy
+                            onPressed: controlsBusy || missing
                                 ? null
                                 : () => setState(() {
                                       session.hint();
@@ -345,7 +423,7 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
                 'መጀመሪያ የልጅ መለያ ምረጥ።')),
             const SizedBox(height: 12),
             OutlinedButton.icon(
-                onPressed: busy ? null : openProfiles,
+                onPressed: controlsBusy ? null : openProfiles,
                 icon: const FidelIcon(FidelIconType.people,
                     size: 21, color: FidelColors.primary),
                 label: Text(tr('Open Family profiles', 'የልጅ መለያዎች'))),
@@ -356,7 +434,7 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
             const SizedBox(height: 12),
           ],
           FilledButton(
-              onPressed: busy || !childSelected ? null : start,
+              onPressed: controlsBusy || !childSelected ? null : start,
               child: Text(tr('Start personalized practice', 'የእኔን ልምምድ ጀምር'),
                   textAlign: TextAlign.center)),
         ],
@@ -419,7 +497,7 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
           SizedBox(
               width: double.infinity,
               child: FilledButton(
-                  onPressed: busy ? null : start,
+                  onPressed: controlsBusy ? null : start,
                   child: Text(tr('Practice again', 'እንደገና ተለማመድ')))),
           if (failed && message.isNotEmpty) ...[
             const SizedBox(height: 14),

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:fidel_kids/core/journey/journey_preferences.dart';
 import 'package:fidel_kids/core/profiles/child_profile.dart';
 import 'package:fidel_kids/core/profiles/learning_repository.dart';
 import 'package:fidel_kids/core/storage/profile_providers.dart';
@@ -10,9 +11,80 @@ import 'package:flutter_test/flutter_test.dart';
 class _TrackedRepository implements LearningRepository {
   int closeCount = 0;
   final closed = Completer<void>();
+  List<ChildProfile> profiles = [];
+  AppPreferences preferences = const AppPreferences();
+  final companions = <String, LearnerPreferences>{};
 
   @override
-  Future<List<ChildProfile>> load() async => const [];
+  Future<List<ChildProfile>> load() async => List.unmodifiable(profiles);
+
+  @override
+  Future<JourneySnapshot> loadJourney() async => JourneySnapshot(
+      profiles: profiles,
+      preferences: preferences,
+      learnerPreferences: companions);
+
+  @override
+  Future<void> replaceAll(List<ChildProfile> replacement) async {
+    final retained = replacement.map((profile) => profile.id).toSet();
+    if (replacement.length > 8 || retained.length != replacement.length) {
+      throw const FormatException('Invalid profiles');
+    }
+    profiles = List.of(replacement);
+    companions.removeWhere((id, _) => !retained.contains(id));
+    for (final profile in profiles) {
+      companions.putIfAbsent(
+          profile.id, () => LearnerPreferences(profileId: profile.id));
+    }
+    preferences = AppPreferences.fromJson({
+      ...preferences.toJson(),
+      'activeProfileId': retained.contains(preferences.activeProfileId)
+          ? preferences.activeProfileId
+          : null,
+      'setupComplete': profiles.isNotEmpty || preferences.setupComplete,
+    });
+  }
+
+  @override
+  Future<JourneySnapshot> completeSetup(InitialJourneySetup setup) async {
+    if (profiles.isNotEmpty || preferences.setupComplete) {
+      throw StateError('Already configured');
+    }
+    profiles = [setup.profile];
+    preferences = AppPreferences(
+      activeProfileId: setup.profile.id,
+      language: setup.language,
+      soundEnabled: setup.soundEnabled,
+      reduceMotion: setup.reduceMotion,
+      setupComplete: true,
+    );
+    companions[setup.profile.id] = LearnerPreferences(
+        profileId: setup.profile.id, companion: setup.companion);
+    return loadJourney();
+  }
+
+  @override
+  Future<AppPreferences> patchAppPreferences(AppPreferencesPatch patch) async =>
+      preferences = preferences.apply(patch);
+
+  @override
+  Future<AppPreferences> selectActiveProfile(String? profileId) async {
+    if (profileId != null &&
+        !profiles.any((profile) => profile.id == profileId)) {
+      throw const FormatException('Unknown learner');
+    }
+    return preferences = preferences.withActiveProfile(profileId);
+  }
+
+  @override
+  Future<LearnerPreferences> setCompanion(
+      String profileId, JourneyCompanion companion) async {
+    if (!profiles.any((profile) => profile.id == profileId)) {
+      throw const FormatException('Unknown learner');
+    }
+    return companions[profileId] =
+        LearnerPreferences(profileId: profileId, companion: companion);
+  }
 
   @override
   void close() {

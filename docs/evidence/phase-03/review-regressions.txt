@@ -1,0 +1,29 @@
+00:00 +0: loading J:/fidel/fidel/.tools/worktrees/phase03/mobile/test/journey_flow_test.dart
+00:00 +0: J:/fidel/fidel/.tools/worktrees/phase03/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:00 +1: J:/fidel/fidel/.tools/worktrees/phase03/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:00 +2: J:/fidel/fidel/.tools/worktrees/phase03/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:00 +3: J:/fidel/fidel/.tools/worktrees/phase03/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:00 +4: J:/fidel/fidel/.tools/worktrees/phase03/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:00 +5: J:/fidel/fidel/.tools/worktrees/phase03/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:01 +6: J:/fidel/fidel/.tools/worktrees/phase03/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:01 +7: J:/fidel/fidel/.tools/worktrees/phase03/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:02 +8: J:/fidel/fidel/.tools/worktrees/phase03/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:02 +9: J:/fidel/fidel/.tools/worktrees/phase03/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:02 +10: J:/fidel/fidel/.tools/worktrees/phase03/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:02 +11: J:/fidel/fidel/.tools/worktrees/phase03/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:03 +12: J:/fidel/fidel/.tools/worktrees/phase03/mobile/test/journey_controller_recovery_test.dart: retained practice retries cannot close a pending Family save
+00:03 +13: J:/fidel/fidel/.tools/worktrees/phase03/mobile/test/storage_recovery_test.dart: Family retains committed choices until an explicit fresh reload
+00:03 +14: J:/fidel/fidel/.tools/worktrees/phase03/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:03 +15: J:/fidel/fidel/.tools/worktrees/phase03/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:04 +16: J:/fidel/fidel/.tools/worktrees/phase03/mobile/test/journey_flow_test.dart: legacy learners require a chooser and deleting the last learner keeps configured preferences
+00:04 +17: J:/fidel/fidel/.tools/worktrees/phase03/mobile/test/journey_flow_test.dart: learner switches retain library search and preferences retain the current reading round
+00:05 +18: J:/fidel/fidel/.tools/worktrees/phase03/mobile/test/journey_flow_test.dart: deleting a bound practice learner blocks advancement and requires a new round
+00:05 +19: J:/fidel/fidel/.tools/worktrees/phase03/mobile/test/journey_flow_test.dart: saved motion preference cannot override OS reduced motion
+00:05 +20: J:/fidel/fidel/.tools/worktrees/phase03/mobile/test/journey_flow_test.dart: Home recommendation uses only saved matching answers and due review
+00:05 +21: J:/fidel/fidel/.tools/worktrees/phase03/mobile/test/journey_flow_test.dart: practice entered from Games refreshes Home after a committed answer
+00:06 +22: J:/fidel/fidel/.tools/worktrees/phase03/mobile/test/journey_flow_test.dart: Home Retry reloads selection after an externally deleted learner
+00:06 +23: J:/fidel/fidel/.tools/worktrees/phase03/mobile/test/journey_flow_test.dart: learner switches start fresh reading tiles and game scores
+00:07 +24: J:/fidel/fidel/.tools/worktrees/phase03/mobile/test/journey_flow_test.dart: a pushed practice route keeps its original learner after the shell switches
+00:08 +25: J:/fidel/fidel/.tools/worktrees/phase03/mobile/test/journey_flow_test.dart: practice relabels a retained learner after an earlier sibling is deleted
+00:08 +26: J:/fidel/fidel/.tools/worktrees/phase03/mobile/test/journey_flow_test.dart: a setup completed elsewhere is adopted only after explicit reload
+00:08 +27: All tests passed!

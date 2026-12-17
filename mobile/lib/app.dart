@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'core/audio/audio_preference_scope.dart';
+import 'core/journey/journey_controller.dart';
+import 'core/journey/journey_preferences.dart';
 import 'core/design/fidel_icon.dart';
+import 'core/design/fidel_brand.dart';
 import 'core/design/fidel_theme.dart';
 import 'core/localization/fidel_strings.dart';
 import 'features/games/game_screen.dart';
@@ -8,15 +13,19 @@ import 'features/home/adventure_home.dart';
 import 'features/library/fidel_library.dart';
 import 'features/profiles/profile_screen.dart';
 import 'features/reading/reading_screen.dart';
+import 'features/journey/journey_landing.dart';
+import 'features/journey/companion_picker.dart';
 
-class FidelKidsApp extends StatefulWidget {
+class FidelKidsApp extends ConsumerStatefulWidget {
   const FidelKidsApp({super.key});
   @override
-  State<FidelKidsApp> createState() => _FidelKidsAppState();
+  ConsumerState<FidelKidsApp> createState() => _FidelKidsAppState();
 }
 
-class _FidelKidsAppState extends State<FidelKidsApp> {
-  bool amharic = false;
+class _FidelKidsAppState extends ConsumerState<FidelKidsApp> {
+  bool get amharic =>
+      ref.read(journeyProvider).snapshot?.preferences.language ==
+      AppLanguage.am;
   int selected = 0;
   final visited = <int>{0};
   final journeyKey = GlobalKey(debugLabel: 'learning-journey');
@@ -28,6 +37,8 @@ class _FidelKidsAppState extends State<FidelKidsApp> {
 
   @override
   Widget build(BuildContext context) {
+    final journey = ref.watch(journeyProvider);
+    final preferences = journey.snapshot?.preferences ?? const AppPreferences();
     final strings = FidelStrings(amharic);
     final labels = [strings.home, strings.learn, strings.play, strings.read];
     const icons = [
@@ -43,25 +54,81 @@ class _FidelKidsAppState extends State<FidelKidsApp> {
       supportedLocales: const [Locale('en'), Locale('am')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       theme: fidelTheme(),
-      home: LayoutBuilder(builder: (context, constraints) {
+      builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(
+              disableAnimations: preferences.effectiveReduceMotion(
+                  MediaQuery.disableAnimationsOf(context))),
+          child: AudioPreferenceScope(
+              soundEnabled: preferences.soundEnabled, child: child!)),
+      home:
+          JourneyLanding(child: LayoutBuilder(builder: (context, constraints) {
         final wide = constraints.maxWidth >= 900;
         final stack = IndexedStack(key: journeyKey, index: selected, children: [
-          AdventureHome(strings: strings, onSelect: select),
+          AdventureHome(
+              strings: strings,
+              onSelect: select,
+              companion: mascotFor(
+                  journey.snapshot?.activeLearnerPreferences?.companion ??
+                      JourneyCompanion.buna),
+              onCompanionSelected: journey.busy
+                  ? null
+                  : (friend) {
+                      final id = journey.snapshot?.activeProfile?.id;
+                      if (id != null) {
+                        ref.read(journeyProvider.notifier).companion(
+                            id, JourneyCompanion.values.byName(friend.name));
+                      }
+                    },
+              recommendation: ref.watch(homeRecommendationProvider),
+              onRetryRecommendation: journey.busy
+                  ? null
+                  : () async {
+                      if (ref.read(journeyProvider).busy) return;
+                      await ref
+                          .read(journeyProvider.notifier)
+                          .retry(reopen: true);
+                      if (mounted) ref.invalidate(homeRecommendationProvider);
+                    }),
           if (visited.contains(1))
             FidelLibrary(strings: strings)
           else
             const SizedBox.shrink(),
           if (visited.contains(2))
-            GameScreen(amharic: amharic)
+            GameScreen(
+                key: ValueKey('games-${preferences.activeProfileId}'),
+                amharic: amharic)
           else
             const SizedBox.shrink(),
           if (visited.contains(3))
-            ReadingScreen(amharic: amharic)
+            ReadingScreen(
+                key: ValueKey('reading-${preferences.activeProfileId}'),
+                amharic: amharic)
           else
             const SizedBox.shrink(),
         ]);
         final content = Column(children: [
           _header(context, wide),
+          if (journey.failure != null)
+            Material(
+                color: FidelColors.peach,
+                child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 20, vertical: 10),
+                    child: Row(children: [
+                      Expanded(
+                          child: Semantics(
+                              liveRegion: true,
+                              child: Text(amharic
+                                  ? 'ምርጫዎቹን ማረጋገጥ አልተቻለም። እንደገና ይሞክሩ።'
+                                  : 'We couldn’t confirm your saved choices. Try again.'))),
+                      TextButton(
+                          onPressed: journey.busy
+                              ? null
+                              : () =>
+                                  ref.read(journeyProvider.notifier).retry(),
+                          child: Text(
+                              amharic ? 'እንደገና ክፈት' : 'Reload saved choices')),
+                    ]))),
           Expanded(
               child: Align(
                   alignment: Alignment.topCenter,
@@ -89,7 +156,7 @@ class _FidelKidsAppState extends State<FidelKidsApp> {
                                     const Padding(
                                         padding:
                                             EdgeInsets.fromLTRB(28, 30, 24, 32),
-                                        child: _Brand()),
+                                        child: FidelBrand()),
                                     Expanded(
                                         child: NavigationRail(
                                       extended: true,
@@ -175,7 +242,7 @@ class _FidelKidsAppState extends State<FidelKidsApp> {
                       ]),
                 ),
         );
-      }),
+      })),
     );
   }
 
@@ -187,14 +254,19 @@ class _FidelKidsAppState extends State<FidelKidsApp> {
         child: Row(children: [
           if (!wide)
             const Expanded(
-                child: Align(alignment: Alignment.centerLeft, child: _Brand()))
+                child:
+                    Align(alignment: Alignment.centerLeft, child: FidelBrand()))
           else
             Expanded(
                 child: Text(amharic ? 'ፊደል እንማር!' : 'Ready, set, explore!',
                     style: const TextStyle(
                         fontSize: 13, color: FidelColors.muted))),
           TextButton(
-              onPressed: () => setState(() => amharic = !amharic),
+              onPressed: ref.watch(journeyProvider).busy
+                  ? null
+                  : () => ref.read(journeyProvider.notifier).preferences(
+                      AppPreferencesPatch(
+                          language: amharic ? AppLanguage.en : AppLanguage.am)),
               style: TextButton.styleFrom(
                   padding: const EdgeInsets.symmetric(horizontal: 12)),
               child: Text(amharic ? 'English' : 'አማርኛ',
@@ -250,50 +322,4 @@ class _NavigationIcon extends StatelessWidget {
         child: FidelIcon(type,
             size: 25, color: selected ? FidelColors.primary : FidelColors.ink),
       );
-}
-
-class _Brand extends StatelessWidget {
-  const _Brand();
-  @override
-  Widget build(BuildContext context) => Semantics(
-      label: 'Fidel Kids',
-      child: SizedBox(
-          width: 128,
-          child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: Row(mainAxisSize: MainAxisSize.min, children: [
-                Container(
-                    width: 38,
-                    height: 42,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                        color: FidelColors.primary,
-                        borderRadius: BorderRadius.circular(13)),
-                    child: const Text('ፊ',
-                        style: TextStyle(
-                            fontFamily: 'NotoSansEthiopic',
-                            fontSize: 26,
-                            color: FidelColors.gold,
-                            fontWeight: FontWeight.w700))),
-                const SizedBox(width: 9),
-                const Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text('fidel',
-                          style: TextStyle(
-                              fontSize: 27,
-                              height: 1,
-                              fontWeight: FontWeight.w900,
-                              letterSpacing: -1.5)),
-                      SizedBox(height: 4),
-                      Text('LITTLE ROOTS. BIG WORLDS.',
-                          style: TextStyle(
-                              fontSize: 5.7,
-                              letterSpacing: .8,
-                              fontWeight: FontWeight.w800,
-                              color: FidelColors.muted)),
-                    ]),
-              ]))));
 }

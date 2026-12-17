@@ -1,4 +1,4 @@
-import 'package:fidel_kids/app.dart';
+import 'support/journey_app_fixture.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -7,7 +7,7 @@ void main() {
       (tester) async {
     await tester.binding.setSurfaceSize(const Size(390, 844));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    await tester.pumpWidget(const FidelKidsApp());
+    await pumpReadyJourney(tester);
     await tester.tap(find.text('Learn'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'ሙ');
@@ -60,9 +60,10 @@ void main() {
         (tester) async {
       await tester.binding.setSurfaceSize(const Size(320, 640));
       addTearDown(() => tester.binding.setSurfaceSize(null));
-      await tester.pumpWidget(MediaQuery(
-          data: const MediaQueryData(textScaler: TextScaler.linear(2)),
-          child: const FidelKidsApp()));
+      await pumpReadyJourney(tester,
+          wrapper: (app) => MediaQuery(
+              data: const MediaQueryData(textScaler: TextScaler.linear(2)),
+              child: app));
       if (amharic) {
         await tester.tap(find.text('አማርኛ'));
         await tester.pumpAndSettle();
