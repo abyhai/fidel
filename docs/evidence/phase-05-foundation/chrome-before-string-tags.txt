@@ -1,0 +1,186 @@
+The HTML Renderer is deprecated. Do not use "--web-renderer=html".
+See: https://docs.flutter.dev/to/web-html-renderer-deprecation
+00:00 +0: loading J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/curriculum_reference_test.dart
+00:00 +0: test\curriculum_reference_test.dart: reference roundtrip retains snapshot, kind and stable identity
+00:00 +1: test\curriculum_reference_test.dart: all three kinds decode with their own ID namespace
+00:00 +2: test\curriculum_reference_test.dart: malformed or future serialized records are rejected
+00:00 +2 -1: test\curriculum_reference_test.dart: malformed or future serialized records are rejected [E]
+  Expected: throws <Instance of 'FormatException'>
+    Actual: <Closure: () => CurriculumItemReference from: () => curriculum_reference.CurriculumItemReference.fromJson(record)>
+     Which: returned <Instance of 'CurriculumItemReference'>
+  {schemaVersion: 1, curriculumVersion: fidel-core-1, kind: glyph, itemId: fidel.glyph.u1200}
+  
+  dart-sdk\lib\_internal\js_dev_runtime\private\ddc_runtime\errors.dart 288:3     throw_
+  packages\matcher\src\expect\prints_matcher.dart.js 522:22                       fail
+  packages\matcher\src\expect\prints_matcher.dart.js 494:16                       _expect
+  packages\matcher\src\expect\prints_matcher.dart.js 454:12                       expect$
+  packages\flutter_test\src\test_text_input_key_handler.dart.js 12454:12          expect$
+  curriculum_reference_test.dart.js 162:23                                        <fn>
+  packages\test_api\src\backend\declarer.dart.js 256:152                          <fn>
+  dart-sdk\lib\_internal\js_dev_runtime\patch\async_patch.dart 610:19             <fn>
+  dart-sdk\lib\_internal\js_dev_runtime\patch\async_patch.dart 634:23             <fn>
+  packages\stack_trace\src\stack_zone_specification.dart.js 161:305               <fn>
+  packages\stack_trace\src\stack_zone_specification.dart.js 208:16                [_run]
+  packages\stack_trace\src\stack_zone_specification.dart.js 161:239               <fn>
+  dart-sdk\lib\_internal\js_dev_runtime\patch\async_patch.dart 581:31             <fn>
+  dart-sdk\lib\async\zone.dart 1422:47                                            _rootRunUnary
+  dart-sdk\lib\async\zone.dart 1324:19                                            runUnary
+  dart-sdk\lib\async\future_impl.dart 204:18                                      handleValue
+  dart-sdk\lib\async\future_impl.dart 902:44                                      handleValueCallback
+  dart-sdk\lib\async\future_impl.dart 931:13                                      _propagateToListeners
+  dart-sdk\lib\async\future_impl.dart 707:5                                       [_completeWithValue]
+  dart-sdk\lib\_internal\js_dev_runtime\patch\async_patch.dart 496:7              complete
+  dart-sdk\lib\_internal\js_dev_runtime\patch\async_patch.dart 558:12             _asyncReturn
+  packages\test_api\src\backend\declarer.dart.js 369:28                           <fn>
+  dart-sdk\lib\_internal\js_dev_runtime\patch\async_patch.dart 610:19             <fn>
+  dart-sdk\lib\_internal\js_dev_runtime\patch\async_patch.dart 634:23             <fn>
+  packages\stack_trace\src\stack_zone_specification.dart.js 161:305               <fn>
+  packages\stack_trace\src\stack_zone_specification.dart.js 208:16                [_run]
+  packages\stack_trace\src\stack_zone_specification.dart.js 161:239               <fn>
+  dart-sdk\lib\_internal\js_dev_runtime\patch\async_patch.dart 581:31             <fn>
+  dart-sdk\lib\async\zone.dart 1422:47                                            _rootRunUnary
+  dart-sdk\lib\async\zone.dart 1324:19                                            runUnary
+  dart-sdk\lib\async\future_impl.dart 204:18                                      handleValue
+  dart-sdk\lib\async\future_impl.dart 902:44                                      handleValueCallback
+  dart-sdk\lib\async\future_impl.dart 931:13                                      _propagateToListeners
+  dart-sdk\lib\async\future_impl.dart 513:9                                       <fn>
+  packages\stack_trace\src\stack_zone_specification.dart.js 208:16                [_run]
+  packages\stack_trace\src\stack_zone_specification.dart.js 151:119               <fn>
+  dart-sdk\lib\async\zone.dart 1414:13                                            _rootRun
+  dart-sdk\lib\async\zone.dart 1317:19                                            run
+  dart-sdk\lib\async\zone.dart 1225:7                                             runGuarded
+  dart-sdk\lib\async\zone.dart 1265:23                                            callback
+  dart-sdk\lib\async\schedule_microtask.dart 40:11                                _microtaskLoop
+  dart-sdk\lib\async\schedule_microtask.dart 49:5                                 _startMicrotaskLoop
+  dart-sdk\lib\_internal\js_dev_runtime\patch\async_patch.dart 186:7              <fn>
+  ===== asynchronous gap ===========================
+  dart-sdk\lib\async\zone.dart 1353:19                                            registerBinaryCallback
+  dart-sdk\lib\_internal\js_dev_runtime\patch\async_patch.dart 633:23             _wrapJsFunctionForAsync
+  packages\test_api\src\backend\declarer.dart.js 839:35                           <fn>
+  dart-sdk\lib\async\zone.dart 1414:13                                            _rootRun
+  dart-sdk\lib\async\zone.dart 1317:19                                            run
+  dart-sdk\lib\async\zone.dart 1837:67                                            _runZoned
+  dart-sdk\lib\async\zone.dart 1777:10                                            runZoned
+  packages\test_api\src\backend\declarer.dart.js 837:13                           [_waitForOutstandingCallbacks]
+  packages\test_api\src\backend\declarer.dart.js 965:80                           <fn>
+  dart-sdk\lib\_internal\js_dev_runtime\patch\async_patch.dart 610:19             <fn>
+  dart-sdk\lib\_internal\js_dev_runtime\patch\async_patch.dart 634:23             <fn>
+  packages\stack_trace\src\stack_zone_specification.dart.js 161:305               <fn>
+  packages\stack_trace\src\stack_zone_specification.dart.js 208:16                [_run]
+  packages\stack_trace\src\stack_zone_specification.dart.js 161:239               <fn>
+  dart-sdk\lib\_internal\js_dev_runtime\patch\async_patch.dart 581:31             <fn>
+  dart-sdk\lib\async\zone.dart 1422:47                                            _rootRunUnary
+  dart-sdk\lib\async\zone.dart 1324:19                                            runUnary
+  dart-sdk\lib\async\future_impl.dart 204:18                                      handleValue
+  dart-sdk\lib\async\future_impl.dart 902:44                                      handleValueCallback
+  dart-sdk\lib\async\future_impl.dart 931:13                                      _propagateToListeners
+  dart-sdk\lib\async\future_impl.dart 698:7                                       [_complete]
+  dart-sdk\lib\async\future.dart 263:13                                           <fn>
+  packages\stack_trace\src\stack_zone_specification.dart.js 208:16                [_run]
+  packages\stack_trace\src\stack_zone_specification.dart.js 151:119               <fn>
+  dart-sdk\lib\async\zone.dart 1406:47                                            _rootRun
+  dart-sdk\lib\async\zone.dart 1317:19                                            run
+  dart-sdk\lib\async\zone.dart 1225:7                                             runGuarded
+  dart-sdk\lib\async\zone.dart 1265:23                                            <fn>
+  packages\stack_trace\src\stack_zone_specification.dart.js 208:16                [_run]
+  packages\stack_trace\src\stack_zone_specification.dart.js 151:119               <fn>
+  dart-sdk\lib\async\zone.dart 1414:13                                            _rootRun
+  dart-sdk\lib\async\zone.dart 1317:19                                            run
+  dart-sdk\lib\async\zone.dart 1249:23                                            <fn>
+  dart-sdk\lib\_internal\js_dev_runtime\private\isolate_helper.dart 47:11         internalCallback
+  ===== asynchronous gap ===========================
+  dart-sdk\lib\async\zone.dart 1353:19                                            registerBinaryCallback
+  dart-sdk\lib\_internal\js_dev_runtime\patch\async_patch.dart 633:23             _wrapJsFunctionForAsync
+  packages\test_api\src\backend\declarer.dart.js 953:39                           <fn>
+  dart-sdk\lib\async\zone.dart 1414:13                                            _rootRun
+  dart-sdk\lib\async\zone.dart 1317:19                                            run
+  dart-sdk\lib\async\zone.dart 1837:67                                            _runZoned
+  dart-sdk\lib\async\zone.dart 1777:10                                            runZoned
+  packages\test_api\src\backend\declarer.dart.js 951:17                           <fn>
+  packages\test_api\src\backend\declarer.dart.js 996:9                            [_guardIfGuarded]
+  packages\test_api\src\backend\declarer.dart.js 950:30                           <fn>
+  packages\stack_trace\src\stack_zone_specification.dart.js 1221:18               <fn>
+  dart-sdk\lib\async\zone.dart 1414:13                                            _rootRun
+  dart-sdk\lib\async\zone.dart 1317:19                                            run
+  dart-sdk\lib\async\zone.dart 1837:67                                            _runZoned
+  dart-sdk\lib\async\zone.dart 1777:10                                            runZoned
+  packages\stack_trace\src\stack_zone_specification.dart.js 1219:20               capture
+  packages\test_api\src\backend\declarer.dart.js 949:19                           [_onRun]
+  packages\test_api\src\backend\live_test_controller.dart.js 149:20               run
+  packages\test_api\src\backend\remote_listener.dart.js 217:18                    <fn>
+  dart-sdk\lib\async\zone.dart 1414:13                                            _rootRun
+  dart-sdk\lib\async\zone.dart 1317:19                                            run
+  dart-sdk\lib\async\zone.dart 1837:67                                            _runZoned
+  dart-sdk\lib\async\zone.dart 1777:10                                            runZoned
+  packages\test_api\src\backend\remote_listener.dart.js 216:13                    [_runLiveTest]
+  packages\test_api\src\backend\remote_listener.dart.js 197:27                    <fn>
+  dart-sdk\lib\async\zone.dart 1422:47                                            _rootRunUnary
+  dart-sdk\lib\async\zone.dart 1324:19                                            runUnary
+  dart-sdk\lib\async\zone.dart 1233:7                                             runUnaryGuarded
+  dart-sdk\lib\async\stream_impl.dart 366:5                                       [_sendData]
+  dart-sdk\lib\async\stream_impl.dart 297:7                                       [_add]
+  dart-sdk\lib\async\stream_controller.dart 777:5                                 [_sendData]
+  dart-sdk\lib\async\stream_controller.dart 651:7                                 [_add]
+  dart-sdk\lib\async\stream_controller.dart 606:5                                 add
+  dart-sdk\lib\async\zone.dart 1430:13                                            _rootRunUnary
+  dart-sdk\lib\async\zone.dart 1324:19                                            runUnary
+  dart-sdk\lib\async\zone.dart 1233:7                                             runUnaryGuarded
+  dart-sdk\lib\async\stream_impl.dart 366:5                                       [_sendData]
+  dart-sdk\lib\async\stream_impl.dart 297:7                                       [_add]
+  dart-sdk\lib\async\stream_controller.dart 777:5                                 [_sendData]
+  dart-sdk\lib\async\stream_controller.dart 651:7                                 [_add]
+  dart-sdk\lib\async\stream_controller.dart 606:5                                 add
+  dart-sdk\lib\async\stream_controller.dart 870:5                                 add
+  packages\stream_channel\src\stream_channel_controller.dart.js 995:22            add
+  packages\stream_channel\src\stream_channel_controller.dart.js 417:31            <fn>
+  dart-sdk\lib\async\zone.dart 1609:9                                             runUnaryGuarded
+  dart-sdk\lib\internal\async_cast.dart 85:5                                      [_onData]
+  dart-sdk\lib\async\zone.dart 1609:9                                             runUnaryGuarded
+  dart-sdk\lib\async\stream_impl.dart 366:5                                       [_sendData]
+  dart-sdk\lib\async\stream_impl.dart 297:7                                       [_add]
+  dart-sdk\lib\async\stream_controller.dart 777:5                                 [_sendData]
+  dart-sdk\lib\async\stream_controller.dart 651:7                                 [_add]
+  dart-sdk\lib\async\stream_controller.dart 606:5                                 add
+  dart-sdk\lib\async\zone.dart 1609:9                                             runUnaryGuarded
+  dart-sdk\lib\async\stream_impl.dart 366:5                                       [_sendData]
+  dart-sdk\lib\async\stream_impl.dart 297:7                                       [_add]
+  dart-sdk\lib\async\stream_controller.dart 777:5                                 [_sendData]
+  dart-sdk\lib\async\stream_controller.dart 651:7                                 [_add]
+  dart-sdk\lib\async\stream_controller.dart 606:5                                 add
+  dart-sdk\lib\async\stream_controller.dart 870:5                                 add
+  dart-sdk\lib\async\zone.dart 1609:9                                             runUnaryGuarded
+  dart-sdk\lib\async\stream_impl.dart 366:5                                       [_sendData]
+  dart-sdk\lib\async\stream_impl.dart 297:7                                       [_add]
+  dart-sdk\lib\async\stream_controller.dart 777:5                                 [_sendData]
+  dart-sdk\lib\async\stream_controller.dart 651:7                                 [_add]
+  dart-sdk\lib\async\stream_controller.dart 606:5                                 add
+  dart-sdk\lib\async\zone.dart 1609:9                                             runUnaryGuarded
+  dart-sdk\lib\async\stream_impl.dart 366:5                                       [_sendData]
+  dart-sdk\lib\async\stream_impl.dart 297:7                                       [_add]
+  dart-sdk\lib\async\stream_controller.dart 777:5                                 [_sendData]
+  dart-sdk\lib\async\stream_controller.dart 651:7                                 [_add]
+  dart-sdk\lib\async\stream_controller.dart 606:5                                 add
+  dart-sdk\lib\async\stream_controller.dart 870:5                                 add
+  packages\stream_channel\src\stream_channel_controller.dart.js 995:22            add
+  packages\flutter_test\src\_test_selector_web.dart.js 82:29                      <fn>
+  dart-sdk\lib\_internal\js_dev_runtime\patch\js_allow_interop_patch.dart 212:27  _callDartFunctionFast1
+  
+00:00 +2 -1: test\curriculum_reference_test.dart: invalid const references fail before encoding
+00:00 +3 -1: loading J:/fidel/fidel/.tools/worktrees/phase05/mobile/test/versioned_fidel_catalog_test.dart
+00:03 +3 -1: test\versioned_fidel_catalog_test.dart: snapshot preserves the exact inherited roots, order and glyph keys
+00:03 +4 -1: test\versioned_fidel_catalog_test.dart: identity derives from Unicode rather than mutable display position
+00:03 +5 -1: test\versioned_fidel_catalog_test.dart: all inherited metadata is draft with recorded repository provenance
+00:03 +6 -1: test\versioned_fidel_catalog_test.dart: collections cannot mutate catalog inventory or review metadata
+00:03 +7 -1: test\versioned_fidel_catalog_test.dart: lookup rejects malformed syntax and does not resolve another snapshot
+00:03 +8 -1: test\versioned_fidel_catalog_test.dart: duplicate IDs in each core collection are reported
+00:03 +9 -1: test\versioned_fidel_catalog_test.dart: missing core inventory, duplicated glyphs and order mismatches are rejected
+00:03 +10 -1: test\versioned_fidel_catalog_test.dart: unknown, cross-kind and cross-version relationships are rejected
+00:03 +11 -1: test\versioned_fidel_catalog_test.dart: self-consistent non-core family replacement cannot pass by preserving counts
+00:03 +12 -1: test\versioned_fidel_catalog_test.dart: family membership must preserve all seven reciprocal legacy positions
+00:03 +13 -1: test\versioned_fidel_catalog_test.dart: approval without review evidence cannot reach lesson selection
+00:03 +14 -1: test\versioned_fidel_catalog_test.dart: approval evidence must identify reviewer, reference, snapshot and UTC date
+00:03 +15 -1: test\versioned_fidel_catalog_test.dart: provenance needs a revision and unique nonempty source records
+00:03 +16 -1: test\versioned_fidel_catalog_test.dart: draft lessons remain excluded even when evidence records are present
+00:03 +17 -1: test\versioned_fidel_catalog_test.dart: approved lessons reject draft dependencies, including family members
+00:03 +18 -1: test\versioned_fidel_catalog_test.dart: lesson IDs and references cannot duplicate or target unknown items
+00:03 +19 -1: Some tests failed.
