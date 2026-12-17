@@ -1,0 +1,50 @@
+{
+  "head": "27a129c9e977ce11c86da2644af2effa20564bbe",
+  "merge": "a5ee68b3ce2b917cf6c5fa8046a80eb97f1db783",
+  "pullRequest": "https://github.com/abyhai/fidel/pull/25",
+  "date": "2026-12-17",
+  "checks": [
+    {
+      "name": "ios",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50156129044/job/154666413417"
+    },
+    {
+      "name": "planning-docs",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50156128805/job/154666413396"
+    },
+    {
+      "name": "android",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50156129044/job/154666412858"
+    },
+    {
+      "name": "browser (chrome)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50156128765/job/154666412844"
+    },
+    {
+      "name": "test",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50156128770/job/154666412837"
+    },
+    {
+      "name": "browser (edge)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50156128765/job/154666412656"
+    }
+  ],
+  "nativeTestSummary": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0
+  },
+  "boundary": "Build/metadata/support-directory eligibility and clean locked integration, not actual parent OS backup/restore or commercial release."
+}
