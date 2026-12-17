@@ -1,0 +1,2 @@
+# Asset intake
+Approved mascot artwork, adventure illustrations, Ethiopic font files and native recordings must be imported from the original design package with provenance and redistribution rights verified. No placeholder font or unreviewed audio is bundled in this increment. Planned directories: mascots/, worlds/, vocabulary/, fonts/, audio/. Register actual files in pubspec.yaml only after import. Record font license and audio educator approval. Do not download assets at runtime.
