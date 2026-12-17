@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'core/design/adventure_card.dart';
+import 'features/home/adventure_home.dart';
 import 'core/design/fidel_theme.dart';
 import 'core/localization/fidel_strings.dart';
 import 'features/library/fidel_library.dart';
@@ -37,25 +37,7 @@ class _FidelKidsAppState extends State<FidelKidsApp> {
         body: SafeArea(child: LayoutBuilder(builder: (context, constraints) {
           final wide = constraints.maxWidth >= 800;
           final page = switch (selected) {
-            0 => ListView(padding: const EdgeInsets.all(20), children: [
-              Text(strings.welcome, style: Theme.of(context).textTheme.headlineMedium),
-              const SizedBox(height: 16),
-              GridView(
-                shrinkWrap: true, physics: const NeverScrollableScrollPhysics(),
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: wide ? 3 : (constraints.maxWidth < 360 ? 1 : 2),
-                  mainAxisExtent: 220.0 * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 3.0).toDouble(),
-                  crossAxisSpacing: 12, mainAxisSpacing: 12,
-                ),
-                children: [
-                  AdventureCard(title: strings.explore, icon: icons[1],
-                    color: FidelColors.lavender, onTap: () => select(1)),
-                  AdventureCard(title: strings.play, icon: icons[2],
-                    color: FidelColors.sunshine, onTap: () => select(2)),
-                  AdventureCard(title: strings.read, icon: icons[3],
-                    color: FidelColors.green, onTap: () => select(3)),
-                ]),
-            ]),
+            0 => AdventureHome(strings: strings, onSelect: select),
             1 => FidelLibrary(strings: strings),
             _ => Center(child: Text(strings.pending)),
           };
