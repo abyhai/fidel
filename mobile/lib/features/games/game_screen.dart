@@ -1,17 +1,17 @@
-import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/design/celebration_frame.dart';
 import '../../core/design/fidel_icon.dart';
 import '../../core/design/fidel_theme.dart';
 import '../../core/design/mascot.dart';
-import '../../core/games/matching_game.dart';
+import '../../core/games/framework/game_configuration.dart';
+import '../../core/games/framework/game_round.dart';
 import '../../core/journey/journey_controller.dart';
 import '../../core/learning/evidence_game_driver.dart';
 import '../../core/learning/evidence_providers.dart';
-import '../../core/learning/learning_evidence.dart';
 import 'family_train_screen.dart';
 import 'game_evidence_status.dart';
+import 'matching_framework_providers.dart';
 import 'personalized_practice.dart';
 
 class GameScreen extends ConsumerStatefulWidget {
@@ -23,10 +23,12 @@ class GameScreen extends ConsumerStatefulWidget {
 
 class _GameScreenState extends ConsumerState<GameScreen> {
   late EvidenceGameDriver driver;
-  MatchingSession? session;
+  GameRound? session;
+  // One answered card remains visible until Next; it is never used for writing.
+  GamePrompt? answeredPrompt;
   String? feedback;
   String? pickedGlyph;
-  int choiceCount = 3;
+  int? choiceOverride;
   String? notice;
   String tr(String en, String am) => widget.amharic ? am : en;
 
@@ -41,14 +43,18 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     driver.addListener(_changed);
   }
 
+  void _clearRound() {
+    session?.invalidate();
+    session = null;
+    answeredPrompt = null;
+    feedback = null;
+    pickedGlyph = null;
+  }
+
   void _changed() {
     if (!mounted) return;
     setState(() {
-      if (driver.requiresNewRound) {
-        session = null;
-        feedback = null;
-        pickedGlyph = null;
-      }
+      if (driver.requiresNewRound) _clearRound();
     });
   }
 
@@ -76,14 +82,36 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       driver.session?.prompt?.id == promptId &&
       driver.session?.prompt?.hintUsed == true;
 
+  int get choiceCount {
+    final snapshot = ref.read(journeyProvider).snapshot;
+    final child = snapshot?.activeProfile;
+    return choiceOverride ??
+        (child == null ? 3 : MatchingDefaults(child.ageBand).choices);
+  }
+
+  int get menuLength {
+    final child = ref.read(journeyProvider).snapshot?.activeProfile;
+    return child == null ? 5 : MatchingDefaults(child.ageBand).length;
+  }
+
+  void _rejectAcknowledgement(GameRound candidate) {
+    candidate.invalidate();
+    if (!mounted) return;
+    driver.removeListener(_changed);
+    driver.dispose();
+    _newDriver();
+    setState(() {
+      _clearRound();
+      notice =
+          tr('This round ended. Start a new round.', 'ይህ ዙር አልቋል። አዲስ ዙር ጀምር።');
+    });
+  }
+
   Future<void> start() async {
     if (!mounted || (session != null && !driver.requiresNewRound)) return;
     if (storageBusy || driver.busy || driver.hasPending) return;
-    final id = ref.read(activeChildProvider);
-    final profiles = ref.read(journeyProvider).snapshot?.profiles;
-    if (id == null ||
-        profiles == null ||
-        !profiles.any((profile) => profile.id == id)) {
+    final child = ref.read(journeyProvider).snapshot?.activeProfile;
+    if (child == null) {
       setState(() => notice = tr('Choose a learner in Family before starting.',
           'ከመጀመርህ በፊት በቤተሰብ ክፍል ተማሪ ምረጥ።'));
       return;
@@ -93,80 +121,111 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       driver.dispose();
       _newDriver();
     }
-    final candidate =
-        MatchingSession(random: Random(), choiceCount: choiceCount);
-    await driver.start(
-        learnerId: id,
-        activity: const LearningActivity(LearningActivityKind.detective),
-        plannedItemCount: candidate.length,
+    final candidate = ref.read(matchingRoundFactoryProvider)('detective',
+        MatchingConfiguration(ageBand: child.ageBand, choices: choiceOverride));
+    final writing = driver;
+    await writing.start(
+        learnerId: child.id,
+        activity: candidate.activity,
+        plannedItemCount: candidate.plannedItemCount,
         onCommitted: () {
-          if (!mounted) return;
-          setState(() {
-            session = candidate;
-            feedback = null;
-            pickedGlyph = null;
-            notice = null;
-          });
+          if (!mounted || !identical(driver, writing)) {
+            candidate.invalidate();
+            return;
+          }
+          try {
+            final committed = writing.session;
+            if (committed == null || writing.requiresNewRound) {
+              throw StateError('The round ended before acknowledgement');
+            }
+            candidate.bind(committed);
+            setState(() {
+              session = candidate;
+              answeredPrompt = null;
+              feedback = null;
+              pickedGlyph = null;
+              notice = null;
+            });
+          } on StateError {
+            _rejectAcknowledgement(candidate);
+          }
         });
   }
 
   Future<void> answer(
-      MatchingSession game, MatchingQuestion question, String glyph) async {
-    if (!mounted ||
-        !identical(session, game) ||
-        !identical(game.question, question) ||
-        blocked ||
-        game.finished ||
-        game.answered ||
-        !game.question.choices.contains(glyph)) {
-      return;
-    }
-    final target = game.question.target;
-    final position = game.completed + 1;
-    await driver.answer(
-        promptId: 'slot.$position',
-        target: target,
-        correct: glyph == target,
+      GameRound game, GamePrompt prompt, String choiceId) async {
+    if (!mounted || !identical(session, game) || blocked) return;
+    final evaluated = game.evaluate(choiceId, prompt: prompt);
+    if (evaluated == null) return;
+    final writing = driver;
+    await writing.answer(
+        promptId: prompt.id,
+        target: prompt.targetGlyph,
+        correct: evaluated.correct,
         onCommitted: () {
-          if (!mounted || !identical(session, game)) return;
-          setState(() {
-            final outcome = driver.session?.attempts.lastOrNull;
-            if (outcome != null &&
-                outcome.result.assistance != AssistanceLevel.none) {
-              game.hint();
+          if (!mounted ||
+              !identical(session, game) ||
+              !identical(driver, writing)) {
+            game.invalidate();
+            return;
+          }
+          try {
+            final committed = writing.session;
+            if (committed == null || writing.requiresNewRound) {
+              throw StateError('The round ended before acknowledgement');
             }
-            pickedGlyph = glyph;
-            feedback = game.answer(glyph)
-                ? tr('Well done!', 'በጣም ጥሩ!')
-                : tr('Try again', 'እንደገና ሞክር');
-          });
+            game.acknowledgeAnswer(evaluated, committed: committed);
+            setState(() {
+              answeredPrompt = game.awaitingAdvance ? prompt : null;
+              pickedGlyph = evaluated.choice.glyph;
+              feedback = evaluated.correct
+                  ? tr('Well done!', 'በጣም ጥሩ!')
+                  : tr('Try again', 'እንደገና ሞክር');
+            });
+          } on StateError {
+            _rejectAcknowledgement(game);
+          }
         });
   }
 
-  Future<void> hint(MatchingSession game, MatchingQuestion question) async {
+  Future<void> hint(GameRound game, GamePrompt prompt) async {
     if (!mounted ||
         !identical(session, game) ||
-        !identical(game.question, question) ||
         blocked ||
-        game.finished ||
-        game.answered ||
-        hinted('slot.${game.completed + 1}')) {
+        !game.supportsHint ||
+        !identical(game.currentPrompt, prompt) ||
+        hinted(prompt.id)) {
       return;
     }
-    await driver.hint(
-        promptId: 'slot.${game.completed + 1}',
-        target: game.question.target,
+    final writing = driver;
+    await writing.hint(
+        promptId: prompt.id,
+        target: prompt.targetGlyph,
         onCommitted: () {
-          if (!mounted || !identical(session, game)) return;
-          setState(() {
-            game.hint();
-            feedback = tr('Compare each shape carefully with the big letter.',
-                'የፊደሎቹን ቅርጽ አወዳድር።');
-          });
+          if (!mounted ||
+              !identical(session, game) ||
+              !identical(driver, writing)) {
+            game.invalidate();
+            return;
+          }
+          try {
+            final committed = writing.session;
+            if (committed == null || writing.requiresNewRound) {
+              throw StateError('The round ended before acknowledgement');
+            }
+            game.acknowledgeHint(prompt, committed: committed);
+            setState(() {
+              answeredPrompt = null;
+              feedback = tr('Compare each shape carefully with the big letter.',
+                  'የፊደሎቹን ቅርጽ አወዳድር።');
+            });
+          } on StateError {
+            _rejectAcknowledgement(game);
+          }
         });
   }
 
-  void reset(MatchingSession expected) {
+  void reset(GameRound expected) {
     if (!mounted ||
         !identical(session, expected) ||
         storageBusy ||
@@ -177,15 +236,14 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     driver.dispose();
     _newDriver();
     setState(() {
-      session = null;
-      feedback = null;
-      pickedGlyph = null;
+      _clearRound();
       notice = null;
     });
   }
 
   @override
   void dispose() {
+    _clearRound();
     driver.removeListener(_changed);
     driver.dispose();
     super.dispose();
@@ -200,44 +258,53 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       if (id != null &&
           snapshot != null &&
           !snapshot.profiles.any((profile) => profile.id == id)) {
+        _clearRound();
         driver.reconcile();
       }
     });
     final busy = ref.watch(learningStorageBusyProvider);
     final removed = learnerRemoved;
+    if (driver.checkExpiry(notify: false) ||
+        session?.invalidated == true ||
+        driver.requiresNewRound ||
+        removed) {
+      _clearRound();
+    }
     final game = driver.session == null || removed ? null : session;
     return ListView(
-      padding: const EdgeInsets.fromLTRB(24, 28, 24, 36),
-      children: [
-        Center(
-            child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 880),
-                child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      if (game == null)
-                        GameEvidenceStatus(
-                            driver: driver,
-                            amharic: widget.amharic,
-                            storageBusy: busy),
-                      if (notice != null)
-                        Text(notice!,
-                            style: const TextStyle(color: FidelColors.primary)),
-                      if (removed)
-                        Text(tr(
-                            'This learner was removed. Start a new round to continue.',
-                            'ይህ ተማሪ ተወግዷል። ለመቀጠል አዲስ ዙር ጀምር።')),
-                      if (game != null &&
-                          ref.watch(activeChildProvider) != driver.learnerId)
-                        Padding(
-                            padding: const EdgeInsets.only(bottom: 12),
-                            child: Text(tr(
-                                'This round belongs to Explorer $learnerNumber.',
-                                'ይህ ዙር የአሳሽ $learnerNumber ነው።'))),
-                      game == null ? _menu(context) : _activity(context, game),
-                    ]))),
-      ],
-    );
+        padding: const EdgeInsets.fromLTRB(24, 28, 24, 36),
+        children: [
+          Center(
+              child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 880),
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        if (game == null)
+                          GameEvidenceStatus(
+                              driver: driver,
+                              amharic: widget.amharic,
+                              storageBusy: busy),
+                        if (notice != null)
+                          Text(notice!,
+                              style:
+                                  const TextStyle(color: FidelColors.primary)),
+                        if (removed)
+                          Text(tr(
+                              'This learner was removed. Start a new round to continue.',
+                              'ይህ ተማሪ ተወግዷል። ለመቀጠል አዲስ ዙር ጀምር።')),
+                        if (game != null &&
+                            ref.watch(activeChildProvider) != driver.learnerId)
+                          Padding(
+                              padding: const EdgeInsets.only(bottom: 12),
+                              child: Text(tr(
+                                  'This round belongs to Explorer $learnerNumber.',
+                                  'ይህ ዙር የአሳሽ $learnerNumber ነው።'))),
+                        game == null
+                            ? _menu(context)
+                            : _activity(context, game),
+                      ]))),
+        ]);
   }
 
   Widget _menu(BuildContext context) => Column(
@@ -285,7 +352,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                                         driver.hasPending
                                     ? null
                                     : (_) =>
-                                        setState(() => choiceCount = count),
+                                        setState(() => choiceOverride = count),
                                 showCheckmark: false,
                                 selectedColor: FidelColors.lavender,
                                 side: BorderSide(
@@ -317,7 +384,8 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                           const SizedBox(height: 10),
                           Center(
                               child: Text(
-                                  tr('5 matches · take your time', '5 ጥያቄዎች'),
+                                  tr('$menuLength matches · take your time',
+                                      '$menuLength ጥያቄዎች'),
                                   style: const TextStyle(
                                       fontSize: 12, color: FidelColors.muted))),
                         ],
@@ -364,8 +432,12 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         ],
       );
 
-  Widget _activity(BuildContext context, MatchingSession game) {
-    final question = game.question;
+  Widget _activity(BuildContext context, GameRound game) {
+    final question = game.currentPrompt ?? answeredPrompt;
+    if (game.invalidated) {
+      answeredPrompt = null;
+      return const SizedBox.shrink();
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -380,36 +452,37 @@ class _GameScreenState extends ConsumerState<GameScreen> {
             style: Theme.of(context).textTheme.headlineMedium),
         const SizedBox(height: 20),
         Semantics(
-            label: tr('${game.completed} of ${game.length} matches complete',
-                '${game.completed} / ${game.length}'),
+            label: tr(
+                '${game.completedItemCount} of ${game.plannedItemCount} matches complete',
+                '${game.completedItemCount} / ${game.plannedItemCount}'),
             child: Row(children: [
-              for (var i = 0; i < game.length; i++)
+              for (var i = 0; i < game.plannedItemCount; i++)
                 Expanded(
                     child: Container(
                         height: 7,
                         margin: EdgeInsets.only(
-                            right: i == game.length - 1 ? 0 : 6),
+                            right: i == game.plannedItemCount - 1 ? 0 : 6),
                         decoration: BoxDecoration(
-                            color: i < game.completed
+                            color: i < game.completedItemCount
                                 ? FidelColors.primary
                                 : FidelColors.border,
                             borderRadius: BorderRadius.circular(8)))),
             ])),
         const SizedBox(height: 10),
-        Text('${game.completed} / ${game.length}',
+        Text('${game.completedItemCount} / ${game.plannedItemCount}',
             textAlign: TextAlign.right,
             style: const TextStyle(fontSize: 12, color: FidelColors.muted)),
         const SizedBox(height: 20),
         if (game.finished)
           _completion(context, game)
-        else ...[
+        else if (question != null) ...[
           Text(tr('Find this letter', 'ይህን ፊደል ፈልግ'),
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 16),
           Semantics(
-              label: tr('Target letter: ${question.target}',
-                  'የሚፈለገው ፊደል፦ ${question.target}'),
+              label: tr('Target letter: ${question.targetGlyph}',
+                  'የሚፈለገው ፊደል፦ ${question.targetGlyph}'),
               child: ExcludeSemantics(
                   child: Center(
                       child: Container(
@@ -425,11 +498,11 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                       ? Duration.zero
                       : const Duration(milliseconds: 180),
                   child: Padding(
-                      key: ValueKey(game.question),
+                      key: ValueKey(question.id),
                       padding: const EdgeInsets.all(16),
                       child: FittedBox(
                           fit: BoxFit.scaleDown,
-                          child: Text(game.question.target,
+                          child: Text(question.targetGlyph,
                               style: const TextStyle(
                                   fontSize: 92,
                                   height: 1.4,
@@ -441,52 +514,53 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               alignment: WrapAlignment.center,
               spacing: 12,
               runSpacing: 12,
-              children: [
-                for (final glyph in game.question.choices)
-                  DecoratedBox(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(24),
-                        boxShadow: game.answered
-                            ? []
-                            : [
-                                BoxShadow(
-                                  color: FidelColors.primary
-                                      .withValues(alpha: .18),
-                                  offset: const Offset(0, 5),
-                                )
-                              ],
-                      ),
-                      child: SizedBox(
-                          width: 92,
-                          height: 94,
-                          child: OutlinedButton(
-                            onPressed: game.answered || blocked
-                                ? null
-                                : () => answer(game, question, glyph),
-                            style: OutlinedButton.styleFrom(
-                              padding: EdgeInsets.zero,
-                              disabledForegroundColor: FidelColors.primary,
-                              backgroundColor: pickedGlyph == glyph
-                                  ? (game.answered
-                                      ? FidelColors.mint
-                                      : FidelColors.peach)
-                                  : FidelColors.sky,
-                              side: BorderSide(
-                                  width: pickedGlyph == glyph ? 2 : 1,
-                                  color: pickedGlyph == glyph
-                                      ? FidelColors.primary
-                                      : FidelColors.border),
-                              shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(24)),
-                            ),
-                            child: Padding(
-                                padding: const EdgeInsets.all(10),
-                                child: FittedBox(
-                                    fit: BoxFit.scaleDown,
-                                    child: Text(glyph,
-                                        style: const TextStyle(fontSize: 40)))),
-                          ))),
-              ]),
+              children: question.choices.map((choice) {
+                final glyph = choice.glyph;
+                return DecoratedBox(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(24),
+                      boxShadow: game.awaitingAdvance
+                          ? []
+                          : [
+                              BoxShadow(
+                                color:
+                                    FidelColors.primary.withValues(alpha: .18),
+                                offset: const Offset(0, 5),
+                              )
+                            ],
+                    ),
+                    child: SizedBox(
+                        width: 92,
+                        height: 94,
+                        child: OutlinedButton(
+                          onPressed:
+                              game.awaitingAdvance || blocked || !choice.enabled
+                                  ? null
+                                  : () => answer(game, question, choice.id),
+                          style: OutlinedButton.styleFrom(
+                            padding: EdgeInsets.zero,
+                            disabledForegroundColor: FidelColors.primary,
+                            backgroundColor: pickedGlyph == glyph
+                                ? (game.awaitingAdvance
+                                    ? FidelColors.mint
+                                    : FidelColors.peach)
+                                : FidelColors.sky,
+                            side: BorderSide(
+                                width: pickedGlyph == glyph ? 2 : 1,
+                                color: pickedGlyph == glyph
+                                    ? FidelColors.primary
+                                    : FidelColors.border),
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(24)),
+                          ),
+                          child: Padding(
+                              padding: const EdgeInsets.all(10),
+                              child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text(glyph,
+                                      style: const TextStyle(fontSize: 40)))),
+                        )));
+              }).toList()),
           const SizedBox(height: 18),
           GameEvidenceStatus(
               driver: driver,
@@ -498,8 +572,9 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                 child: Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                      color:
-                          game.answered ? FidelColors.mint : FidelColors.peach,
+                      color: game.awaitingAdvance
+                          ? FidelColors.mint
+                          : FidelColors.peach,
                       borderRadius: BorderRadius.circular(18)),
                   child: Text(feedback!,
                       textAlign: TextAlign.center,
@@ -508,21 +583,22 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                           color: FidelColors.primary)),
                 )),
           const SizedBox(height: 12),
-          if (game.answered)
+          if (game.awaitingAdvance)
             FilledButton(
                 onPressed: blocked
                     ? null
                     : () {
                         if (!mounted ||
                             !identical(session, game) ||
-                            !identical(game.question, question) ||
+                            !identical(answeredPrompt, question) ||
                             blocked ||
-                            !game.answered ||
+                            !game.awaitingAdvance ||
                             game.finished) {
                           return;
                         }
                         setState(() {
-                          game.next();
+                          game.advance();
+                          answeredPrompt = null;
                           feedback = null;
                           pickedGlyph = null;
                         });
@@ -533,7 +609,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                 child: TextButton.icon(
               icon: const FidelIcon(FidelIconType.spark,
                   size: 18, color: FidelColors.primary),
-              onPressed: blocked || hinted('slot.${game.completed + 1}')
+              onPressed: blocked || hinted(question.id)
                   ? null
                   : () => hint(game, question),
               label: Text(tr('Hint', 'ፍንጭ')),
@@ -543,8 +619,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     );
   }
 
-  Widget _completion(BuildContext context, MatchingSession game) =>
-      CelebrationFrame(
+  Widget _completion(BuildContext context, GameRound game) => CelebrationFrame(
           child: Container(
         padding: const EdgeInsets.all(28),
         decoration: BoxDecoration(
@@ -564,7 +639,9 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               child: Text(tr('Great work!', 'በጣም ጥሩ!'),
                   style: Theme.of(context).textTheme.headlineMedium)),
           const SizedBox(height: 8),
-          Text(tr('You finished all ${game.length} matches.', 'ተጠናቋል!'),
+          Text(
+              tr('You finished all ${game.plannedItemCount} matches.',
+                  'ተጠናቋል!'),
               textAlign: TextAlign.center),
           const SizedBox(height: 20),
           Text(

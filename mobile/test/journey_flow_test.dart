@@ -257,6 +257,15 @@ void main() {
         .where((button) => button.child is FittedBox);
     expect(choices, isNotEmpty);
     expect(choices.every((button) => button.onPressed == null), isTrue);
+    expect(
+        choices.every((button) =>
+            ((button.child as FittedBox).child as Text).data == '·'),
+        isTrue);
+    expect(
+        find.byWidgetPredicate((widget) =>
+            widget is Semantics &&
+            (widget.properties.label?.startsWith('Target letter: ') ?? false)),
+        findsNothing);
     expect(await repository.load(), isEmpty);
     await expectLater(repository.loadMastery(id, 'ሀ'), throwsFormatException);
   });
