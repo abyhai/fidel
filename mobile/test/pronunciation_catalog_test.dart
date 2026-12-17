@@ -15,6 +15,11 @@ void main() {
     await tester.pumpWidget(const MaterialApp(home: Scaffold(
       body: PronunciationButton(glyph: 'ሀ', amharic: false))));
     expect(find.text('Recording coming soon'), findsOneWidget);
-    expect(tester.widget<OutlinedButton>(find.byType(OutlinedButton)).onPressed, isNull);
+    final listen = find.ancestor(
+      of: find.text('Listen'),
+      matching: find.byWidgetPredicate((widget) => widget is OutlinedButton),
+    );
+    expect(listen, findsOneWidget);
+    expect(tester.widget<OutlinedButton>(listen).onPressed, isNull);
   });
 }
