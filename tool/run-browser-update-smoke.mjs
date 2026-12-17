@@ -10,7 +10,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { setTimeout as pause } from 'node:timers/promises';
-import { createBrowserUpdateFixture } from './browser-update-fixture.mjs';
+import { createBrowserUpdateFixture, observeFixtureResponse } from './browser-update-fixture.mjs';
 import { createPreviewServer } from './serve-web.mjs';
 
 const options = Object.fromEntries(process.argv.slice(2).map((argument) => {
@@ -43,9 +43,9 @@ const server = createServer((request, response) => {
   const url = new URL(request.url, 'http://localhost');
   const version = serving;
   pendingResponses++;
-  response.on('finish', () => {
+  observeFixtureResponse(response, (outcome) => {
     pendingResponses--; lastResponseAt = Date.now();
-    serverRequests.push({ version, path: url.pathname, status: response.statusCode });
+    serverRequests.push({ version, path: url.pathname, status: response.statusCode, outcome });
   });
   if (url.pathname === '/observer.html') {
     response.writeHead(200, { 'Content-Type': 'text/html', 'Cache-Control': 'no-store' }).end('<!doctype html><title>Owned update observer outside Fidel scope</title>');
@@ -247,6 +247,7 @@ try {
   if (!exited) { teardown.events.push({ event: 'kill-requested', sent: browser.kill() }); await waitForExit(5000); }
   if (server.listening) await stopOrigin();
   await writeFile(join(artifacts, 'browser.log'), browserLog);
+  await writeFile(join(artifacts, 'server-requests.json'), JSON.stringify(serverRequests, null, 2));
   teardown.exited = exited;
   await writeFile(join(artifacts, 'teardown.json'), JSON.stringify(teardown, null, 2));
   const target = await realpath(temporaryRoot);
