@@ -1,0 +1,10 @@
+#fidel-update-advisory{position:fixed;z-index:1000;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));display:flex;gap:12px;box-sizing:border-box;width:360px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto;padding:16px 14px 16px 18px;border:1px solid #CADCEB;border-left:5px solid #5B45C8;border-radius:20px;background:#F3FFF9;color:#29344F;box-shadow:0 6px 22px #29344F1A;font:600 14px/1.5 "Nunito","NotoSansEthiopic",system-ui,sans-serif}
+#fidel-update-advisory [lang=am]{font-family:"NotoSansEthiopic","Nunito",system-ui,sans-serif}
+.fidel-update-content{flex:1;min-width:0}
+#fidel-update-title{display:block;color:#5B45C8;font-size:16px;font-weight:800}
+.fidel-update-amharic{display:block;margin-top:2px}
+#fidel-update-advisory summary{margin-top:8px;padding:4px 0;color:#4936AB;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#fidel-update-advisory p{margin:10px 0 0;font-weight:500}
+.fidel-update-dismiss{flex:none;align-self:flex-start;display:grid;place-items:center;min-width:44px;min-height:44px;margin:-6px -4px 0 0;border:0;border-radius:14px;background:#E8F3FF;color:#29344F;font:500 26px/1 system-ui,sans-serif;cursor:pointer}
+#fidel-update-advisory :focus-visible{outline:3px solid #5B45C8;outline-offset:3px}
+@media(max-width:480px){#fidel-update-advisory{padding:12px 12px 12px 14px;font-size:13px;border-radius:16px}}
