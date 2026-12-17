@@ -1,0 +1,39 @@
+{
+  "auditedSha": "061a49fccc2854ea723567da1bc6d2bea0f864cd",
+  "recordedAtUtc": "2026-12-17T17:37:58.9320158Z",
+  "platform": "Windows 10.0.26300.10251",
+  "flutter": "3.27.4",
+  "dart": "3.6.2",
+  "analyze": {
+    "result": "No issues found",
+    "exitCode": 0,
+    "command": "flutter analyze"
+  },
+  "tests": {
+    "exitCode": 0,
+    "command": "flutter test --reporter expanded",
+    "passed": 53
+  },
+  "formatting": {
+    "wroteFiles": false,
+    "wouldChangeFiles": 25,
+    "exitCode": 1,
+    "checkedFiles": 57,
+    "command": "dart format --output=none --set-exit-if-changed lib test tool"
+  },
+  "uiCapture": {
+    "comparison": "Manual inspection; no automated golden comparison",
+    "exitCode": 0,
+    "source": "mobile/tool/capture_design_test.dart",
+    "renders": 8,
+    "outputDirectory": ".tools/phase00/previews"
+  },
+  "sqliteTestSetup": "Test-only system winsqlite3.dll copy on process PATH; native plugin linkage not validated",
+  "notValidated": [
+    "Committed web target and durable browser storage",
+    "Current candidate Android/iOS builds from committed wrappers",
+    "Physical devices and screen readers",
+    "Educator/native-speaker approval",
+    "Family beta and commercial release gates"
+  ]
+}
