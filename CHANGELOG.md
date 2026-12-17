@@ -3,7 +3,7 @@
 ## 2026-12-17 — Phase 02 native foundation (in progress)
 
 - Imported reviewed Android/iOS projects with approved `com.fidelkids.app` identifiers, matching Fidel launcher/launch-screen branding and the existing responsive orientation support.
-- Added verified Gradle 8.3 launchers/distribution checksum, locked-wrapper bootstrap/config checks and native CI using committed projects, Java 17 and reviewed Mac tools. Imported the genuine Mac CocoaPods lock/integration and added checksum/line-ending guards; a clean locked rerun remains required.
+- Added verified Gradle 8.3 launchers/distribution checksum, locked-wrapper bootstrap/config checks and native CI using committed projects, Java 17 and reviewed Mac tools. Imported the genuine Mac CocoaPods lock/integration and added checksum/line-ending guards. All six exact-head CI checks pass, including clean locked Mac integration and 2/2 native metadata tests.
 - Added a reproducible 34-asset brand manifest and opaque RGB iOS icons, supplied the platform Cupertino font, and reconciled remaining Dart formatting debt while preserving learning/storage behavior.
 - Documented development version `0.3.0+2`, unsigned native validation and pending OS-backup policy. No production signing or release is approved. See [native acceptance status](docs/native-configuration.md).
 
