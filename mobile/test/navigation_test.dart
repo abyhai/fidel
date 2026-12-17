@@ -8,12 +8,21 @@ void main() {
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(const FidelKidsApp());
     expect(find.byType(NavigationBar), findsOneWidget);
+    expect(tester.takeException(), isNull);
     await tester.tap(find.text('Explore Fidel'));
     await tester.pumpAndSettle();
     expect(find.text('ሀ'), findsOneWidget);
     await tester.tap(find.text('አማርኛ'));
     await tester.pumpAndSettle();
     expect(find.text('English'), findsOneWidget);
+  });
+  testWidgets('narrow phone home has no layout overflow', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(320, 640));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(const FidelKidsApp());
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.text('Explore Fidel'), findsOneWidget);
   });
   testWidgets('tablet uses navigation rail', (tester) async {
     await tester.binding.setSurfaceSize(const Size(1024, 768));
