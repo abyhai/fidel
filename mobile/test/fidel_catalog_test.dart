@@ -8,6 +8,6 @@ void main() {
     expect(glyphs.length, 231);
     expect(glyphs.toSet().length, 231);
     expect(glyphs.first, 'ሀ');
-    expect(glyphs.last, 'ፆ');
+    expect(glyphs.last, 'ፖ');
   });
 }
