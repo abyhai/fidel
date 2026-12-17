@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'features/games/game_screen.dart';
+import 'features/reading/reading_screen.dart';
 import 'features/home/adventure_home.dart';
 import 'core/design/fidel_theme.dart';
 import 'core/localization/fidel_strings.dart';
@@ -41,7 +42,7 @@ class _FidelKidsAppState extends State<FidelKidsApp> {
             0 => AdventureHome(strings: strings, onSelect: select),
             1 => FidelLibrary(strings: strings),
             2 => GameScreen(amharic: amharic),
-            _ => Center(child: Text(strings.pending)),
+            _ => ReadingScreen(amharic: amharic),
           };
           if (!wide) return page;
           return Row(children: [
