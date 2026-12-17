@@ -1,219 +1,401 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/design/fidel_icon.dart';
 import '../../core/design/fidel_theme.dart';
 import '../../core/games/family_train.dart';
+import '../../core/journey/journey_controller.dart';
+import '../../core/learning/evidence_game_driver.dart';
+import '../../core/learning/evidence_providers.dart';
+import '../../core/learning/learning_evidence.dart';
+import 'game_evidence_status.dart';
 
-class FamilyTrainScreen extends StatefulWidget {
+class FamilyTrainScreen extends ConsumerStatefulWidget {
   const FamilyTrainScreen({super.key, required this.amharic});
   final bool amharic;
 
   @override
-  State<FamilyTrainScreen> createState() => _FamilyTrainScreenState();
+  ConsumerState<FamilyTrainScreen> createState() => _FamilyTrainScreenState();
 }
 
-class _FamilyTrainScreenState extends State<FamilyTrainScreen> {
-  FamilyTrain game = FamilyTrain(Random());
+class _FamilyTrainScreenState extends ConsumerState<FamilyTrainScreen> {
+  final FamilyTrain preview = FamilyTrain(Random());
+  FamilyTrain? round;
+  late EvidenceGameDriver driver;
   String? feedback;
   String? picked;
   bool? correct;
+  String? notice;
   String tr(String en, String am) => widget.amharic ? am : en;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: Text(tr('Family Train', 'የፊደል ባቡር'))),
-        body: SafeArea(
-            child: Center(
-                child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 880),
-          child: ListView(
-              padding: const EdgeInsets.fromLTRB(24, 20, 24, 32),
-              children: [
-                Text(tr('ALL ABOARD FOR A LITTLE DISCOVERY', 'የፊደል ባቡር'),
-                    style: const TextStyle(
-                        fontSize: 11,
-                        letterSpacing: 1.5,
-                        fontWeight: FontWeight.w800,
-                        color: FidelColors.primary)),
-                const SizedBox(height: 12),
-                Text(tr('One family. Seven stops.', 'ሰባቱን ፊደሎች እንማር።'),
-                    style: Theme.of(context).textTheme.headlineMedium),
-                const SizedBox(height: 8),
-                Text(
-                    tr('Put the seven orders in sequence',
-                        'ሰባቱን ፊደሎች በቅደም ተከተል አስቀምጥ'),
-                    style:
-                        const TextStyle(color: FidelColors.muted, height: 1.5)),
-                const SizedBox(height: 22),
-                Container(
-                  clipBehavior: Clip.antiAlias,
-                  decoration: BoxDecoration(
-                      color: FidelColors.paper,
-                      border: Border.all(color: FidelColors.border),
-                      borderRadius: BorderRadius.circular(28)),
-                  child: Column(children: [
-                    const SizedBox(
-                        height: 124,
-                        width: double.infinity,
-                        child: ExcludeSemantics(
-                            child: CustomPaint(painter: _TrainScene()))),
-                    Padding(
-                        padding: const EdgeInsets.all(20),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Text(tr('YOUR LETTER TRAIN', 'የፊደል ባቡር'),
-                                style: const TextStyle(
-                                    fontSize: 11,
-                                    letterSpacing: 1.3,
-                                    fontWeight: FontWeight.w800,
-                                    color: FidelColors.muted)),
-                            const SizedBox(height: 16),
-                            Wrap(
-                                spacing: 8,
-                                runSpacing: 12,
-                                alignment: WrapAlignment.center,
-                                children: [
-                                  for (var i = 0; i < game.orders.length; i++)
-                                    _TrainCar(
-                                        order: i + 1,
-                                        glyph: i < game.position
-                                            ? game.orders[i]
-                                            : null,
-                                        active: i == game.position,
-                                        amharic: widget.amharic),
-                                ]),
-                            const SizedBox(height: 18),
-                            Semantics(
-                                label: tr(
-                                    '${game.position} of 7 letters placed',
-                                    '${game.position} / 7'),
-                                child: ClipRRect(
-                                    borderRadius: BorderRadius.circular(8),
-                                    child: LinearProgressIndicator(
-                                        value: game.position / 7,
-                                        minHeight: 7,
-                                        color: FidelColors.primary,
-                                        backgroundColor: FidelColors.border))),
-                            const SizedBox(height: 8),
-                            Text('${game.position} / 7',
-                                textAlign: TextAlign.right,
-                                style: const TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w700,
-                                    color: FidelColors.muted)),
-                          ],
-                        )),
-                  ]),
-                ),
-                const SizedBox(height: 24),
-                if (!game.finished) ...[
-                  Text(tr('Which letter comes next?', 'ቀጣዩን ፊደል ምረጥ'),
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.titleLarge),
-                  const SizedBox(height: 18),
-                  Wrap(
-                      spacing: 10,
-                      runSpacing: 10,
-                      alignment: WrapAlignment.center,
-                      children: [
-                        for (final glyph in game.choices)
-                          SizedBox(
-                              width: 80,
-                              height: 84,
-                              child: OutlinedButton(
-                                onPressed: game.orders
-                                        .take(game.position)
-                                        .contains(glyph)
-                                    ? null
-                                    : () => setState(() {
-                                          picked = glyph;
-                                          correct = game.answer(glyph);
-                                          feedback = correct!
-                                              ? tr('Well done!', 'በጣም ጥሩ!')
-                                              : tr('Try again', 'እንደገና ሞክር');
-                                        }),
-                                style: OutlinedButton.styleFrom(
-                                    padding: const EdgeInsets.all(12),
-                                    backgroundColor: picked == glyph
-                                        ? (correct == true
-                                            ? FidelColors.mint
-                                            : FidelColors.peach)
-                                        : FidelColors.lavender,
-                                    disabledBackgroundColor: FidelColors.mint,
-                                    disabledForegroundColor: FidelColors.primary
-                                        .withValues(alpha: .45),
-                                    side: BorderSide(
-                                        color: picked == glyph
-                                            ? FidelColors.primary
-                                            : FidelColors.border,
-                                        width: picked == glyph ? 2 : 1),
-                                    shape: RoundedRectangleBorder(
-                                        borderRadius:
-                                            BorderRadius.circular(22))),
-                                child: FittedBox(
-                                    fit: BoxFit.scaleDown,
-                                    child: Text(glyph,
-                                        style: const TextStyle(fontSize: 38))),
-                              )),
-                      ]),
-                  const SizedBox(height: 16),
-                  if (feedback != null) _feedback(),
-                  Center(
-                      child: TextButton.icon(
-                          icon: const FidelIcon(FidelIconType.spark,
-                              size: 18, color: FidelColors.primary),
-                          onPressed: () => setState(() {
-                                game.hint();
-                                correct = null;
-                                picked = null;
-                                feedback = tr('Next letter: ${game.target}',
-                                    'ቀጣይ ፊደል: ${game.target}');
-                              }),
-                          label: Text(tr('Hint', 'ፍንጭ')))),
-                ] else
-                  Container(
-                      padding: const EdgeInsets.all(24),
-                      decoration: BoxDecoration(
-                          color: FidelColors.mint,
-                          borderRadius: BorderRadius.circular(24)),
-                      child: Column(children: [
-                        const FidelIcon(FidelIconType.sun,
-                            size: 48, color: FidelColors.primary),
-                        const SizedBox(height: 14),
-                        Semantics(
-                            liveRegion: true,
-                            child: Text(tr('Train complete!', 'ተጠናቋል!'),
-                                textAlign: TextAlign.center,
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .headlineMedium)),
-                        const SizedBox(height: 8),
-                        Text(
-                            tr('Seven letters, all together. Great exploring!',
-                                'በጣም ጥሩ!'),
-                            textAlign: TextAlign.center),
-                        const SizedBox(height: 8),
-                        Text(
-                            tr('Retries: ${game.mistakes}',
-                                'ድጋሚ ሙከራ: ${game.mistakes}'),
-                            style: const TextStyle(
-                                fontSize: 13, color: FidelColors.muted)),
-                        const SizedBox(height: 20),
+  void initState() {
+    super.initState();
+    _newDriver();
+  }
+
+  void _newDriver() {
+    driver = ref.read(evidenceGameDriverFactoryProvider)();
+    driver.addListener(_changed);
+  }
+
+  void _changed() {
+    if (!mounted) return;
+    setState(() {
+      if (driver.requiresNewRound) {
+        round = null;
+        feedback = null;
+        picked = null;
+        correct = null;
+      }
+    });
+  }
+
+  bool get storageBusy => ref.read(learningStorageBusyProvider);
+  int? get learnerNumber {
+    final id = driver.learnerId;
+    if (id == null) return null;
+    final position = ref
+            .read(journeyProvider)
+            .snapshot
+            ?.profiles
+            .indexWhere((profile) => profile.id == id) ??
+        -1;
+    return position < 0 ? null : position + 1;
+  }
+
+  bool get learnerRemoved => driver.learnerId != null && learnerNumber == null;
+  bool get blocked =>
+      storageBusy ||
+      driver.busy ||
+      driver.hasPending ||
+      driver.requiresNewRound ||
+      learnerRemoved;
+  bool hinted(String promptId) =>
+      driver.session?.prompt?.id == promptId &&
+      driver.session?.prompt?.hintUsed == true;
+
+  Future<void> start({FamilyTrain? expected}) async {
+    if (!mounted || !identical(round, expected)) return;
+    if (storageBusy || driver.busy || driver.hasPending) return;
+    final id = ref.read(activeChildProvider);
+    final profiles = ref.read(journeyProvider).snapshot?.profiles;
+    if (id == null ||
+        profiles == null ||
+        !profiles.any((profile) => profile.id == id)) {
+      setState(() => notice = tr('Choose a learner in Family before starting.',
+          'ከመጀመርህ በፊት በቤተሰብ ክፍል ተማሪ ምረጥ።'));
+      return;
+    }
+    if (driver.requiresNewRound || driver.session != null) {
+      driver.removeListener(_changed);
+      driver.dispose();
+      _newDriver();
+      setState(() => round = null);
+    }
+    final candidate = FamilyTrain(Random());
+    await driver.start(
+        learnerId: id,
+        activity: const LearningActivity(LearningActivityKind.familyTrain),
+        plannedItemCount: candidate.orders.length,
+        onCommitted: () {
+          if (!mounted) return;
+          setState(() {
+            round = candidate;
+            feedback = null;
+            picked = null;
+            correct = null;
+            notice = null;
+          });
+        });
+  }
+
+  Future<void> answer(FamilyTrain game, int position, String glyph) async {
+    if (!mounted ||
+        !identical(round, game) ||
+        game.position != position ||
+        blocked ||
+        game.finished ||
+        !game.choices.contains(glyph) ||
+        game.orders.take(game.position).contains(glyph)) {
+      return;
+    }
+    final target = game.target!;
+    await driver.answer(
+        promptId: 'slot.${game.position + 1}',
+        target: target,
+        correct: glyph == target,
+        onCommitted: () {
+          if (!mounted || !identical(round, game)) return;
+          setState(() {
+            final outcome = driver.session?.attempts.lastOrNull;
+            if (outcome != null &&
+                outcome.result.assistance != AssistanceLevel.none) {
+              game.hint();
+            }
+            picked = glyph;
+            correct = game.answer(glyph);
+            feedback = correct!
+                ? tr('Well done!', 'በጣም ጥሩ!')
+                : tr('Try again', 'እንደገና ሞክር');
+          });
+        });
+  }
+
+  Future<void> hint(FamilyTrain game, int position) async {
+    if (!mounted ||
+        !identical(round, game) ||
+        game.position != position ||
+        blocked ||
+        game.finished ||
+        hinted('slot.${game.position + 1}')) {
+      return;
+    }
+    final target = game.target!;
+    await driver.hint(
+        promptId: 'slot.${game.position + 1}',
+        target: target,
+        onCommitted: () {
+          if (!mounted || !identical(round, game)) return;
+          setState(() {
+            game.hint();
+            correct = null;
+            picked = null;
+            feedback = tr('Next letter: $target', 'ቀጣይ ፊደል: $target');
+          });
+        });
+  }
+
+  @override
+  void dispose() {
+    driver.removeListener(_changed);
+    driver.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    ref.watch(journeyProvider.select((state) => state.snapshot));
+    ref.listen(journeyProvider.select((state) => state.snapshot),
+        (_, snapshot) {
+      final id = driver.learnerId;
+      if (id != null &&
+          snapshot != null &&
+          !snapshot.profiles.any((profile) => profile.id == id)) {
+        driver.reconcile();
+      }
+    });
+    final busy = ref.watch(learningStorageBusyProvider);
+    final removed = learnerRemoved;
+    final activeRound = driver.session != null && round != null && !removed;
+    final game = activeRound ? round! : preview;
+    final position = game.position;
+    return Scaffold(
+      appBar: AppBar(title: Text(tr('Family Train', 'የፊደል ባቡር'))),
+      body: SafeArea(
+          child: Center(
+              child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 880),
+        child: ListView(
+            padding: const EdgeInsets.fromLTRB(24, 20, 24, 32),
+            children: [
+              Text(tr('ALL ABOARD FOR A LITTLE DISCOVERY', 'የፊደል ባቡር'),
+                  style: const TextStyle(
+                      fontSize: 11,
+                      letterSpacing: 1.5,
+                      fontWeight: FontWeight.w800,
+                      color: FidelColors.primary)),
+              const SizedBox(height: 12),
+              Text(tr('One family. Seven stops.', 'ሰባቱን ፊደሎች እንማር።'),
+                  style: Theme.of(context).textTheme.headlineMedium),
+              const SizedBox(height: 8),
+              Text(
+                  tr('Put the seven orders in sequence',
+                      'ሰባቱን ፊደሎች በቅደም ተከተል አስቀምጥ'),
+                  style:
+                      const TextStyle(color: FidelColors.muted, height: 1.5)),
+              const SizedBox(height: 22),
+              if (!activeRound)
+                GameEvidenceStatus(
+                    driver: driver, amharic: widget.amharic, storageBusy: busy),
+              if (notice != null)
+                Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: Text(notice!)),
+              if (removed)
+                Text(tr(
+                    'This learner was removed. Start a new round to continue.',
+                    'ይህ ተማሪ ተወግዷል። ለመቀጠል አዲስ ዙር ጀምር።')),
+              if (activeRound &&
+                  ref.watch(activeChildProvider) != driver.learnerId)
+                Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: Text(tr(
+                        'This round belongs to Explorer $learnerNumber.',
+                        'ይህ ዙር የአሳሽ $learnerNumber ነው።'))),
+              Container(
+                clipBehavior: Clip.antiAlias,
+                decoration: BoxDecoration(
+                    color: FidelColors.paper,
+                    border: Border.all(color: FidelColors.border),
+                    borderRadius: BorderRadius.circular(28)),
+                child: Column(children: [
+                  const SizedBox(
+                      height: 124,
+                      width: double.infinity,
+                      child: ExcludeSemantics(
+                          child: CustomPaint(painter: _TrainScene()))),
+                  Padding(
+                      padding: const EdgeInsets.all(20),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(tr('YOUR LETTER TRAIN', 'የፊደል ባቡር'),
+                              style: const TextStyle(
+                                  fontSize: 11,
+                                  letterSpacing: 1.3,
+                                  fontWeight: FontWeight.w800,
+                                  color: FidelColors.muted)),
+                          const SizedBox(height: 16),
+                          Wrap(
+                              spacing: 8,
+                              runSpacing: 12,
+                              alignment: WrapAlignment.center,
+                              children: [
+                                for (var i = 0; i < game.orders.length; i++)
+                                  _TrainCar(
+                                      order: i + 1,
+                                      glyph: i < game.position
+                                          ? game.orders[i]
+                                          : null,
+                                      active: i == game.position,
+                                      amharic: widget.amharic),
+                              ]),
+                          const SizedBox(height: 18),
+                          Semantics(
+                              label: tr('${game.position} of 7 letters placed',
+                                  '${game.position} / 7'),
+                              child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(8),
+                                  child: LinearProgressIndicator(
+                                      value: game.position / 7,
+                                      minHeight: 7,
+                                      color: FidelColors.primary,
+                                      backgroundColor: FidelColors.border))),
+                          const SizedBox(height: 8),
+                          Text('${game.position} / 7',
+                              textAlign: TextAlign.right,
+                              style: const TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                  color: FidelColors.muted)),
+                        ],
+                      )),
+                ]),
+              ),
+              const SizedBox(height: 24),
+              if (!activeRound)
+                FilledButton(
+                    onPressed: busy || driver.busy || driver.hasPending
+                        ? null
+                        : () => start(expected: null),
+                    child: Text(tr('Start Family Train', 'የፊደል ባቡርን ጀምር')))
+              else if (!game.finished) ...[
+                Text(tr('Which letter comes next?', 'ቀጣዩን ፊደል ምረጥ'),
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.titleLarge),
+                const SizedBox(height: 18),
+                Wrap(
+                    spacing: 10,
+                    runSpacing: 10,
+                    alignment: WrapAlignment.center,
+                    children: [
+                      for (final glyph in game.choices)
                         SizedBox(
-                            width: double.infinity,
-                            child: FilledButton(
-                                onPressed: () => setState(() {
-                                      game = FamilyTrain(Random());
-                                      feedback = null;
-                                      picked = null;
-                                      correct = null;
-                                    }),
-                                child: Text(tr('Play again', 'እንደገና ተጫወት')))),
-                      ])),
-              ]),
-        ))),
-      );
+                            width: 80,
+                            height: 84,
+                            child: OutlinedButton(
+                              onPressed: blocked ||
+                                      game.orders
+                                          .take(game.position)
+                                          .contains(glyph)
+                                  ? null
+                                  : () => answer(game, position, glyph),
+                              style: OutlinedButton.styleFrom(
+                                  padding: const EdgeInsets.all(12),
+                                  backgroundColor: picked == glyph
+                                      ? (correct == true
+                                          ? FidelColors.mint
+                                          : FidelColors.peach)
+                                      : FidelColors.lavender,
+                                  disabledBackgroundColor: FidelColors.mint,
+                                  disabledForegroundColor: FidelColors.primary
+                                      .withValues(alpha: .45),
+                                  side: BorderSide(
+                                      color: picked == glyph
+                                          ? FidelColors.primary
+                                          : FidelColors.border,
+                                      width: picked == glyph ? 2 : 1),
+                                  shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(22))),
+                              child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text(glyph,
+                                      style: const TextStyle(fontSize: 38))),
+                            )),
+                    ]),
+                const SizedBox(height: 16),
+                GameEvidenceStatus(
+                    driver: driver, amharic: widget.amharic, storageBusy: busy),
+                if (feedback != null) _feedback(),
+                Center(
+                    child: TextButton.icon(
+                        icon: const FidelIcon(FidelIconType.spark,
+                            size: 18, color: FidelColors.primary),
+                        onPressed:
+                            blocked || hinted('slot.${game.position + 1}')
+                                ? null
+                                : () => hint(game, position),
+                        label: Text(tr('Hint', 'ፍንጭ')))),
+              ] else
+                Container(
+                    padding: const EdgeInsets.all(24),
+                    decoration: BoxDecoration(
+                        color: FidelColors.mint,
+                        borderRadius: BorderRadius.circular(24)),
+                    child: Column(children: [
+                      const FidelIcon(FidelIconType.sun,
+                          size: 48, color: FidelColors.primary),
+                      const SizedBox(height: 14),
+                      Semantics(
+                          liveRegion: true,
+                          child: Text(tr('Train complete!', 'ተጠናቋል!'),
+                              textAlign: TextAlign.center,
+                              style:
+                                  Theme.of(context).textTheme.headlineMedium)),
+                      const SizedBox(height: 8),
+                      Text(
+                          tr('Seven letters, all together. Great exploring!',
+                              'በጣም ጥሩ!'),
+                          textAlign: TextAlign.center),
+                      const SizedBox(height: 8),
+                      Text(
+                          tr('Retries: ${game.mistakes}',
+                              'ድጋሚ ሙከራ: ${game.mistakes}'),
+                          style: const TextStyle(
+                              fontSize: 13, color: FidelColors.muted)),
+                      const SizedBox(height: 20),
+                      SizedBox(
+                          width: double.infinity,
+                          child: FilledButton(
+                              onPressed:
+                                  blocked ? null : () => start(expected: game),
+                              child: Text(tr('Play again', 'እንደገና ተጫወት')))),
+                    ])),
+            ]),
+      ))),
+    );
+  }
 
   Widget _feedback() => Semantics(
       liveRegion: true,

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/audio/audio_preference_scope.dart';
 import 'core/journey/journey_controller.dart';
 import 'core/journey/journey_preferences.dart';
+import 'core/learning/evidence_providers.dart';
 import 'core/design/fidel_icon.dart';
 import 'core/design/fidel_brand.dart';
 import 'core/design/fidel_theme.dart';
@@ -38,6 +39,7 @@ class _FidelKidsAppState extends ConsumerState<FidelKidsApp> {
   @override
   Widget build(BuildContext context) {
     final journey = ref.watch(journeyProvider);
+    final storageBusy = ref.watch(learningStorageBusyProvider);
     final preferences = journey.snapshot?.preferences ?? const AppPreferences();
     final strings = FidelStrings(amharic);
     final labels = [strings.home, strings.learn, strings.play, strings.read];
@@ -70,7 +72,7 @@ class _FidelKidsAppState extends ConsumerState<FidelKidsApp> {
               companion: mascotFor(
                   journey.snapshot?.activeLearnerPreferences?.companion ??
                       JourneyCompanion.buna),
-              onCompanionSelected: journey.busy
+              onCompanionSelected: storageBusy
                   ? null
                   : (friend) {
                       final id = journey.snapshot?.activeProfile?.id;
@@ -80,10 +82,10 @@ class _FidelKidsAppState extends ConsumerState<FidelKidsApp> {
                       }
                     },
               recommendation: ref.watch(homeRecommendationProvider),
-              onRetryRecommendation: journey.busy
+              onRetryRecommendation: storageBusy
                   ? null
                   : () async {
-                      if (ref.read(journeyProvider).busy) return;
+                      if (ref.read(learningStorageBusyProvider)) return;
                       await ref
                           .read(journeyProvider.notifier)
                           .retry(reopen: true);

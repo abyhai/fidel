@@ -7,6 +7,10 @@ import '../../core/games/matching_game.dart';
 import '../../core/progress/practice_plan.dart';
 import '../../core/storage/profile_providers.dart';
 import '../../core/journey/journey_controller.dart';
+import '../../core/learning/evidence_game_driver.dart';
+import '../../core/learning/evidence_providers.dart';
+import '../../core/learning/learning_evidence.dart';
+import 'game_evidence_status.dart';
 import '../profiles/profile_screen.dart';
 
 class PersonalizedPractice extends ConsumerStatefulWidget {
@@ -24,14 +28,49 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
   String? picked;
   String message = '';
   bool busy = false;
-  bool get controlsBusy => busy || ref.read(journeyProvider).busy;
+  bool get controlsBusy => busy || ref.read(learningStorageBusyProvider);
   bool needsProfile = false;
   bool failed = false;
   bool storageNeedsReopen = false;
   bool boundLearnerMissing = false;
   int? boundExplorer;
   bool? correct;
+  EvidenceGameDriver? _evidence;
+  EvidenceGameDriver get evidence => _evidence!;
   String tr(String en, String am) => widget.amharic ? am : en;
+
+  @override
+  void initState() {
+    super.initState();
+    replaceEvidence();
+  }
+
+  void replaceEvidence() {
+    _evidence?.removeListener(evidenceChanged);
+    _evidence?.dispose();
+    _evidence = ref.read(evidenceGameDriverFactoryProvider)()
+      ..addListener(evidenceChanged);
+  }
+
+  void evidenceChanged() {
+    if (!mounted) return;
+    setState(() {
+      if (evidence.requiresNewRound) {
+        game = null;
+        picked = null;
+        correct = null;
+        profileId = null;
+        boundExplorer = null;
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _evidence?.removeListener(evidenceChanged);
+    _evidence?.dispose();
+    super.dispose();
+  }
 
   Future<void> openProfiles() async {
     await Navigator.of(context)
@@ -44,9 +83,26 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
     });
   }
 
-  Future<void> start() async {
-    if (controlsBusy) return;
-    reopenStorageIfNeeded();
+  Future<void> start(
+      {EvidenceGameDriver? expectedDriver,
+      MatchingSession? expectedGame,
+      bool requireNoGame = false}) async {
+    if ((expectedDriver != null && !identical(expectedDriver, evidence)) ||
+        (expectedGame != null && !identical(expectedGame, game)) ||
+        (requireNoGame && game != null)) {
+      return;
+    }
+    if (!mounted || (game != null && !game!.finished)) return;
+    if (controlsBusy || (evidence.hasPending && !evidence.requiresNewRound)) {
+      return;
+    }
+    if (storageNeedsReopen) {
+      if (!ref.read(learningStorageReopenerProvider)()) return;
+      storageNeedsReopen = false;
+    }
+    if (evidence.session != null || evidence.requiresNewRound) {
+      replaceEvidence();
+    }
     setState(() {
       busy = true;
       message = '';
@@ -72,16 +128,26 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
       final due = await repo.dueGlyphs(child.id, DateTime.now());
       if (!mounted) return;
       final plan = PracticePlan(child.ageBand, due);
-      setState(() {
-        profileId = child.id;
-        boundExplorer = profiles.indexOf(child) + 1;
-        boundLearnerMissing = false;
-        game = MatchingSession(
-            random: Random(),
-            length: plan.length,
-            choiceCount: plan.choices,
-            reviewTargets: plan.due);
-      });
+      final candidate = MatchingSession(
+          random: Random(),
+          length: plan.length,
+          choiceCount: plan.choices,
+          reviewTargets: plan.due);
+      await evidence.start(
+        learnerId: child.id,
+        activity:
+            const LearningActivity(LearningActivityKind.personalizedPractice),
+        plannedItemCount: plan.length,
+        onCommitted: () {
+          if (!mounted) return;
+          setState(() {
+            profileId = child.id;
+            boundExplorer = profiles.indexOf(child) + 1;
+            boundLearnerMissing = false;
+            game = candidate;
+          });
+        },
+      );
     } catch (_) {
       if (mounted) {
         setState(() {
@@ -96,74 +162,96 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
     }
   }
 
-  Future<void> answer(String glyph) async {
+  Future<void> answer(String glyph,
+      {MatchingSession? expectedGame,
+      MatchingQuestion? expectedQuestion}) async {
+    if (!mounted) return;
     final session = game;
-    if (controlsBusy ||
-        session == null ||
-        session.answered ||
-        session.finished) {
+    if ((expectedGame != null && !identical(session, expectedGame)) ||
+        (expectedQuestion != null &&
+            !identical(session?.question, expectedQuestion))) {
       return;
     }
-    final summaryRevision = ref.read(matchingSummaryRevisionProvider.notifier);
-    reopenStorageIfNeeded();
+    if (controlsBusy ||
+        evidence.hasPending ||
+        evidence.requiresNewRound ||
+        session == null ||
+        session.answered ||
+        session.finished ||
+        !session.question.choices.contains(glyph)) {
+      return;
+    }
     setState(() {
-      busy = true;
       failed = false;
       picked = glyph;
       message = '';
       correct = null;
     });
-    try {
-      final repo = await ref.read(profileRepositoryProvider.future);
-      if (!(await repo.load()).any((profile) => profile.id == profileId)) {
-        if (mounted) {
-          setState(() {
-            boundLearnerMissing = true;
-            failed = true;
-          });
-        }
-        return;
-      }
-      final isCorrect = glyph == session.question.target;
-      final wasAssisted = session.assisted;
-      // A wrong choice was observed even if its persistence later fails. Keep
-      // that local retry assistance without advancing or inventing an attempt.
-      if (!isCorrect) session.hint();
-      await repo.recordAttempt(profileId!, session.question.target,
-          correctAnswer: isCorrect, assisted: wasAssisted, now: DateTime.now());
-      if (summaryRevision.mounted) summaryRevision.state++;
-      if (!mounted) return;
-      setState(() {
-        session.answer(glyph);
-        correct = isCorrect;
-        message = isCorrect
-            ? tr('Well done!', 'በጣም ጥሩ!')
-            : tr('Try again.', 'እንደገና ሞክር።');
-      });
-    } catch (_) {
-      if (mounted) {
+    final isCorrect = glyph == session.question.target;
+    await evidence.answer(
+      promptId: 'slot.${session.completed + 1}',
+      target: session.question.target,
+      correct: isCorrect,
+      onCommitted: () {
+        if (!mounted || !identical(game, session)) return;
         setState(() {
-          failed = true;
-          storageNeedsReopen = true;
-          message = tr('Progress could not be saved. Please retry.',
-              'እድገቱን ማስቀመጥ አልተቻለም። እንደገና ሞክር።');
+          if (evidence.session?.attempts.last.result.assistance !=
+              AssistanceLevel.none) {
+            session.hint();
+          }
+          session.answer(glyph);
+          correct = isCorrect;
+          message = isCorrect
+              ? tr('Well done!', 'በጣም ጥሩ!')
+              : tr('Try again.', 'እንደገና ሞክር።');
         });
-      }
-    } finally {
-      if (mounted) setState(() => busy = false);
-    }
+      },
+    );
   }
 
-  void reopenStorageIfNeeded() {
-    if (storageNeedsReopen) {
-      ref.invalidate(profileRepositoryProvider);
-      storageNeedsReopen = false;
+  Future<void> hint(
+      {MatchingSession? expectedGame,
+      MatchingQuestion? expectedQuestion}) async {
+    if (!mounted) return;
+    final current = game;
+    if ((expectedGame != null && !identical(current, expectedGame)) ||
+        (expectedQuestion != null &&
+            !identical(current?.question, expectedQuestion))) {
+      return;
     }
+    if (controlsBusy ||
+        evidence.hasPending ||
+        current == null ||
+        current.finished ||
+        current.answered) {
+      return;
+    }
+    await evidence.hint(
+        promptId: 'slot.${current.completed + 1}',
+        target: current.question.target,
+        onCommitted: () {
+          if (!mounted || !identical(current, game)) return;
+          setState(() {
+            current.hint();
+            failed = false;
+            correct = null;
+            message = tr('Compare the shapes carefully.', 'የፊደሎቹን ቅርጽ አወዳድር።');
+          });
+        });
   }
 
   @override
   Widget build(BuildContext context) {
+    if (evidence.checkExpiry(notify: false)) {
+      game = null;
+      picked = null;
+      correct = null;
+    }
     final session = game;
+    final question = session?.question;
+    final round = evidence;
+    final storageBusy = ref.watch(learningStorageBusyProvider);
+    final pending = evidence.hasPending || evidence.requiresNewRound;
     final snapshot = ref.watch(journeyProvider).snapshot;
     final currentPosition =
         snapshot?.profiles.indexWhere((profile) => profile.id == profileId);
@@ -194,7 +282,12 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
             padding: const EdgeInsets.fromLTRB(24, 20, 24, 32),
             children: [
               if (session == null)
-                _introduction(context, childSelected)
+                GameEvidenceStatus(
+                    driver: evidence,
+                    amharic: widget.amharic,
+                    storageBusy: storageBusy || busy),
+              if (session == null)
+                _introduction(context, childSelected, round)
               else ...[
                 Text(
                     tr('This round: Explorer $displayedExplorer',
@@ -217,6 +310,12 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
                       onPressed: controlsBusy
                           ? null
                           : () {
+                              if (!mounted ||
+                                  controlsBusy ||
+                                  !identical(round, evidence)) {
+                                return;
+                              }
+                              replaceEvidence();
                               setState(() {
                                 game = null;
                                 profileId = null;
@@ -268,28 +367,33 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
                       style: Theme.of(context).textTheme.titleLarge),
                   const SizedBox(height: 18),
                   Center(
-                      child: Container(
-                    width: 180,
-                    height: 180,
-                    padding: const EdgeInsets.all(20),
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                        color: FidelColors.sky,
-                        borderRadius: BorderRadius.circular(48),
-                        border: Border.all(color: FidelColors.coral)),
-                    child: AnimatedSwitcher(
-                        duration: MediaQuery.disableAnimationsOf(context)
-                            ? Duration.zero
-                            : const Duration(milliseconds: 180),
-                        child: FittedBox(
-                            key: ValueKey(session.question),
-                            fit: BoxFit.scaleDown,
-                            child: Text(session.question.target,
-                                style: const TextStyle(
-                                    fontSize: 92,
-                                    height: 1.4,
-                                    color: FidelColors.primary)))),
-                  )),
+                      child: Semantics(
+                          label: tr('Target letter: ${session.question.target}',
+                              'የሚፈለገው ፊደል፦ ${session.question.target}'),
+                          child: ExcludeSemantics(
+                              child: Container(
+                            width: 180,
+                            height: 180,
+                            padding: const EdgeInsets.all(20),
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                                color: FidelColors.sky,
+                                borderRadius: BorderRadius.circular(48),
+                                border: Border.all(color: FidelColors.coral)),
+                            child: AnimatedSwitcher(
+                                duration:
+                                    MediaQuery.disableAnimationsOf(context)
+                                        ? Duration.zero
+                                        : const Duration(milliseconds: 180),
+                                child: FittedBox(
+                                    key: ValueKey(session.question),
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(session.question.target,
+                                        style: const TextStyle(
+                                            fontSize: 92,
+                                            height: 1.4,
+                                            color: FidelColors.primary)))),
+                          )))),
                   const SizedBox(height: 28),
                   Wrap(
                       spacing: 12,
@@ -301,10 +405,14 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
                               width: 92,
                               height: 94,
                               child: OutlinedButton(
-                                onPressed:
-                                    controlsBusy || missing || session.answered
-                                        ? null
-                                        : () => answer(glyph),
+                                onPressed: controlsBusy ||
+                                        pending ||
+                                        missing ||
+                                        session.answered
+                                    ? null
+                                    : () => answer(glyph,
+                                        expectedGame: session,
+                                        expectedQuestion: question),
                                 style: OutlinedButton.styleFrom(
                                     padding: const EdgeInsets.all(12),
                                     disabledForegroundColor:
@@ -331,34 +439,48 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
                   const SizedBox(height: 18),
                   if (message.isNotEmpty)
                     _notice(message, error: failed || correct == false),
+                  GameEvidenceStatus(
+                      driver: evidence,
+                      amharic: widget.amharic,
+                      storageBusy: storageBusy || busy),
                   const SizedBox(height: 12),
                   if (session.answered)
                     FilledButton(
-                        onPressed: controlsBusy || missing
+                        onPressed: controlsBusy || pending || missing
                             ? null
-                            : () => setState(() {
+                            : () {
+                                if (!mounted ||
+                                    controlsBusy ||
+                                    evidence.hasPending ||
+                                    !identical(game, session) ||
+                                    !identical(session.question, question)) {
+                                  return;
+                                }
+                                setState(() {
                                   session.next();
                                   message = '';
                                   picked = null;
                                   correct = null;
                                   failed = false;
-                                }),
+                                });
+                              },
                         child: Text(tr('Next', 'ቀጣይ')))
                   else
                     Center(
                         child: TextButton.icon(
                             icon: const FidelIcon(FidelIconType.spark,
                                 size: 18, color: FidelColors.primary),
-                            onPressed: controlsBusy || missing
+                            onPressed: controlsBusy ||
+                                    pending ||
+                                    missing ||
+                                    (evidence.session?.prompt?.id ==
+                                            'slot.${session.completed + 1}' &&
+                                        evidence.session?.prompt?.hintUsed ==
+                                            true)
                                 ? null
-                                : () => setState(() {
-                                      session.hint();
-                                      failed = false;
-                                      correct = null;
-                                      message = tr(
-                                          'Compare the shapes carefully.',
-                                          'የፊደሎቹን ቅርጽ አወዳድር።');
-                                    }),
+                                : () => hint(
+                                    expectedGame: session,
+                                    expectedQuestion: question),
                             label: Text(tr('Hint', 'ፍንጭ')))),
                 ],
               ],
@@ -380,7 +502,9 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
     );
   }
 
-  Widget _introduction(BuildContext context, bool childSelected) => Column(
+  Widget _introduction(
+          BuildContext context, bool childSelected, EvidenceGameDriver round) =>
+      Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Container(
@@ -434,7 +558,9 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
             const SizedBox(height: 12),
           ],
           FilledButton(
-              onPressed: controlsBusy || !childSelected ? null : start,
+              onPressed: controlsBusy || evidence.hasPending || !childSelected
+                  ? null
+                  : () => start(expectedDriver: round, requireNoGame: true),
               child: Text(tr('Start personalized practice', 'የእኔን ልምምድ ጀምር'),
                   textAlign: TextAlign.center)),
         ],
@@ -497,7 +623,8 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
           SizedBox(
               width: double.infinity,
               child: FilledButton(
-                  onPressed: controlsBusy ? null : start,
+                  onPressed:
+                      controlsBusy ? null : () => start(expectedGame: session),
                   child: Text(tr('Practice again', 'እንደገና ተለማመድ')))),
           if (failed && message.isNotEmpty) ...[
             const SizedBox(height: 14),

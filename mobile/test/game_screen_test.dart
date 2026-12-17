@@ -1,11 +1,21 @@
+@TestOn('vm')
+library;
+
 import 'package:fidel_kids/core/design/fidel_theme.dart';
 import 'package:fidel_kids/core/design/celebration_frame.dart';
 import 'package:fidel_kids/core/design/mascot.dart';
 import 'package:fidel_kids/features/games/game_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fidel_kids/core/storage/profile_database.dart';
+import 'package:fidel_kids/core/learning/learning_evidence.dart';
+import 'support/journey_app_fixture.dart';
 
 Future<void> tapVisible(WidgetTester tester, Finder finder) async {
+  if (finder.evaluate().isEmpty) {
+    await tester.scrollUntilVisible(finder, 180,
+        scrollable: find.byType(Scrollable).first);
+  }
   await tester.ensureVisible(finder);
   await tester.pumpAndSettle();
   await tester.tap(finder);
@@ -19,15 +29,18 @@ String targetGlyph(WidgetTester tester) => tester
     )
     .data!;
 
-Widget gameApp({bool amharic = false, double textScale = 1}) => MaterialApp(
-      theme: fidelTheme(),
-      builder: (context, child) => MediaQuery(
-        data: MediaQuery.of(context)
-            .copyWith(textScaler: TextScaler.linear(textScale)),
-        child: child!,
-      ),
-      home: Scaffold(body: GameScreen(amharic: amharic)),
-    );
+Widget gameApp(SqliteProfileRepository repository,
+        {bool amharic = false, double textScale = 1}) =>
+    journeyApp(repository,
+        child: MaterialApp(
+          theme: fidelTheme(),
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(textScale)),
+            child: child!,
+          ),
+          home: Scaffold(body: GameScreen(amharic: amharic)),
+        ));
 
 void main() {
   testWidgets(
@@ -35,7 +48,8 @@ void main() {
     (tester) async {
       await tester.binding.setSurfaceSize(const Size(390, 844));
       addTearDown(() => tester.binding.setSurfaceSize(null));
-      await tester.pumpWidget(gameApp());
+      final repository = await readyJourneyRepository();
+      await tester.pumpWidget(gameApp(repository));
       await tester.pumpAndSettle();
 
       expect(
@@ -104,6 +118,25 @@ void main() {
           FidelMascot.anbessa);
       expect(find.text('5 / 5'), findsOneWidget);
       expect(find.text('Independent matches: 3'), findsOneWidget);
+      final summary = (await repository.evidenceSummary('test-explorer'))
+          .activities[LearningActivityKind.detective]!;
+      expect([
+        summary.attempts,
+        summary.incorrect,
+        summary.independentCorrect,
+        summary.assistedCorrect,
+        summary.completedSessions
+      ], [
+        6,
+        1,
+        3,
+        2,
+        1
+      ]);
+      expect(
+          (await repository.learningReport('test-explorer', DateTime.now()))
+              .attempts,
+          0);
       await tapVisible(tester, find.text('Play again'));
       expect(find.byType(ChoiceChip), findsNWidgets(3));
       expect(find.text('Great work!'), findsNothing);
@@ -126,7 +159,9 @@ void main() {
       (tester) async {
         await tester.binding.setSurfaceSize(const Size(320, 640));
         addTearDown(() => tester.binding.setSurfaceSize(null));
-        await tester.pumpWidget(gameApp(amharic: amharic, textScale: 2));
+        final repository = await readyJourneyRepository(amharic: amharic);
+        await tester
+            .pumpWidget(gameApp(repository, amharic: amharic, textScale: 2));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
         await tapVisible(tester,

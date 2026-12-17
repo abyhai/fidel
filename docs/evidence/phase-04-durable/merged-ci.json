@@ -1,0 +1,60 @@
+{
+  "pr": 29,
+  "head": "9a32d5b9591f73cea1ccd5e77aaf6be904aa9cd3",
+  "merge": "c01507c98c73366beaab94b02fada68dfdc9efce",
+  "checks": [
+    {
+      "name": "ios",
+      "head": "9a32d5b9591f73cea1ccd5e77aaf6be904aa9cd3",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50162548961/job/154689131667"
+    },
+    {
+      "name": "android",
+      "head": "9a32d5b9591f73cea1ccd5e77aaf6be904aa9cd3",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50162548961/job/154689131279"
+    },
+    {
+      "name": "planning-docs",
+      "head": "9a32d5b9591f73cea1ccd5e77aaf6be904aa9cd3",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50162548943/job/154689129666"
+    },
+    {
+      "name": "browser (edge)",
+      "head": "9a32d5b9591f73cea1ccd5e77aaf6be904aa9cd3",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50162548897/job/154689129404"
+    },
+    {
+      "name": "test",
+      "head": "9a32d5b9591f73cea1ccd5e77aaf6be904aa9cd3",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50162548892/job/154689129197"
+    },
+    {
+      "name": "browser (chrome)",
+      "head": "9a32d5b9591f73cea1ccd5e77aaf6be904aa9cd3",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50162548897/job/154689128938"
+    }
+  ],
+  "results": {
+    "nativeTests": 219,
+    "chromeTests": 149,
+    "edgeTests": 149,
+    "iosTests": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0
+    }
+  },
+  "source": "Completed GitHub Actions job logs and exact-head check API; retrieved 2026-12-17. No physical-device or actual OS-backup certification."
+}

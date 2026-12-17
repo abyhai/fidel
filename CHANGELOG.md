@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-17 — Phase 04 game recording and skill reports
+
+- Connected explicit Detective, Train, My practice and Word Builder rounds to durable outcomes; browsing remains exploration. Preserved original game engines, artwork, tactile controls and reduced motion.
+- Added exact pending retries, acknowledgement before advancement/completion, immutable learner binding, current sibling labels, stale-control guards and expiry-aware caches/resume reconciliation.
+- Added four honest activity cards while preserving earlier matching progress separately, without double-counting new practice or treating visible tile copying as spelling/comprehension.
+- Full merged native suite passes 253 tests; final report regressions, analysis, 115-file format and 39 Node guards pass. Actual Chrome/Edge four-game/report/sibling/offline acceptance passes with inspected captures; current platform CI/merge remain. See [the integration record](docs/game-learning-evidence.md).
+- Recorded accepted onboarding #26 and durable-adapter #29 CI/merges; Phase 03 is complete. Native-speaker/audio/device/release gates remain separate.
+
 ## 2026-12-17 — Phase 04 durable evidence adapters
 
 - Added the shared durable evidence capability to existing SQLite/IndexedDB connections, with additive schema 4/database 3 migrations preserving profiles, preferences and matching aggregates.

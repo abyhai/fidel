@@ -1,44 +1,172 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/design/celebration_frame.dart';
 import '../../core/design/fidel_icon.dart';
 import '../../core/design/fidel_theme.dart';
 import '../../core/design/mascot.dart';
 import '../../core/reading/vocabulary.dart';
 import '../../core/reading/word_builder.dart';
+import '../../core/journey/journey_controller.dart';
+import '../../core/learning/evidence_game_driver.dart';
+import '../../core/learning/evidence_providers.dart';
+import '../../core/learning/learning_evidence.dart';
+import '../games/game_evidence_status.dart';
 
-class ReadingScreen extends StatefulWidget {
+class ReadingScreen extends ConsumerStatefulWidget {
   const ReadingScreen({super.key, required this.amharic});
   final bool amharic;
 
   @override
-  State<ReadingScreen> createState() => _ReadingScreenState();
+  ConsumerState<ReadingScreen> createState() => _ReadingScreenState();
 }
 
-class _ReadingScreenState extends State<ReadingScreen> {
+class _ReadingScreenState extends ConsumerState<ReadingScreen> {
   int index = 0;
   WordBuilder? builder;
   String? feedback;
   bool? correct;
+  EvidenceGameDriver? _evidence;
+  EvidenceGameDriver get evidence => _evidence!;
+  String? startMessage;
   String tr(String en, String am) => widget.amharic ? am : en;
 
-  void turnTo(int next) => setState(() {
-        index = next;
-        builder = null;
-        feedback = null;
-        correct = null;
-      });
+  @override
+  void initState() {
+    super.initState();
+    replaceEvidence();
+  }
 
-  void startBuilding() => setState(() {
-        builder = WordBuilder(vocabulary[index], Random());
-        feedback = null;
+  void replaceEvidence() {
+    _evidence?.removeListener(evidenceChanged);
+    _evidence?.dispose();
+    _evidence = ref.read(evidenceGameDriverFactoryProvider)()
+      ..addListener(evidenceChanged);
+  }
+
+  void evidenceChanged() {
+    if (!mounted) return;
+    setState(() {
+      if (evidence.requiresNewRound) {
+        builder = null;
         correct = null;
-      });
+        feedback = null;
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _evidence?.removeListener(evidenceChanged);
+    _evidence?.dispose();
+    super.dispose();
+  }
+
+  void turnTo(int next,
+      {int? expectedIndex, EvidenceGameDriver? expectedDriver}) {
+    if (!mounted || evidence.busy || ref.read(learningStorageBusyProvider)) {
+      return;
+    }
+    if ((expectedIndex != null && expectedIndex != index) ||
+        (expectedDriver != null && !identical(expectedDriver, evidence))) {
+      return;
+    }
+    if (next < 0 || next >= vocabulary.length) return;
+    replaceEvidence();
+    setState(() {
+      index = next;
+      builder = null;
+      feedback = null;
+      correct = null;
+      startMessage = null;
+    });
+  }
+
+  Future<void> startBuilding(
+      {int? expectedIndex, EvidenceGameDriver? expectedDriver}) async {
+    if (!mounted ||
+        (expectedIndex != null && index != expectedIndex) ||
+        (expectedDriver != null && !identical(expectedDriver, evidence)) ||
+        (builder != null && !builder!.finished)) {
+      return;
+    }
+    if (ref.read(learningStorageBusyProvider) ||
+        (evidence.hasPending && !evidence.requiresNewRound)) {
+      return;
+    }
+    final learnerId = ref.read(activeChildProvider);
+    if (learnerId == null) {
+      setState(() => startMessage = tr(
+          'Choose an explorer in Family first.', 'መጀመሪያ በቤተሰብ ውስጥ ተጫዋች ምረጥ።'));
+      return;
+    }
+    if (evidence.session != null || evidence.requiresNewRound) {
+      replaceEvidence();
+    }
+    final candidate = WordBuilder(vocabulary[index], Random());
+    await evidence.start(
+        learnerId: learnerId,
+        activity: const LearningActivity(LearningActivityKind.wordBuilder),
+        plannedItemCount: candidate.word.letters.length,
+        onCommitted: () {
+          if (!mounted) return;
+          setState(() {
+            builder = candidate;
+            feedback = null;
+            correct = null;
+            startMessage = null;
+          });
+        });
+  }
+
+  Future<void> selectTile(WordBuilder expected, int tile) async {
+    if (!mounted) return;
+    final game = builder;
+    if (!identical(game, expected)) return;
+    if (ref.read(learningStorageBusyProvider) ||
+        evidence.hasPending ||
+        evidence.requiresNewRound ||
+        game == null ||
+        game.finished ||
+        tile < 0 ||
+        tile >= game.tiles.length ||
+        game.used(tile)) {
+      return;
+    }
+    final target = game.word.letters[game.position];
+    final isCorrect = game.tiles[tile] == target;
+    await evidence.answer(
+        promptId: 'slot.${game.position + 1}',
+        target: target,
+        correct: isCorrect,
+        onCommitted: () {
+          if (!mounted || !identical(builder, game) || game.used(tile)) return;
+          setState(() {
+            correct = game.select(tile);
+            feedback = correct!
+                ? tr('Well done!', 'በጣም ጥሩ!')
+                : tr('Try again', 'እንደገና ሞክር');
+          });
+        });
+  }
 
   @override
   Widget build(BuildContext context) {
+    if (evidence.checkExpiry(notify: false)) {
+      builder = null;
+      correct = null;
+      feedback = null;
+    }
     final word = vocabulary[index];
+    final wordIndex = index;
+    final round = evidence;
     final game = builder;
+    final storageBusy = ref.watch(learningStorageBusyProvider);
+    final blocked =
+        storageBusy || evidence.hasPending || evidence.requiresNewRound;
+    final snapshot = ref.watch(journeyProvider).snapshot;
+    final boundIndex = snapshot?.profiles
+        .indexWhere((profile) => profile.id == evidence.learnerId);
     final theme = Theme.of(context).textTheme;
     final duration = MediaQuery.disableAnimationsOf(context)
         ? Duration.zero
@@ -103,7 +231,11 @@ class _ReadingScreenState extends State<ReadingScreen> {
                             borderRadius: BorderRadius.circular(14),
                             child: InkWell(
                               borderRadius: BorderRadius.circular(14),
-                              onTap: () => turnTo(i),
+                              onTap: storageBusy
+                                  ? null
+                                  : () => turnTo(i,
+                                      expectedIndex: wordIndex,
+                                      expectedDriver: round),
                               child: SizedBox(
                                   width: 60,
                                   height: 72,
@@ -208,8 +340,29 @@ class _ReadingScreenState extends State<ReadingScreen> {
                 )),
             const SizedBox(height: 20),
             if (game == null)
+              GameEvidenceStatus(
+                  driver: evidence,
+                  amharic: widget.amharic,
+                  storageBusy: storageBusy),
+            if (startMessage != null) ...[
+              Text(startMessage!, textAlign: TextAlign.center),
+              const SizedBox(height: 12),
+            ],
+            if (game != null && boundIndex != null && boundIndex >= 0) ...[
+              Text(
+                  tr('This round: Explorer ${boundIndex + 1}',
+                      'ይህ ዙር፦ ተጫዋች ${boundIndex + 1}'),
+                  style: const TextStyle(
+                      color: FidelColors.primary, fontWeight: FontWeight.w800)),
+              const SizedBox(height: 12),
+            ],
+            if (game == null)
               FilledButton(
-                  onPressed: startBuilding,
+                  onPressed: storageBusy ||
+                          (evidence.hasPending && !evidence.requiresNewRound)
+                      ? null
+                      : () => startBuilding(
+                          expectedIndex: wordIndex, expectedDriver: round),
                   child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: 4),
                       child: Row(
@@ -298,14 +451,10 @@ class _ReadingScreenState extends State<ReadingScreen> {
                               ),
                               child: OutlinedButton(
                                   key: ValueKey('word-tile-$i'),
-                                  onPressed: game.used(i) || game.finished
-                                      ? null
-                                      : () => setState(() {
-                                            correct = game.select(i);
-                                            feedback = correct!
-                                                ? tr('Well done!', 'በጣም ጥሩ!')
-                                                : tr('Try again', 'እንደገና ሞክር');
-                                          }),
+                                  onPressed:
+                                      blocked || game.used(i) || game.finished
+                                          ? null
+                                          : () => selectTile(game, i),
                                   style: OutlinedButton.styleFrom(
                                       minimumSize: const Size(60, 68),
                                       backgroundColor: game.used(i)
@@ -324,6 +473,10 @@ class _ReadingScreenState extends State<ReadingScreen> {
                                   child: Text(game.tiles[i],
                                       style: const TextStyle(fontSize: 30)))),
                       ]),
+                  GameEvidenceStatus(
+                      driver: evidence,
+                      amharic: widget.amharic,
+                      storageBusy: storageBusy),
                   if (feedback != null || game.finished) ...[
                     const SizedBox(height: 18),
                     if (game.finished)
@@ -334,7 +487,11 @@ class _ReadingScreenState extends State<ReadingScreen> {
                   ],
                   if (game.finished)
                     TextButton(
-                        onPressed: startBuilding,
+                        onPressed: storageBusy
+                            ? null
+                            : () => startBuilding(
+                                expectedIndex: wordIndex,
+                                expectedDriver: round),
                         child: Text(tr('Build it again', 'እንደገና ሞክር'))),
                 ]),
               ),
@@ -345,12 +502,16 @@ class _ReadingScreenState extends State<ReadingScreen> {
                 runSpacing: 8,
                 children: [
                   TextButton(
-                      onPressed: index == 0 ? null : () => turnTo(index - 1),
+                      onPressed: storageBusy || index == 0
+                          ? null
+                          : () => turnTo(wordIndex - 1,
+                              expectedIndex: wordIndex, expectedDriver: round),
                       child: Text(tr('Previous', 'ቀዳሚ'))),
                   TextButton(
-                      onPressed: index == vocabulary.length - 1
+                      onPressed: storageBusy || index == vocabulary.length - 1
                           ? null
-                          : () => turnTo(index + 1),
+                          : () => turnTo(wordIndex + 1,
+                              expectedIndex: wordIndex, expectedDriver: round),
                       child: Row(mainAxisSize: MainAxisSize.min, children: [
                         Flexible(child: Text(tr('Next word', 'ቀጣይ ቃል'))),
                         const SizedBox(width: 8),

@@ -3,6 +3,7 @@ import '../profiles/child_profile.dart';
 import '../profiles/learning_repository.dart';
 import '../progress/learning_report.dart';
 import '../storage/profile_providers.dart';
+import '../learning/evidence_write_lock.dart';
 import 'journey_preferences.dart';
 
 enum JourneyFailure { opening, saving }
@@ -54,7 +55,9 @@ class JourneyController extends StateNotifier<JourneyState> {
 
   Future<bool> _save(
       Future<JourneySnapshot> Function(LearningRepository) operation) async {
-    if (state.busy) return false;
+    if (state.busy || ref.read(evidenceMutationCountProvider) != 0) {
+      return false;
+    }
     final previous = state.snapshot;
     state = JourneyState(snapshot: previous, busy: true);
     try {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../core/learning/evidence_providers.dart';
 import '../../core/design/fidel_icon.dart';
 import '../../core/design/fidel_theme.dart';
 import '../../core/profiles/child_profile.dart';
@@ -20,7 +21,7 @@ class ProfileScreen extends ConsumerStatefulWidget {
 
 class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   bool busy = false;
-  bool get saving => busy || ref.read(journeyProvider).busy;
+  bool get saving => busy || ref.read(learningStorageBusyProvider);
   bool unlocked = false;
   String? error;
   bool get amharic =>
@@ -99,6 +100,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(learningStorageBusyProvider);
     final journey = ref.watch(journeyProvider);
     final snapshot = journey.snapshot;
     final AsyncValue<List<ChildProfile>> profiles = snapshot != null
@@ -264,7 +266,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       SwitchListTile(
           contentPadding: EdgeInsets.zero,
           value: preferences.language == AppLanguage.am,
-          onChanged: state.busy
+          onChanged: saving
               ? null
               : (value) => save(AppPreferencesPatch(
                   language: value ? AppLanguage.am : AppLanguage.en)),
@@ -272,7 +274,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       SwitchListTile(
           contentPadding: EdgeInsets.zero,
           value: preferences.soundEnabled,
-          onChanged: state.busy
+          onChanged: saving
               ? null
               : (value) => save(AppPreferencesPatch(soundEnabled: value)),
           title: Text(tr('Sound', 'ድምፅ')),
@@ -281,7 +283,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       SwitchListTile(
           contentPadding: EdgeInsets.zero,
           value: preferences.reduceMotion,
-          onChanged: state.busy
+          onChanged: saving
               ? null
               : (value) => save(AppPreferencesPatch(reduceMotion: value)),
           title: Text(tr('Gentler motion', 'እንቅስቃሴ ይቀንስ')),
@@ -290,7 +292,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               'የመሣሪያው የእንቅስቃሴ ቅንብር ሁልጊዜ ይከበራል።'))),
       if (state.failure != null)
         TextButton(
-            onPressed: state.busy
+            onPressed: saving
                 ? null
                 : () => ref.read(journeyProvider.notifier).retry(),
             child: Text(tr('Reload saved choices', 'የተቀመጡ ምርጫዎችን እንደገና ክፈት'))),
