@@ -1,0 +1,13 @@
+{
+  "pid": 46292,
+  "profile": "C:\\Users\\elias\\AppData\\Local\\Temp\\fidel-update-fixture-Wox4Rz\\profile",
+  "events": [
+    {
+      "event": "exit",
+      "code": 0,
+      "signal": null
+    }
+  ],
+  "profileRemoved": true,
+  "exited": true
+}

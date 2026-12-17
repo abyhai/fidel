@@ -1,0 +1,22 @@
+{
+  "sourceVerifiedAtArchive": {
+    "head": "b2b20e2fc8a7c57c0a8ca862f4190f666bf81f87",
+    "tree": "850844def0206373b3b7109b77fc755194e2274d",
+    "status": []
+  },
+  "unchangedFromOriginal": 191,
+  "harnessChanges": 3,
+  "normalizedLogs": [
+    {
+      "path": "build-normal.txt",
+      "rawSha256": "9d5106e8d8233901131ca4654b864f7087d30682de14bbad9e2148dbd9f474c9",
+      "archived": "Trailing terminal padding trimmed; original bytes retained in build-normal.txt.raw.gz"
+    },
+    {
+      "path": "build-smoke.txt",
+      "rawSha256": "a5c0b5224b36dc41b972314a4d11c6251f2919ca099bdbc4e325fb2288384960",
+      "archived": "Trailing terminal padding trimmed; original bytes retained in build-smoke.txt.raw.gz"
+    }
+  ],
+  "documentationAfterValidation": "Source/evidence documentation and mobile storage README may be reconciled after this exact checkpoint; no runtime source changes are implied."
+}

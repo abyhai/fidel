@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-17 — Phase 07 Train and Word Builder consumers
+
+- Moved the two sequencing activities onto registry-created rounds and acknowledged receipts, preserving seven-car Train, indexed repeated tiles, artwork and the existing durable recorder.
+- Blocked word navigation during pending final saves; cleared bounded views on expiry/deletion and kept visible copying distinct from reading/spelling.
+- Combined validation passes 401 native/263 each browser tests, both full app/offline flows and release builds. A narrow fixture repair then passes 54 Node and both two-version browser checks with all other 191 inputs unchanged. Current platform CI remains; [exact boundaries](docs/sequencing-framework-integration.md).
+- Corrected mobile storage documentation to existing SQLite schema 4/IndexedDB version 3 and completed evidence/pruning behavior.
+
 ## 2026-12-17 — Phase 07 explicit lifecycle API
 
 - Added pause, interrupt, resume and abandon through the existing exact-retry driver and receipt-gated round checkpoint.
