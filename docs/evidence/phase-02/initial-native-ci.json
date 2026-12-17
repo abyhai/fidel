@@ -1,0 +1,36 @@
+{
+  "phase": "02",
+  "state": "initial capture; not final acceptance",
+  "pullRequest": "https://github.com/abyhai/fidel/pull/25",
+  "headSha": "84125d7f79c69e69b364e64fadb40f7b3240a59a",
+  "checkoutMergeSha": "0ac72c8c5894920e4de4cb00b8784dd4b78f60b1",
+  "android": {
+    "job": "https://github.com/abyhai/fidel/actions/runs/50126506853/job/154562161896",
+    "result": "success",
+    "debugApkBuilt": true,
+    "gradle": "8.3",
+    "java": "17.0.21.1 (Eclipse Adoptium 17.0.21.1+2)",
+    "cleanSourceGate": "passed"
+  },
+  "ios": {
+    "job": "https://github.com/abyhai/fidel/actions/runs/50126506853/job/154562162426",
+    "unsignedSimulatorBuild": "passed",
+    "xcode": "16.4 (16F6)",
+    "cocoaPods": "1.17.0",
+    "artifactId": 17151796423,
+    "artifactSha256": "0442c79605de359954d8ade3f2843528745a93a0ecaf8722397c976d4db1ef85",
+    "identityTest": "passed",
+    "orientationDeclarationTest": "failed; packaged declarations independently inspected and correct; test lookup corrected, rerun pending",
+    "cleanSourceGate": "failed as expected during initial lock/project capture",
+    "capturedPodfileLockSha256": "2919e9dc0be4964691491d7ae03fd80bd9baf67e7ef348cdc226caef3ebedad6",
+    "reviewedIntegrationPaths": [
+      "mobile/ios/Runner.xcodeproj/project.pbxproj",
+      "mobile/ios/Runner.xcworkspace/contents.xcworkspacedata"
+    ]
+  },
+  "limitations": [
+    "Final locked clean-source and native XCTest rerun required",
+    "Owner native OS-backup policy pending",
+    "No physical-device or release approval"
+  ]
+}

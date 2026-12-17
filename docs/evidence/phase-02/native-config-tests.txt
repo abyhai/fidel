@@ -1,0 +1,17 @@
+✔ reviewed native wrappers and brand manifest validate from an isolated checkout (180.1762ms)
+✔ unapproved identities and minimums fail (170.9082ms)
+✔ release debug signing, local paths and private files fail (164.3646ms)
+✔ wrapper binary or distribution checksum drift fails (173.8182ms)
+✔ missing native assets fail (173.7997ms)
+✔ nonopaque iOS app icons and changed asset bytes fail (180.4468ms)
+✔ brand manifest checks dimensions, hashes, coverage and path boundaries (193.5029ms)
+✔ orientation locks and unbranded launch images fail (189.5937ms)
+✔ invalid PNG headers fail before interpreting dimensions (0.7543ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1519.0757

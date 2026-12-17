@@ -15,7 +15,8 @@ final class MemoryProfileRepository implements ProfileRepository {
   @override
   Future<void> replaceAll(List<ChildProfile> profiles) async {
     if (profiles.length > 8 ||
-        profiles.map((profile) => profile.id).toSet().length != profiles.length) {
+        profiles.map((profile) => profile.id).toSet().length !=
+            profiles.length) {
       throw const FormatException('Invalid profile collection');
     }
     _profiles = List.unmodifiable(profiles);

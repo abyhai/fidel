@@ -1,0 +1,35 @@
+The HTML Renderer is deprecated. Do not use "--web-renderer=html".
+See: https://docs.flutter.dev/to/web-html-renderer-deprecation
+00:00 +0: loading <repo>/mobile/test/browser_repository_test.dart
+00:00 +0: IndexedDB backend two connections atomically increment the same learner and glyph
+00:00 +1: IndexedDB backend close is idempotent and a closed connection cannot accept work
+00:00 +2: IndexedDB backend stale profile edits reject without deleting another tab learner
+00:00 +3: IndexedDB backend version changes close the old connection and future versions survive
+00:00 +4: IndexedDB backend unknown schema stores are rejected without recreating the database
+00:00 +5: IndexedDB backend future profile record fails without resetting stored data
+00:00 +6: IndexedDB backend unknown profile field fails without resetting stored data
+00:00 +7: IndexedDB backend unknown age band fails without resetting stored data
+00:00 +8: IndexedDB backend invalid identifier fails without resetting stored data
+00:00 +9: IndexedDB backend noncontiguous ordering fails without resetting stored data
+00:00 +10: IndexedDB backend future mastery record fails without resetting stored data
+00:00 +11: IndexedDB backend unknown glyph fails without resetting stored data
+00:00 +12: IndexedDB backend orphaned mastery fails without resetting stored data
+00:00 +13: IndexedDB backend negative attempts fails without resetting stored data
+00:00 +14: IndexedDB backend fractional counter fails without resetting stored data
+00:00 +15: IndexedDB backend correct exceeds attempts fails without resetting stored data
+00:00 +16: IndexedDB backend streak exceeds correct fails without resetting stored data
+00:00 +17: IndexedDB backend missing due date fails without resetting stored data
+00:00 +18: IndexedDB backend invalid due date fails without resetting stored data
+00:00 +19: IndexedDB backend counter overflow rejects the attempt and preserves previous evidence
+00:00 +20: IndexedDB backend an abandoned queued open cannot leak a later database connection
+00:10 +21: Shared browser repository contract IndexedDB learning repository contract new learners have no fabricated matching evidence
+00:10 +22: Shared browser repository contract IndexedDB learning repository contract profiles and saved evidence remain isolated
+00:10 +23: Shared browser repository contract IndexedDB learning repository contract reordering and changing age preserve retained evidence
+00:10 +24: Shared browser repository contract IndexedDB learning repository contract deletion cascades and a reused id starts without old progress
+00:10 +25: Shared browser repository contract IndexedDB learning repository contract wrong and assisted retries remain evidence without independent streak
+00:10 +26: Shared browser repository contract IndexedDB learning repository contract due review uses the boundary and sorts by due time then glyph
+00:10 +27: Shared browser repository contract IndexedDB learning repository contract invalid replacement collections preserve profiles and progress
+00:10 +28: Shared browser repository contract IndexedDB learning repository contract invalid targets fail without creating learners or progress
+00:10 +29: Shared browser repository contract IndexedDB learning repository contract concurrent distinct attempts atomically update aggregates
+00:10 +30: Shared browser repository contract IndexedDB learning repository contract closing and reopening preserves profile order and aggregate values
+00:10 +31: All tests passed!

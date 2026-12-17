@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "mark": "ፊ",
+  "font": "assets/fonts/NotoSansEthiopic-700.ttf",
+  "assets": [
+    {
+      "path": "android/app/src/main/res/drawable-hdpi/fidel_splash.png",
+      "width": 216,
+      "height": 216,
+      "opaque": false,
+      "sha256": "937a6a519715189a04be5dd04e1e42311073a56414d0dc0bb785a86093fd0bd6"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-mdpi/fidel_splash.png",
+      "width": 144,
+      "height": 144,
+      "opaque": false,
+      "sha256": "be0ea7208c479e4ac900efc22dd2bc1adb5f98c42e947be1af96cea5b61e741c"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-nodpi/ic_launcher_foreground.png",
+      "width": 432,
+      "height": 432,
+      "opaque": false,
+      "sha256": "0132952170032e79cf660f654da590a32cae4d57a2ee7e96c58a7776b7b2f235"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-xhdpi/fidel_splash.png",
+      "width": 288,
+      "height": 288,
+      "opaque": false,
+      "sha256": "e5aab89e99de9dc14268e48cfb40b1e7c3375e0b37eb181ff04ede3da552523c"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-xxhdpi/fidel_splash.png",
+      "width": 432,
+      "height": 432,
+      "opaque": false,
+      "sha256": "bd8ec2c272070b47e74ecc5f0d76a56833d1b8cbbaf2bd3e00402fe8c18408d6"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-xxxhdpi/fidel_splash.png",
+      "width": 576,
+      "height": 576,
+      "opaque": false,
+      "sha256": "3e8fdadcbb0e2faab83d5d1d44fe5d902f01bc2e4e3712c3ef167fc8b268da6c"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+      "width": 72,
+      "height": 72,
+      "opaque": false,
+      "sha256": "0e4ed2d5cc31895b9d1b47273f747bca7d54009ae790f022abf31a8310cbcf7a"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+      "width": 48,
+      "height": 48,
+      "opaque": false,
+      "sha256": "b4b19bd2d3dd958fcd622266810ed558ecdfbe59168d99f9ffb1e66fdf34dac9"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+      "width": 96,
+      "height": 96,
+      "opaque": false,
+      "sha256": "5278e1008dbbd5eca37a931c9bdf458c4545c29ceb63ab8280d183fbe3296ce7"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+      "width": 144,
+      "height": 144,
+      "opaque": false,
+      "sha256": "be0ea7208c479e4ac900efc22dd2bc1adb5f98c42e947be1af96cea5b61e741c"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "width": 192,
+      "height": 192,
+      "opaque": false,
+      "sha256": "90f3a2ab1820a238e523b2151ac0dbff8ac80f337457ef0531f0992082d57f46"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+      "width": 1024,
+      "height": 1024,
+      "opaque": true,
+      "sha256": "f95c96abd1554f5b09964bf181badf62b2d4b7aadcfb53d2130aa5c26863d3b9"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@1x.png",
+      "width": 20,
+      "height": 20,
+      "opaque": true,
+      "sha256": "ac3df02e44f7bce6cce170e22776c7bbb6f56a774a016198807dbd9ba3a278b5"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@2x.png",
+      "width": 40,
+      "height": 40,
+      "opaque": true,
+      "sha256": "ab641a9195575ae1c9b325c15f289bae702d3634682c54127235a15eaeff2094"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@3x.png",
+      "width": 60,
+      "height": 60,
+      "opaque": true,
+      "sha256": "c1008477f713810bc667f453467d41a98ca0d09816504edc663fe4241ac1ee25"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@1x.png",
+      "width": 29,
+      "height": 29,
+      "opaque": true,
+      "sha256": "2e8fd14a74948b254a9f15e4a9e9052601ec4be569185c6505a38b0665599842"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@2x.png",
+      "width": 58,
+      "height": 58,
+      "opaque": true,
+      "sha256": "59f2fa945fc20471e05beebec03009db2424f68f4687892576e1ca83daf8db99"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@3x.png",
+      "width": 87,
+      "height": 87,
+      "opaque": true,
+      "sha256": "5101d8c6b448d3a5d94fd33de73ccbfa1e194bfbc735ce0a5f2496856bb4e24b"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@1x.png",
+      "width": 40,
+      "height": 40,
+      "opaque": true,
+      "sha256": "ab641a9195575ae1c9b325c15f289bae702d3634682c54127235a15eaeff2094"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@2x.png",
+      "width": 80,
+      "height": 80,
+      "opaque": true,
+      "sha256": "544af8e39bee10c1fb25b4127a8f077b69b8b43fa405a838a7e7b2e5b8018b24"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@3x.png",
+      "width": 120,
+      "height": 120,
+      "opaque": true,
+      "sha256": "4cb5cf8eb2b7d360575336218b588a7e3685a7f93cfa55aecfa1c7dd8b3d6d92"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@2x.png",
+      "width": 120,
+      "height": 120,
+      "opaque": true,
+      "sha256": "4cb5cf8eb2b7d360575336218b588a7e3685a7f93cfa55aecfa1c7dd8b3d6d92"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@3x.png",
+      "width": 180,
+      "height": 180,
+      "opaque": true,
+      "sha256": "5d0d6b5c30bfdecfdf70e594860949762688dea4f5cae921f711b5f932063546"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@1x.png",
+      "width": 76,
+      "height": 76,
+      "opaque": true,
+      "sha256": "83a9a2875fae47a742bf955bd84ef99027f08e7d5724008e6f96c3e0ce84f1fa"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@2x.png",
+      "width": 152,
+      "height": 152,
+      "opaque": true,
+      "sha256": "fdb09e9ed32498dad9657e8993bcec5736aed2bb1f7838950b6f6672244ae8c7"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-83.5x83.5@2x.png",
+      "width": 167,
+      "height": 167,
+      "opaque": true,
+      "sha256": "1b1c64cc656b2cadb1f9cf4de21755e83f9d46b9a1facf0a0e12360a18a660c4"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage.png",
+      "width": 168,
+      "height": 168,
+      "opaque": false,
+      "sha256": "ba476bd4aa0da4a5dd8361b9751a8f9ca643553fdc5c408ffef213b5b0240d62"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@2x.png",
+      "width": 336,
+      "height": 336,
+      "opaque": false,
+      "sha256": "d365a2d4980aa736f085cbf875356f0d06518db8b0e69f6b212e8566ab3caf45"
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@3x.png",
+      "width": 504,
+      "height": 504,
+      "opaque": false,
+      "sha256": "2a192bcae6b9de2534bc79ba91ff83dcd7d3e43faea5edb87ce7bef14ce0ffdb"
+    },
+    {
+      "path": "web/favicon.png",
+      "width": 32,
+      "height": 32,
+      "opaque": false,
+      "sha256": "5afe7ccaa1bf042c7511fa874e77a9e52ef06d0baffca808f71b0a07433961f3"
+    },
+    {
+      "path": "web/icons/Icon-192.png",
+      "width": 192,
+      "height": 192,
+      "opaque": false,
+      "sha256": "90f3a2ab1820a238e523b2151ac0dbff8ac80f337457ef0531f0992082d57f46"
+    },
+    {
+      "path": "web/icons/Icon-512.png",
+      "width": 512,
+      "height": 512,
+      "opaque": false,
+      "sha256": "bf161fc4c93607d5116b5ec54846f2fcb1a946dc1c4e49e90ab07cc344f1007c"
+    },
+    {
+      "path": "web/icons/Icon-maskable-192.png",
+      "width": 192,
+      "height": 192,
+      "opaque": false,
+      "sha256": "cfec859758fa9e1655c042ab5e85800c01ea5195fa72c95e3acbfcde0971a9c9"
+    },
+    {
+      "path": "web/icons/Icon-maskable-512.png",
+      "width": 512,
+      "height": 512,
+      "opaque": false,
+      "sha256": "58dc3aded8e7e1086e3e230d0d44519c99801dead9062f06df05b43321e09106"
+    }
+  ]
+}

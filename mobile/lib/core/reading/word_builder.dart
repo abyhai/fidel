@@ -12,7 +12,9 @@ class WordBuilder {
   bool used(int index) => _used.contains(index);
   String get built => word.letters.take(position).join();
   bool select(int index) {
-    if (finished || index < 0 || index >= tiles.length || used(index)) return false;
+    if (finished || index < 0 || index >= tiles.length || used(index)) {
+      return false;
+    }
     if (tiles[index] != word.letters[position]) return false;
     _used.add(index);
     return true;

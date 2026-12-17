@@ -1,0 +1,4 @@
+# Preserve official launcher bytes on Windows and Unix checkouts.
+/gradlew text eol=lf
+/gradlew.bat text eol=lf
+/gradle/wrapper/gradle-wrapper.jar -text

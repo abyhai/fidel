@@ -10,7 +10,7 @@ void main() {
       expect(game.select(-1), isFalse);
       for (final glyph in word.letters) {
         final index = List.generate(game.tiles.length, (i) => i)
-          .firstWhere((i) => !game.used(i) && game.tiles[i] == glyph);
+            .firstWhere((i) => !game.used(i) && game.tiles[i] == glyph);
         expect(game.select(index), isTrue);
         expect(game.select(index), isFalse);
       }

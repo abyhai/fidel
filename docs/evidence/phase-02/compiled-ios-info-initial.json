@@ -1,0 +1,21 @@
+{
+  "UISupportedInterfaceOrientations~ipad": [
+    "UIInterfaceOrientationPortrait",
+    "UIInterfaceOrientationPortraitUpsideDown",
+    "UIInterfaceOrientationLandscapeLeft",
+    "UIInterfaceOrientationLandscapeRight"
+  ],
+  "CFBundleDisplayName": "Fidel Kids",
+  "CFBundleShortVersionString": "0.3.0",
+  "UISupportedInterfaceOrientations": [
+    "UIInterfaceOrientationPortrait",
+    "UIInterfaceOrientationLandscapeLeft",
+    "UIInterfaceOrientationLandscapeRight"
+  ],
+  "CFBundleVersion": "2",
+  "UIDeviceFamily": [
+    1,
+    2
+  ],
+  "CFBundleIdentifier": "com.fidelkids.app"
+}

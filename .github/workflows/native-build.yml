@@ -1,18 +1,25 @@
 name: Native build validation
 on:
   pull_request:
-    paths: ['mobile/**', '.github/workflows/native-build.yml']
+    paths: ['mobile/**', 'tool/check-native-config*', '.github/workflows/native-build.yml']
+  push:
+    branches: [main]
+    paths: ['mobile/**', 'tool/check-native-config*', '.github/workflows/native-build.yml']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   android:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: mobile
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -22,23 +29,120 @@ jobs:
           flutter-version: '3.27.4'
           channel: stable
       - run: bash tool/bootstrap_native.sh
-      - run: flutter build apk --debug
+      - name: Build the committed Android wrapper
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p build/native-validation/android
+          flutter --version --machine > build/native-validation/android/flutter-version.json
+          java -version 2> build/native-validation/android/java-version.txt
+          bash android/gradlew --version | tee build/native-validation/android/gradle-version.txt
+          git rev-parse HEAD > build/native-validation/android/source-sha.txt
+          flutter build apk --debug 2>&1 | tee build/native-validation/android/build.log
+          git diff -- android pubspec.lock > build/native-validation/android/source-diff.patch
+          git diff --exit-code -- android pubspec.lock
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: fidel-kids-debug-apk
-          path: mobile/build/app/outputs/flutter-apk/app-debug.apk
+          name: fidel-kids-debug-apk-${{ github.sha }}
+          path: |
+            mobile/build/app/outputs/flutter-apk/app-debug.apk
+            mobile/build/native-validation/android/
           if-no-files-found: error
           retention-days: 7
   ios:
     runs-on: macos-15
+    timeout-minutes: 40
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+      COCOAPODS_DISABLE_STATS: 'true'
     defaults:
       run:
         working-directory: mobile
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.27.4'
           channel: stable
       - run: bash tool/bootstrap_native.sh
-      - run: flutter build ios --simulator --debug
+      - name: Record and verify the native toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/native-validation/ios
+          git rev-parse HEAD > build/native-validation/ios/source-sha.txt
+          flutter --version --machine > build/native-validation/ios/flutter-version.json
+          xcodebuild -version | tee build/native-validation/ios/xcode-version.txt
+          xcodebuild -version | grep -Fx 'Xcode 16.4'
+          pod --version | tee build/native-validation/ios/cocoapods-version.txt
+          test "$(pod --version)" = '1.17.0'
+          ruby --version > build/native-validation/ios/ruby-version.txt
+          sw_vers > build/native-validation/ios/macos-version.txt
+          xcrun simctl list devices available --json > build/native-validation/ios/simulators.json
+      - name: Resolve the reviewed CocoaPods lock
+        shell: bash
+        run: |
+          set -euo pipefail
+          git ls-files --error-unmatch ios/Podfile.lock >/dev/null
+          (cd ios && pod install --deployment) 2>&1 | tee build/native-validation/ios/pod-install.log
+      - name: Build the unsigned iOS simulator app
+        shell: bash
+        run: |
+          set -euo pipefail
+          flutter build ios --simulator --debug --no-codesign 2>&1 | tee build/native-validation/ios/build.log
+          tar -czf build/native-validation/ios/simulator-app.tar.gz -C build/ios/iphonesimulator Runner.app
+      - name: Test native identity and orientations on iOS 18.5 simulator
+        timeout-minutes: 15
+        shell: bash
+        run: |
+          set -euo pipefail
+          device_id="$(node -e 'const fs=require("node:fs");const data=JSON.parse(fs.readFileSync("build/native-validation/ios/simulators.json","utf8"));const device=(data.devices["com.apple.CoreSimulator.SimRuntime.iOS-18-5"]??[]).find(device=>device.isAvailable&&device.name.startsWith("iPhone"));if(!device)throw new Error("Reviewed iOS 18.5 iPhone simulator unavailable");process.stdout.write(device.udid);')"
+          printf '%s\n' "$device_id" > build/native-validation/ios/test-device.txt
+          xcodebuild test -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -destination "platform=iOS Simulator,id=$device_id" -resultBundlePath build/native-validation/ios/RunnerTests.xcresult CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/native-validation/ios/native-tests.log
+      - name: Record structured native test results
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -d build/native-validation/ios/RunnerTests.xcresult ]]; then
+            xcrun xcresulttool get test-results summary --path build/native-validation/ios/RunnerTests.xcresult > build/native-validation/ios/native-test-summary.json
+            cat build/native-validation/ios/native-test-summary.json
+            xcrun xcresulttool get test-results tests --path build/native-validation/ios/RunnerTests.xcresult > build/native-validation/ios/native-test-details.json
+          fi
+      - name: Capture the actual dependency lock and clean-source status
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p build/native-validation/ios
+          git diff --binary -- ios pubspec.lock > build/native-validation/ios/source-diff.patch
+          node -e 'const fs=require("node:fs");const patch=fs.readFileSync("build/native-validation/ios/source-diff.patch","utf8");if(patch.split("\n").length>1500||/-----BEGIN [^-]*PRIVATE KEY-----|(?:storePassword|keyPassword)\s*=/.test(patch))throw new Error("Native integration patch requires separate secure review before printing");'
+          echo '=== BEGIN ACTUAL NATIVE INTEGRATION DIFF ==='
+          cat build/native-validation/ios/source-diff.patch
+          echo '=== END ACTUAL NATIVE INTEGRATION DIFF ==='
+          cp ios/Runner.xcodeproj/project.pbxproj build/native-validation/ios/actual-project.pbxproj
+          cp ios/Runner.xcworkspace/contents.xcworkspacedata build/native-validation/ios/actual-workspace.xml
+          if [[ -f ios/Podfile.lock ]]; then
+            echo '=== BEGIN ACTUAL PODFILE.LOCK ==='
+            test "$(wc -l < ios/Podfile.lock)" -le 500
+            cat ios/Podfile.lock
+            echo '=== END ACTUAL PODFILE.LOCK ==='
+            shasum -a 256 ios/Podfile.lock | tee build/native-validation/ios/podfile-lock.sha256
+          fi
+          git diff --exit-code -- ios pubspec.lock
+          git ls-files --error-unmatch ios/Podfile.lock >/dev/null || {
+            echo 'Review and commit the captured Podfile.lock before native reproducibility can pass.' >&2
+            exit 1
+          }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fidel-kids-ios-simulator-${{ github.sha }}
+          path: |
+            mobile/ios/Podfile.lock
+            mobile/build/native-validation/ios/
+          if-no-files-found: error
+          retention-days: 7

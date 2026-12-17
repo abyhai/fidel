@@ -1,0 +1,64 @@
+{
+  "sourceHead": "04ac73d44d825e2772069c30a5f8078c723a5863",
+  "base": "0a8f43a3ceba57cca271fb74f49fc3c4fcb7c1c1",
+  "pullRequest": "https://github.com/abyhai/fidel/pull/25",
+  "checkedAt": "2026-12-17",
+  "checks": [
+    {
+      "name": "android",
+      "headSha": "04ac73d44d825e2772069c30a5f8078c723a5863",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50131047868/job/154578147615",
+      "startedAt": "2026-12-17T18:51:36Z",
+      "completedAt": "2026-12-17T18:54:46Z"
+    },
+    {
+      "name": "ios",
+      "headSha": "04ac73d44d825e2772069c30a5f8078c723a5863",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50131047868/job/154578146827",
+      "startedAt": "2026-12-17T18:51:38Z",
+      "completedAt": "2026-12-17T18:56:57Z"
+    },
+    {
+      "name": "browser (chrome)",
+      "headSha": "04ac73d44d825e2772069c30a5f8078c723a5863",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50131047654/job/154578145485",
+      "startedAt": "2026-12-17T18:51:37Z",
+      "completedAt": "2026-12-17T18:55:24Z"
+    },
+    {
+      "name": "browser (edge)",
+      "headSha": "04ac73d44d825e2772069c30a5f8078c723a5863",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50131047654/job/154578144942",
+      "startedAt": "2026-12-17T18:51:37Z",
+      "completedAt": "2026-12-17T18:55:49Z"
+    },
+    {
+      "name": "planning-docs",
+      "headSha": "04ac73d44d825e2772069c30a5f8078c723a5863",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50131047675/job/154578144637",
+      "startedAt": "2026-12-17T18:51:57Z",
+      "completedAt": "2026-12-17T18:52:11Z"
+    },
+    {
+      "name": "test",
+      "headSha": "04ac73d44d825e2772069c30a5f8078c723a5863",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50131047565/job/154578144582",
+      "startedAt": "2026-12-17T18:51:36Z",
+      "completedAt": "2026-12-17T18:53:03Z"
+    }
+  ],
+  "nativeBoundary": "Android debug and unsigned iOS simulator build; pod install --deployment and clean-source checks passed. Two iOS metadata XCTests passed on iPhone 16 Pro / iOS 18.5. Not physical-device or store-release evidence.",
+  "pendingDecision": "Owner choice on automatic native OS backups remains pending; native release and PR completion remain gated."
+}

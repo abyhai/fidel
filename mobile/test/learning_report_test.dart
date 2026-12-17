@@ -12,7 +12,11 @@ void main() {
     final now = DateTime.utc(2026);
     final report = LearningReport({
       'ሀ': Mastery(attempts: 4, correct: 3, streak: 3, dueAt: now),
-      'ሁ': Mastery(attempts: 2, correct: 1, streak: 0, dueAt: now.add(const Duration(days: 1))),
+      'ሁ': Mastery(
+          attempts: 2,
+          correct: 1,
+          streak: 0,
+          dueAt: now.add(const Duration(days: 1))),
     }, now);
     expect(report.practiced, 2);
     expect(report.mastered, 1);

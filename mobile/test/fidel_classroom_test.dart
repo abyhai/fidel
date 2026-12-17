@@ -5,8 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   testWidgets('search by non-root glyph and explore orders', (tester) async {
-    await tester.pumpWidget(const MaterialApp(home: Scaffold(
-      body: FidelLibrary(strings: FidelStrings(false)))));
+    await tester.pumpWidget(const MaterialApp(
+        home: Scaffold(body: FidelLibrary(strings: FidelStrings(false)))));
     expect(find.text('33 Fidel families'), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'ሙ');
     await tester.pumpAndSettle();
