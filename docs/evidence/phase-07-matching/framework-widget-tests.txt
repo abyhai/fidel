@@ -1,0 +1,11 @@
+00:00 +0: loading J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/matching_framework_integration_test.dart
+00:00 +0: registry-created matching consumers use shared AgeBand.toddler defaults and seeded input
+00:01 +1: registry-created matching consumers use shared AgeBand.preschool defaults and seeded input
+00:01 +2: registry-created matching consumers use shared AgeBand.earlyReader defaults and seeded input
+00:01 +3: explicit Detective choice override survives replay without changing age length
+00:02 +4: Practice keeps due ordering and only the answered view until Next
+00:03 +5: expiry clears the acknowledged matching view, practice false
+00:03 +6: acknowledgement rejection keeps the actual commit without another write, practice false
+00:03 +7: expiry clears the acknowledged matching view, practice true
+00:03 +8: acknowledgement rejection keeps the actual commit without another write, practice true
+00:03 +9: All tests passed!

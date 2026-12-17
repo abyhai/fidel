@@ -1,0 +1,83 @@
+00:00 +0: loading J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/matching_framework_integration_test.dart
+00:00 +0: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/matching_framework_integration_test.dart: registry-created matching consumers use shared AgeBand.toddler defaults and seeded input
+00:03 +1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/matching_framework_integration_test.dart: registry-created matching consumers use shared AgeBand.preschool defaults and seeded input
+00:03 +2: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/matching_framework_integration_test.dart: registry-created matching consumers use shared AgeBand.earlyReader defaults and seeded input
+00:04 +3: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/matching_framework_integration_test.dart: explicit Detective choice override survives replay without changing age length
+00:05 +4: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/matching_framework_integration_test.dart: Practice keeps due ordering and only the answered view until Next
+00:06 +5: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:06 +5: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/matching_framework_integration_test.dart: expiry clears the acknowledged matching view, practice false
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: no matching candidates
+  Actual: _TextWidgetFinder:<Found 1 widget with text "ሁ": [
+            Text("ሁ", inherit: true, color: Color(alpha: 1.0000, red: 0.3569, green: 0.2706, blue:
+0.7843, colorSpace: ColorSpace.sRGB), size: 42.0, dependencies: [DefaultSelectionStyle,
+DefaultTextStyle, MediaQuery]),
+          ]>
+   Which: means one was found but none were expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/matching_framework_integration_test.dart:320:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:189:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1027:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/matching_framework_integration_test.dart line 320
+The test description was:
+  expiry clears the acknowledged matching view, practice false
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:06 +5 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:06 +5 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/matching_framework_integration_test.dart: expiry clears the acknowledged matching view, practice false [E]
+  Test failed. See exception logs above.
+  The test description was: expiry clears the acknowledged matching view, practice false
+  
+00:07 +6 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:07 +7 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:08 +8 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:10 +9 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:10 +10 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/storage_recovery_test.dart: practice start retry reopens storage after a cached failure
+00:10 +11 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/journey_controller_recovery_test.dart: first-open failure retries against saved data without a reset
+00:10 +12 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/game_screen_test.dart: narrow game scales text and remains playable in English
+00:11 +13 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/game_screen_test.dart: narrow game scales text and remains playable in English
+00:11 +14 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/storage_recovery_test.dart: hinted answer retry stays bound to its original learner
+00:11 +15 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/game_screen_test.dart: narrow game scales text and remains playable in Amharic
+00:12 +16 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/game_screen_test.dart: narrow game scales text and remains playable in Amharic
+00:12 +17 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/storage_recovery_test.dart: a failed wrong outcome is confirmed before an assisted correction
+00:12 +18 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/storage_recovery_test.dart: a failed wrong outcome is confirmed before an assisted correction
+00:12 +19 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/journey_controller_recovery_test.dart: deleting the active learner requires explicit selection afterward
+00:13 +20 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/storage_recovery_test.dart: a failed correct write keeps the same retry independent
+00:13 +21 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:14 +22 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:15 +23 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/journey_controller_recovery_test.dart: a stale Home retry cannot reopen storage during a pending save
+00:15 +24 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/journey_controller_recovery_test.dart: a stale Home retry cannot reopen storage during a pending save
+00:15 +25 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/journey_controller_recovery_test.dart: a stale Home retry cannot reopen storage during a pending save
+00:16 +26 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:17 +27 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:17 +28 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:18 +29 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:18 +30 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:18 +31 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:19 +32 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:19 +33 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:20 +34 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:20 +35 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:21 +36 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:22 +37 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:22 +38 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/journey_flow_test.dart: learner switches retain library search and preferences retain the current reading round
+00:23 +39 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/journey_flow_test.dart: learner switches retain library search and preferences retain the current reading round
+00:23 +40 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/journey_flow_test.dart: learner switches retain library search and preferences retain the current reading round
+00:24 +41 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/journey_flow_test.dart: deleting a bound practice learner blocks advancement and requires a new round
+00:24 +42 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/journey_flow_test.dart: saved motion preference cannot override OS reduced motion
+00:24 +43 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/journey_flow_test.dart: Home recommendation uses only saved matching answers and due review
+00:24 +44 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/journey_flow_test.dart: practice entered from Games refreshes Home after a committed answer
+00:25 +45 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/journey_flow_test.dart: Home Retry reloads selection after an externally deleted learner
+00:25 +46 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/journey_flow_test.dart: learner switches start fresh reading tiles and game scores
+00:26 +47 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/journey_flow_test.dart: a pushed practice route keeps its original learner after the shell switches
+00:27 +48 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/journey_flow_test.dart: practice relabels a retained learner after an earlier sibling is deleted
+00:27 +49 -1: J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/journey_flow_test.dart: a setup completed elsewhere is adopted only after explicit reload
+00:27 +50 -1: Some tests failed.
