@@ -13,7 +13,7 @@ void main() {
       for (final glyph in family.orders) {
         for (final count in [2, 3, 4]) {
           final question = MatchingQuestion.generate(random,
-            choiceCount: count, reviewTarget: glyph);
+              choiceCount: count, reviewTarget: glyph);
           expect(question.target, glyph);
           expect(question.choices.toSet().length, count);
           expect(question.choices, contains(glyph));
@@ -32,19 +32,21 @@ void main() {
     ]);
     final now = DateTime.utc(2026);
     for (var i = 0; i < 3; i++) {
-      await repo.recordAttempt('a', 'ሙ', correctAnswer: true,
-        assisted: false, now: now);
+      await repo.recordAttempt('a', 'ሙ',
+          correctAnswer: true, assisted: false, now: now);
     }
-    await repo.recordAttempt('b', 'ሙ', correctAnswer: false,
-      assisted: false, now: now);
+    await repo.recordAttempt('b', 'ሙ',
+        correctAnswer: false, assisted: false, now: now);
     final a = await repo.learningReport('a', now);
-    final b = await repo.learningReport('b', now.add(const Duration(minutes: 10)));
+    final b =
+        await repo.learningReport('b', now.add(const Duration(minutes: 10)));
     expect(a.mastered, 1);
     expect(a.accuracy, 1);
     expect(b.mastered, 0);
     expect(b.accuracy, 0);
     expect(b.due, ['ሙ']);
-    await repo.replaceAll([ChildProfile(id: 'b', ageBand: AgeBand.earlyReader)]);
+    await repo
+        .replaceAll([ChildProfile(id: 'b', ageBand: AgeBand.earlyReader)]);
     await expectLater(repo.learningReport('a', now), throwsFormatException);
     expect((await repo.learningReport('b', now)).attempts, 1);
   });

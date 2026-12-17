@@ -69,7 +69,7 @@ The test entry starts the real app with an isolated synthetic IndexedDB and a te
 
 ## Validation record
 
-Phase 01 local acceptance is complete on branch `feature/phase-01-browser-preview`, based on Phase 00 merge `7630f57`. The PR must pass its exact-head CI checks before merge. Local tools: Flutter 3.27.4 / Dart 3.6.2 / Node 25.8.0 on Windows; CI pins Node 22 and Flutter 3.27.4.
+Phase 01 merged through [PR #24](https://github.com/abyhai/fidel/pull/24), merge `0a8f43a3ceba57cca271fb74f49fc3c4fcb7c1c1`, after all six exact-head checks passed on `8c3da6765b9b93e5e71d70392f182d031bde706d`: [Flutter](https://github.com/abyhai/fidel/actions/runs/50122771178), [Chrome/Edge](https://github.com/abyhai/fidel/actions/runs/50122771466), [Android/iOS](https://github.com/abyhai/fidel/actions/runs/50122771253) and [planning docs](https://github.com/abyhai/fidel/actions/runs/50122771250). Those native jobs still generated temporary wrappers; permanent-project evidence belongs to Phase 02. Local tools: Flutter 3.27.4 / Dart 3.6.2 / Node 25.8.0 on Windows; CI pins Node 22 and Flutter 3.27.4.
 
 | Check | Actual result |
 | --- | --- |

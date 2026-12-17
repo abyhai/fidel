@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Keep native launch surfaces aligned with FidelColors. -->
+    <color name="fidel_background">#F6FBFF</color>
+    <color name="fidel_primary">#5B45C8</color>
+</resources>

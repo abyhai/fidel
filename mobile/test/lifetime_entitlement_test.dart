@@ -11,18 +11,20 @@ void main() {
   });
   test('verified lifetime survives temporary verification outage', () {
     final paid = reconcileEntitlement(
-      const LifetimeEntitlement(EntitlementStatus.unknown),
-      VerificationResult.verifiedLifetime);
+        const LifetimeEntitlement(EntitlementStatus.unknown),
+        VerificationResult.verifiedLifetime);
     expect(paid.allows(LearningAccess.premium), isTrue);
     expect(reconcileEntitlement(paid, VerificationResult.unavailable).status,
-      EntitlementStatus.lifetime);
-    expect(reconcileEntitlement(paid, VerificationResult.verifiedNoPurchase)
-      .allows(LearningAccess.premium), isFalse);
+        EntitlementStatus.lifetime);
+    expect(
+        reconcileEntitlement(paid, VerificationResult.verifiedNoPurchase)
+            .allows(LearningAccess.premium),
+        isFalse);
   });
   test('unavailable verification never upgrades free access', () {
     final free = reconcileEntitlement(
-      const LifetimeEntitlement(EntitlementStatus.free),
-      VerificationResult.unavailable);
+        const LifetimeEntitlement(EntitlementStatus.free),
+        VerificationResult.unavailable);
     expect(free.allows(LearningAccess.premium), isFalse);
   });
 }

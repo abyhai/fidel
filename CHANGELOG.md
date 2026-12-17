@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-17 — Phase 02 native foundation (in progress)
+
+- Imported reviewed Android/iOS projects with approved `com.fidelkids.app` identifiers, matching Fidel launcher/launch-screen branding and the existing responsive orientation support.
+- Added verified Gradle 8.3 launchers/distribution checksum, locked-wrapper bootstrap/config checks and native CI using committed projects, Java 17 and reviewed Mac tools; actual CocoaPods lock/integration capture and clean rerun remain required.
+- Added a reproducible 34-asset brand manifest and opaque RGB iOS icons, supplied the platform Cupertino font, and reconciled remaining Dart formatting debt while preserving learning/storage behavior.
+- Documented development version `0.3.0+2`, unsigned native validation and pending OS-backup policy. No production signing or release is approved. See [native acceptance status](docs/native-configuration.md).
+
 ## 2026-12-17 — Phase 01 browser foundation
 
 - Added the actual Flutter web wrapper, matching Fidel brand icons, local renderer assets and `/fidel/` base-path build configuration.
@@ -8,7 +15,7 @@
 - Added a loopback preview server and reviewed offline build finalization that isolates caches by scope/build without touching learning records.
 - Preserved the premium UI, bundled fonts, existing activities and honest missing-pronunciation state. Browser profiles remain separate from native data and the earlier ignored preview.
 - Fixed retrying a later-closed storage connection in practice, reports and Family, preserving the session's learner and avoiding question advancement after a failed save.
-- Local validation passed: analysis, enforced lockfile, 70 native tests, 31 browser tests per Chrome/Edge, 26 Node tests, both release builds, actual CanvasKit navigation and origin-stopped offline refresh. Source cross-review passed; exact-head PR CI remains the merge gate. See [the browser record](docs/browser-preview.md). Public deployment is not part of this change.
+- Local validation passed: analysis, enforced lockfile, 70 native tests, 31 browser tests per Chrome/Edge, 26 Node tests, both release builds, actual CanvasKit navigation and origin-stopped offline refresh. Source cross-review and all six exact-head CI checks passed; PR #24 merged. See [the browser record](docs/browser-preview.md). Public deployment is not part of this change.
 
 ## 2026-12-17 — Phase 00 repository reconciliation
 

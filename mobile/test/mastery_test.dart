@@ -17,8 +17,8 @@ void main() {
   });
 
   test('assisted success does not establish mastery', () {
-    final state = const Mastery(streak: 2).record(
-      correctAnswer: true, assisted: true, now: now);
+    final state = const Mastery(streak: 2)
+        .record(correctAnswer: true, assisted: true, now: now);
     expect(state.streak, 0);
     expect(state.correct, 1);
     expect(state.mastered, isFalse);

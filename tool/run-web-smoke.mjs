@@ -205,6 +205,7 @@ try {
   const fonts = await evaluate(`(async () => {await document.fonts.ready; return [...document.fonts].map(font => ({family:font.family.replace(/['"]/g,''),status:font.status}));})()`);
   assert.ok(fonts.some((font) => font.family === 'Nunito' && font.status === 'loaded'), 'Bundled Nunito must load.');
   assert.ok(fonts.some((font) => font.family === 'NotoSansEthiopic' && font.status === 'loaded'), 'Bundled Ethiopic font must load.');
+  assert.ok(fonts.some((font) => font.family === 'packages/cupertino_icons/CupertinoIcons' && font.status === 'loaded'), 'Bundled Cupertino navigation icon font must load.');
   const seeded = JSON.parse(await evaluate('window.fidelSmoke.seed()'));
   assert.equal(seeded.attemptsA, 3); assert.equal(seeded.streakA, 3); assert.equal(seeded.attemptsB, 1); assert.equal(seeded.streakB, 0);
   await clickLabel('Family profiles'); await waitForText('Explorer 1'); await screenshot('family');

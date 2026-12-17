@@ -6,8 +6,9 @@ class LearningReport {
         mastered = records.values.where((m) => m.mastered).length,
         attempts = records.values.fold(0, (sum, m) => sum + m.attempts),
         correct = records.values.fold(0, (sum, m) => sum + m.correct),
-        due = List.unmodifiable(records.entries.where((e) =>
-          e.value.dueAt != null && !e.value.dueAt!.isAfter(now)).map((e) => e.key));
+        due = List.unmodifiable(records.entries
+            .where((e) => e.value.dueAt != null && !e.value.dueAt!.isAfter(now))
+            .map((e) => e.key));
   final int practiced, mastered, attempts, correct;
   final List<String> due;
   double? get accuracy => attempts == 0 ? null : correct / attempts;

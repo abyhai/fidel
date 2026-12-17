@@ -6,13 +6,13 @@ class PracticePlan {
   final AgeBand ageBand;
   final List<String> due;
   int get choices => switch (ageBand) {
-    AgeBand.toddler => 2,
-    AgeBand.preschool => 3,
-    AgeBand.earlyReader => 4,
-  };
+        AgeBand.toddler => 2,
+        AgeBand.preschool => 3,
+        AgeBand.earlyReader => 4,
+      };
   int get length => switch (ageBand) {
-    AgeBand.toddler => 3,
-    AgeBand.preschool => 5,
-    AgeBand.earlyReader => 7,
-  };
+        AgeBand.toddler => 3,
+        AgeBand.preschool => 5,
+        AgeBand.earlyReader => 7,
+      };
 }

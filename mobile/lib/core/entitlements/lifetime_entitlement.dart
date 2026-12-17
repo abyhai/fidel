@@ -14,11 +14,13 @@ class LifetimeEntitlement {
 enum VerificationResult { verifiedLifetime, verifiedNoPurchase, unavailable }
 
 LifetimeEntitlement reconcileEntitlement(
-  LifetimeEntitlement previous, VerificationResult result,
-) => switch (result) {
-  VerificationResult.verifiedLifetime =>
-    const LifetimeEntitlement(EntitlementStatus.lifetime),
-  VerificationResult.verifiedNoPurchase =>
-    const LifetimeEntitlement(EntitlementStatus.free),
-  VerificationResult.unavailable => previous,
-};
+  LifetimeEntitlement previous,
+  VerificationResult result,
+) =>
+    switch (result) {
+      VerificationResult.verifiedLifetime =>
+        const LifetimeEntitlement(EntitlementStatus.lifetime),
+      VerificationResult.verifiedNoPurchase =>
+        const LifetimeEntitlement(EntitlementStatus.free),
+      VerificationResult.unavailable => previous,
+    };

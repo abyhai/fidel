@@ -26,11 +26,14 @@ void main() {
     addTearDown(repo.close);
     final original = ChildProfile(id: 'one', ageBand: AgeBand.preschool);
     await repo.replaceAll([original]);
-    db.execute("CREATE TRIGGER reject_bad BEFORE INSERT ON profiles WHEN NEW.id = 'bad' BEGIN SELECT RAISE(ABORT, 'test failure'); END");
-    await expectLater(repo.replaceAll([
-      ChildProfile(id: 'two', ageBand: AgeBand.toddler),
-      ChildProfile(id: 'bad', ageBand: AgeBand.earlyReader),
-    ]), throwsA(isA<SqliteException>()));
+    db.execute(
+        "CREATE TRIGGER reject_bad BEFORE INSERT ON profiles WHEN NEW.id = 'bad' BEGIN SELECT RAISE(ABORT, 'test failure'); END");
+    await expectLater(
+        repo.replaceAll([
+          ChildProfile(id: 'two', ageBand: AgeBand.toddler),
+          ChildProfile(id: 'bad', ageBand: AgeBand.earlyReader),
+        ]),
+        throwsA(isA<SqliteException>()));
     expect((await repo.load()).single.id, 'one');
   });
 

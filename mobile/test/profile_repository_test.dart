@@ -14,12 +14,13 @@ void main() {
     final repo = MemoryProfileRepository();
     final profile = ChildProfile(id: 'one', ageBand: AgeBand.toddler);
     await repo.replaceAll([profile]);
-    await expectLater(repo.replaceAll([profile, profile]), throwsFormatException);
+    await expectLater(
+        repo.replaceAll([profile, profile]), throwsFormatException);
     expect((await repo.load()).single.id, 'one');
   });
 
   test('invalid age band is rejected', () {
     expect(() => ChildProfile.fromJson({'id': 'one', 'ageBand': 'unknown'}),
-      throwsFormatException);
+        throwsFormatException);
   });
 }

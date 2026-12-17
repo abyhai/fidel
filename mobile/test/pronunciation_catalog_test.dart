@@ -12,8 +12,8 @@ void main() {
     expect(const PronunciationCatalog().assetFor('ሀ'), isNull);
   });
   testWidgets('unrecorded glyph cannot trigger playback', (tester) async {
-    await tester.pumpWidget(const MaterialApp(home: Scaffold(
-      body: PronunciationButton(glyph: 'ሀ', amharic: false))));
+    await tester.pumpWidget(const MaterialApp(
+        home: Scaffold(body: PronunciationButton(glyph: 'ሀ', amharic: false))));
     expect(find.text('Recording coming soon'), findsOneWidget);
     final listen = find.ancestor(
       of: find.text('Listen'),

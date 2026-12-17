@@ -1,0 +1,72 @@
+00:00 +0: loading <repo>/mobile/test/adventure_home_test.dart
+00:00 +0: <repo>/mobile/test/adventure_home_test.dart: a high-five gets a friendly response without leaving home
+00:00 +1: <repo>/mobile/test/adventure_home_test.dart: adventure dashboard at 320.0
+00:01 +2: <repo>/mobile/test/adventure_home_test.dart: adventure dashboard at 1024.0
+00:01 +3: <repo>/mobile/test/app_test.dart: library opens seven orders
+00:01 +4: <repo>/mobile/test/app_test.dart: library opens seven orders
+00:02 +5: <repo>/mobile/test/app_test.dart: library opens seven orders
+00:03 +6: <repo>/mobile/test/fidel_classroom_test.dart: search by non-root glyph and explore orders
+00:05 +7: <repo>/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:05 +8: <repo>/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:05 +9: <repo>/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:06 +10: <repo>/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:06 +11: <repo>/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:06 +12: <repo>/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:06 +13: <repo>/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:06 +14: <repo>/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:07 +15: <repo>/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:07 +16: <repo>/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:07 +17: <repo>/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:07 +18: <repo>/mobile/test/learning_activity_flow_test.dart: practice opens profiles and resumes after choosing an explorer
+00:07 +19: <repo>/mobile/test/game_screen_test.dart: narrow game scales text and remains playable in English
+00:07 +20: <repo>/mobile/test/learning_activity_flow_test.dart: train and practice fit narrow phones with large text, Amharic: false
+00:07 +21: <repo>/mobile/test/learning_activity_flow_test.dart: train and practice fit narrow phones with large text, Amharic: false
+00:07 +22: <repo>/mobile/test/learning_activity_flow_test.dart: train and practice fit narrow phones with large text, Amharic: false
+00:07 +23: <repo>/mobile/test/game_screen_test.dart: narrow game scales text and remains playable in Amharic
+00:07 +24: <repo>/mobile/test/learning_activity_flow_test.dart: train and practice fit narrow phones with large text, Amharic: true
+00:08 +25: <repo>/mobile/test/matching_game_test.dart: generated choices are unique and include target
+00:08 +26: <repo>/mobile/test/matching_game_test.dart: assistance and retries do not inflate independent score
+00:09 +27: <repo>/mobile/test/native_learning_repository_contract_test.dart: SQLite file learning repository contract new learners have no fabricated matching evidence
+00:09 +28: <repo>/mobile/test/native_learning_repository_contract_test.dart: SQLite file learning repository contract profiles and saved evidence remain isolated
+00:09 +29: <repo>/mobile/test/native_learning_repository_contract_test.dart: SQLite file learning repository contract reordering and changing age preserve retained evidence
+00:09 +30: <repo>/mobile/test/native_learning_repository_contract_test.dart: SQLite file learning repository contract deletion cascades and a reused id starts without old progress
+00:09 +31: <repo>/mobile/test/native_learning_repository_contract_test.dart: SQLite file learning repository contract wrong and assisted retries remain evidence without independent streak
+00:10 +32: <repo>/mobile/test/native_learning_repository_contract_test.dart: SQLite file learning repository contract due review uses the boundary and sorts by due time then glyph
+00:10 +33: <repo>/mobile/test/native_learning_repository_contract_test.dart: SQLite file learning repository contract invalid replacement collections preserve profiles and progress
+00:10 +34: <repo>/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:10 +35: <repo>/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:10 +36: <repo>/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:10 +37: <repo>/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:10 +38: <repo>/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:10 +39: <repo>/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:10 +40: <repo>/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:10 +41: <repo>/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:10 +42: <repo>/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:10 +43: <repo>/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:10 +44: <repo>/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:10 +45: <repo>/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:11 +46: <repo>/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:11 +47: <repo>/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:11 +48: <repo>/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:11 +49: <repo>/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:11 +50: <repo>/mobile/test/profile_screen_test.dart: parent gate controls profile creation
+00:12 +51: <repo>/mobile/test/profile_screen_test.dart: parent gate controls profile creation
+00:12 +52: <repo>/mobile/test/profile_screen_test.dart: parent gate controls profile creation
+00:12 +53: <repo>/mobile/test/profile_screen_test.dart: parent gate controls profile creation
+00:12 +54: <repo>/mobile/test/reading_screen_test.dart: word building retries without consuming a tile and completes
+00:13 +55: <repo>/mobile/test/reading_screen_test.dart: word building retries without consuming a tile and completes
+00:13 +56: <repo>/mobile/test/reading_screen_test.dart: word building retries without consuming a tile and completes
+00:13 +57: <repo>/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:14 +58: <repo>/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:14 +59: <repo>/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:14 +60: <repo>/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:14 +61: <repo>/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:14 +62: <repo>/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:15 +63: <repo>/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:15 +64: <repo>/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:15 +65: <repo>/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:15 +66: <repo>/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:15 +67: <repo>/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:16 +68: <repo>/mobile/test/session_navigation_test.dart: shell and home support large text in locale false
+00:16 +69: <repo>/mobile/test/session_navigation_test.dart: shell and home support large text in locale true
+00:16 +70: All tests passed!
