@@ -1,0 +1,30 @@
+name: Generate native baseline
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.27.4'
+          channel: stable
+      - run: bash tool/bootstrap_native.sh
+      - run: flutter analyze
+      - run: flutter test
+      - name: Package reviewable baseline
+        run: |
+          git status --short
+          tar --exclude=.gradle --exclude=Pods --exclude=local.properties --exclude=Generated.xcconfig --exclude=flutter_export_environment.sh --exclude=ephemeral --exclude=GeneratedPluginRegistrant.java --exclude=GeneratedPluginRegistrant.h --exclude=GeneratedPluginRegistrant.m -czf ../native-baseline.tar.gz android ios pubspec.lock
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-baseline-${{ github.sha }}
+          path: native-baseline.tar.gz
+          if-no-files-found: error
+          retention-days: 7
