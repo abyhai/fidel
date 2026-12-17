@@ -9,10 +9,16 @@ import 'browser/indexeddb_learning_repository_test.dart' as indexeddb;
 import 'browser/learning_repository_contract_test.dart' as contract;
 import 'curriculum_reference_test.dart' as curriculum_reference;
 import 'versioned_fidel_catalog_test.dart' as versioned_catalog;
+import 'learning_evidence_test.dart' as learning_evidence;
+import 'learning_lifecycle_test.dart' as learning_lifecycle;
+import 'evidence_commit_contract_test.dart' as evidence_commit;
 
 void main() {
   group('IndexedDB backend', indexeddb.main);
   group('Shared browser repository contract', contract.main);
   group('Curriculum reference wire contract', curriculum_reference.main);
   group('Versioned curriculum validation', versioned_catalog.main);
+  group('Learning evidence models', learning_evidence.main);
+  group('Learning session lifecycle', learning_lifecycle.main);
+  group('Learning attempt replay contract', evidence_commit.main);
 }

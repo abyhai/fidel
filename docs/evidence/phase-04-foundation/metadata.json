@@ -1,0 +1,52 @@
+{
+  "sourceBase": "6e1ad5894f94fd8e82517c97c53e25b65cc86a95",
+  "branch": "feature/phase-04-evidence-models",
+  "checkedAtUtc": "2026-12-17T20:06:57.3524010Z",
+  "flutter": "3.27.4",
+  "dart": "3.6.2",
+  "browserRendererFlag": "--web-renderer html",
+  "browserEntry": "test/browser_repository_test.dart",
+  "nativeTests": 113,
+  "focusedModelTests": 23,
+  "chromeTests": 74,
+  "edgeTests": 74,
+  "lockSha256": "dea3822049aa5fdd956a3b83a3208e32b213f2b8c0bfb11ecc822d9e36bcb67a",
+  "chromeExecutable": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "chromeVersion": "158.0.8127.108",
+  "edgeExecutable": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "edgeVersion": "159.0.4402.55",
+  "sourceHashes": [
+    {
+      "path": "lib/core/learning/learning_evidence.dart",
+      "sha256": "2355414355cb540cfe3fb56d8dcddd73219caa31c495e070766cda86d449bb20"
+    },
+    {
+      "path": "lib/core/learning/learning_lifecycle.dart",
+      "sha256": "c0daec37820169bddc69ef989f4b6b0a1d990dcac34d763f4325c49b91234d56"
+    },
+    {
+      "path": "lib/core/learning/evidence_commit_contract.dart",
+      "sha256": "a61298721e7ac6069019ea05f75f9b2cef6e765f06a7c2b60897248523e002bf"
+    },
+    {
+      "path": "test/learning_evidence_test.dart",
+      "sha256": "ef8de7015b5cc663d28f884d650fb67063a1328c0d6415034e645a0d9bf1d429"
+    },
+    {
+      "path": "test/learning_lifecycle_test.dart",
+      "sha256": "a04affcb4dd86dd15d7f443b7c192fd8da58e60ea36aaf075e207989184ae792"
+    },
+    {
+      "path": "test/evidence_commit_contract_test.dart",
+      "sha256": "e98531e578dd84bf48f756675e0098e98b23f3f1171ebd63d41425f718660f55"
+    },
+    {
+      "path": "test/support/evidence_fixture.dart",
+      "sha256": "7b66e9c00a013f33be5ec4608af48f6cf9073716630e36667ece3fc24861d2d4"
+    },
+    {
+      "path": "test/browser_repository_test.dart",
+      "sha256": "e894836931d1062c510ea1dbffdd48f6f083c32ff4ef849b80cf7aa7ea2c295a"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Versioned curriculum reference foundation
 
-This is the first reviewable slice of Phase 05, supplying stable references needed by the shared evidence design. It wraps the existing inventory with identity and review metadata. It changes no lessons, UI, games, learning thresholds, persistence, assets or dependencies. Phase 05 remains incomplete until its educational content and remaining intelligence features have real review evidence.
+This is the first slice of Phase 05, supplying stable references needed by shared evidence. It merged through [PR #27](https://github.com/abyhai/fidel/pull/27), commit `f87394a97daeade287596b3ad9a1ef88be6d6b7f`, after all six exact-head checks passed. [CI evidence](evidence/phase-05-foundation/ci-checks.json) records the checked source. It wraps existing inventory with identity/review metadata while preserving app behavior, storage, assets and dependencies. Full Phase 05 remains incomplete until educational content and remaining intelligence features have real review evidence.
 
 ## Identity and compatibility
 
@@ -12,7 +12,7 @@ This is the first reviewable slice of Phase 05, supplying stable references need
 | Glyph U+1200 | `fidel.glyph.u1200` | 231 glyphs |
 | Existing order position 1 | `fidel.order.1` | Seven positions |
 
-Unicode-derived IDs use canonical lowercase scalar values. Unknown record fields/versions, invalid kind namespaces, noncanonical scalars and invalid order positions are rejected. Syntactic validity does not prove that an item exists in the catalog or is educationally approved. Resolution requires the snapshot and exact item identity.
+Unicode-derived IDs use canonical lowercase scalar values. Unknown record fields/versions, invalid kind namespaces, noncanonical scalars and invalid order positions are rejected. Syntactic validity does not prove that an item exists in the catalog or is educationally approved. Resolution requires the snapshot and exact item identity. Published snapshots are immutable: content or review changes require a new `curriculumVersion` while retaining item IDs. Historical references keep their original snapshot; later approval does not retroactively approve earlier evidence.
 
 [`VersionedFidelCatalog`](../mobile/lib/core/curriculum/versioned_fidel_catalog.dart) exposes immutable family, glyph and order records with reciprocal references. Its current inventory preserves the original roots, display order and every glyph string. Existing `FidelCatalog` APIs and SQLite/IndexedDB glyph keys are unchanged. No stored progress migration is needed or implemented by this slice.
 
@@ -43,7 +43,7 @@ Implementation checkpoint: **`6e1ad5894f94fd8e82517c97c53e25b65cc86a95`**, based
 
 Actual Chrome first reproduced the numeric-tag issue with 19 passed and one failed case; its [pre-correction log](evidence/phase-05-foundation/chrome-before-string-tags.txt) is retained. The final string codec keeps those rejection cases and adds numeric/bool/null/noncanonical tag coverage. No tests were skipped or weakened to obtain the final pass.
 
-This is a domain-only change, so no new UI screenshots or physical-device behavior are claimed. Applicable PR CI remains required. Main's original native jobs generate temporary SDK projects; permanent-project evidence belongs to PR #25. No local native build is claimed for this slice.
+All six applicable PR checks passed: [Flutter](https://github.com/abyhai/fidel/actions/runs/50145819733), [Chrome/Edge](https://github.com/abyhai/fidel/actions/runs/50145819644), [Android/iOS](https://github.com/abyhai/fidel/actions/runs/50145819755) and [planning](https://github.com/abyhai/fidel/actions/runs/50145819657). This domain-only slice claims no new UI screenshots or physical-device behavior. Main's original native jobs generate temporary SDK projects; permanent-project evidence belongs to PR #25. No local native build is claimed for this slice.
 
 ## Remaining acceptance
 

@@ -1,0 +1,51 @@
+{
+  "pullRequest": "https://github.com/abyhai/fidel/pull/27",
+  "head": "420e22a19ee1a3145a8a31bf686d2b2160b7aa8f",
+  "merge": "f87394a97daeade287596b3ad9a1ef88be6d6b7f",
+  "date": "2026-12-17",
+  "checks": [
+    {
+      "name": "android",
+      "head": "420e22a19ee1a3145a8a31bf686d2b2160b7aa8f",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50145819755/job/154630031060"
+    },
+    {
+      "name": "test",
+      "head": "420e22a19ee1a3145a8a31bf686d2b2160b7aa8f",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50145819733/job/154630030801"
+    },
+    {
+      "name": "ios",
+      "head": "420e22a19ee1a3145a8a31bf686d2b2160b7aa8f",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50145819755/job/154630030717"
+    },
+    {
+      "name": "browser (edge)",
+      "head": "420e22a19ee1a3145a8a31bf686d2b2160b7aa8f",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50145819644/job/154630030154"
+    },
+    {
+      "name": "browser (chrome)",
+      "head": "420e22a19ee1a3145a8a31bf686d2b2160b7aa8f",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50145819644/job/154630029746"
+    },
+    {
+      "name": "planning-docs",
+      "head": "420e22a19ee1a3145a8a31bf686d2b2160b7aa8f",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50145819657/job/154630029588"
+    }
+  ],
+  "boundary": "Reference/validation foundation merged. Full Phase05 remains partial; all inherited metadata remains draft, no educational approval or runtime changes."
+}

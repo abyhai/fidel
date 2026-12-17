@@ -10,8 +10,8 @@ Phase 00 merged in [PR #23](https://github.com/abyhai/fidel/pull/23); PR #21 was
 - [x] [Phase 01 — Actual Flutter browser preview](prompts/01-browser-preview.md)
 - [ ] [Phase 02 — Permanent native configuration and reproducible builds](prompts/02-native-configuration.md)
 - [ ] [Phase 03 — Onboarding and continuous learning](prompts/03-learning-journey.md)
-- [ ] [Phase 04 — Shared learning session and evidence](prompts/04-learning-evidence.md)
-- [ ] [Phase 05 — Curriculum and Fidel intelligence](prompts/05-fidel-intelligence.md) — [reference/validation foundation](curriculum-foundation.md) implemented; educational content, approvals and remaining intelligence features still required.
+- [ ] [Phase 04 — Shared learning session and evidence](prompts/04-learning-evidence.md) — [pure model/lifecycle/replay foundation](learning-evidence-foundation.md) implemented/reviewed; detailed collection, migration and game integration await the retention choice and further implementation.
+- [ ] [Phase 05 — Curriculum and Fidel intelligence](prompts/05-fidel-intelligence.md) — [reference/validation foundation](curriculum-foundation.md) merged in PR #27; educational content, approvals and remaining intelligence features still required.
 - [ ] [Phase 06 — Native Amharic pronunciation](prompts/06-audio-engine.md)
 - [ ] [Phase 07 — Extensible educational game framework](prompts/07-game-framework.md)
 - [ ] [Phase 08 — Complete educational game collection](prompts/08-educational-games.md)

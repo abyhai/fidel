@@ -1,0 +1,25 @@
+00:00 +0: loading J:/fidel/fidel/.tools/worktrees/phase04/mobile/test/learning_evidence_test.dart
+00:00 +0: J:/fidel/fidel/.tools/worktrees/phase04/mobile/test/learning_evidence_test.dart: activity identities describe only the existing observed skills
+00:00 +1: J:/fidel/fidel/.tools/worktrees/phase04/mobile/test/learning_evidence_test.dart: observed correctness and support classify independently
+00:00 +2: J:/fidel/fidel/.tools/worktrees/phase04/mobile/test/learning_evidence_test.dart: session and attempt schema round trips preserve bound identity
+00:00 +3: J:/fidel/fidel/.tools/worktrees/phase04/mobile/test/learning_evidence_test.dart: timestamps use UTC milliseconds without judging time or speed
+00:00 +4: J:/fidel/fidel/.tools/worktrees/phase04/mobile/test/learning_evidence_test.dart: unknown fields, versions, skills and malformed IDs fail closed
+00:00 +5: J:/fidel/fidel/.tools/worktrees/phase04/mobile/test/learning_evidence_test.dart: exploration and non-glyph references cannot produce assessed attempts
+00:00 +6: J:/fidel/fidel/.tools/worktrees/phase04/mobile/test/learning_evidence_test.dart: structural and rules versions require exact String tags, including nested records
+00:00 +7: J:/fidel/fidel/.tools/worktrees/phase04/mobile/test/learning_evidence_test.dart: count codecs accept integral values consistently within JS-safe bounds
+00:00 +8: J:/fidel/fidel/.tools/worktrees/phase04/mobile/test/learning_evidence_test.dart: timestamp codecs reject fractional, nonfinite and out-of-range values
+00:00 +9: J:/fidel/fidel/.tools/worktrees/phase04/mobile/test/learning_evidence_test.dart: completion counts are consistent and never imply a mastery threshold
+00:01 +10: J:/fidel/fidel/.tools/worktrees/phase04/mobile/test/learning_lifecycle_test.dart: a failed wrong submission stays pending and cannot be skipped
+00:01 +11: J:/fidel/fidel/.tools/worktrees/phase04/mobile/test/learning_lifecycle_test.dart: transport retry of a correct answer stays independent and commits once
+00:01 +12: J:/fidel/fidel/.tools/worktrees/phase04/mobile/test/learning_lifecycle_test.dart: hint and wrong-choice support combine and reset only at the next item
+00:01 +13: J:/fidel/fidel/.tools/worktrees/phase04/mobile/test/learning_lifecycle_test.dart: pauses and interruptions preserve binding and never imply completion
+00:01 +14: J:/fidel/fidel/.tools/worktrees/phase04/mobile/test/learning_lifecycle_test.dart: a receipt for another learner cannot acknowledge the pending attempt
+00:01 +15: J:/fidel/fidel/.tools/worktrees/phase04/mobile/test/learning_lifecycle_test.dart: completion is derived, idempotent and terminal
+00:01 +16: J:/fidel/fidel/.tools/worktrees/phase04/mobile/test/learning_lifecycle_test.dart: abandonment is distinct from completing a learning session
+00:01 +17: J:/fidel/fidel/.tools/worktrees/phase04/mobile/test/evidence_commit_contract_test.dart: an exact replay returns its receipt without adding evidence
+00:01 +18: J:/fidel/fidel/.tools/worktrees/phase04/mobile/test/evidence_commit_contract_test.dart: reusing an ID with changed evidence is a conflict
+00:01 +19: J:/fidel/fidel/.tools/worktrees/phase04/mobile/test/evidence_commit_contract_test.dart: session, learner, activity and curriculum cannot be reassigned
+00:01 +20: J:/fidel/fidel/.tools/worktrees/phase04/mobile/test/evidence_commit_contract_test.dart: wrong attempts remain and a corrected retry is assisted exactly once
+00:01 +21: J:/fidel/fidel/.tools/worktrees/phase04/mobile/test/evidence_commit_contract_test.dart: stale ordinals, gaps, changed prompts and extra completions fail
+00:01 +22: J:/fidel/fidel/.tools/worktrees/phase04/mobile/test/evidence_commit_contract_test.dart: later retries cannot forget a hint already observed for the prompt
+00:01 +23: All tests passed!

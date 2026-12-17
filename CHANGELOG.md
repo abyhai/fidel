@@ -1,11 +1,18 @@
 # Changelog
 
-## 2026-12-17 — Phase 05 curriculum reference foundation (candidate)
+## 2026-12-17 — Phase 04 pure evidence foundation (candidate)
+
+- Added immutable versioned session/activity/attempt/skill/result/completion models using the shared curriculum references, a learner-bound lifecycle and explicit hint/incorrect-retry classification.
+- Added pending same-ID transport retry and immutable replay/binding/sequence conformance. Committed synthetic outcomes derive completion without turning interruption or abandonment into success; raw selected-answer payloads are absent.
+- Validated 23 focused/113 full native tests, 74 each in actual Chrome/Edge, full analysis, eight-file formatting and unchanged enforced lock. Source and cross-platform numeric/version reviews passed.
+- Kept this slice unreferenced by production UI/repositories. Detailed storage, migrations, retention, game integration and reports remain; see [full Phase 04 boundaries](docs/learning-evidence-foundation.md).
+
+## 2026-12-17 — Phase 05 curriculum reference foundation
 
 - Added stable snapshot-qualified IDs for the unchanged 33 families, 231 glyphs and seven orders, with immutable references, provenance and review metadata.
 - Added strict core membership, reciprocal mapping, duplicate/reference and review-evidence validation. Draft lessons/dependencies cannot enter approved selection; the inherited inventory remains draft with no approved lessons.
 - Preserved all app/game/storage behavior, glyph progress keys, assets and dependencies. Structural/pronunciation rules, extended forms and teaching sequences require real reviews; see [remaining curriculum acceptance](docs/curriculum-foundation.md).
-- Validated 90 native tests, 51 each in Chrome/Edge, full analysis, six-file formatting, unchanged enforced lock and 26 Node tests. Actual browser reproduction led to an exact string version tag for this new codec; prior malformed-version cases remain covered. Independent source reviews passed; PR CI remains required.
+- Validated 90 native tests, 51 each in Chrome/Edge, full analysis, six-file formatting, unchanged enforced lock and 26 Node tests. Actual browser reproduction led to an exact string version tag for this new codec; prior malformed-version cases remain covered. Independent reviews and all six exact-head checks passed; PR #27 merged. Full Phase 05 remains partial.
 - Reconciled merged browser evidence and separate native/onboarding PR gates without importing their unmerged changes.
 
 ## 2026-12-17 — Phase 01 browser foundation
