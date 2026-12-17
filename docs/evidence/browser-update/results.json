@@ -88,5 +88,7 @@
     "No automatic activation/reload/storage operations; first cached-old-build handoff still requires all scoped tabs close.",
     "No physical-device, human translation review or release claim."
   ],
-  "evidenceProcessing": "Archived copies of two Flutter build logs trim generated trailing spaces only; raw logs remain unchanged under ignored mobile/build/browser-update-validation. Results and source hashes unchanged."
+  "evidenceProcessing": "Archived copies of two Flutter build logs trim generated trailing spaces only; raw logs remain unchanged under ignored mobile/build/browser-update-validation. Results and source hashes unchanged.",
+  "reconciledMain": "d6fb1524805b861d2684ff4f02d1e3c3cbe19c6c",
+  "finalCandidateBoundary": "Includes accepted matching consumers from main after the recorded local web-only build boundary. Shipped advisory, server, harness and workflow hashes remain unchanged. Fresh exact-head CI must validate this combination."
 }
