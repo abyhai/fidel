@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import '../design/fidel_icon.dart';
 import 'package:just_audio/just_audio.dart';
 import 'pronunciation_catalog.dart';
 
 class PronunciationButton extends StatefulWidget {
-  const PronunciationButton({super.key, required this.glyph, required this.amharic});
+  const PronunciationButton(
+      {super.key, required this.glyph, required this.amharic});
   final String glyph;
   final bool amharic;
   @override
@@ -32,7 +34,10 @@ class _PronunciationButtonState extends State<PronunciationButton> {
   Future<void> _play(String asset) async {
     if (_busy) return;
     final generation = ++_generation;
-    setState(() { _busy = true; _failed = false; });
+    setState(() {
+      _busy = true;
+      _failed = false;
+    });
     try {
       final player = _player ??= AudioPlayer();
       await player.setAsset(asset);
@@ -59,7 +64,7 @@ class _PronunciationButtonState extends State<PronunciationButton> {
     return Column(mainAxisSize: MainAxisSize.min, children: [
       OutlinedButton.icon(
         onPressed: asset == null || _busy ? null : () => _play(asset),
-        icon: const Icon(Icons.volume_up),
+        icon: const FidelIcon(FidelIconType.sound),
         label: Text(am ? 'አዳምጥ' : 'Listen'),
       ),
       if (asset == null) Text(am ? 'ድምፅ በቅርቡ' : 'Recording coming soon'),

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fidel · Design gallery</title>
+  <style>
+    @font-face{font-family:Nunito;src:url('../mobile/assets/fonts/Nunito.ttf')}@font-face{font-family:Nunito;src:url('../mobile/assets/fonts/Nunito-800.ttf');font-weight:800}
+    *{box-sizing:border-box}body{margin:0;background:#f2f8ff;color:#29344f;font-family:Nunito,system-ui,sans-serif}main{max-width:1488px;margin:auto;padding:36px 24px 48px}header{display:flex;justify-content:space-between;gap:24px;align-items:center;margin-bottom:28px}.brand{font-size:24px;font-weight:800;letter-spacing:-1px}.tag{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:#52627b;margin:0 0 8px}h1{font-size:clamp(26px,4vw,38px);line-height:1.2;letter-spacing:-1px;margin:0}p{font-size:14px;color:#52627b;line-height:1.65;margin:12px 0}a{color:#5b45c8}nav{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 18px}button{font:800 13px Nunito,system-ui,sans-serif;border:1px solid #dce6f5;border-radius:28px;background:#ffffff;color:#5b45c8;min-height:44px;padding:11px 19px;cursor:pointer}button[aria-pressed=true]{background:#5b45c8;color:#ffffff;border-color:#5b45c8}button:hover{border-color:#5b45c8}button:focus-visible{outline:3px solid #5b45c8;outline-offset:4px}.stage{display:flex;justify-content:center;align-items:start;border-radius:20px;overflow:hidden;border:1px solid #dce6f5;background:#e9dfff;box-shadow:0 18px 55px #5b45c80c}img{display:block;width:100%;height:auto;max-width:1440px}img.phone{width:390px;max-width:100%}.note{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap;margin-top:18px;font-size:12px;color:#52627b}.note p{font-size:12px;margin:0}@media(max-width:600px){main{padding:24px 14px}header{align-items:start}.stage{border-radius:12px}nav{gap:6px}button{padding:10px 14px}}@media(prefers-reduced-motion:no-preference){button{transition:background .16s,color .16s}}
+  </style>
+</head>
+<body>
+<main>
+  <header><div><p class="tag">The new Fidel experience</p><h1>Big smiles. Little discoveries.</h1></div><span class="brand" aria-label="Fidel">fidel.</span></header>
+  <p>A cheerful, colorful world for learning Amharic together. These are captures of the implemented Flutter screens.</p>
+  <nav aria-label="Choose a screen">
+    <button type="button" data-screen="home-tablet" aria-pressed="true">Home · tablet</button>
+    <button type="button" data-screen="home-phone" aria-pressed="false">Home · phone</button>
+    <button type="button" data-screen="letter-garden" aria-pressed="false">Letter garden</button>
+    <button type="button" data-screen="play-studio" aria-pressed="false">Play studio</button>
+    <button type="button" data-screen="reading-studio" aria-pressed="false">Reading studio</button>
+    <button type="button" data-screen="word-complete" aria-pressed="false">Word complete</button>
+    <button type="button" data-screen="happy-finish" aria-pressed="false">A happy finish</button>
+    <button type="button" data-screen="family-space" aria-pressed="false">Family space</button>
+  </nav>
+  <div class="stage"><img id="preview" src="previews/home-tablet.png" alt="Redesigned Fidel home on a tablet, with highland scenery and three adventure worlds."></div>
+  <div class="note"><p>Design gallery · use the Flutter app to interact with the learning activities.</p><a href="../docs/premium-redesign.md">Implementation review &amp; roadmap</a></div>
+</main>
+<script>
+  const descriptions={
+    'home-tablet':'Redesigned Fidel home on a tablet, with highland scenery and three adventure worlds.',
+    'home-phone':'Redesigned Fidel home on a phone with bottom navigation and a clear Explore Fidel action.',
+    'letter-garden':'Fidel letter garden with searchable families and tactile Ethiopic letter tiles.',
+    'play-studio':'Fidel Detective game entry with challenge selection, illustration, and practice routes.',
+    'reading-studio':'Reading studio with illustrated vocabulary, word selection, and a word-building action.',
+    'word-complete':'A completed word-building activity with Buna, colorful letter tiles and decorative celebration stars.',
+    'happy-finish':'Anbessa celebrates a completed matching session, with a large Play again action and gentle stars.',
+    'family-space':'Calm family profile area showing the empty state and grown-up controls before creating a learner.'
+  };
+  document.querySelectorAll('button[data-screen]').forEach(button=>button.addEventListener('click',()=>{
+    document.querySelectorAll('button[data-screen]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+    const img=document.getElementById('preview');img.src='previews/'+button.dataset.screen+'.png';img.alt=descriptions[button.dataset.screen];img.classList.toggle('phone',button.dataset.screen==='home-phone');
+  }));
+</script>
+</body>
+</html>

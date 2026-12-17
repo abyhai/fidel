@@ -1,90 +1,507 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import '../../core/design/celebration_frame.dart';
+import '../../core/design/fidel_icon.dart';
+import '../../core/design/fidel_scene.dart';
 import '../../core/design/fidel_theme.dart';
 import '../../core/design/mascot.dart';
 import '../../core/localization/fidel_strings.dart';
 
-class AdventureHome extends StatelessWidget {
-  const AdventureHome({super.key, required this.strings, required this.onSelect});
+class AdventureHome extends StatefulWidget {
+  const AdventureHome(
+      {super.key, required this.strings, required this.onSelect});
   final FidelStrings strings;
   final ValueChanged<int> onSelect;
 
   @override
-  Widget build(BuildContext context) {
-    final am = strings.amharic;
-    return ListView(padding: const EdgeInsets.all(16), children: [
-      Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(colors: [FidelColors.lavender, Color(0xFFFFF9EE)]),
-          borderRadius: BorderRadius.circular(28),
-        ),
-        child: Row(children: [
-          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(strings.welcome, style: Theme.of(context).textTheme.headlineMedium),
-            const SizedBox(height: 8),
-            Text(am ? 'ፊደል እንማር!' : 'A little learning, a big adventure!'),
-          ])),
-          const MascotImage(mascot: FidelMascot.buna, size: 88),
-        ]),
-      ),
-      const SizedBox(height: 12),
-      FilledButton.icon(onPressed: () => onSelect(1),
-        icon: const Icon(Icons.school_rounded), label: Text(strings.explore)),
-      const SizedBox(height: 20),
-      Text(am ? 'የትምህርት ጉዞ' : 'Adventure worlds',
-        style: Theme.of(context).textTheme.titleLarge),
-      const SizedBox(height: 12),
-      LayoutBuilder(builder: (context, constraints) {
-        final columns = constraints.maxWidth >= 650 ? 3 :
-          constraints.maxWidth >= 420 ? 2 : 1;
-        final width = (constraints.maxWidth - (columns - 1) * 12) / columns;
-        return Wrap(spacing: 12, runSpacing: 12, children: [
-          SizedBox(width: width, child: _WorldCard(
-            title: am ? 'የፊደል ተራራ' : 'Fidel Mountain',
-            subtitle: am ? 'ፊደል' : 'Discover letters',
-            mascot: FidelMascot.tera, color: FidelColors.lavender,
-            icon: Icons.terrain, onTap: () => onSelect(1))),
-          SizedBox(width: width, child: _WorldCard(
-            title: am ? 'የጨዋታ ገበያ' : 'Magic Market',
-            subtitle: strings.play, mascot: FidelMascot.anbessa,
-            color: FidelColors.sunshine, icon: Icons.storefront,
-            onTap: () => onSelect(2))),
-          SizedBox(width: width, child: _WorldCard(
-            title: am ? 'የንባብ ደን' : 'Story Forest',
-            subtitle: strings.read, mascot: FidelMascot.buna,
-            color: FidelColors.green, icon: Icons.park,
-            onTap: () => onSelect(3))),
-        ]);
-      }),
-    ]);
-  }
+  State<AdventureHome> createState() => _AdventureHomeState();
 }
 
-class _WorldCard extends StatelessWidget {
-  const _WorldCard({required this.title, required this.subtitle,
-    required this.mascot, required this.color, required this.icon,
-    required this.onTap});
-  final String title, subtitle;
-  final FidelMascot mascot;
-  final Color color;
-  final IconData icon;
-  final VoidCallback onTap;
+class _AdventureHomeState extends State<AdventureHome> {
+  FidelMascot guide = FidelMascot.buna;
+  int highFives = 0;
+  String tr(String en, String am) => widget.strings.amharic ? am : en;
+  String friendName(FidelMascot friend) => switch (friend) {
+        FidelMascot.buna => tr('Buna', 'ቡና'),
+        FidelMascot.tera => tr('Tera', 'ቴራ'),
+        FidelMascot.anbessa => tr('Anbessa', 'አንበሳ'),
+      };
 
   @override
-  Widget build(BuildContext context) => Card(
-    color: color, clipBehavior: Clip.antiAlias,
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-    child: InkWell(onTap: onTap, child: Padding(
-      padding: const EdgeInsets.all(16),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-          Icon(icon, color: const Color(0xFF24334B), size: 28),
-          MascotImage(mascot: mascot, size: 72),
+  Widget build(BuildContext context) =>
+      LayoutBuilder(builder: (context, constraints) {
+        final wide = constraints.maxWidth >= 720;
+        final padding = constraints.maxWidth >= 1000
+            ? 36.0
+            : constraints.maxWidth >= 600
+                ? 26.0
+                : 16.0;
+        return ListView(
+          key: const PageStorageKey('adventure-home'),
+          padding: EdgeInsets.fromLTRB(padding, wide ? 26 : 16, padding, 32),
+          children: [
+            _hero(context, wide),
+            const SizedBox(height: 24),
+            Row(children: [
+              const FidelIcon(FidelIconType.spark,
+                  color: FidelColors.primary, size: 26),
+              const SizedBox(width: 10),
+              Expanded(
+                  child: Text(tr('Pick your adventure!', 'የት እንሂድ?'),
+                      style: Theme.of(context)
+                          .textTheme
+                          .titleLarge
+                          ?.copyWith(fontSize: 25))),
+            ]),
+            const SizedBox(height: 16),
+            LayoutBuilder(builder: (context, box) {
+              final columns = box.maxWidth >= 660 ? 3 : 2;
+              final width = (box.maxWidth - (columns - 1) * 14) / columns;
+              return Wrap(spacing: 14, runSpacing: 16, children: [
+                SizedBox(
+                    width: width,
+                    child: _WorldCard(
+                      title: tr('Letters', 'ፊደል'),
+                      worldName: tr('Fidel Mountain', 'የፊደል ተራራ'),
+                      world: FidelWorld.mountain,
+                      mascot: FidelMascot.tera,
+                      color: FidelColors.sky,
+                      onTap: () => widget.onSelect(1),
+                    )),
+                SizedBox(
+                    width: width,
+                    child: _WorldCard(
+                      title: tr('Games', 'ጨዋታ'),
+                      worldName: tr('Magic Market', 'የጨዋታ ገበያ'),
+                      world: FidelWorld.market,
+                      mascot: FidelMascot.anbessa,
+                      color: FidelColors.sunbeam,
+                      onTap: () => widget.onSelect(2),
+                    )),
+                SizedBox(
+                    width: width,
+                    child: _WorldCard(
+                      title: tr('Words', 'ቃላት'),
+                      worldName: tr('Story Forest', 'የንባብ ደን'),
+                      world: FidelWorld.forest,
+                      mascot: FidelMascot.buna,
+                      color: FidelColors.lavender,
+                      onTap: () => widget.onSelect(3),
+                    )),
+              ]);
+            }),
+            const SizedBox(height: 26),
+            _guideCard(context),
+            const SizedBox(height: 22),
+            Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+              const FidelIcon(FidelIconType.heart,
+                  color: FidelColors.primary, size: 18),
+              const SizedBox(width: 8),
+              Flexible(
+                  child: Text(
+                      tr('Made for little explorers. Made with love.',
+                          'አማርኛን በፍቅር እንማር።'),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                          color: FidelColors.muted, fontSize: 12))),
+            ]),
+          ],
+        );
+      });
+
+  Widget _hero(BuildContext context, bool wide) => Container(
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+            color: FidelColors.sky,
+            borderRadius: BorderRadius.circular(32),
+            border: Border.all(color: const Color(0xFFB9DDF9)),
+            boxShadow: const [
+              BoxShadow(color: Color(0xFFB9DDF9), offset: Offset(0, 5))
+            ]),
+        child: Padding(
+            padding: EdgeInsets.all(wide ? 30 : 18),
+            child: wide
+                ? Row(children: [
+                    Expanded(
+                        child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                          Text(tr('Hello, little explorer!', 'ሰላም ጀግና!'),
+                              style: const TextStyle(
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w800,
+                                  color: FidelColors.primary)),
+                          const SizedBox(height: 12),
+                          Text(tr('Let’s play\nwith Fidel!', 'አብረን\nእንጫወት!'),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .displaySmall
+                                  ?.copyWith(fontSize: 46)),
+                          const SizedBox(height: 16),
+                          _greeting(),
+                          const SizedBox(height: 20),
+                          _exploreButton(),
+                        ])),
+                    const SizedBox(width: 24),
+                    Expanded(child: _friendStage(large: true)),
+                  ])
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                        Row(children: [
+                          Expanded(
+                              child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                Text(tr('Hello, explorer!', 'ሰላም ጀግና!'),
+                                    style: const TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w800,
+                                        color: FidelColors.primary)),
+                                const SizedBox(height: 8),
+                                Text(
+                                    tr('Let’s play\nwith Fidel!',
+                                        'አብረን\nእንጫወት!'),
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .headlineMedium
+                                        ?.copyWith(fontSize: 30)),
+                              ])),
+                          const SizedBox(width: 8),
+                          SizedBox(
+                              width: MediaQuery.sizeOf(context).width < 360
+                                  ? 106
+                                  : 136,
+                              child: _friendStage(large: false)),
+                        ]),
+                        const SizedBox(height: 12),
+                        _greeting(),
+                        const SizedBox(height: 14),
+                        _exploreButton(),
+                      ])),
+      );
+
+  Widget _greeting() => Semantics(
+      liveRegion: true,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        decoration: BoxDecoration(
+            color: FidelColors.paper, borderRadius: BorderRadius.circular(18)),
+        child: Row(children: [
+          FidelIcon(highFives > 0 ? FidelIconType.heart : FidelIconType.spark,
+              size: 22, color: FidelColors.primary),
+          const SizedBox(width: 10),
+          Expanded(
+              child: Text(
+                  highFives > 0
+                      ? tr(
+                          'High-five! Let’s learn together!', 'ጎበዝ! አብረን እንማር!')
+                      : tr('I’m ${friendName(guide)}. Tap me for a high-five!',
+                          '${friendName(guide)} ነኝ። ነካ አድርገኝ!'),
+                  style: const TextStyle(
+                      fontSize: 14, fontWeight: FontWeight.w700))),
         ]),
-        Text(title, style: Theme.of(context).textTheme.titleLarge),
-        const SizedBox(height: 4),
-        Text(subtitle, style: const TextStyle(color: Color(0xFF24334B))),
-      ]),
-    )),
-  );
+      ));
+
+  Widget _exploreButton() => DecoratedBox(
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(18),
+            boxShadow: const [
+              BoxShadow(color: Color(0xFF4333A0), offset: Offset(0, 4))
+            ]),
+        child: FilledButton(
+            onPressed: () => widget.onSelect(1),
+            child: Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const FidelIcon(FidelIconType.play,
+                      color: Colors.white, size: 24),
+                  const SizedBox(width: 12),
+                  Flexible(
+                      child: Text(widget.strings.explore,
+                          style: const TextStyle(fontSize: 17))),
+                  const SizedBox(width: 12),
+                  const FidelIcon(FidelIconType.arrow,
+                      color: Colors.white, size: 21),
+                ])),
+      );
+
+  Widget _friendStage({required bool large}) =>
+      LayoutBuilder(builder: (context, box) {
+        final diameter = math.min(box.maxWidth - 8, large ? 234.0 : 130.0);
+        return SizedBox(
+            height: large ? 292 : 154,
+            child: Stack(alignment: Alignment.center, children: [
+              if (large)
+                Positioned.fill(
+                    child: ClipRRect(
+                        borderRadius: BorderRadius.circular(30),
+                        child: const FidelScene())),
+              Positioned(
+                  left: 1,
+                  top: 10,
+                  child: Transform.rotate(
+                      angle: -.2,
+                      child: const FidelIcon(FidelIconType.spark,
+                          size: 27, color: FidelColors.gold))),
+              Positioned(
+                  right: 2,
+                  bottom: large ? 18 : 4,
+                  child: const FidelIcon(FidelIconType.heart,
+                      size: 22, color: FidelColors.purple)),
+              TweenAnimationBuilder<double>(
+                key: ValueKey('${guide.name}-$highFives'),
+                tween: Tween(begin: 0, end: 1),
+                duration: MediaQuery.disableAnimationsOf(context)
+                    ? Duration.zero
+                    : const Duration(milliseconds: 560),
+                builder: (context, value, child) => Transform.translate(
+                    offset: Offset(0,
+                        -math.sin(value * math.pi) * (highFives > 0 ? 10 : 0)),
+                    child: Transform.rotate(
+                        angle: math.sin(value * math.pi * 2) *
+                            (highFives > 0 ? .035 : 0),
+                        child: child)),
+                child: CelebrationFrame(
+                    key: ValueKey(highFives),
+                    celebrate: highFives > 0,
+                    child: Tooltip(
+                      message: tr('High-five ${friendName(guide)}',
+                          '${friendName(guide)} ነካ አድርግ'),
+                      child: Semantics(
+                          button: true,
+                          label: tr('High-five ${friendName(guide)}',
+                              '${friendName(guide)} ነካ አድርግ'),
+                          child: Material(
+                            color: const Color(0xFFFFF1D9),
+                            shape: const CircleBorder(
+                                side:
+                                    BorderSide(color: Colors.white, width: 5)),
+                            clipBehavior: Clip.antiAlias,
+                            child: InkWell(
+                                onTap: () => setState(() => highFives++),
+                                child: ExcludeSemantics(
+                                    child: MascotImage(
+                                        mascot: guide,
+                                        size: diameter,
+                                        fit: large
+                                            ? BoxFit.contain
+                                            : BoxFit.cover,
+                                        alignment: Alignment.topCenter))),
+                          )),
+                    )),
+              ),
+              if (large)
+                Positioned(
+                    right: 18,
+                    top: 8,
+                    child: Transform.rotate(
+                        angle: .15,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 15, vertical: 5),
+                          decoration: BoxDecoration(
+                              color: FidelColors.gold,
+                              borderRadius: BorderRadius.circular(16),
+                              boxShadow: const [
+                                BoxShadow(
+                                    color: Color(0xFFEDBA43),
+                                    offset: Offset(0, 4))
+                              ]),
+                          child: const Text('ሀ',
+                              style: TextStyle(
+                                  fontSize: 36,
+                                  fontFamily: 'NotoSansEthiopic',
+                                  color: FidelColors.primary)),
+                        ))),
+            ]));
+      });
+
+  Widget _guideCard(BuildContext context) => Container(
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+            color: FidelColors.paper,
+            borderRadius: BorderRadius.circular(28),
+            border: Border.all(color: FidelColors.border)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(tr('Who’s coming along?', 'የጉዞ ጓደኛ ምረጥ'),
+              style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 16),
+          LayoutBuilder(
+              builder: (context, box) =>
+                  Wrap(spacing: 10, runSpacing: 12, children: [
+                    for (final friend in FidelMascot.values)
+                      SizedBox(
+                          width: (box.maxWidth - 20) / 3,
+                          child: Semantics(
+                              selected: guide == friend,
+                              button: true,
+                              child: Material(
+                                color: guide == friend
+                                    ? FidelColors.lavender
+                                    : FidelColors.cream,
+                                shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(22),
+                                    side: BorderSide(
+                                        color: guide == friend
+                                            ? FidelColors.primary
+                                            : FidelColors.border,
+                                        width: guide == friend ? 2 : 1)),
+                                clipBehavior: Clip.antiAlias,
+                                child: InkWell(
+                                    onTap: () => setState(() {
+                                          guide = friend;
+                                          highFives = 0;
+                                        }),
+                                    child: Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 4, vertical: 12),
+                                        child: Column(children: [
+                                          ExcludeSemantics(
+                                              child: ClipOval(
+                                                  child: MascotImage(
+                                                      mascot: friend,
+                                                      size: math.min(
+                                                          (box.maxWidth - 50) /
+                                                              3,
+                                                          76),
+                                                      fit: BoxFit.cover,
+                                                      alignment: Alignment
+                                                          .topCenter))),
+                                          const SizedBox(height: 8),
+                                          Text(friendName(friend),
+                                              textAlign: TextAlign.center,
+                                              style: const TextStyle(
+                                                  fontWeight: FontWeight.w800,
+                                                  fontSize: 14)),
+                                        ]))),
+                              ))),
+                  ])),
+          const SizedBox(height: 14),
+          Semantics(
+              liveRegion: true,
+              child: Text(
+                  switch (guide) {
+                    FidelMascot.buna => tr(
+                        'Buna says: “Let’s play with letters!”',
+                        'ቡና፦ አብረን እንማር!'),
+                    FidelMascot.tera => tr(
+                        'Tera says: “Let’s go on an adventure!”',
+                        'ቴራ፦ አብረን እንማር!'),
+                    FidelMascot.anbessa =>
+                      tr('Anbessa says: “You can do it!”', 'አንበሳ፦ አብረን እንማር!'),
+                  },
+                  style: const TextStyle(
+                      fontSize: 14,
+                      color: FidelColors.muted,
+                      fontWeight: FontWeight.w700))),
+        ]),
+      );
+}
+
+class _WorldCard extends StatefulWidget {
+  const _WorldCard(
+      {required this.title,
+      required this.worldName,
+      required this.world,
+      required this.mascot,
+      required this.color,
+      required this.onTap});
+  final String title, worldName;
+  final FidelWorld world;
+  final FidelMascot mascot;
+  final Color color;
+  final VoidCallback onTap;
+  @override
+  State<_WorldCard> createState() => _WorldCardState();
+}
+
+class _WorldCardState extends State<_WorldCard> {
+  bool hovered = false;
+  bool pressed = false;
+  @override
+  Widget build(BuildContext context) => AnimatedContainer(
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : const Duration(milliseconds: 140),
+        transform: Matrix4.translationValues(
+            0,
+            pressed
+                ? 3
+                : hovered
+                    ? -3
+                    : 0,
+            0),
+        decoration:
+            BoxDecoration(borderRadius: BorderRadius.circular(26), boxShadow: [
+          BoxShadow(
+              color: Color.alphaBlend(
+                  widget.color.withValues(alpha: .7), const Color(0xFFB8AFE5)),
+              offset: Offset(0, pressed ? 2 : 6))
+        ]),
+        child: Material(
+          color: widget.color,
+          shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(26),
+              side: const BorderSide(color: Colors.white, width: 2)),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+              onTap: widget.onTap,
+              onHover: (value) => setState(() => hovered = value),
+              onHighlightChanged: (value) => setState(() => pressed = value),
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    SizedBox(
+                        height: 118,
+                        child: Stack(children: [
+                          Positioned.fill(
+                              child: FidelScene(world: widget.world)),
+                          Positioned(
+                              right: 10,
+                              bottom: 5,
+                              child: ExcludeSemantics(
+                                  child: Container(
+                                decoration: const BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    border: Border.fromBorderSide(BorderSide(
+                                        color: Colors.white, width: 3))),
+                                child: ClipOval(
+                                    child: MascotImage(
+                                        mascot: widget.mascot,
+                                        size: 66,
+                                        fit: BoxFit.cover,
+                                        alignment: Alignment.topCenter)),
+                              ))),
+                        ])),
+                    Padding(
+                        padding: const EdgeInsets.fromLTRB(14, 14, 14, 15),
+                        child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(widget.title,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .titleLarge
+                                      ?.copyWith(fontSize: 23)),
+                              const SizedBox(height: 4),
+                              Text(widget.worldName,
+                                  style: const TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w700,
+                                      color: FidelColors.muted)),
+                              const SizedBox(height: 12),
+                              const Align(
+                                  alignment: Alignment.centerRight,
+                                  child: CircleAvatar(
+                                      radius: 17,
+                                      backgroundColor: Colors.white,
+                                      child: FidelIcon(FidelIconType.arrow,
+                                          size: 20,
+                                          color: FidelColors.primary))),
+                            ])),
+                  ])),
+        ),
+      );
 }

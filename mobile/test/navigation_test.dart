@@ -9,6 +9,8 @@ void main() {
     await tester.pumpWidget(const FidelKidsApp());
     expect(find.byType(NavigationBar), findsOneWidget);
     expect(tester.takeException(), isNull);
+    await tester.ensureVisible(find.text('Explore Fidel'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Explore Fidel'));
     await tester.pumpAndSettle();
     expect(find.text('ሀ'), findsOneWidget);
