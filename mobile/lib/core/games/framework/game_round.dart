@@ -100,6 +100,9 @@ abstract class GameRound {
   }
 
   bool get invalidated => !_usable;
+  bool get _active =>
+      _receipts.session == null ||
+      _receipts.session!.status == LearningSessionStatus.active;
   T _read<T>(T cleared, T Function() read) {
     if (!_usable) {
       return cleared;
@@ -126,7 +129,7 @@ abstract class GameRound {
   int get independentCorrect => _read(0, () => _receipts.independentCorrect);
 
   GamePrompt? get currentPrompt => _read(null, () {
-        if (engineFinished || engineAwaitingAdvance) {
+        if (!_active || engineFinished || engineAwaitingAdvance) {
           return null;
         }
         return _prompt ??= buildPrompt();
@@ -217,8 +220,26 @@ abstract class GameRound {
     _prompt = null;
   }
 
+  /// Accept one explicit lifecycle receipt without replaying engine actions or
+  /// retaining another command history. The repository validates full history.
+  /// Resume replaces prompt identity, so callbacks captured before suspension
+  /// cannot evaluate or acknowledge a new turn with their old snapshot.
+  void acknowledgeLifecycle(DurableEvidenceCommandKind expected,
+      {required DurableEvidenceSession committed}) {
+    if (!_usable) {
+      throw StateError('The round was invalidated');
+    }
+    _requireLive(committed);
+    _receipts.lifecycle(expected, committed);
+    _receipts.accept(committed);
+    _prompt = null;
+    if (expected == DurableEvidenceCommandKind.abandon) {
+      invalidate();
+    }
+  }
+
   bool advance() {
-    if (!awaitingAdvance || finished || !advanceEngine()) {
+    if (!_active || !awaitingAdvance || finished || !advanceEngine()) {
       return false;
     }
     _prompt = null;
@@ -400,7 +421,12 @@ final class _ReceiptGuard {
   String? _promptId;
   CurriculumItemReference? _promptItem;
   bool _resolved = false, _hintUsed = false, _priorIncorrect = false;
-  int _attemptCount = 0, _completedCount = 0, independentCorrect = 0;
+  int _attemptCount = 0,
+      _promptAttemptCount = 0,
+      _completedCount = 0,
+      _incorrectCount = 0,
+      _assistedCorrectCount = 0,
+      independentCorrect = 0;
 
   void bind(DurableEvidenceSession value) {
     if (_issue != null ||
@@ -426,6 +452,7 @@ final class _ReceiptGuard {
     if (previous == null ||
         _issue?.matches(next.issue) != true ||
         previous.startedAt != next.session.startedAt ||
+        next.expiresAt != expiresAt ||
         next.session.revision <= previous.revision) {
       throw StateError('Acknowledgement changed binding or did not advance');
     }
@@ -530,6 +557,64 @@ final class _ReceiptGuard {
     }
   }
 
+  void lifecycle(
+      DurableEvidenceCommandKind expected, DurableEvidenceSession next) {
+    final previous = session;
+    if (previous == null || previous.terminal) {
+      throw StateError('A live bound session is required');
+    }
+    final status = previous.status;
+    final target = switch (expected) {
+      DurableEvidenceCommandKind.pause
+          when status == LearningSessionStatus.active =>
+        LearningSessionStatus.paused,
+      DurableEvidenceCommandKind.interrupt
+          when status == LearningSessionStatus.active ||
+              status == LearningSessionStatus.paused =>
+        LearningSessionStatus.interrupted,
+      DurableEvidenceCommandKind.resume
+          when status == LearningSessionStatus.paused ||
+              status == LearningSessionStatus.interrupted =>
+        LearningSessionStatus.active,
+      DurableEvidenceCommandKind.abandon => LearningSessionStatus.abandoned,
+      _ => throw StateError('Invalid explicit lifecycle transition'),
+    };
+    final suffix = _suffix(next);
+    if (suffix.length != 1 ||
+        suffix.single.kind != expected ||
+        suffix.single.sessionId != previous.id ||
+        suffix.single.expectedRevision != previous.revision ||
+        next.session.revision != previous.revision + 1 ||
+        next.session.status != target ||
+        next.session.id != previous.id ||
+        next.session.learnerId != previous.learnerId ||
+        next.session.activity != previous.activity ||
+        next.session.curriculumVersion != previous.curriculumVersion ||
+        next.session.plannedItemCount != previous.plannedItemCount ||
+        next.prompt?.id != _promptId ||
+        next.prompt?.item != _promptItem ||
+        (next.prompt?.resolved ?? false) != _resolved ||
+        (next.prompt?.hintUsed ?? false) != _hintUsed ||
+        (next.prompt?.priorIncorrect ?? false) != _priorIncorrect ||
+        (next.prompt?.attemptCount ?? 0) != _promptAttemptCount ||
+        next.attempts.length != _attemptCount ||
+        next.completedItemCount != _completedCount ||
+        next.attempts.where((a) => !a.result.correct).length !=
+            _incorrectCount ||
+        next.attempts.where((a) => a.result.independentlyCorrect).length !=
+            independentCorrect ||
+        next.attempts
+                .where(
+                    (a) => a.result.correct && !a.result.independentlyCorrect)
+                .length !=
+            _assistedCorrectCount ||
+        completion != null ||
+        next.completion != null) {
+      throw StateError(
+          'Lifecycle acknowledgement changed the round checkpoint');
+    }
+  }
+
   void accept(DurableEvidenceSession committed) {
     if (committed.attempts.length == _attemptCount + 1) {
       final result = committed.attempts.last.result;
@@ -539,6 +624,11 @@ final class _ReceiptGuard {
       if (result.independentlyCorrect) {
         independentCorrect++;
       }
+      if (!result.correct) {
+        _incorrectCount++;
+      } else if (!result.independentlyCorrect) {
+        _assistedCorrectCount++;
+      }
     }
     session = committed.session;
     completion = committed.completion;
@@ -547,6 +637,7 @@ final class _ReceiptGuard {
     _resolved = committed.prompt?.resolved ?? false;
     _hintUsed = committed.prompt?.hintUsed ?? false;
     _priorIncorrect = committed.prompt?.priorIncorrect ?? false;
+    _promptAttemptCount = committed.prompt?.attemptCount ?? 0;
     _attemptCount = committed.attempts.length;
   }
 
@@ -558,6 +649,7 @@ final class _ReceiptGuard {
     _promptId = null;
     _promptItem = null;
     _resolved = _hintUsed = _priorIncorrect = false;
-    _attemptCount = _completedCount = independentCorrect = 0;
+    _attemptCount = _promptAttemptCount = _completedCount =
+        _incorrectCount = _assistedCorrectCount = independentCorrect = 0;
   }
 }

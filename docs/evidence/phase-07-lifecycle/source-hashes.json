@@ -1,0 +1,23 @@
+{
+  "baselineHead": "d1fc0eeda154a08f366b735d00044960f140759f",
+  "recordedAtUtc": "2026-12-17T23:08:48.6784323Z",
+  "scope": "Uncommitted implementation in exactly four authorized files",
+  "files": [
+    {
+      "path": "mobile/lib/core/learning/evidence_game_driver.dart",
+      "sha256": "798e34b47146445b15decb39ea490faa81a3a8bb5a92485766275324b78d423e"
+    },
+    {
+      "path": "mobile/lib/core/games/framework/game_round.dart",
+      "sha256": "1e63acf3cec6544f5d2230e76c757dacaa0aa94e8b31112bae4ec69f799988ab"
+    },
+    {
+      "path": "mobile/test/evidence_game_driver_lifecycle_test.dart",
+      "sha256": "00bb1116219f8a05b9956f074cdb9922015309e71c8af516370ea1dc0571b47f"
+    },
+    {
+      "path": "mobile/test/game_round_test.dart",
+      "sha256": "3dc668d1a570adc31a84a8efc4a4c491ddc29d6eb1d955902edd7e6657fce233"
+    }
+  ]
+}

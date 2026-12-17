@@ -13,7 +13,7 @@ Phases 00–04 are accepted through [PR #30](https://github.com/abyhai/fidel/pul
 - [x] [Phase 04 — Shared learning session and evidence](prompts/04-learning-evidence.md) — accepted through PRs #28/#29/#30; [full evidence](game-learning-evidence.md).
 - [ ] [Phase 05 — Curriculum and Fidel intelligence](prompts/05-fidel-intelligence.md) — [reference/validation foundation](curriculum-foundation.md) merged in PR #27; educational content, approvals and remaining intelligence features still required.
 - [ ] [Phase 06 — Native Amharic pronunciation](prompts/06-audio-engine.md) — [shared service/manifest foundation](offline-audio-service.md) accepted in #32 after 316 native/211 each browser tests and six checks. Approved recordings and actual device playback remain gated.
-- [ ] [Phase 07 — Extensible educational game framework](prompts/07-game-framework.md) — [pure framework](game-framework.md) accepted in #31 after 353 native/248 each browser tests and six checks. Matching consumers were accepted in #33 after 362 native/248 each browser tests and six checks. Remaining consumers, registry-driven UI and shared lifecycle remain.
+- [ ] [Phase 07 — Extensible educational game framework](prompts/07-game-framework.md) — framework/matching accepted through #31/#33 after six checks and 362 native/248 each browser tests. [Explicit lifecycle API](game-lifecycle-api.md) adds isolated 380 native/263 each browser evidence; remaining consumers, discovery, controls and shell coordination remain.
 - [ ] [Phase 08 — Complete educational game collection](prompts/08-educational-games.md)
 - [ ] [Phase 09 — Reading Academy and Story Forest](prompts/09-reading-academy.md)
 - [ ] [Phase 10 — Adaptive learning and mastery](prompts/10-adaptive-learning.md)

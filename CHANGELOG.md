@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-17 — Phase 07 explicit lifecycle API
+
+- Added pause, interrupt, resume and abandon through the existing exact-retry driver and receipt-gated round checkpoint.
+- Suspended rounds reject stale actions; resume preserves support and refreshes prompt identity; acknowledged abandon clears views without manufacturing completion.
+- Validated 380 native/263 each browser tests, 63 focused cases, full analysis and 139-file formatting on the documented foundation base. Both source reviews passed. Shared controls and final combined/platform acceptance remain; see [the API boundary](docs/game-lifecycle-api.md).
+
 ## 2026-12-17 — Clear browser update guidance
 
 - Added a compact bilingual waiting-update notice with instructions to finish the activity, close all Fidel tabs and reopen. It performs no forced activation, reload or storage operation.
