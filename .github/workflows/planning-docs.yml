@@ -1,0 +1,33 @@
+name: Planning document validation
+
+on:
+  pull_request:
+    paths:
+      - 'AGENTS.md'
+      - 'docs/**'
+      - 'tool/check-planning-docs.mjs'
+      - 'tool/check-planning-docs.test.mjs'
+      - '.github/workflows/planning-docs.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'AGENTS.md'
+      - 'docs/**'
+      - 'tool/check-planning-docs.mjs'
+      - 'tool/check-planning-docs.test.mjs'
+      - '.github/workflows/planning-docs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  planning-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tool/check-planning-docs.test.mjs
+      - run: node tool/check-planning-docs.mjs

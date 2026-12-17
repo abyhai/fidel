@@ -1,0 +1,26 @@
+Changed lib\core\audio\pronunciation_catalog.dart
+Changed lib\core\curriculum\fidel_catalog.dart
+Changed lib\core\design\adventure_card.dart
+Changed lib\core\entitlements\lifetime_entitlement.dart
+Changed lib\core\games\family_train.dart
+Changed lib\core\games\matching_game.dart
+Changed lib\core\profiles\profile_repository.dart
+Changed lib\core\progress\learning_report.dart
+Changed lib\core\progress\mastery.dart
+Changed lib\core\progress\practice_plan.dart
+Changed lib\core\reading\word_builder.dart
+Changed lib\core\storage\profile_database.dart
+Changed lib\core\storage\profile_providers.dart
+Changed test\fidel_classroom_test.dart
+Changed test\learning_integrity_test.dart
+Changed test\learning_report_test.dart
+Changed test\lifetime_entitlement_test.dart
+Changed test\mascot_assets_test.dart
+Changed test\mastery_test.dart
+Changed test\matching_game_test.dart
+Changed test\profile_database_test.dart
+Changed test\profile_repository_test.dart
+Changed test\progress_database_test.dart
+Changed test\pronunciation_catalog_test.dart
+Changed test\word_builder_test.dart
+Formatted 57 files (25 changed) in 0.86 seconds.

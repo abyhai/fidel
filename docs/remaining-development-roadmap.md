@@ -1,10 +1,10 @@
 # Remaining development requirements and roadmap
 
-Baseline observed 2026-12-17: main 9be45793, PRs 1–20 merged, PR21 open. Latest Flutter validation passed; redesign docs report 53 tests. Bundled fonts/licenses, original mascot/scenery, responsive retained tabs, 231 glyphs, matching/train/word builder (8 words), SQLite profiles/progress, personalized matching/report, entitlement policy and lockfile exist. Permanent native wrappers absent, approved audio empty, localization partial, browser preview and device/release validation incomplete. Re-audit before implementation. No independent compilation performed in planning review.
+Audited baseline 2026-12-17: main `061a49fccc2854ea723567da1bc6d2bea0f864cd` includes the redesign and merged PR22 playbook. Local Flutter analysis and all 53 tests pass; the non-writing format check reports 25 older files requiring formatting. PR21 is an unexecuted manual artifact-generation proposal, not imported wrappers; supersede it through the audited Phase02 plan. Bundled fonts/licenses, original mascot/scenery, retained responsive navigation, 231 glyphs, basic matching/train/word building (8 words), SQLite profiles/progress, matching practice/report, entitlement policy and the lockfile already exist. Preserve them. Permanent native/web configuration, approved audio, complete localization and device/release evidence remain incomplete. See the [current audit](current-implementation-audit.md) and [implementation status](implementation-status.md) for exact source, CI and validation boundaries.
 
 Use AGENTS.md first, then one phase prompt at a time. Reconcile PR21 rather than blindly merge. Prioritize browser preview, native baseline, learning journey and shared evidence before game expansion. P0 phases 00–02; P1 03–14; P2 15; 16–19 mandatory before relevant commercial release. Track acceptance evidence, not arbitrary completion percentages.
 
-- [ ] [Phase 00 — Repository reconciliation and technical audit](prompts/00-repository-audit.md)
+- [x] [Phase 00 — Repository reconciliation and technical audit](prompts/00-repository-audit.md)
 - [ ] [Phase 01 — Actual Flutter browser preview](prompts/01-browser-preview.md)
 - [ ] [Phase 02 — Permanent native configuration and reproducible builds](prompts/02-native-configuration.md)
 - [ ] [Phase 03 — Onboarding and continuous learning](prompts/03-learning-journey.md)

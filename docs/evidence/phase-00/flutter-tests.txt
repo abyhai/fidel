@@ -1,0 +1,55 @@
+00:00 +0: loading <workspace>/mobile/test/adventure_home_test.dart
+00:00 +0: <workspace>/mobile/test/adventure_home_test.dart: a high-five gets a friendly response without leaving home
+00:00 +1: <workspace>/mobile/test/adventure_home_test.dart: adventure dashboard at 320.0
+00:01 +2: <workspace>/mobile/test/adventure_home_test.dart: adventure dashboard at 1024.0
+00:01 +3: <workspace>/mobile/test/app_test.dart: library opens seven orders
+00:01 +4: <workspace>/mobile/test/app_test.dart: library opens seven orders
+00:02 +5: <workspace>/mobile/test/app_test.dart: library opens seven orders
+00:03 +6: <workspace>/mobile/test/fidel_classroom_test.dart: search by non-root glyph and explore orders
+00:05 +7: <workspace>/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:05 +8: <workspace>/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:05 +9: <workspace>/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:05 +10: <workspace>/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:05 +11: <workspace>/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:06 +12: <workspace>/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:06 +13: <workspace>/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:06 +14: <workspace>/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:07 +15: <workspace>/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:07 +16: <workspace>/mobile/test/learning_activity_flow_test.dart: practice opens profiles and resumes after choosing an explorer
+00:07 +17: <workspace>/mobile/test/learning_activity_flow_test.dart: practice opens profiles and resumes after choosing an explorer
+00:07 +18: <workspace>/mobile/test/game_screen_test.dart: narrow game scales text and remains playable in English
+00:07 +19: <workspace>/mobile/test/game_screen_test.dart: narrow game scales text and remains playable in English
+00:07 +20: <workspace>/mobile/test/learning_activity_flow_test.dart: train and practice fit narrow phones with large text, Amharic: false
+00:07 +21: <workspace>/mobile/test/game_screen_test.dart: narrow game scales text and remains playable in Amharic
+00:07 +22: <workspace>/mobile/test/game_screen_test.dart: narrow game scales text and remains playable in Amharic
+00:07 +23: <workspace>/mobile/test/mastery_test.dart: three independent successes establish mastery
+00:07 +24: <workspace>/mobile/test/mastery_test.dart: assisted success does not establish mastery
+00:08 +25: <workspace>/mobile/test/matching_game_test.dart: generated choices are unique and include target
+00:08 +26: <workspace>/mobile/test/matching_game_test.dart: assistance and retries do not inflate independent score
+00:08 +27: <workspace>/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:09 +28: <workspace>/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:09 +29: <workspace>/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:09 +30: <workspace>/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:09 +31: <workspace>/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:09 +32: <workspace>/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:09 +33: <workspace>/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:09 +34: <workspace>/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:09 +35: <workspace>/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:10 +36: <workspace>/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:10 +37: <workspace>/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:10 +38: <workspace>/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:10 +39: <workspace>/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:10 +40: <workspace>/mobile/test/profile_screen_test.dart: parent gate controls profile creation
+00:11 +41: <workspace>/mobile/test/profile_screen_test.dart: parent gate controls profile creation
+00:11 +42: <workspace>/mobile/test/profile_screen_test.dart: parent gate controls profile creation
+00:11 +43: <workspace>/mobile/test/profile_screen_test.dart: parent gate controls profile creation
+00:11 +44: <workspace>/mobile/test/reading_screen_test.dart: word building retries without consuming a tile and completes
+00:12 +45: <workspace>/mobile/test/reading_screen_test.dart: word building retries without consuming a tile and completes
+00:12 +46: <workspace>/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:12 +47: <workspace>/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:13 +48: <workspace>/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:13 +49: <workspace>/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:13 +50: <workspace>/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:14 +51: <workspace>/mobile/test/session_navigation_test.dart: shell and home support large text in locale false
+00:14 +52: <workspace>/mobile/test/session_navigation_test.dart: shell and home support large text in locale true
+00:15 +53: All tests passed!
