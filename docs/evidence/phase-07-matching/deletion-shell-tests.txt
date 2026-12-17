@@ -1,0 +1,3 @@
+00:00 +0: loading J:/fidel/fidel/.tools/worktrees/phase07-matching/mobile/test/journey_flow_test.dart
+00:00 +0: deleting a bound practice learner blocks advancement and requires a new round
+00:01 +1: All tests passed!

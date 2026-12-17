@@ -1,20 +1,21 @@
-# Game framework: pure foundation
+# Shared game framework
 
 Phase 07 is **partial**. This slice adds a registry, shared matching configuration,
 seeded engine factories, immutable prompt snapshots, pure evaluation and
-receipt-gated adapters. The four game screens still use their existing engines
-and `EvidenceGameDriver` directly. Their premium art, controls, navigation and
-error handling are unchanged. `PracticePlan` delegates its existing choices and
-length getters to the shared defaults, with the same public API and values.
-Current Detective still uses five questions, manually selected 2–4 choices and
-same-family distractors. Its generic visual hints and draft translations still
+receipt-gated adapters. Detective and My practice now consume those adapters
+through the [matching integration](matching-framework-integration.md), while
+the existing evidence driver remains the sole writer. Train and Word Builder
+consumer migrations remain separate. Premium art and controls are preserved.
+`PracticePlan` delegates its existing choices and length getters to the same
+shared defaults. Detective now uses those age defaults with manual 2–4 choice
+overrides and existing same-family distractors. Its hints and draft translations still
 need educator review; existing visual gameplay has no audio dependency. The
 older in-memory-only description is superseded by the shared durable evidence
 driver already used by these screens.
 
 No new game, lesson, linguistic rule, recording, framework dependency, database
 schema, stored seed or child-data field is introduced. Registry-driven screen
-discovery, consumer migrations and shared pause/restart/exit controls remain
+discovery, remaining consumer migrations and shared pause/restart/exit controls remain
 separate work. This foundation alone does not complete the Phase 07 acceptance
 criteria or establish release readiness.
 
@@ -180,10 +181,23 @@ Run focused tests from `mobile/`:
 
 ```text
 flutter test --no-pub test/game_configuration_test.dart test/seeded_game_random_test.dart test/game_registry_test.dart test/game_round_test.dart
-flutter test --no-pub --platform chrome test/browser_repository_test.dart
+flutter test --no-pub --platform chrome --web-renderer html test/browser_repository_test.dart
 ```
 
 The existing full suite, repository/browser contracts and production builds
 remain applicable regression checks. Consumer migrations additionally need the
 existing real-SQL failure tests, four-game browser flow, bilingual narrow-layout
 checks and screenshots. No new media or physical-device result is claimed here.
+
+The pure-source checkpoint `e33c93d` passes 37 focused cases, 290 full native
+tests and 186 each in actual Chrome and Edge using the HTML test renderer.
+Whole analysis, 123-file formatting and unchanged offline-enforced dependencies
+pass. [Exact hashes, commands and logs](evidence/phase-07-foundation/results.json)
+record that this original snapshot excludes the parallel audio branch. The
+candidate now reconciles that audio foundation and retains every audio and
+framework browser group. The original hosted Chrome unit suite passed 186
+tests, but its older smoke wrapper missed report navigation; the reconciled
+candidate uses the independently validated owned-page focus, stable-target and
+actual-process-exit guards. [The CI diagnostic](evidence/phase-07-foundation/initial-ci-diagnostic.json)
+records that failure rather than treating a blind retry as acceptance. Current
+exact-head platform checks remain required before merge.

@@ -1,11 +1,31 @@
 # Changelog
 
+## 2026-12-17 — Phase 07 matching consumers
+
+- Moved Detective and My practice through registry-created rounds and committed receipt acknowledgements while keeping the existing durable writer, retries and premium game controls.
+- Preserved deletion/expiry/stale-callback guards and due-first practice; Detective now uses shared age-specific defaults while retaining explicit choice overrides.
+- Validated the original 299 native tests and nine new real-SQL cases, then reconciled audio/framework consumers: 362 native/248 each browser tests, analysis, 140-file formatting, both release builds and complete browser/offline flows pass. Independent source review passed; hosted acceptance remains. See [the integration boundary](docs/matching-framework-integration.md).
+
+## 2026-12-17 — Phase 07 pure game framework
+
+- Added an immutable game registry, shared age defaults, deterministic random generators and receipt-gated adapters for the four existing activities.
+- Preserved the existing evidence driver, storage schemas, game screens, content and premium design; no new assessed activity or dependency was introduced.
+- Validated 37 focused cases, 290 native tests and 186 each in actual Chrome/Edge, whole analysis, 123-file formatting and unchanged offline-enforced dependencies. Consumer migrations and hosted acceptance remain; see [the developer guide](docs/game-framework.md).
+
+## 2026-12-17 — Phase 06 shared offline audio engineering
+
+- Added an immutable exact-byte/version review manifest, canonical local asset resolution and a development bundle/header/hash gate. The compiled catalog remains empty; all existing 231 recording-plan paths are preserved.
+- Replaced per-widget players with one lazy, owned service and transport. Added cancellation, stale-owner/generation guards, mute/volume, route/tab/learner/glyph/lifecycle stop and safe terminal failure/disposal.
+- Preserved bilingual missing-recording controls and premium visuals; no recording, approval, microphone, remote audio or new dependency was added.
+- Native 316 and Chrome/Edge 211 each pass, with real bundle I/O separated into native/actual-app integration and all byte contracts retained. Both release builds and actual four-game/report/offline browser flows pass; exact-head platform CI remains. See [the audio boundary](docs/offline-audio-service.md).
+- Recorded Phase 04's accepted six-check CI and merge through PR #30. Reviewed media and device/audio certification remain separate.
+
 ## 2026-12-17 — Phase 04 game recording and skill reports
 
 - Connected explicit Detective, Train, My practice and Word Builder rounds to durable outcomes; browsing remains exploration. Preserved original game engines, artwork, tactile controls and reduced motion.
 - Added exact pending retries, acknowledgement before advancement/completion, immutable learner binding, current sibling labels, stale-control guards and expiry-aware caches/resume reconciliation.
 - Added four honest activity cards while preserving earlier matching progress separately, without double-counting new practice or treating visible tile copying as spelling/comprehension.
-- Full merged native suite passes 253 tests; final report regressions, analysis, 115-file format and 39 Node guards pass. Actual Chrome/Edge four-game/report/sibling/offline acceptance passes with inspected captures; current platform CI/merge remain. See [the integration record](docs/game-learning-evidence.md).
+- Full merged native suite passes 253 tests; final report regressions, analysis, 115-file format and 39 Node guards pass. Actual Chrome/Edge four-game/report/sibling/offline acceptance passes with inspected captures; all six exact-head checks passed and PR #30 merged. See [the integration record](docs/game-learning-evidence.md).
 - Recorded accepted onboarding #26 and durable-adapter #29 CI/merges; Phase 03 is complete. Native-speaker/audio/device/release gates remain separate.
 
 ## 2026-12-17 — Phase 04 durable evidence adapters

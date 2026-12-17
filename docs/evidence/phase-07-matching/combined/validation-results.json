@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2026-12-17T22:58:11.775Z",
+  "head": "585f070be419c5e94ab99e9cca3b0623376b14a7",
+  "tree": "1f99fa68a72cf643ebf4397fd5326952fe9f30c6",
+  "sourceCleanBeforeAndAfter": true,
+  "sourceFilesVerifiedUnchanged": 155,
+  "sourceHashes": "source-hashes.json",
+  "sdk": {
+    "frameworkVersion": "3.27.4",
+    "channel": "stable",
+    "repositoryUrl": "https://github.com/flutter/flutter.git",
+    "frameworkRevision": "d8a9f9a52e5af486f80d932e838ee93861ffd863",
+    "frameworkCommitDate": "2025-01-31 16:07:18 -0500",
+    "engineRevision": "82bd5b7209295a5b7ff8cae0df96e7870171e3a5",
+    "dartSdkVersion": "3.6.2",
+    "devToolsVersion": "2.40.3",
+    "flutterVersion": "3.27.4"
+  },
+  "node": "v25.8.0",
+  "lockSha256": "fdfd4764dbdaa40d78dc229a2dc67299503c7a3e549e293968a9e9fab01e13ed",
+  "runnerSha256": "2c9e089ec3f037c2471a99eef1d8046b03a9237c2f1045a6aa6392bf5d7ea0fb",
+  "checks": {
+    "dependencies": {
+      "command": "flutter pub get --offline --enforce-lockfile",
+      "result": "PASS",
+      "log": "pub-get.txt"
+    },
+    "format": {
+      "command": "dart format --output=none --set-exit-if-changed lib test tool",
+      "files": 140,
+      "changed": 0,
+      "log": "format.txt"
+    },
+    "analysis": {
+      "command": "flutter analyze --no-pub",
+      "result": "No issues",
+      "log": "analyze.txt"
+    },
+    "native": {
+      "count": 362,
+      "exitCode": 0,
+      "command": "flutter test --no-pub --reporter expanded",
+      "concurrency": "SDK default",
+      "sqliteLibraryDirectory": ".tools/native",
+      "log": "native-tests.txt"
+    },
+    "chrome": {
+      "count": 248,
+      "exitCode": 0,
+      "command": "flutter test --no-pub --platform chrome --web-renderer html test/browser_repository_test.dart --reporter expanded",
+      "browser": "chrome",
+      "renderer": "html",
+      "log": "chrome-tests.txt"
+    },
+    "edge": {
+      "count": 248,
+      "exitCode": 0,
+      "command": "flutter test --no-pub --platform chrome --web-renderer html test/browser_repository_test.dart --reporter expanded",
+      "browser": "edge",
+      "renderer": "html",
+      "log": "edge-tests.txt"
+    }
+  },
+  "builds": [
+    {
+      "name": "production",
+      "command": "flutter build web --release --no-pub --base-href /fidel/ --no-web-resources-cdn",
+      "seconds": 56.1,
+      "log": "production-build.txt",
+      "offline": {
+        "command": "node tool/prepare-web-offline.mjs --build=mobile/build/web",
+        "basePath": "/fidel/",
+        "revision": "4f909a9f730bdd20bcffdec5d36ae70306b7173d3aa051a5789536659743fef2",
+        "assetsCached": 39,
+        "log": "production-offline.txt"
+      },
+      "hashes": [
+        {
+          "path": "main.dart.js",
+          "sha256": "12758a8d8df2753ec6087f67d58a1e1bc90205e5a3606e07d9eede4d68080a60"
+        },
+        {
+          "path": "index.html",
+          "sha256": "b16877612c3a6f83cd300f5f742e78c58c5480e22a1597db785a1885d643cec4"
+        },
+        {
+          "path": "flutter_bootstrap.js",
+          "sha256": "5523c5416f7c45ff268d618e57d68a7a5597f08a65bdd9c3c54e42eadbd4332f"
+        },
+        {
+          "path": "flutter_service_worker.js",
+          "sha256": "719a847872b97be49d07dc2cb12ed6a3e4e6930c5c100b7d4d8f6db2eccfec50"
+        },
+        {
+          "path": "assets/AssetManifest.bin.json",
+          "sha256": "48f77a113b95210549e48ae35e5de0487f18897cb05b2e0ce67852414667d3a2"
+        }
+      ]
+    },
+    {
+      "name": "smoke",
+      "command": "flutter build web --release --no-pub --web-renderer html --base-href /fidel/ --no-web-resources-cdn --target tool/browser_smoke.dart --output build/web-smoke",
+      "seconds": 52.5,
+      "log": "smoke-build.txt",
+      "offline": {
+        "command": "node tool/prepare-web-offline.mjs --build=mobile/build/web-smoke",
+        "basePath": "/fidel/",
+        "revision": "f5f7e9920542a8a5e4c5a4053fb6ea9473577c3de77b2f733feac8750e7f5ef4",
+        "assetsCached": 39,
+        "log": "smoke-offline.txt"
+      },
+      "hashes": [
+        {
+          "path": "main.dart.js",
+          "sha256": "c9d59679c0cf374f05f167e6efc862389f0a94db8ae7d4923b2481903282fbe2"
+        },
+        {
+          "path": "index.html",
+          "sha256": "b16877612c3a6f83cd300f5f742e78c58c5480e22a1597db785a1885d643cec4"
+        },
+        {
+          "path": "flutter_bootstrap.js",
+          "sha256": "a29c15d2555b87501f8e0d733d72ead78e7e14c0434f307c5fef5f0233a9284d"
+        },
+        {
+          "path": "flutter_service_worker.js",
+          "sha256": "fcd78fb5ea7b83e32bc42b950bb08c104e2d3b8ffa473052f0f8ed8c00c1f5a7"
+        },
+        {
+          "path": "assets/AssetManifest.bin.json",
+          "sha256": "48f77a113b95210549e48ae35e5de0487f18897cb05b2e0ce67852414667d3a2"
+        }
+      ]
+    }
+  ],
+  "browserSmoke": [
+    {
+      "browser": "chrome",
+      "command": "node tool/run-web-smoke.mjs --browser=chrome --artifacts=mobile/build/phase07-combined-validation/chrome-smoke",
+      "commandExitCode": 0,
+      "version": "Chrome/158.0.8127.108",
+      "revision": "@5ff9b21a37fbc784561076fb23670ae4694bb605",
+      "productionRenderers": [
+        "canvaskit"
+      ],
+      "productionSeparateOrigin": true,
+      "productionBridgeAbsent": true,
+      "fullReload": true,
+      "offlineReload": true,
+      "originStoppedDuringOffline": true,
+      "fourActivitiesPlayed": true,
+      "skillReports": true,
+      "realAudioBundleGate": true,
+      "mediaRequests": [],
+      "fonts": [
+        {
+          "family": "MaterialIcons",
+          "status": "loaded"
+        },
+        {
+          "family": "Nunito",
+          "status": "loaded"
+        },
+        {
+          "family": "Nunito",
+          "status": "loaded"
+        },
+        {
+          "family": "Nunito",
+          "status": "loaded"
+        },
+        {
+          "family": "Nunito",
+          "status": "loaded"
+        },
+        {
+          "family": "Nunito",
+          "status": "loaded"
+        },
+        {
+          "family": "NotoSansEthiopic",
+          "status": "loaded"
+        },
+        {
+          "family": "NotoSansEthiopic",
+          "status": "loaded"
+        },
+        {
+          "family": "packages/cupertino_icons/CupertinoIcons",
+          "status": "loaded"
+        },
+        {
+          "family": "packages/cupertino_icons/CupertinoIcons",
+          "status": "loaded"
+        }
+      ],
+      "nativeExit": {
+        "code": 0,
+        "signal": null,
+        "ackBeforeExitMs": 288,
+        "forcedKill": false,
+        "profileRemoved": true
+      },
+      "result": "chrome-smoke/result.json",
+      "teardown": "chrome-smoke/teardown.json",
+      "log": "chrome-smoke.txt"
+    },
+    {
+      "browser": "edge",
+      "command": "node tool/run-web-smoke.mjs --browser=edge --artifacts=mobile/build/phase07-combined-validation/edge-smoke",
+      "commandExitCode": 0,
+      "version": "Edg/159.0.4402.55",
+      "revision": "@981554cd2b984e60274c04ab7a6cbaaa34d644c7",
+      "productionRenderers": [
+        "canvaskit"
+      ],
+      "productionSeparateOrigin": true,
+      "productionBridgeAbsent": true,
+      "fullReload": true,
+      "offlineReload": true,
+      "originStoppedDuringOffline": true,
+      "fourActivitiesPlayed": true,
+      "skillReports": true,
+      "realAudioBundleGate": true,
+      "mediaRequests": [],
+      "fonts": [
+        {
+          "family": "MaterialIcons",
+          "status": "loaded"
+        },
+        {
+          "family": "Nunito",
+          "status": "loaded"
+        },
+        {
+          "family": "Nunito",
+          "status": "loaded"
+        },
+        {
+          "family": "Nunito",
+          "status": "loaded"
+        },
+        {
+          "family": "Nunito",
+          "status": "loaded"
+        },
+        {
+          "family": "Nunito",
+          "status": "loaded"
+        },
+        {
+          "family": "NotoSansEthiopic",
+          "status": "loaded"
+        },
+        {
+          "family": "NotoSansEthiopic",
+          "status": "loaded"
+        },
+        {
+          "family": "packages/cupertino_icons/CupertinoIcons",
+          "status": "loaded"
+        },
+        {
+          "family": "packages/cupertino_icons/CupertinoIcons",
+          "status": "loaded"
+        }
+      ],
+      "nativeExit": {
+        "code": 0,
+        "signal": null,
+        "ackBeforeExitMs": 320,
+        "forcedKill": false,
+        "profileRemoved": true
+      },
+      "result": "edge-smoke/result.json",
+      "teardown": "edge-smoke/teardown.json",
+      "log": "edge-smoke.txt"
+    }
+  ],
+  "capturesInspected": [
+    "chrome-smoke/production-home.png",
+    "chrome-smoke/detective-complete.png",
+    "chrome-smoke/learning-report-320.png",
+    "edge-smoke/practice-complete.png"
+  ],
+  "boundaries": {
+    "audioRecordingsApproved": 0,
+    "mediaDecodeOrAudibilityTested": false,
+    "syntheticReviewAndHeaderFixtures": "Not recordings or human approval.",
+    "productionEntry": "Default renderer production onboarding, full reload and navigation on a separate origin, smoke bridge absent.",
+    "offlineRefresh": "HTML isolated application entry with its origin stopped; production/test origins isolated.",
+    "browserUnitRenderer": "Explicit HTML; pinned Flutter SDK deprecation warning retained.",
+    "nativePlatform": "Windows VM/widget/real SQLite contracts. Android/iOS builds and physical-device playback are hosted or separate validation.",
+    "localNode": "v25.8.0; hosted CI Node22 remains its own gate."
+  }
+}

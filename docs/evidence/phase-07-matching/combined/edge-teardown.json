@@ -1,0 +1,23 @@
+{
+  "pid": 46096,
+  "executable": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "profileDirectory": "C:\\Users\\elias\\AppData\\Local\\Temp\\fidel-browser-smoke-k89U7E",
+  "events": [
+    {
+      "event": "close-requested",
+      "at": "2026-12-17T22:57:20.499Z"
+    },
+    {
+      "event": "close-acknowledged",
+      "at": "2026-12-17T22:57:20.499Z"
+    },
+    {
+      "event": "exit",
+      "at": "2026-12-17T22:57:20.819Z",
+      "code": 0,
+      "signal": null
+    }
+  ],
+  "profileRemoved": true,
+  "exited": true
+}
