@@ -1,0 +1,69 @@
+name: Flutter browser validation
+
+on:
+  pull_request:
+    paths: ['mobile/**', 'tool/**', '.github/workflows/web.yml']
+  push:
+    branches: [main]
+    paths: ['mobile/**', 'tool/**', '.github/workflows/web.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, edge]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.27.4'
+          channel: stable
+      - name: Offline-worker and local-server regression tests
+        run: node --test tool/prepare-web-offline.test.mjs tool/serve-web.test.mjs
+      - name: Select owned test browser
+        shell: pwsh
+        run: |
+          $candidates = if ('${{ matrix.browser }}' -eq 'edge') {
+            @('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe')
+          } else {
+            @('C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe')
+          }
+          $browserPath = $candidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+          if (-not $browserPath) { throw 'Required browser is missing from the runner.' }
+          "CHROME_EXECUTABLE=$browserPath" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+      - run: flutter pub get --enforce-lockfile
+        working-directory: mobile
+      - run: flutter analyze
+        working-directory: mobile
+      - name: Browser IndexedDB contracts and failure tests
+        timeout-minutes: 10
+        run: flutter test --platform chrome --web-renderer html test/browser_repository_test.dart --reporter expanded
+        working-directory: mobile
+      - name: Production browser build at the GitHub Pages path
+        run: flutter build web --release --base-href /fidel/ --no-web-resources-cdn
+        working-directory: mobile
+      - name: Finalize production offline assets
+        run: node tool/prepare-web-offline.mjs --build=mobile/build/web
+      - name: Build isolated smoke entry
+        run: flutter build web --release --web-renderer html --base-href /fidel/ --no-web-resources-cdn --target tool/browser_smoke.dart --output build/web-smoke
+        working-directory: mobile
+      - name: Finalize smoke offline assets
+        run: node tool/prepare-web-offline.mjs --build=mobile/build/web-smoke
+      - name: Actual headless browser and offline refresh smoke
+        run: node tool/run-web-smoke.mjs --browser=${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fidel-web-${{ matrix.browser }}-${{ github.sha }}
+          path: mobile/build/web-smoke-artifacts/${{ matrix.browser }}/
+          retention-days: 7

@@ -25,6 +25,7 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
   bool busy = false;
   bool needsProfile = false;
   bool failed = false;
+  bool storageNeedsReopen = false;
   bool? correct;
   String tr(String en, String am) => widget.amharic ? am : en;
 
@@ -41,6 +42,7 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
 
   Future<void> start() async {
     if (busy) return;
+    reopenStorageIfNeeded();
     setState(() {
       busy = true;
       message = '';
@@ -78,6 +80,7 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
       if (mounted) {
         setState(() {
           failed = true;
+          storageNeedsReopen = true;
           message = tr('Unable to load practice. Please retry.',
               'ልምምዱን መክፈት አልተቻለም። እንደገና ሞክር።');
         });
@@ -90,6 +93,7 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
   Future<void> answer(String glyph) async {
     final session = game;
     if (busy || session == null || session.answered || session.finished) return;
+    reopenStorageIfNeeded();
     setState(() {
       busy = true;
       failed = false;
@@ -116,12 +120,20 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
       if (mounted) {
         setState(() {
           failed = true;
+          storageNeedsReopen = true;
           message = tr('Progress could not be saved. Please retry.',
               'እድገቱን ማስቀመጥ አልተቻለም። እንደገና ሞክር።');
         });
       }
     } finally {
       if (mounted) setState(() => busy = false);
+    }
+  }
+
+  void reopenStorageIfNeeded() {
+    if (storageNeedsReopen) {
+      ref.invalidate(profileRepositoryProvider);
+      storageNeedsReopen = false;
     }
   }
 

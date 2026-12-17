@@ -4,8 +4,10 @@ Audited baseline 2026-12-17: main `061a49fccc2854ea723567da1bc6d2bea0f864cd` inc
 
 Use AGENTS.md first, then one phase prompt at a time. Reconcile PR21 rather than blindly merge. Prioritize browser preview, native baseline, learning journey and shared evidence before game expansion. P0 phases 00–02; P1 03–14; P2 15; 16–19 mandatory before relevant commercial release. Track acceptance evidence, not arbitrary completion percentages.
 
+Phase 00 merged in [PR #23](https://github.com/abyhai/fidel/pull/23); PR #21 was closed as superseded. Phase 01 now supplies the committed Flutter browser target, transactional IndexedDB, shared contracts and scoped offline caching. Local validation: 70 native tests, 31 browser tests per Chrome/Edge, 26 Node tests, both web builds and actual navigation/refresh/origin-stopped offline smoke pass; see [browser evidence](browser-preview.md). Its PR must pass exact-head CI before merge. Phase 02 uses the owner's approved `com.fidelkids.app` identifiers for both platforms. Detailed-history retention has been requested for Phase 04; that privacy decision remains pending.
+
 - [x] [Phase 00 — Repository reconciliation and technical audit](prompts/00-repository-audit.md)
-- [ ] [Phase 01 — Actual Flutter browser preview](prompts/01-browser-preview.md)
+- [x] [Phase 01 — Actual Flutter browser preview](prompts/01-browser-preview.md)
 - [ ] [Phase 02 — Permanent native configuration and reproducible builds](prompts/02-native-configuration.md)
 - [ ] [Phase 03 — Onboarding and continuous learning](prompts/03-learning-journey.md)
 - [ ] [Phase 04 — Shared learning session and evidence](prompts/04-learning-evidence.md)

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/design/fidel_icon.dart';
 import '../../core/design/fidel_theme.dart';
@@ -38,6 +39,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       ref.invalidate(childProfilesProvider);
     } catch (_) {
       if (mounted) {
+        ref.invalidate(profileRepositoryProvider);
         setState(() => error = 'Unable to save profiles. Please retry.');
       }
     } finally {
@@ -100,9 +102,25 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       body: profiles.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, stack) => Center(
-            child: FilledButton(
-                onPressed: () => ref.invalidate(childProfilesProvider),
-                child: const Text('Retry loading profiles'))),
+            child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Semantics(
+                liveRegion: true,
+                child: const Text(
+                  'Learning data could not be opened. Your saved data has not been reset.',
+                  textAlign: TextAlign.center,
+                )),
+            const SizedBox(height: 16),
+            FilledButton(
+              onPressed: () {
+                ref.invalidate(profileRepositoryProvider);
+                ref.invalidate(childProfilesProvider);
+              },
+              child: const Text('Retry loading profiles'),
+            ),
+          ]),
+        )),
         data: (items) => ListView(
           padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),
           children: [
@@ -125,6 +143,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     const Text(
                         'Choose who’s playing. Each child has a separate learning journey.',
                         style: TextStyle(color: FidelColors.muted)),
+                    if (kIsWeb) ...[
+                      const SizedBox(height: 12),
+                      const Text(
+                        'Browser development preview. Profiles are saved in this browser, separately from the mobile app. Clearing site data can remove them. Use demonstration profiles here.',
+                        style:
+                            TextStyle(fontSize: 12, color: FidelColors.muted),
+                      ),
+                    ],
                     const SizedBox(height: 20),
                     if (busy) ...[
                       const LinearProgressIndicator(),
