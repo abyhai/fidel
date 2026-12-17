@@ -8,10 +8,8 @@ import 'package:fidel_kids/app.dart';
 import 'package:fidel_kids/core/design/fidel_theme.dart';
 import 'package:fidel_kids/core/journey/journey_controller.dart';
 import 'package:fidel_kids/core/journey/journey_preferences.dart';
+import 'package:fidel_kids/core/learning/evidence_providers.dart';
 import 'package:fidel_kids/core/profiles/child_profile.dart';
-import 'package:fidel_kids/core/profiles/learning_repository.dart';
-import 'package:fidel_kids/core/progress/learning_report.dart';
-import 'package:fidel_kids/core/progress/mastery.dart';
 import 'package:fidel_kids/core/storage/profile_database.dart';
 import 'package:fidel_kids/core/storage/profile_providers.dart';
 import 'package:fidel_kids/features/games/personalized_practice.dart';
@@ -23,90 +21,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqlite3/sqlite3.dart';
+import 'support/fault_learning_repository.dart';
 
-/// Failure and delay controls decorate real file-backed persistence. Preferences
-/// and learning evidence always come from the production SQLite adapter.
-class _ControlledConnection implements LearningRepository {
-  _ControlledConnection(this.delegate);
-
-  final LearningRepository delegate;
-  bool failPatch = false;
-  bool failAttempt = false;
-  bool failReport = false;
-  bool failSelect = false;
-  bool failCompanion = false;
-  Completer<void>? patchBarrier;
-  Completer<void>? patchEntered;
-  int closeCount = 0;
-
-  @override
-  Future<AppPreferences> patchAppPreferences(AppPreferencesPatch patch) async {
-    if (patchEntered?.isCompleted == false) patchEntered!.complete();
-    if (patchBarrier != null) await patchBarrier!.future;
-    if (failPatch) throw StateError('Synthetic preference write failure');
-    return delegate.patchAppPreferences(patch);
-  }
-
-  @override
-  Future<List<ChildProfile>> load() => delegate.load();
-
-  @override
-  Future<void> replaceAll(List<ChildProfile> profiles) =>
-      delegate.replaceAll(profiles);
-
-  @override
-  Future<JourneySnapshot> loadJourney() => delegate.loadJourney();
-
-  @override
-  Future<JourneySnapshot> completeSetup(InitialJourneySetup setup) =>
-      delegate.completeSetup(setup);
-
-  @override
-  Future<AppPreferences> selectActiveProfile(String? profileId) async {
-    if (failSelect) throw StateError('Synthetic learner selection failure');
-    return delegate.selectActiveProfile(profileId);
-  }
-
-  @override
-  Future<LearnerPreferences> setCompanion(
-      String profileId, JourneyCompanion companion) async {
-    if (failCompanion) throw StateError('Synthetic companion failure');
-    return delegate.setCompanion(profileId, companion);
-  }
-
-  @override
-  Future<Mastery> loadMastery(String profileId, String glyph) =>
-      delegate.loadMastery(profileId, glyph);
-
-  @override
-  Future<Mastery> recordAttempt(
-    String profileId,
-    String glyph, {
-    required bool correctAnswer,
-    required bool assisted,
-    required DateTime now,
-  }) async {
-    if (failAttempt) throw StateError('Synthetic attempt write failure');
-    return delegate.recordAttempt(profileId, glyph,
-        correctAnswer: correctAnswer, assisted: assisted, now: now);
-  }
-
-  @override
-  Future<List<String>> dueGlyphs(String profileId, DateTime now) =>
-      delegate.dueGlyphs(profileId, now);
-
-  @override
-  Future<LearningReport> learningReport(String profileId, DateTime now) async {
-    if (failReport) throw StateError('Synthetic report read failure');
-    return delegate.learningReport(profileId, now);
-  }
-
-  @override
-  void close() {
-    if (closeCount != 0) return;
-    closeCount++;
-    delegate.close();
-  }
+/// Shared fault controls retain both production repository capabilities.
+class _ControlledConnection extends FaultLearningRepository {
+  _ControlledConnection(super.delegate);
 }
 
 class _ControllerFixture {
@@ -183,9 +102,10 @@ class _ControllerFixture {
   }
 }
 
-Future<void> _tapVisible(WidgetTester tester, Finder finder) async {
+Future<void> _tapVisible(WidgetTester tester, Finder finder,
+    {double scroll = 180}) async {
   if (finder.evaluate().isEmpty) {
-    await tester.scrollUntilVisible(finder, 180,
+    await tester.scrollUntilVisible(finder, scroll,
         scrollable: find.byType(Scrollable).first);
   }
   await tester.ensureVisible(finder);
@@ -396,6 +316,86 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  testWidgets(
+      'pending assessed writes reject settings, reopen and stale game callbacks',
+      (tester) async {
+    await fixture.controller.ready;
+    await tester.pumpWidget(UncontrolledProviderScope(
+      container: fixture.container,
+      child:
+          MaterialApp(theme: fidelTheme(), home: const PersonalizedPractice()),
+    ));
+    await tester.pumpAndSettle();
+    final start =
+        find.widgetWithText(FilledButton, 'Start personalized practice');
+    final staleStart = tester.widget<FilledButton>(start).onPressed!;
+    await _tapVisible(tester, start);
+    final target = tester
+        .widget<Text>(find.byWidgetPredicate(
+            (widget) => widget is Text && widget.style?.fontSize == 92))
+        .data!;
+    final answer = find.widgetWithText(OutlinedButton, target);
+    final staleAnswer = tester.widget<OutlinedButton>(answer).onPressed!;
+    final connection = fixture.connections.single;
+    connection.commandBarrier = Completer<void>();
+    connection.commandEntered = Completer<void>();
+    await tester.ensureVisible(answer);
+    await tester.tap(answer);
+    await tester.pump();
+    expect(connection.commandEntered!.isCompleted, isTrue);
+    expect(connection.inFlightEvidence, 1);
+    expect(fixture.container.read(learningStorageBusyProvider), isTrue);
+    expect(fixture.state.busy, isFalse);
+    expect(
+        await fixture.controller
+            .preferences(const AppPreferencesPatch(soundEnabled: false)),
+        isFalse);
+    expect(await fixture.controller.selectLearner('learnerB'), isFalse);
+    expect(await fixture.controller.retry(reopen: true), isFalse);
+    expect(fixture.container.read(learningStorageReopenerProvider)(), isFalse);
+    staleStart();
+    staleAnswer();
+    await tester.pump();
+    expect(fixture.opens, 1);
+    expect(connection.closeCount, 0);
+    expect(connection.attemptedCommands, hasLength(1));
+    expect(find.text('0 / 3'), findsOneWidget);
+    expect(find.text('Next'), findsNothing);
+    expect(fixture.rows('SELECT attempts FROM mastery').single['attempts'], 1);
+    expect(
+        fixture
+            .rows('SELECT sound_enabled FROM app_preferences')
+            .single['sound_enabled'],
+        1);
+    expect(fixture.container.read(activeChildProvider), 'learnerA');
+    connection.commandBarrier!.complete();
+    await tester.pumpAndSettle();
+    expect(connection.inFlightEvidence, 0);
+    expect(connection.closedWhileEvidenceInFlight, isFalse);
+    expect(connection.closeCount, 0);
+    expect(connection.legacyWriteCount, 0);
+    expect(fixture.container.read(learningStorageBusyProvider), isFalse);
+    expect(
+        (await connection.evidenceSummary('learnerA'))
+            .activities
+            .values
+            .single
+            .attempts,
+        1);
+    expect(fixture.rows('SELECT attempts FROM mastery').single['attempts'], 2);
+    expect(find.text('1 / 3'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Next'), 180,
+        scrollable: find.byType(Scrollable).first);
+    expect(find.text('Next'), findsOneWidget);
+    expect(
+        tester
+            .widget<FilledButton>(find.widgetWithText(FilledButton, 'Next'))
+            .onPressed,
+        isNotNull);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('retained practice retries cannot close a pending Family save',
       (tester) async {
     await fixture.controller.ready;
@@ -418,8 +418,12 @@ void main() {
     fixture.connections.single.failAttempt = true;
 
     await _tapVisible(tester, answer);
-    expect(find.text('Progress could not be saved. Please retry.'),
-        findsOneWidget);
+    expect(
+        find.text('Your turn is waiting. Try saving again.'), findsOneWidget);
+    expect(fixture.connections.single.attemptedCommands, hasLength(1));
+    final staleRetry = tester
+        .widget<FilledButton>(find.widgetWithText(FilledButton, 'Retry save'))
+        .onPressed!;
     expect(find.text('0 / 3'), findsOneWidget);
     expect(fixture.rows('SELECT attempts FROM mastery').single['attempts'], 1);
     await _tapVisible(tester, find.byTooltip('Family profiles'));
@@ -444,8 +448,18 @@ void main() {
     await tester.ensureVisible(answer);
     await tester.pump();
     expect(tester.widget<OutlinedButton>(answer).onPressed, isNull);
+    await tester.scrollUntilVisible(
+        find.widgetWithText(FilledButton, 'Retry save'), -180,
+        scrollable: find.byType(Scrollable).first);
+    expect(
+        tester
+            .widget<FilledButton>(
+                find.widgetWithText(FilledButton, 'Retry save'))
+            .onPressed,
+        isNull);
     staleStart();
     staleAnswer();
+    staleRetry();
     await tester.pump();
     expect(fixture.opens, 2);
     expect(fresh.closeCount, 0);
@@ -457,8 +471,16 @@ void main() {
     expect(await saving, isTrue);
     await tester.pumpAndSettle();
     expect(fixture.state.snapshot!.preferences.soundEnabled, isFalse);
-    expect(tester.widget<OutlinedButton>(answer).onPressed, isNotNull);
-    await _tapVisible(tester, answer);
+    await tester.scrollUntilVisible(answer, 180,
+        scrollable: find.byType(Scrollable).first);
+    // A pending assessed observation remains frozen even after settings finish.
+    // Its explicit retry confirms that exact command before new answers unlock.
+    expect(tester.widget<OutlinedButton>(answer).onPressed, isNull);
+    await _tapVisible(tester, find.text('Retry save'), scroll: -180);
+    expect(
+        fixture.connections.last.attemptedCommands.single
+            .matches(fixture.connections.first.attemptedCommands.single),
+        isTrue);
     final rows = fixture.rows('SELECT profile_id, attempts, correct, streak '
         'FROM mastery');
     expect(rows.every((row) => row['profile_id'] == 'learnerA'), isTrue);
@@ -466,8 +488,20 @@ void main() {
     expect(rows.fold<int>(0, (sum, row) => sum + (row['correct'] as int)), 2);
     expect(rows.where((row) => row['streak'] == 1), hasLength(1));
     expect(find.text('1 / 3'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Next'), 180,
+        scrollable: find.byType(Scrollable).first);
     expect(find.text('Next'), findsOneWidget);
+    expect(
+        tester
+            .widget<FilledButton>(find.widgetWithText(FilledButton, 'Next'))
+            .onPressed,
+        isNotNull);
     expect(fixture.container.read(activeChildProvider), 'learnerA');
+    expect(
+        fixture.connections.every((connection) =>
+            !connection.closedWhilePreferenceInFlight &&
+            connection.legacyWriteCount == 0),
+        isTrue);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
   });

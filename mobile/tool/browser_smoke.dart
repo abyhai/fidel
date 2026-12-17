@@ -49,6 +49,10 @@ Future<void> main() async {
         for (final entry in journey.learnerPreferences.entries)
           entry.key: entry.value.toJson(),
       },
+      'evidence': {
+        for (final profile in profiles)
+          profile.id: (await repository.evidenceSummary(profile.id)).toJson(),
+      },
     };
     if (profiles.any((profile) => profile.id == 'smoke-a') &&
         profiles.any((profile) => profile.id == 'smoke-b')) {

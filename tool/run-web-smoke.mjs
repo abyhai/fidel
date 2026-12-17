@@ -166,6 +166,123 @@ async function ready(previousBoot) {
 
 async function inspect() { return JSON.parse(await evaluate('window.fidelSmoke.inspect()')); }
 
+function activitySummary(data, kind, learner = 'smoke-a') {
+  return data.evidence[learner].activities.find(entry => entry.activity.kind === kind);
+}
+
+async function waitForAttempts(kind, attempts) {
+  await waitFor(async () => activitySummary(await inspect(), kind)?.attempts === attempts,
+    `${kind}: ${attempts} committed attempts`);
+}
+
+async function enabledGlyphs() {
+  return evaluate(`Array.from(new Set(${deepElements}.filter(element =>
+    element.matches('[role="button"], [flt-tappable], button') &&
+    element.getAttribute('aria-disabled') !== 'true'
+  ).map(element => (element.getAttribute('aria-label') ?? element.innerText ?? '').trim())
+    .filter(text => /^[\\u1200-\\u137f]$/u.test(text))))`);
+}
+
+async function matchingTarget() {
+  return waitFor(() => evaluate(`(() => {
+    const elements = ${deepElements};
+    const nextEnabled = elements.some(element => element.matches('[role="button"], button') &&
+      element.getAttribute('aria-disabled') !== 'true' &&
+      (element.getAttribute('aria-label') ?? element.innerText ?? '').trim() === 'Next');
+    if (nextEnabled) return null;
+    const label = elements.map(element => element.getAttribute('aria-label') ?? '')
+      .find(text => /^Target letter: [\\u1200-\\u137f]$/u.test(text));
+    return label?.slice('Target letter: '.length) ?? null;
+  })()`), 'the current visible matching target');
+}
+
+async function playMatchingRound(kind) {
+  const length = 5; // Existing preschool practice and Detective both use five.
+  let attempts = 0;
+  for (let index = 0; index < length; index++) {
+    const target = await matchingTarget();
+    if (index === 0) {
+      const wrong = await waitFor(async () => (await enabledGlyphs()).find(glyph => glyph !== target), 'a visible incorrect choice');
+      await clickLabel(wrong);
+      await waitForAttempts(kind, ++attempts);
+      await waitForText('Try again');
+    }
+    if (index === 1) {
+      await clickLabel('Hint');
+      await waitForText('Compare');
+    }
+    await clickLabel(target);
+    await waitForAttempts(kind, ++attempts);
+    if (index < length - 1) await clickLabel('Next');
+  }
+  await waitFor(async () => activitySummary(await inspect(), kind)?.completedSessions === 1,
+    `${kind}: explicit committed completion`);
+  const summary = activitySummary(await inspect(), kind);
+  assert.deepEqual({ attempts: summary.attempts, incorrect: summary.incorrect,
+    independentCorrect: summary.independentCorrect, assistedCorrect: summary.assistedCorrect,
+    completedSessions: summary.completedSessions },
+  { attempts: 6, incorrect: 1, independentCorrect: 3, assistedCorrect: 2, completedSessions: 1 });
+}
+
+async function playEvidenceActivities() {
+  await clickLabel('Play'); await waitForText('Fidel Detective');
+  assert.deepEqual((await inspect()).evidence['smoke-a'].activities, [], 'Browsing creates no assessed evidence.');
+  await clickLabel('Let’s play');
+  await playMatchingRound('detective');
+  await waitForText('Great work!'); await screenshot('detective-complete');
+  await clickLabel('Back to games');
+  await clickLabel('My practice'); await clickLabel('Start personalized practice');
+  await playMatchingRound('personalizedPractice');
+  await screenshot('practice-complete'); await clickLabel('Back');
+
+  await clickLabel('Family Train'); await waitForText('Start Family Train');
+  await clickLabel('Start Family Train'); await clickLabel('Hint');
+  const first = await waitFor(() => evaluate(`(() => {
+    const match = (document.body.innerText + '\\n' + ${deepElements}.map(element => element.getAttribute('aria-label') ?? '').join('\\n'))
+      .match(/Next letter: ([\\u1200-\\u137f])/u);
+    return match?.[1] ?? null;
+  })()`), 'the acknowledged Train hint');
+  const wrong = (await enabledGlyphs()).find(glyph => glyph !== first);
+  assert.ok(wrong, 'The Train must have an unused incorrect choice.');
+  await clickLabel(wrong); await waitForAttempts('familyTrain', 1);
+  for (let index = 0; index < 7; index++) {
+    await clickLabel(String.fromCodePoint(first.codePointAt(0) + index));
+    await waitForAttempts('familyTrain', index + 2);
+    await waitForText(`${index + 1} of 7 letters placed`);
+  }
+  await waitForText('Train complete!'); await screenshot('train-complete');
+  await clickLabel('Back'); await clickLabel('Read');
+  await waitForText('Reading Academy'); await clickLabel('Build this word');
+  // The first inherited illustrated word is ማር. Select an incorrect visible
+  // tile, then copy both shown letters; this never claims spelling from memory.
+  await clickLabel('ር'); await waitForAttempts('wordBuilder', 1);
+  await clickLabel('ማ'); await waitForAttempts('wordBuilder', 2);
+  await waitForText('1 of 2 letters placed');
+  await clickLabel('ር'); await waitForAttempts('wordBuilder', 3);
+  await waitFor(async () => activitySummary(await inspect(), 'wordBuilder')?.completedSessions === 1,
+    'Word Builder: explicit committed completion');
+  await waitForText('Build it again');
+  await screenshot('word-builder-complete');
+
+  const played = await inspect();
+  const train = activitySummary(played, 'familyTrain');
+  const word = activitySummary(played, 'wordBuilder');
+  assert.deepEqual([train.attempts, train.incorrect, train.independentCorrect, train.assistedCorrect, train.completedSessions], [8, 1, 6, 1, 1]);
+  assert.deepEqual([word.attempts, word.incorrect, word.independentCorrect, word.assistedCorrect, word.completedSessions], [3, 1, 1, 1, 1]);
+  assert.equal(played.reportAttemptsA, 9, 'Only six My practice answers project onto the three inherited matching answers.');
+  assert.deepEqual(played.evidence['smoke-b'].activities, [], 'The sibling receives none of the four rounds.');
+  assert.equal(played.attemptsB, 1, 'The sibling legacy aggregate is preserved.');
+  await clickLabel('Family profiles'); await waitForText('Every little explorer');
+  await clickLabel('12'); await clickLabel('Learning report: Explorer 1');
+  await waitForText('Recorded activities'); await waitForText('Copying visible word tiles');
+  await screenshot('learning-report');
+  await client.send('Emulation.setDeviceMetricsOverride', { width: 320, height: 740, deviceScaleFactor: 1, mobile: true }, sessionId);
+  await waitForText('Recorded activities'); await screenshot('learning-report-320');
+  await client.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false }, sessionId);
+  await clickLabel('Back');
+  return played;
+}
+
 try {
   const activePort = await waitFor(async () => {
     const content = await readFile(join(profileDirectory, 'DevToolsActivePort'), 'utf8');
@@ -242,14 +359,16 @@ try {
   assert.ok(fonts.some((font) => font.family === 'NotoSansEthiopic' && font.status === 'loaded'), 'Bundled Ethiopic font must load.');
   assert.ok(fonts.some((font) => font.family === 'packages/cupertino_icons/CupertinoIcons' && font.status === 'loaded'), 'Bundled Cupertino navigation icon font must load.');
   await clickLabel('Family profiles'); await waitForText('Explorer 1'); await screenshot('family');
+  await clickLabel('Back');
+  const played = await playEvidenceActivities();
   await client.send('Page.reload', {}, sessionId); boot = await ready(boot);
-  assert.deepEqual(await inspect(), seeded, 'Profiles, preferences and aggregates must survive a complete browser page reload.');
+  assert.deepEqual(await inspect(), played, 'Profiles, preferences, aggregates and all four activity summaries must survive a complete browser page reload.');
   await waitForText('Let’s play');
   await clickLabel('Family profiles'); await waitForText('Explorer 2');
   await clickLabel('Explorer 2');
   await waitFor(async () => (await inspect()).preferences.activeProfileId === 'smoke-b', 'the second learner selection to commit');
   await waitForText('Ages 2–3 · Playing now');
-  const selected = { ...seeded, preferences: { ...seeded.preferences, activeProfileId: 'smoke-b' } };
+  const selected = { ...played, preferences: { ...played.preferences, activeProfileId: 'smoke-b' } };
   assert.deepEqual(await inspect(), selected, 'Selecting a sibling must preserve both learners’ preferences and isolated aggregates.');
   await screenshot('family-selected');
   await client.send('Page.reload', {}, sessionId); boot = await ready(boot);
@@ -279,8 +398,8 @@ try {
   await client.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] }, sessionId);
   await waitForText('Let’s play'); await screenshot('home-320');
   assert.deepEqual(exceptions, [], 'Browser must not report uncaught JavaScript/Dart exceptions.');
-  await writeFile(join(artifactDirectory, 'result.json'), JSON.stringify({ browser: browserName, browserVersion, urlPath: '/fidel/', productionEntry: { origin: productionAddress, separateFromSmokeOrigin: new URL(productionAddress).origin !== new URL(address).origin, onboarding: true, fullReload: true, navigation: true, rendererBuilds: productionRenderers, smokeBridgeAbsent: true }, testEntryRenderer: 'html', fullReload: true, preferencesPersisted: true, learnerSwitchPersisted: true, offlineReload: true, originStoppedDuringOffline: true, fonts, initialSyntheticData: seeded, syntheticData: selected, uncaughtExceptions: exceptions }, null, 2));
-  console.log(`${browserName} smoke passed: production onboarding, Home/Learn/Play/Read/Family, fonts, missing audio, preferences and learner-switch persistence, origin-stopped offline reload and 320px rendering.`);
+  await writeFile(join(artifactDirectory, 'result.json'), JSON.stringify({ browser: browserName, browserVersion, urlPath: '/fidel/', productionEntry: { origin: productionAddress, separateFromSmokeOrigin: new URL(productionAddress).origin !== new URL(address).origin, onboarding: true, fullReload: true, navigation: true, rendererBuilds: productionRenderers, smokeBridgeAbsent: true }, testEntryRenderer: 'html', fullReload: true, preferencesPersisted: true, learnerSwitchPersisted: true, fourActivitiesPlayed: true, wrongAndHintAssistance: true, skillReports: true, offlineReload: true, originStoppedDuringOffline: true, fonts, initialSyntheticData: seeded, syntheticData: selected, uncaughtExceptions: exceptions }, null, 2));
+  console.log(`${browserName} smoke passed: production onboarding, four assessed activities, wrong/hint classification, skill reports, persistence, sibling isolation, origin-stopped offline reload and 320px rendering.`);
 } catch (error) {
   if (client && sessionId) { try { await screenshot('failure'); } catch {} }
   let page;
