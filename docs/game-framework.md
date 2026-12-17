@@ -180,10 +180,17 @@ Run focused tests from `mobile/`:
 
 ```text
 flutter test --no-pub test/game_configuration_test.dart test/seeded_game_random_test.dart test/game_registry_test.dart test/game_round_test.dart
-flutter test --no-pub --platform chrome test/browser_repository_test.dart
+flutter test --no-pub --platform chrome --web-renderer html test/browser_repository_test.dart
 ```
 
 The existing full suite, repository/browser contracts and production builds
 remain applicable regression checks. Consumer migrations additionally need the
 existing real-SQL failure tests, four-game browser flow, bilingual narrow-layout
 checks and screenshots. No new media or physical-device result is claimed here.
+
+The pure-source checkpoint `e33c93d` passes 37 focused cases, 290 full native
+tests and 186 each in actual Chrome and Edge using the HTML test renderer.
+Whole analysis, 123-file formatting and unchanged offline-enforced dependencies
+pass. [Exact hashes, commands and logs](evidence/phase-07-foundation/results.json)
+record that this snapshot excludes the parallel audio branch. Hosted platform
+checks and later combined-source reconciliation remain separate acceptance.
