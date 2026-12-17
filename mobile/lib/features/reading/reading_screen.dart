@@ -6,12 +6,13 @@ import '../../core/design/fidel_icon.dart';
 import '../../core/design/fidel_theme.dart';
 import '../../core/design/mascot.dart';
 import '../../core/reading/vocabulary.dart';
-import '../../core/reading/word_builder.dart';
+import '../../core/games/framework/game_configuration.dart';
+import '../../core/games/framework/game_round.dart';
 import '../../core/journey/journey_controller.dart';
 import '../../core/learning/evidence_game_driver.dart';
 import '../../core/learning/evidence_providers.dart';
-import '../../core/learning/learning_evidence.dart';
 import '../games/game_evidence_status.dart';
+import '../games/matching_framework_providers.dart';
 
 class ReadingScreen extends ConsumerStatefulWidget {
   const ReadingScreen({super.key, required this.amharic});
@@ -23,7 +24,10 @@ class ReadingScreen extends ConsumerStatefulWidget {
 
 class _ReadingScreenState extends ConsumerState<ReadingScreen> {
   int index = 0;
-  WordBuilder? builder;
+  GameRound? builder;
+  // Only the last tile layout is kept for the disabled completion view; no
+  // target, learner identity or additional outcome history is copied here.
+  List<GameChoice>? completedTiles;
   String? feedback;
   bool? correct;
   EvidenceGameDriver? _evidence;
@@ -37,6 +41,14 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
     replaceEvidence();
   }
 
+  void _clearRound() {
+    builder?.invalidate();
+    builder = null;
+    completedTiles = null;
+    correct = null;
+    feedback = null;
+  }
+
   void replaceEvidence() {
     _evidence?.removeListener(evidenceChanged);
     _evidence?.dispose();
@@ -47,16 +59,24 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
   void evidenceChanged() {
     if (!mounted) return;
     setState(() {
-      if (evidence.requiresNewRound) {
-        builder = null;
-        correct = null;
-        feedback = null;
-      }
+      if (evidence.requiresNewRound) _clearRound();
+    });
+  }
+
+  void _rejectAcknowledgement(GameRound candidate) {
+    candidate.invalidate();
+    if (!mounted) return;
+    replaceEvidence();
+    setState(() {
+      _clearRound();
+      startMessage =
+          tr('This round ended. Start a new round.', 'ይህ ዙር አልቋል። አዲስ ዙር ጀምር።');
     });
   }
 
   @override
   void dispose() {
+    _clearRound();
     _evidence?.removeListener(evidenceChanged);
     _evidence?.dispose();
     super.dispose();
@@ -64,7 +84,10 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
 
   void turnTo(int next,
       {int? expectedIndex, EvidenceGameDriver? expectedDriver}) {
-    if (!mounted || evidence.busy || ref.read(learningStorageBusyProvider)) {
+    if (!mounted ||
+        evidence.busy ||
+        evidence.hasPending ||
+        ref.read(learningStorageBusyProvider)) {
       return;
     }
     if ((expectedIndex != null && expectedIndex != index) ||
@@ -72,12 +95,10 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
       return;
     }
     if (next < 0 || next >= vocabulary.length) return;
+    _clearRound();
     replaceEvidence();
     setState(() {
       index = next;
-      builder = null;
-      feedback = null;
-      correct = null;
       startMessage = null;
     });
   }
@@ -94,77 +115,136 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
         (evidence.hasPending && !evidence.requiresNewRound)) {
       return;
     }
-    final learnerId = ref.read(activeChildProvider);
-    if (learnerId == null) {
+    final child = ref.read(journeyProvider).snapshot?.activeProfile;
+    if (child == null) {
       setState(() => startMessage = tr(
           'Choose an explorer in Family first.', 'መጀመሪያ በቤተሰብ ውስጥ ተጫዋች ምረጥ።'));
       return;
     }
     if (evidence.session != null || evidence.requiresNewRound) {
+      _clearRound();
       replaceEvidence();
     }
-    final candidate = WordBuilder(vocabulary[index], Random());
-    await evidence.start(
-        learnerId: learnerId,
-        activity: const LearningActivity(LearningActivityKind.wordBuilder),
-        plannedItemCount: candidate.word.letters.length,
+    final selectedIndex = index;
+    final candidate = ref.read(gameRoundFactoryProvider)(
+        'word-builder', WordBuilderConfiguration(vocabulary[index]));
+    final writing = evidence;
+    await writing.start(
+        learnerId: child.id,
+        activity: candidate.activity,
+        plannedItemCount: candidate.plannedItemCount,
         onCommitted: () {
-          if (!mounted) return;
-          setState(() {
-            builder = candidate;
-            feedback = null;
-            correct = null;
-            startMessage = null;
-          });
+          if (!mounted ||
+              !identical(evidence, writing) ||
+              index != selectedIndex) {
+            candidate.invalidate();
+            return;
+          }
+          try {
+            final committed = writing.session;
+            if (committed == null || writing.requiresNewRound) {
+              throw StateError('The round ended before acknowledgement');
+            }
+            candidate.bind(committed);
+            if (candidate.currentPrompt == null) {
+              throw StateError('The word prompt is unavailable');
+            }
+            setState(() {
+              builder = candidate;
+              completedTiles = null;
+              feedback = null;
+              correct = null;
+              startMessage = null;
+            });
+          } on StateError {
+            _rejectAcknowledgement(candidate);
+          }
         });
   }
 
-  Future<void> selectTile(WordBuilder expected, int tile) async {
-    if (!mounted) return;
-    final game = builder;
-    if (!identical(game, expected)) return;
-    if (ref.read(learningStorageBusyProvider) ||
+  Future<void> selectTile(
+      GameRound game, GamePrompt prompt, String choiceId) async {
+    if (!mounted ||
+        !identical(builder, game) ||
+        evidence.busy ||
+        ref.read(learningStorageBusyProvider) ||
         evidence.hasPending ||
-        evidence.requiresNewRound ||
-        game == null ||
-        game.finished ||
-        tile < 0 ||
-        tile >= game.tiles.length ||
-        game.used(tile)) {
+        evidence.requiresNewRound) {
       return;
     }
-    final target = game.word.letters[game.position];
-    final isCorrect = game.tiles[tile] == target;
-    await evidence.answer(
-        promptId: 'slot.${game.position + 1}',
-        target: target,
-        correct: isCorrect,
+    final evaluated = game.evaluate(choiceId, prompt: prompt);
+    if (evaluated == null) return;
+    final writing = evidence;
+    await writing.answer(
+        promptId: prompt.id,
+        target: prompt.targetGlyph,
+        correct: evaluated.correct,
         onCommitted: () {
-          if (!mounted || !identical(builder, game) || game.used(tile)) return;
-          setState(() {
-            correct = game.select(tile);
-            feedback = correct!
-                ? tr('Well done!', 'በጣም ጥሩ!')
-                : tr('Try again', 'እንደገና ሞክር');
-          });
+          if (!mounted ||
+              !identical(builder, game) ||
+              !identical(evidence, writing)) {
+            game.invalidate();
+            return;
+          }
+          try {
+            final committed = writing.session;
+            if (committed == null || writing.requiresNewRound) {
+              throw StateError('The round ended before acknowledgement');
+            }
+            game.acknowledgeAnswer(evaluated, committed: committed);
+            setState(() {
+              completedTiles = game.finished ? prompt.choices : null;
+              correct = evaluated.correct;
+              feedback = evaluated.correct
+                  ? tr('Well done!', 'በጣም ጥሩ!')
+                  : tr('Try again', 'እንደገና ሞክር');
+            });
+          } on StateError {
+            _rejectAcknowledgement(game);
+          }
         });
   }
 
   @override
   Widget build(BuildContext context) {
-    if (evidence.checkExpiry(notify: false)) {
-      builder = null;
-      correct = null;
-      feedback = null;
+    ref.listen(journeyProvider.select((state) => state.snapshot),
+        (_, snapshot) {
+      final id = evidence.learnerId;
+      if (id != null &&
+          snapshot != null &&
+          !snapshot.profiles.any((profile) => profile.id == id)) {
+        _clearRound();
+        evidence.reconcile();
+      }
+    });
+    final snapshot = ref.watch(journeyProvider).snapshot;
+    final learnerId = evidence.learnerId;
+    final removed = learnerId != null &&
+        snapshot != null &&
+        !snapshot.profiles.any((profile) => profile.id == learnerId);
+    if (evidence.checkExpiry(notify: false) ||
+        evidence.requiresNewRound ||
+        builder?.invalidated == true ||
+        removed) {
+      _clearRound();
     }
+    final current = builder;
+    final prompt = current?.currentPrompt;
+    if (current?.invalidated == true) _clearRound();
     final word = vocabulary[index];
     final wordIndex = index;
     final round = evidence;
     final game = builder;
+    final question = game == null ? null : prompt;
+    final position = game?.completedItemCount ?? 0;
+    final built = word.letters.take(position).join();
+    final tiles = question?.choices ?? completedTiles ?? const <GameChoice>[];
     final storageBusy = ref.watch(learningStorageBusyProvider);
-    final blocked =
-        storageBusy || evidence.hasPending || evidence.requiresNewRound;
-    final snapshot = ref.watch(journeyProvider).snapshot;
+    final blocked = storageBusy ||
+        evidence.busy ||
+        evidence.hasPending ||
+        evidence.requiresNewRound ||
+        removed;
     final boundIndex = snapshot?.profiles
         .indexWhere((profile) => profile.id == evidence.learnerId);
     final theme = Theme.of(context).textTheme;
@@ -231,7 +311,9 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                             borderRadius: BorderRadius.circular(14),
                             child: InkWell(
                               borderRadius: BorderRadius.circular(14),
-                              onTap: storageBusy
+                              onTap: storageBusy ||
+                                      evidence.hasPending ||
+                                      evidence.busy
                                   ? null
                                   : () => turnTo(i,
                                       expectedIndex: wordIndex,
@@ -359,6 +441,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
             if (game == null)
               FilledButton(
                   onPressed: storageBusy ||
+                          evidence.hasPending ||
                           (evidence.hasPending && !evidence.requiresNewRound)
                       ? null
                       : () => startBuilding(
@@ -393,8 +476,8 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                   Semantics(
                     liveRegion: true,
                     label: tr(
-                        '${game.position} of ${word.letters.length} letters placed. ${game.built}',
-                        game.built),
+                        '$position of ${word.letters.length} letters placed. $built',
+                        built),
                     child: ExcludeSemantics(
                         child: Wrap(
                             spacing: 8,
@@ -409,21 +492,20 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 12, vertical: 8),
                               decoration: BoxDecoration(
-                                  color: i < game.position
+                                  color: i < position
                                       ? FidelColors.mint
                                       : FidelColors.sky,
                                   border: Border.all(
-                                      color: i == game.position
+                                      color: i == position
                                           ? FidelColors.primary
                                           : FidelColors.border,
-                                      width: i == game.position ? 2 : 1),
+                                      width: i == position ? 2 : 1),
                                   borderRadius: BorderRadius.circular(14)),
-                              child: Text(
-                                  i < game.position ? word.letters[i] : '·',
+                              child: Text(i < position ? word.letters[i] : '·',
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                       fontSize: 32,
-                                      color: i < game.position
+                                      color: i < position
                                           ? FidelColors.primary
                                           : FidelColors.muted)),
                             ),
@@ -435,11 +517,11 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                       runSpacing: 10,
                       alignment: WrapAlignment.center,
                       children: [
-                        for (var i = 0; i < game.tiles.length; i++)
+                        for (final choice in tiles)
                           DecoratedBox(
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(16),
-                                boxShadow: game.used(i) || game.finished
+                                boxShadow: game.finished || !choice.enabled
                                     ? []
                                     : [
                                         BoxShadow(
@@ -450,14 +532,15 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                                       ],
                               ),
                               child: OutlinedButton(
-                                  key: ValueKey('word-tile-$i'),
-                                  onPressed:
-                                      blocked || game.used(i) || game.finished
-                                          ? null
-                                          : () => selectTile(game, i),
+                                  key: ValueKey(
+                                      'word-${choice.id.replaceAll('.', '-')}'),
+                                  onPressed: blocked || !choice.enabled || game.finished
+                                      ? null
+                                      : () => selectTile(
+                                          game, question!, choice.id),
                                   style: OutlinedButton.styleFrom(
                                       minimumSize: const Size(60, 68),
-                                      backgroundColor: game.used(i)
+                                      backgroundColor: (game.finished || !choice.enabled)
                                           ? FidelColors.cream
                                           : FidelColors.lavender,
                                       foregroundColor: FidelColors.primary,
@@ -467,11 +550,10 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                                           borderRadius:
                                               BorderRadius.circular(16)),
                                       side: BorderSide(
-                                          color: game.used(i)
+                                          color: (game.finished || !choice.enabled)
                                               ? FidelColors.border
                                               : FidelColors.primary)),
-                                  child: Text(game.tiles[i],
-                                      style: const TextStyle(fontSize: 30)))),
+                                  child: Text(choice.glyph, style: const TextStyle(fontSize: 30)))),
                       ]),
                   GameEvidenceStatus(
                       driver: evidence,
@@ -487,7 +569,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                   ],
                   if (game.finished)
                     TextButton(
-                        onPressed: storageBusy
+                        onPressed: storageBusy || evidence.hasPending
                             ? null
                             : () => startBuilding(
                                 expectedIndex: wordIndex,
@@ -502,13 +584,17 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                 runSpacing: 8,
                 children: [
                   TextButton(
-                      onPressed: storageBusy || index == 0
-                          ? null
-                          : () => turnTo(wordIndex - 1,
-                              expectedIndex: wordIndex, expectedDriver: round),
+                      onPressed:
+                          storageBusy || evidence.hasPending || index == 0
+                              ? null
+                              : () => turnTo(wordIndex - 1,
+                                  expectedIndex: wordIndex,
+                                  expectedDriver: round),
                       child: Text(tr('Previous', 'ቀዳሚ'))),
                   TextButton(
-                      onPressed: storageBusy || index == vocabulary.length - 1
+                      onPressed: storageBusy ||
+                              evidence.hasPending ||
+                              index == vocabulary.length - 1
                           ? null
                           : () => turnTo(wordIndex + 1,
                               expectedIndex: wordIndex, expectedDriver: round),
