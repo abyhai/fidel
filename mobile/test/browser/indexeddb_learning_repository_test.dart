@@ -4,6 +4,7 @@ library;
 import 'dart:async';
 import 'dart:js_interop';
 
+import 'package:fidel_kids/core/journey/journey_preferences.dart';
 import 'package:fidel_kids/core/profiles/child_profile.dart';
 import 'package:fidel_kids/core/storage/indexeddb_learning_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -25,6 +26,20 @@ final _mastery = {
   'correct': 1,
   'streak': 1,
   'dueMs': _now.add(const Duration(days: 1)).millisecondsSinceEpoch,
+};
+const _appPreferences = {
+  'schemaVersion': 1,
+  'id': 'app',
+  'activeProfileId': null,
+  'language': 'en',
+  'soundEnabled': true,
+  'reduceMotion': false,
+  'setupComplete': true,
+};
+const _learnerPreferences = {
+  'schemaVersion': 1,
+  'profileId': 'learnerA',
+  'companion': 'buna',
 };
 
 void main() {
@@ -61,6 +76,200 @@ void main() {
       throw StateError('Refusing to delete a non-fixture database');
     }
     await _deleteRaw(name).timeout(const Duration(seconds: 5));
+  });
+
+  test('schema 1 migrates without rewriting profiles or mastery record 1',
+      () async {
+    final other = {..._profile, 'id': 'learnerB', 'position': 1};
+    await _seedLegacy(name, profiles: [_profile, other]);
+    final repository = await open();
+    final journey = await repository.loadJourney();
+    expect(journey.profiles.map((profile) => profile.id),
+        ['learnerA', 'learnerB']);
+    expect(journey.preferences.setupComplete, isTrue);
+    expect(journey.preferences.activeProfileId, isNull);
+    expect(
+        journey.learnerPreferences.values
+            .every((value) => value.companion == JourneyCompanion.buna),
+        isTrue);
+    expect(await _rawRead(name, 'profiles', 'learnerA'), _profile);
+    expect(await _rawRead(name, 'profiles', 'learnerB'), other);
+    expect(await _rawRead(name, 'mastery', ['learnerA', 'ሀ']), _mastery);
+    expect(await _schema(name), {
+      'version': 2,
+      'stores': [
+        'app_preferences',
+        'learner_preferences',
+        'mastery',
+        'profiles'
+      ],
+    });
+    repository.close();
+    final reopened = await open();
+    expect((await reopened.loadMastery('learnerA', 'ሀ')).attempts, 1);
+    expect((await reopened.loadJourney()).preferences.activeProfileId, isNull);
+  });
+
+  test('an empty schema 1 store needs first setup after migration', () async {
+    await _seedLegacy(name, profiles: [], mastery: []);
+    final journey = await (await open()).loadJourney();
+    expect(journey.profiles, isEmpty);
+    expect(journey.learnerPreferences, isEmpty);
+    expect(journey.preferences.setupComplete, isFalse);
+    expect(journey.preferences.activeProfileId, isNull);
+  });
+
+  for (final invalid in [
+    _InvalidRecord(
+        'future legacy profile', 'profiles', {..._profile, 'schemaVersion': 2}),
+    _InvalidRecord(
+        'future legacy mastery', 'mastery', {..._mastery, 'schemaVersion': 2}),
+    _InvalidRecord(
+        'corrupt legacy counter', 'mastery', {..._mastery, 'correct': 2}),
+    _InvalidRecord('orphaned legacy mastery', 'mastery',
+        {..._mastery, 'profileId': 'missing'}),
+  ]) {
+    test('${invalid.description} aborts the entire schema migration', () async {
+      await _seedLegacy(name,
+          profiles: [invalid.store == 'profiles' ? invalid.record : _profile],
+          mastery: [invalid.store == 'mastery' ? invalid.record : _mastery]);
+      await expectLater(open(), throwsFormatException);
+      expect(await _schema(name), {
+        'version': 1,
+        'stores': ['mastery', 'profiles'],
+      });
+      final key = invalid.store == 'profiles'
+          ? invalid.record['id']
+          : [invalid.record['profileId'], invalid.record['glyph']];
+      expect(await _rawRead(name, invalid.store, key), invalid.record);
+    });
+  }
+
+  test('a blocked migration aborts when released and leaks no connection',
+      () async {
+    await _seedLegacy(name);
+    final held = await _openRaw(name);
+    try {
+      await expectLater(
+          open(),
+          throwsA(isA<StateError>().having(
+              (error) => error.message, 'message', contains('blocked'))));
+    } finally {
+      held.close();
+    }
+    expect(await _schema(name), {
+      'version': 1,
+      'stores': ['mastery', 'profiles'],
+    });
+    expect(await _rawRead(name, 'profiles', 'learnerA'), _profile);
+    expect(
+        (await (await open()).loadJourney()).preferences.setupComplete, isTrue);
+  });
+
+  test('two tabs patch independent fields without replacing other choices',
+      () async {
+    final first = await open();
+    await first.completeSetup(InitialJourneySetup(
+        profile: ChildProfile(id: 'learnerA', ageBand: AgeBand.preschool)));
+    final second = await open();
+    await Future.wait([
+      first.patchAppPreferences(
+          const AppPreferencesPatch(language: AppLanguage.am)),
+      second
+          .patchAppPreferences(const AppPreferencesPatch(soundEnabled: false)),
+      first.patchAppPreferences(const AppPreferencesPatch(reduceMotion: true)),
+      second.recordAttempt('learnerA', 'ሀ',
+          correctAnswer: true, assisted: false, now: _now),
+    ]);
+    for (final repository in [first, second]) {
+      final journey = await repository.loadJourney();
+      expect(journey.preferences.language, AppLanguage.am);
+      expect(journey.preferences.soundEnabled, isFalse);
+      expect(journey.preferences.reduceMotion, isTrue);
+      expect(journey.preferences.activeProfileId, 'learnerA');
+      expect((await repository.loadMastery('learnerA', 'ሀ')).attempts, 1);
+    }
+  });
+
+  test('concurrent first setups create exactly one consistent learner',
+      () async {
+    final first = await open();
+    final second = await open();
+    Future<Object> settled(Future<JourneySnapshot> action) =>
+        action.then<Object>((value) => value, onError: (Object error) => error);
+    final results = await Future.wait([
+      settled(first.completeSetup(InitialJourneySetup(
+        profile: ChildProfile(id: 'learnerA', ageBand: AgeBand.toddler),
+        language: AppLanguage.am,
+        companion: JourneyCompanion.tera,
+        soundEnabled: false,
+        reduceMotion: true,
+      ))),
+      settled(second.completeSetup(InitialJourneySetup(
+        profile: ChildProfile(id: 'learnerB', ageBand: AgeBand.preschool),
+        companion: JourneyCompanion.anbessa,
+      ))),
+    ]);
+    expect(results.whereType<JourneySnapshot>(), hasLength(1));
+    expect(results.whereType<StateError>(), hasLength(1));
+    final winner = results.whereType<JourneySnapshot>().single;
+    final saved = await first.loadJourney();
+    expect(saved.profiles.single.id, winner.profiles.single.id);
+    expect(saved.preferences.toJson(), winner.preferences.toJson());
+    expect(saved.learnerPreferences[saved.activeProfile!.id]?.toJson(),
+        winner.activeLearnerPreferences?.toJson());
+  });
+
+  test('concurrent selection and deletion leave no active deleted learner',
+      () async {
+    final first = await open();
+    final a = ChildProfile(id: 'learnerA', ageBand: AgeBand.toddler);
+    final b = ChildProfile(id: 'learnerB', ageBand: AgeBand.preschool);
+    await first.replaceAll([a, b]);
+    final second = await open();
+    await Future.wait([
+      first.selectActiveProfile(a.id),
+      second.replaceAll([b]),
+    ]);
+    final journey = await first.loadJourney();
+    expect(journey.profiles.single.id, b.id);
+    expect(journey.preferences.activeProfileId, isNull);
+    expect(journey.learnerPreferences.keys, [b.id]);
+  });
+
+  test('a syntactically valid missing active learner is cleared durably',
+      () async {
+    await seed();
+    await _rawReplace(name, 'app_preferences',
+        {..._appPreferences, 'activeProfileId': 'missing'});
+    final journey = await (await open()).loadJourney();
+    expect(journey.preferences.activeProfileId, isNull);
+    expect(journey.activeProfile, isNull);
+    expect(
+        (await _rawRead(name, 'app_preferences', 'app')
+            as Map)['activeProfileId'],
+        isNull);
+    expect(await _rawRead(name, 'mastery', ['learnerA', 'ሀ']), _mastery);
+  });
+
+  test('invalid companion coverage rolls back a missing-active repair',
+      () async {
+    await seed();
+    final stale = {..._appPreferences, 'activeProfileId': 'missing'};
+    await _rawReplace(name, 'app_preferences', stale);
+    final database = await _openRaw(name);
+    try {
+      final transaction =
+          database.transaction('learner_preferences'.toJS, 'readwrite');
+      final completed = _completed(transaction);
+      await _request(transaction.objectStore('learner_preferences').clear());
+      await completed;
+    } finally {
+      database.close();
+    }
+    await expectLater(open(), throwsFormatException);
+    expect(await _rawRead(name, 'app_preferences', 'app'), stale);
+    expect(await _rawRead(name, 'mastery', ['learnerA', 'ሀ']), _mastery);
   });
 
   test('two connections atomically increment the same learner and glyph',
@@ -135,7 +344,7 @@ void main() {
     await repository.replaceAll([
       ChildProfile(id: 'learnerA', ageBand: AgeBand.preschool),
     ]);
-    final upgraded = await _openRaw(name, version: 2);
+    final upgraded = await _openRaw(name, version: 3);
     upgraded.close();
     await expectLater(repository.load(), throwsStateError);
     await expectLater(
@@ -144,7 +353,7 @@ void main() {
             (error) => error.message, 'message', contains('VersionError'))));
     final retained = await _openRaw(name);
     try {
-      expect(retained.version, 2);
+      expect(retained.version, 3);
     } finally {
       retained.close();
     }
@@ -176,6 +385,41 @@ void main() {
     await expectLater(open(), throwsStateError);
     expect(await _rawRead(name, 'futureData', 'sentinel'), 'preserve me');
   });
+
+  for (final invalid in [
+    _InvalidRecord('future app preference record', 'app_preferences',
+        {..._appPreferences, 'schemaVersion': 2}),
+    _InvalidRecord('unknown app preference field', 'app_preferences',
+        {..._appPreferences, 'futureField': true}),
+    _InvalidRecord('unknown preference language', 'app_preferences',
+        {..._appPreferences, 'language': 'other'}),
+    _InvalidRecord('invalid sound preference', 'app_preferences',
+        {..._appPreferences, 'soundEnabled': 1}),
+    _InvalidRecord('invalid motion preference', 'app_preferences',
+        {..._appPreferences, 'reduceMotion': 'false'}),
+    _InvalidRecord('malformed active learner', 'app_preferences',
+        {..._appPreferences, 'activeProfileId': '../learner'}),
+    _InvalidRecord('future learner preference record', 'learner_preferences',
+        {..._learnerPreferences, 'schemaVersion': 2}),
+    _InvalidRecord('unknown companion', 'learner_preferences',
+        {..._learnerPreferences, 'companion': 'other'}),
+    _InvalidRecord('orphaned learner preference', 'learner_preferences',
+        {..._learnerPreferences, 'profileId': 'missing'}),
+  ]) {
+    test('${invalid.description} fails without resetting learner data',
+        () async {
+      await seed();
+      await _rawReplace(name, invalid.store, invalid.record);
+      await expectLater(open(), throwsFormatException);
+      final key = invalid.store == 'app_preferences'
+          ? invalid.record['id']
+          : invalid.record['profileId'];
+      expect(await _rawRead(name, invalid.store, key), invalid.record);
+      expect(await _rawRead(name, 'profiles', 'learnerA'), _profile);
+      expect(await _rawRead(name, 'mastery', ['learnerA', 'ሀ']), _mastery);
+      expect((await _schema(name))['version'], 2);
+    });
+  }
 
   final invalidRecords = <_InvalidRecord>[
     _InvalidRecord(
@@ -253,6 +497,50 @@ void main() {
     }
     await _deleteRaw(name).timeout(const Duration(seconds: 3));
   });
+}
+
+void _createLegacyStores(web.IDBDatabase database) {
+  database.createObjectStore(
+      'profiles', web.IDBObjectStoreParameters(keyPath: 'id'.toJS));
+  database
+      .createObjectStore('mastery',
+          web.IDBObjectStoreParameters(keyPath: ['profileId', 'glyph'].jsify()))
+      .createIndex(
+          'profileId', 'profileId'.toJS, web.IDBIndexParameters(unique: false));
+}
+
+Future<void> _seedLegacy(String name,
+    {List<Map<String, Object?>> profiles = const [_profile],
+    List<Map<String, Object?>>? mastery}) async {
+  final database =
+      await _openRaw(name, version: 1, upgrade: _createLegacyStores);
+  try {
+    final transaction =
+        database.transaction(['profiles', 'mastery'].jsify()!, 'readwrite');
+    final completed = _completed(transaction);
+    for (final profile in profiles) {
+      await _request(transaction.objectStore('profiles').put(profile.jsify()));
+    }
+    for (final record in mastery ?? [_mastery]) {
+      await _request(transaction.objectStore('mastery').put(record.jsify()));
+    }
+    await completed;
+  } finally {
+    database.close();
+  }
+}
+
+Future<Map<String, Object?>> _schema(String name) async {
+  final database = await _openRaw(name);
+  try {
+    return {
+      'version': database.version,
+      'stores': List.generate(database.objectStoreNames.length,
+          (index) => database.objectStoreNames.item(index)),
+    };
+  } finally {
+    database.close();
+  }
 }
 
 Future<void> _rawReplace(

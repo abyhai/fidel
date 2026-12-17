@@ -4,10 +4,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/design/fidel_icon.dart';
 import '../../core/design/fidel_theme.dart';
 import '../../core/profiles/child_profile.dart';
-import '../../core/storage/profile_providers.dart';
+import '../../core/journey/journey_controller.dart';
+import '../../core/journey/journey_preferences.dart';
+import '../../core/grownups/grown_up_gate.dart';
+import '../journey/companion_picker.dart';
 import 'learning_report_screen.dart';
 
-final activeChildProvider = StateProvider<String?>((ref) => null);
+export '../../core/journey/journey_controller.dart' show activeChildProvider;
 
 class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key});
@@ -17,29 +20,30 @@ class ProfileScreen extends ConsumerStatefulWidget {
 
 class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   bool busy = false;
+  bool get saving => busy || ref.read(journeyProvider).busy;
   bool unlocked = false;
   String? error;
+  bool get amharic =>
+      ref.read(journeyProvider).snapshot?.preferences.language ==
+      AppLanguage.am;
+  String tr(String en, String am) => amharic ? am : en;
 
   Future<void> save(
       List<ChildProfile> Function(List<ChildProfile>) change) async {
-    if (!unlocked || busy) return;
+    if (!unlocked || saving) return;
     setState(() {
       busy = true;
       error = null;
     });
     try {
-      final repo = await ref.read(profileRepositoryProvider.future);
-      final next = change(await repo.load());
-      await repo.replaceAll(next);
+      final saved = await ref.read(journeyProvider.notifier).profiles(change);
       if (!mounted) return;
-      final active = ref.read(activeChildProvider);
-      if (!next.any((p) => p.id == active)) {
-        ref.read(activeChildProvider.notifier).state = next.firstOrNull?.id;
+      if (!saved) {
+        setState(() => error = tr('Unable to save profiles. Please retry.',
+            'መለያዎቹን ማስቀመጥ አልተቻለም። እንደገና ይሞክሩ።'));
       }
-      ref.invalidate(childProfilesProvider);
     } catch (_) {
       if (mounted) {
-        ref.invalidate(profileRepositoryProvider);
         setState(() => error = 'Unable to save profiles. Please retry.');
       }
     } finally {
@@ -95,10 +99,16 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final profiles = ref.watch(childProfilesProvider);
+    final journey = ref.watch(journeyProvider);
+    final snapshot = journey.snapshot;
+    final AsyncValue<List<ChildProfile>> profiles = snapshot != null
+        ? AsyncData(snapshot.profiles)
+        : journey.failure != null
+            ? AsyncError(StateError('Storage unavailable'), StackTrace.empty)
+            : const AsyncLoading();
     final active = ref.watch(activeChildProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Family profiles')),
+      appBar: AppBar(title: Text(tr('Family profiles', 'የቤተሰብ መለያዎች'))),
       body: profiles.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, stack) => Center(
@@ -114,8 +124,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             const SizedBox(height: 16),
             FilledButton(
               onPressed: () {
-                ref.invalidate(profileRepositoryProvider);
-                ref.invalidate(childProfilesProvider);
+                ref.read(journeyProvider.notifier).retry();
               },
               child: const Text('Retry loading profiles'),
             ),
@@ -152,7 +161,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       ),
                     ],
                     const SizedBox(height: 20),
-                    if (busy) ...[
+                    if (saving) ...[
                       const LinearProgressIndicator(),
                       const SizedBox(height: 12),
                     ],
@@ -192,17 +201,23 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       const SizedBox(height: 12),
                     ],
                     if (!unlocked)
-                      _gate(context)
+                      GrownUpGate(
+                          amharic: amharic,
+                          onUnlocked: () => setState(() {
+                                unlocked = true;
+                                error = null;
+                              }))
                     else ...[
+                      _preferences(journey),
                       const SizedBox(height: 4),
                       FilledButton.icon(
-                          onPressed: busy || items.length >= 8 ? null : add,
+                          onPressed: saving || items.length >= 8 ? null : add,
                           icon: const FidelIcon(FidelIconType.people,
                               size: 20, color: Colors.white),
                           label: const Text('Add child profile')),
                       const SizedBox(height: 4),
                       TextButton.icon(
-                          onPressed: busy
+                          onPressed: saving
                               ? null
                               : () => setState(() => unlocked = false),
                           icon: const FidelIcon(FidelIconType.lock,
@@ -228,6 +243,59 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         ),
       ),
     );
+  }
+
+  Widget _preferences(JourneyState state) {
+    final preferences = state.snapshot!.preferences;
+    Future<void> save(AppPreferencesPatch patch) async {
+      final saved = await ref.read(journeyProvider.notifier).preferences(patch);
+      if (mounted) {
+        setState(() => error = saved
+            ? null
+            : tr('Unable to save your choice. Please retry.',
+                'ምርጫውን ማስቀመጥ አልተቻለም።'));
+      }
+    }
+
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      const SizedBox(height: 12),
+      Text(tr('A comfortable adventure', 'ምቹ ጉዞ'),
+          style: Theme.of(context).textTheme.titleLarge),
+      SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          value: preferences.language == AppLanguage.am,
+          onChanged: state.busy
+              ? null
+              : (value) => save(AppPreferencesPatch(
+                  language: value ? AppLanguage.am : AppLanguage.en)),
+          title: Text(tr('Amharic', 'አማርኛ'))),
+      SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          value: preferences.soundEnabled,
+          onChanged: state.busy
+              ? null
+              : (value) => save(AppPreferencesPatch(soundEnabled: value)),
+          title: Text(tr('Sound', 'ድምፅ')),
+          subtitle: Text(tr('Pronunciation recordings are coming later.',
+              'የአነባበብ ድምፆች በቅርቡ ይጨመራሉ።'))),
+      SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          value: preferences.reduceMotion,
+          onChanged: state.busy
+              ? null
+              : (value) => save(AppPreferencesPatch(reduceMotion: value)),
+          title: Text(tr('Gentler motion', 'እንቅስቃሴ ይቀንስ')),
+          subtitle: Text(tr(
+              'Your device’s reduced motion setting is always respected.',
+              'የመሣሪያው የእንቅስቃሴ ቅንብር ሁልጊዜ ይከበራል።'))),
+      if (state.failure != null)
+        TextButton(
+            onPressed: state.busy
+                ? null
+                : () => ref.read(journeyProvider.notifier).retry(),
+            child: Text(tr('Reload saved choices', 'የተቀመጡ ምርጫዎችን እንደገና ክፈት'))),
+      const SizedBox(height: 16),
+    ]);
   }
 
   Widget _profileCard(ChildProfile profile, int index, bool selected) {
@@ -268,14 +336,23 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       '${ageLabel(profile.ageBand)}${selected ? ' · Playing now' : ''}',
                       style: const TextStyle(
                           fontSize: 12, color: FidelColors.muted))),
-              onTap: busy
+              onTap: saving
                   ? null
-                  : () =>
-                      ref.read(activeChildProvider.notifier).state = profile.id,
+                  : () async {
+                      final saved = await ref
+                          .read(journeyProvider.notifier)
+                          .selectLearner(profile.id);
+                      if (mounted) {
+                        setState(() => error = saved
+                            ? null
+                            : tr('Unable to open this learner. Please retry.',
+                                'መለያውን መክፈት አልተቻለም። እንደገና ይሞክሩ።'));
+                      }
+                    },
               trailing: unlocked
                   ? IconButton(
                       tooltip: 'Delete Explorer ${index + 1}',
-                      onPressed: busy ? null : () => remove(profile),
+                      onPressed: saving ? null : () => remove(profile),
                       icon: const FidelIcon(FidelIconType.delete,
                           size: 22, color: FidelColors.muted))
                   : selected
@@ -285,9 +362,31 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             ),
             if (unlocked)
               Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 4, 14, 12),
+                  child: CompanionPicker(
+                      amharic: amharic,
+                      selected: ref
+                          .watch(journeyProvider)
+                          .snapshot
+                          ?.learnerPreferences[profile.id]
+                          ?.companion,
+                      enabled: !saving && !ref.watch(journeyProvider).busy,
+                      onSelected: (companion) async {
+                        final saved = await ref
+                            .read(journeyProvider.notifier)
+                            .companion(profile.id, companion);
+                        if (mounted) {
+                          setState(() => error = saved
+                              ? null
+                              : tr('Unable to save your choice. Please retry.',
+                                  'ምርጫውን ማስቀመጥ አልተቻለም።'));
+                        }
+                      })),
+            if (unlocked)
+              Padding(
                   padding: const EdgeInsets.fromLTRB(14, 0, 14, 10),
                   child: TextButton(
-                      onPressed: busy
+                      onPressed: saving
                           ? null
                           : () => Navigator.of(context).push(
                               MaterialPageRoute<void>(
@@ -300,37 +399,4 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           ]),
         ));
   }
-
-  Widget _gate(BuildContext context) => Container(
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-            color: FidelColors.peach, borderRadius: BorderRadius.circular(24)),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Row(children: [
-            FidelIcon(FidelIconType.lock, size: 20, color: FidelColors.primary),
-            SizedBox(width: 10),
-            Expanded(
-                child: Text('A moment for grown-ups',
-                    style: TextStyle(
-                        fontWeight: FontWeight.w800,
-                        color: FidelColors.primary))),
-          ]),
-          const SizedBox(height: 10),
-          const Text('Grown-ups: what is 7 + 5?'),
-          const SizedBox(height: 12),
-          Wrap(spacing: 10, runSpacing: 10, children: [
-            for (final answer in [10, 12, 14])
-              OutlinedButton(
-                  style: OutlinedButton.styleFrom(
-                      minimumSize: const Size(64, 52),
-                      backgroundColor: FidelColors.paper,
-                      side: const BorderSide(color: FidelColors.border)),
-                  onPressed: () => setState(() {
-                        unlocked = answer == 12;
-                        error = unlocked ? null : 'Please try again.';
-                      }),
-                  child: Text('$answer')),
-          ]),
-        ]),
-      );
 }

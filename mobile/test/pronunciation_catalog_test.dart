@@ -1,5 +1,6 @@
 import 'package:fidel_kids/core/audio/pronunciation_catalog.dart';
 import 'package:fidel_kids/core/audio/pronunciation_button.dart';
+import 'package:fidel_kids/core/audio/audio_preference_scope.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -21,5 +22,21 @@ void main() {
     );
     expect(listen, findsOneWidget);
     expect(tester.widget<OutlinedButton>(listen).onPressed, isNull);
+  });
+  testWidgets('saved sound-off preference disables playback honestly',
+      (tester) async {
+    await tester.pumpWidget(const AudioPreferenceScope(
+        soundEnabled: false,
+        child: MaterialApp(
+            home: Scaffold(
+                body: PronunciationButton(glyph: 'ሀ', amharic: false)))));
+    expect(find.text('Sound is off'), findsOneWidget);
+    expect(find.text('Recording coming soon'), findsOneWidget);
+    expect(
+        tester
+            .widget<OutlinedButton>(
+                find.byWidgetPredicate((widget) => widget is OutlinedButton))
+            .onPressed,
+        isNull);
   });
 }

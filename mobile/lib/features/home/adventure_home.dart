@@ -1,5 +1,8 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../core/journey/journey_controller.dart';
+import '../games/personalized_practice.dart';
 import '../../core/design/celebration_frame.dart';
 import '../../core/design/fidel_icon.dart';
 import '../../core/design/fidel_scene.dart';
@@ -9,17 +12,34 @@ import '../../core/localization/fidel_strings.dart';
 
 class AdventureHome extends StatefulWidget {
   const AdventureHome(
-      {super.key, required this.strings, required this.onSelect});
+      {super.key,
+      required this.strings,
+      required this.onSelect,
+      this.companion,
+      this.onCompanionSelected,
+      this.recommendation,
+      this.onRetryRecommendation});
   final FidelStrings strings;
   final ValueChanged<int> onSelect;
+  final FidelMascot? companion;
+  final ValueChanged<FidelMascot>? onCompanionSelected;
+  final AsyncValue<HomeRecommendation?>? recommendation;
+  final VoidCallback? onRetryRecommendation;
 
   @override
   State<AdventureHome> createState() => _AdventureHomeState();
 }
 
 class _AdventureHomeState extends State<AdventureHome> {
-  FidelMascot guide = FidelMascot.buna;
+  FidelMascot localGuide = FidelMascot.buna;
+  FidelMascot get guide => widget.companion ?? localGuide;
   int highFives = 0;
+  @override
+  void didUpdateWidget(covariant AdventureHome oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.companion != widget.companion) highFives = 0;
+  }
+
   String tr(String en, String am) => widget.strings.amharic ? am : en;
   String friendName(FidelMascot friend) => switch (friend) {
         FidelMascot.buna => tr('Buna', 'ቡና'),
@@ -41,6 +61,10 @@ class _AdventureHomeState extends State<AdventureHome> {
           padding: EdgeInsets.fromLTRB(padding, wide ? 26 : 16, padding, 32),
           children: [
             _hero(context, wide),
+            if (widget.recommendation != null) ...[
+              const SizedBox(height: 22),
+              _nextActivity(context),
+            ],
             const SizedBox(height: 24),
             Row(children: [
               const FidelIcon(FidelIconType.spark,
@@ -108,6 +132,52 @@ class _AdventureHomeState extends State<AdventureHome> {
           ],
         );
       });
+
+  Widget _nextActivity(BuildContext context) => Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+          color: FidelColors.mint, borderRadius: BorderRadius.circular(24)),
+      child: widget.recommendation!.when(
+          loading: () => Text(tr('Opening your saved matching practice…',
+              'የተቀመጠውን ልምምድ በመክፈት ላይ…')),
+          error: (_, __) =>
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(tr('Saved matching progress could not be opened.',
+                    'የተቀመጠውን ልምምድ መክፈት አልተቻለም።')),
+                TextButton(
+                    onPressed: widget.onRetryRecommendation,
+                    child: Text(tr('Retry', 'እንደገና ሞክር'))),
+              ]),
+          data: (next) => next == null
+              ? const SizedBox.shrink()
+              : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(
+                      next.dueCount > 0
+                          ? tr('A little review, just for you', 'ለአንተ ትንሽ ክለሳ')
+                          : tr('Your next little adventure', 'የሚቀጥለው ትንሽ ጉዞ'),
+                      style: Theme.of(context).textTheme.titleLarge),
+                  const SizedBox(height: 8),
+                  Text(next.report.attempts == 0
+                      ? tr('Ready for your first letter game?',
+                          'የመጀመሪያውን የፊደል ጨዋታ እንጀምር?')
+                      : tr(
+                          '${next.report.attempts} saved matching ${next.report.attempts == 1 ? 'answer' : 'answers'} · ${next.dueCount} ${next.dueCount == 1 ? 'letter' : 'letters'} due for review',
+                          '${next.report.attempts} የተቀመጡ መልሶች · ${next.dueCount} ለክለሳ የደረሱ ፊደሎች')),
+                  const SizedBox(height: 14),
+                  FilledButton.icon(
+                      onPressed: () async {
+                        await Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                                builder: (_) => PersonalizedPractice(
+                                    amharic: widget.strings.amharic)));
+                        if (context.mounted) {
+                          widget.onRetryRecommendation?.call();
+                        }
+                      },
+                      icon: const FidelIcon(FidelIconType.play,
+                          color: Colors.white),
+                      label: Text(tr('My matching practice', 'የእኔ ልምምድ'))),
+                ])));
 
   Widget _hero(BuildContext context, bool wide) => Container(
         clipBehavior: Clip.antiAlias,
@@ -350,10 +420,15 @@ class _AdventureHomeState extends State<AdventureHome> {
                                         width: guide == friend ? 2 : 1)),
                                 clipBehavior: Clip.antiAlias,
                                 child: InkWell(
-                                    onTap: () => setState(() {
-                                          guide = friend;
-                                          highFives = 0;
-                                        }),
+                                    onTap: widget.companion != null
+                                        ? widget.onCompanionSelected == null
+                                            ? null
+                                            : () => widget
+                                                .onCompanionSelected!(friend)
+                                        : () => setState(() {
+                                              localGuide = friend;
+                                              highFives = 0;
+                                            }),
                                     child: Padding(
                                         padding: const EdgeInsets.symmetric(
                                             horizontal: 4, vertical: 12),

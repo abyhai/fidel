@@ -14,6 +14,11 @@
   <header><div><p class="tag">The new Fidel experience</p><h1>Big smiles. Little discoveries.</h1></div><span class="brand" aria-label="Fidel">fidel.</span></header>
   <p>A cheerful, colorful world for learning Amharic together. These are captures of the implemented Flutter screens.</p>
   <nav aria-label="Choose a screen">
+    <button type="button" data-screen="onboarding-welcome-phone" aria-pressed="false">Welcome · phone</button>
+    <button type="button" data-screen="onboarding-welcome-tablet" aria-pressed="false">Welcome · tablet</button>
+    <button type="button" data-screen="onboarding-grown-up" aria-pressed="false">Grown-up setup</button>
+    <button type="button" data-screen="onboarding-age" aria-pressed="false">Growing together</button>
+    <button type="button" data-screen="onboarding-companion" aria-pressed="false">Choose a friend</button>
     <button type="button" data-screen="home-tablet" aria-pressed="true">Home · tablet</button>
     <button type="button" data-screen="home-phone" aria-pressed="false">Home · phone</button>
     <button type="button" data-screen="letter-garden" aria-pressed="false">Letter garden</button>
@@ -28,18 +33,23 @@
 </main>
 <script>
   const descriptions={
+    'onboarding-welcome-phone':'Buna welcomes a new family on a narrow phone, with English and Amharic language choices.',
+    'onboarding-welcome-tablet':'Illustrated bilingual first-run welcome on a tablet with Buna and a clear Continue action.',
+    'onboarding-grown-up':'Grown-up setup uses the existing arithmetic gate before family preferences.',
+    'onboarding-age':'Three colorful age-band choices give a comfortable start without asking for a name or photo.',
+    'onboarding-companion':'Buna, Tera and Anbessa companion cards with Tera selected for the learner.',
     'home-tablet':'Redesigned Fidel home on a tablet, with highland scenery and three adventure worlds.',
-    'home-phone':'Redesigned Fidel home on a phone with bottom navigation and a clear Explore Fidel action.',
+    'home-phone':'Fidel home on a phone with bottom navigation and a matching recommendation based on saved learning.',
     'letter-garden':'Fidel letter garden with searchable families and tactile Ethiopic letter tiles.',
     'play-studio':'Fidel Detective game entry with challenge selection, illustration, and practice routes.',
     'reading-studio':'Reading studio with illustrated vocabulary, word selection, and a word-building action.',
     'word-complete':'A completed word-building activity with Buna, colorful letter tiles and decorative celebration stars.',
     'happy-finish':'Anbessa celebrates a completed matching session, with a large Play again action and gentle stars.',
-    'family-space':'Calm family profile area showing the empty state and grown-up controls before creating a learner.'
+    'family-space':'Family profiles with the selected explorer and grown-up controls for local preferences.'
   };
   document.querySelectorAll('button[data-screen]').forEach(button=>button.addEventListener('click',()=>{
     document.querySelectorAll('button[data-screen]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
-    const img=document.getElementById('preview');img.src='previews/'+button.dataset.screen+'.png';img.alt=descriptions[button.dataset.screen];img.classList.toggle('phone',button.dataset.screen==='home-phone');
+    const img=document.getElementById('preview');img.src='previews/'+button.dataset.screen+'.png';img.alt=descriptions[button.dataset.screen];img.classList.toggle('phone',button.dataset.screen.endsWith('-phone'));
   }));
 </script>
 </body>

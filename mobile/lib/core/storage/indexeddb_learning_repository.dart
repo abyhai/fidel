@@ -4,6 +4,7 @@ import 'dart:js_interop';
 import 'package:web/web.dart' as web;
 
 import '../curriculum/fidel_catalog.dart';
+import '../journey/journey_preferences.dart';
 import '../profiles/child_profile.dart';
 import '../profiles/learning_repository.dart';
 import '../progress/learning_report.dart';
@@ -25,9 +26,14 @@ final class IndexedDbLearningRepository implements LearningRepository {
     }).toJS;
   }
 
-  static const _schemaVersion = 1;
+  static const _databaseVersion = 2;
+  // Database upgrades do not rewrite the established learning record formats.
+  static const _learningRecordVersion = 1;
+  static const _preferencesRecordVersion = 1;
   static const _profiles = 'profiles';
   static const _mastery = 'mastery';
+  static const _appPreferences = 'app_preferences';
+  static const _learnerPreferences = 'learner_preferences';
   static const _profileIndex = 'profileId';
   static const _maximumInteger = 9007199254740991;
   static const _maximumTimestamp = 8640000000000000;
@@ -39,7 +45,7 @@ final class IndexedDbLearningRepository implements LearningRepository {
   StateError? _closedReason;
   List<ChildProfile> _lastProfiles = const [];
 
-  /// Opens schema 1 without destructive recovery or legacy preview migration.
+  /// Opens schema 2, additively migrating schema 1 without resetting learners.
   static Future<IndexedDbLearningRepository> open({
     String databaseName = 'fidel_kids_learning_v1',
   }) async {
@@ -66,7 +72,7 @@ final class IndexedDbLearningRepository implements LearningRepository {
     });
     late final web.IDBOpenDBRequest request;
     try {
-      request = factory.open(databaseName, _schemaVersion);
+      request = factory.open(databaseName, _databaseVersion);
     } catch (_) {
       timeout.cancel();
       rethrow;
@@ -83,28 +89,19 @@ final class IndexedDbLearningRepository implements LearningRepository {
     }).toJS;
     request.onupgradeneeded = ((web.Event rawEvent) {
       final event = rawEvent as web.IDBVersionChangeEvent;
-      try {
-        if (abandoned) {
-          request.transaction?.abort();
-          return;
-        }
-        if (event.oldVersion != 0 || event.newVersion != _schemaVersion) {
-          throw StateError('Unsupported browser storage schema');
-        }
-        final database = request.result as web.IDBDatabase;
-        database.createObjectStore(
-            _profiles, web.IDBObjectStoreParameters(keyPath: 'id'.toJS));
-        database
-            .createObjectStore(
-                _mastery,
-                web.IDBObjectStoreParameters(
-                    keyPath: ['profileId', 'glyph'].jsify()))
-            .createIndex(_profileIndex, 'profileId'.toJS,
-                web.IDBIndexParameters(unique: false));
-      } catch (error, stack) {
+      if (abandoned) {
         request.transaction?.abort();
-        fail(error, stack);
+        return;
       }
+      unawaited(
+          _upgrade(request, event).catchError((Object error, StackTrace stack) {
+        try {
+          request.transaction?.abort();
+        } catch (_) {
+          // A failed request may already have settled the upgrade transaction.
+        }
+        fail(error, stack);
+      }));
     }).toJS;
     request.onsuccess = ((web.Event _) {
       final database = request.result as web.IDBDatabase;
@@ -131,9 +128,9 @@ final class IndexedDbLearningRepository implements LearningRepository {
     final repository = IndexedDbLearningRepository._(database);
     try {
       final snapshot =
-          await repository._transaction('readonly', (transaction) async {
-        repository._validateSchema(transaction);
-        return repository._snapshot(transaction);
+          await repository._transaction('readwrite', (transaction) async {
+        _validateSchema(database, transaction);
+        return _journeySnapshot(transaction);
       });
       repository._ensureOpen();
       repository._lastProfiles = List.unmodifiable(snapshot.profiles);
@@ -141,6 +138,51 @@ final class IndexedDbLearningRepository implements LearningRepository {
     } catch (_) {
       repository.close();
       rethrow;
+    }
+  }
+
+  static Future<void> _upgrade(
+      web.IDBOpenDBRequest request, web.IDBVersionChangeEvent event) async {
+    if ((event.oldVersion != 0 && event.oldVersion != 1) ||
+        event.newVersion != _databaseVersion) {
+      throw StateError('Unsupported browser storage schema');
+    }
+    final database = request.result as web.IDBDatabase;
+    final transaction = request.transaction!;
+    if (event.oldVersion == 0) {
+      database.createObjectStore(
+          _profiles, web.IDBObjectStoreParameters(keyPath: 'id'.toJS));
+      database
+          .createObjectStore(
+              _mastery,
+              web.IDBObjectStoreParameters(
+                  keyPath: ['profileId', 'glyph'].jsify()))
+          .createIndex(_profileIndex, 'profileId'.toJS,
+              web.IDBIndexParameters(unique: false));
+    }
+    // Store creation and validation share the versionchange transaction. Any
+    // exception rolls back the new stores, preserving schema 1 and its records.
+    _validateSchema(database, transaction, legacy: true);
+    final appStore = database.createObjectStore(
+        _appPreferences, web.IDBObjectStoreParameters(keyPath: 'id'.toJS));
+    final learnerStore = database.createObjectStore(_learnerPreferences,
+        web.IDBObjectStoreParameters(keyPath: 'profileId'.toJS));
+    final existing = await _snapshot(transaction);
+    await _request(appStore.put({
+      'schemaVersion': _preferencesRecordVersion,
+      'id': 'app',
+      'activeProfileId': null,
+      'language': 'en',
+      'soundEnabled': true,
+      'reduceMotion': false,
+      'setupComplete': existing.profiles.isNotEmpty,
+    }.jsify()));
+    for (final profile in existing.profiles) {
+      await _request(learnerStore.put({
+        'schemaVersion': _preferencesRecordVersion,
+        'profileId': profile.id,
+        'companion': 'buna',
+      }.jsify()));
     }
   }
 
@@ -155,15 +197,16 @@ final class IndexedDbLearningRepository implements LearningRepository {
     close();
   }
 
-  /// Every mutation covers both stores, so tabs cannot lose increments or race
+  /// Every mutation covers all stores, so tabs cannot lose increments or race
   /// a profile deletion. Only requests in this transaction are awaited inside.
   Future<T> _transaction<T>(
     String mode,
     Future<T> Function(web.IDBTransaction transaction) action,
   ) async {
     _ensureOpen();
-    final transaction =
-        _database.transaction([_profiles, _mastery].jsify()!, mode);
+    final transaction = _database.transaction(
+        [_profiles, _mastery, _appPreferences, _learnerPreferences].jsify()!,
+        mode);
     final completed = Completer<void>();
     void finish([Object? error]) {
       if (completed.isCompleted) return;
@@ -202,12 +245,17 @@ final class IndexedDbLearningRepository implements LearningRepository {
     }
   }
 
-  void _validateSchema(web.IDBTransaction transaction) {
-    final stores = _database.objectStoreNames;
-    if (_database.version != _schemaVersion ||
-        stores.length != 2 ||
+  static void _validateSchema(
+      web.IDBDatabase database, web.IDBTransaction transaction,
+      {bool legacy = false}) {
+    final stores = database.objectStoreNames;
+    if (database.version != _databaseVersion ||
+        stores.length != (legacy ? 2 : 4) ||
         !stores.contains(_profiles) ||
-        !stores.contains(_mastery)) {
+        !stores.contains(_mastery) ||
+        (!legacy &&
+            (!stores.contains(_appPreferences) ||
+                !stores.contains(_learnerPreferences)))) {
       throw StateError('Unsupported browser storage schema');
     }
     final profiles = transaction.objectStore(_profiles);
@@ -231,13 +279,27 @@ final class IndexedDbLearningRepository implements LearningRepository {
         index.multiEntry != false) {
       throw StateError('Unsupported browser storage schema');
     }
+    if (!legacy) {
+      for (final entry in [
+        (_appPreferences, 'id'),
+        (_learnerPreferences, 'profileId')
+      ]) {
+        final store = transaction.objectStore(entry.$1);
+        if (store.keyPath.dartify() != entry.$2 ||
+            store.autoIncrement != false ||
+            store.indexNames.length != 0) {
+          throw StateError('Unsupported browser preferences schema');
+        }
+      }
+    }
   }
 
-  static Map<Object?, Object?> _record(Object? value, Set<String> keys) {
+  static Map<Object?, Object?> _record(Object? value, Set<String> keys,
+      {int version = _learningRecordVersion}) {
     if (value is! Map ||
         value.length != keys.length ||
         !value.keys.every(keys.contains) ||
-        value['schemaVersion'] != _schemaVersion) {
+        value['schemaVersion'] != version) {
       throw const FormatException('Invalid or unsupported browser record');
     }
     return Map<Object?, Object?>.from(value);
@@ -307,6 +369,57 @@ final class IndexedDbLearningRepository implements LearningRepository {
     );
   }
 
+  static AppPreferences _decodeAppPreferences(Object? value) {
+    final record = _record(
+        value,
+        {
+          'schemaVersion',
+          'id',
+          'activeProfileId',
+          'language',
+          'soundEnabled',
+          'reduceMotion',
+          'setupComplete',
+        },
+        version: _preferencesRecordVersion);
+    if (record['id'] != 'app') {
+      throw const FormatException('Invalid app preferences key');
+    }
+    record.remove('schemaVersion');
+    record.remove('id');
+    return AppPreferences.fromJson(record);
+  }
+
+  static LearnerPreferences _decodeLearnerPreferences(Object? value) {
+    final record = _record(
+        value,
+        {
+          'schemaVersion',
+          'profileId',
+          'companion',
+        },
+        version: _preferencesRecordVersion);
+    record.remove('schemaVersion');
+    return LearnerPreferences.fromJson(record);
+  }
+
+  static Future<void> _writeAppPreferences(
+      web.IDBTransaction transaction, AppPreferences preferences) async {
+    await _request(transaction.objectStore(_appPreferences).put({
+          'schemaVersion': _preferencesRecordVersion,
+          'id': 'app',
+          ...preferences.toJson(),
+        }.jsify()));
+  }
+
+  static Future<void> _writeLearnerPreferences(
+      web.IDBTransaction transaction, LearnerPreferences preferences) async {
+    await _request(transaction.objectStore(_learnerPreferences).put({
+          'schemaVersion': _preferencesRecordVersion,
+          ...preferences.toJson(),
+        }.jsify()));
+  }
+
   /// Resume in the request event so subsequent requests remain in the active
   /// transaction. Errors still bubble to IndexedDB, which rolls back all writes.
   static Future<JSAny?> _request(web.IDBRequest request) {
@@ -335,7 +448,7 @@ final class IndexedDbLearningRepository implements LearningRepository {
     return List<Object?>.of(rows);
   }
 
-  Future<_Snapshot> _snapshot(web.IDBTransaction transaction) async {
+  static Future<_Snapshot> _snapshot(web.IDBTransaction transaction) async {
     final rows = await Future.wait([
       _rows(transaction.objectStore(_profiles).getAll()),
       _rows(transaction.objectStore(_mastery).getAll()),
@@ -357,6 +470,36 @@ final class IndexedDbLearningRepository implements LearningRepository {
       throw const FormatException('Orphaned browser mastery record');
     }
     return _Snapshot(profiles.map((p) => p.profile).toList(), mastery);
+  }
+
+  static Future<JourneySnapshot> _journeySnapshot(
+      web.IDBTransaction transaction,
+      {_Snapshot? learning}) async {
+    final existing = learning ?? await _snapshot(transaction);
+    final rows = await Future.wait([
+      _rows(transaction.objectStore(_appPreferences).getAll()),
+      _rows(transaction.objectStore(_learnerPreferences).getAll()),
+    ]);
+    if (rows[0].length != 1) {
+      throw const FormatException('Missing or invalid app preferences');
+    }
+    var preferences = _decodeAppPreferences(rows[0].single);
+    final learnerPreferences = rows[1].map(_decodeLearnerPreferences).toList();
+    final ids = existing.profiles.map((profile) => profile.id).toSet();
+    if (preferences.activeProfileId != null &&
+        !ids.contains(preferences.activeProfileId)) {
+      // A valid but removed learner must not be replaced by a sibling. This
+      // repair shares the transaction with complete record validation below.
+      preferences = preferences.withActiveProfile(null);
+      await _writeAppPreferences(transaction, preferences);
+    }
+    return JourneySnapshot(
+      profiles: existing.profiles,
+      preferences: preferences,
+      learnerPreferences: {
+        for (final learner in learnerPreferences) learner.profileId: learner,
+      },
+    );
   }
 
   Future<void> _requireProfile(
@@ -394,15 +537,86 @@ final class IndexedDbLearningRepository implements LearningRepository {
   }
 
   @override
-  Future<List<ChildProfile>> load() async {
-    final profiles = await _transaction<List<ChildProfile>>('readonly',
-        (web.IDBTransaction t) async {
-      final snapshot = await _snapshot(t);
-      return List.unmodifiable(snapshot.profiles);
-    });
-    _lastProfiles = profiles;
-    return profiles;
+  Future<JourneySnapshot> loadJourney() async {
+    final journey = await _transaction('readwrite', (t) => _journeySnapshot(t));
+    _lastProfiles = journey.profiles;
+    return journey;
   }
+
+  @override
+  Future<List<ChildProfile>> load() async => (await loadJourney()).profiles;
+
+  @override
+  Future<JourneySnapshot> completeSetup(InitialJourneySetup setup) async {
+    final journey = await _transaction('readwrite', (t) async {
+      final existing = await _journeySnapshot(t);
+      if (existing.preferences.setupComplete || existing.profiles.isNotEmpty) {
+        throw StateError('Initial setup has already been completed');
+      }
+      await _request(t.objectStore(_profiles).put({
+            'schemaVersion': _learningRecordVersion,
+            'id': setup.profile.id,
+            'ageBand': setup.profile.ageBand.name,
+            'position': 0,
+          }.jsify()));
+      await _writeLearnerPreferences(
+          t,
+          LearnerPreferences(
+            profileId: setup.profile.id,
+            companion: setup.companion,
+          ));
+      await _writeAppPreferences(
+          t,
+          AppPreferences(
+            activeProfileId: setup.profile.id,
+            language: setup.language,
+            soundEnabled: setup.soundEnabled,
+            reduceMotion: setup.reduceMotion,
+            setupComplete: true,
+          ));
+      return _journeySnapshot(t);
+    });
+    _lastProfiles = journey.profiles;
+    return journey;
+  }
+
+  @override
+  Future<AppPreferences> patchAppPreferences(AppPreferencesPatch patch) =>
+      _transaction('readwrite', (t) async {
+        final current = await _journeySnapshot(t);
+        final next = current.preferences.apply(patch);
+        await _writeAppPreferences(t, next);
+        return next;
+      });
+
+  @override
+  Future<AppPreferences> selectActiveProfile(String? profileId) =>
+      _transaction('readwrite', (t) async {
+        final current = await _journeySnapshot(t);
+        if (profileId != null &&
+            !current.profiles.any((profile) => profile.id == profileId)) {
+          throw const FormatException('Unknown profile');
+        }
+        final next = current.preferences.withActiveProfile(profileId);
+        await _writeAppPreferences(t, next);
+        return next;
+      });
+
+  @override
+  Future<LearnerPreferences> setCompanion(
+          String profileId, JourneyCompanion companion) =>
+      _transaction('readwrite', (t) async {
+        final current = await _journeySnapshot(t);
+        if (!current.profiles.any((profile) => profile.id == profileId)) {
+          throw const FormatException('Unknown profile');
+        }
+        final next = LearnerPreferences(
+          profileId: profileId,
+          companion: companion,
+        );
+        await _writeLearnerPreferences(t, next);
+        return next;
+      });
 
   static bool _sameProfiles(List<ChildProfile> a, List<ChildProfile> b) {
     if (a.length != b.length) return false;
@@ -424,6 +638,7 @@ final class IndexedDbLearningRepository implements LearningRepository {
     }
     await _transaction<void>('readwrite', (web.IDBTransaction t) async {
       final existing = await _snapshot(t);
+      final journey = await _journeySnapshot(t, learning: existing);
       if (!_sameProfiles(existing.profiles, expectedProfiles)) {
         throw StateError(
             'Profiles changed in another tab; reload profiles before saving');
@@ -431,9 +646,11 @@ final class IndexedDbLearningRepository implements LearningRepository {
       final retained = replacement.map((p) => p.id).toSet();
       final profileStore = t.objectStore(_profiles);
       final masteryStore = t.objectStore(_mastery);
+      final learnerStore = t.objectStore(_learnerPreferences);
       for (final profile in existing.profiles) {
         if (!retained.contains(profile.id)) {
           await _request(profileStore.delete(profile.id.toJS));
+          await _request(learnerStore.delete(profile.id.toJS));
         }
       }
       for (final record in existing.mastery) {
@@ -442,14 +659,34 @@ final class IndexedDbLearningRepository implements LearningRepository {
               masteryStore.delete([record.profileId, record.glyph].jsify()));
         }
       }
+      var preferences = journey.preferences;
+      if (preferences.activeProfileId != null &&
+          !retained.contains(preferences.activeProfileId)) {
+        preferences = preferences.withActiveProfile(null);
+      }
+      if (replacement.isNotEmpty && !preferences.setupComplete) {
+        preferences = AppPreferences.fromJson({
+          ...preferences.toJson(),
+          'setupComplete': true,
+        });
+      }
+      if (!identical(preferences, journey.preferences)) {
+        await _writeAppPreferences(t, preferences);
+      }
+      final existingIds =
+          existing.profiles.map((profile) => profile.id).toSet();
       for (var position = 0; position < replacement.length; position++) {
         final profile = replacement[position];
         await _request(profileStore.put({
-          'schemaVersion': _schemaVersion,
+          'schemaVersion': _learningRecordVersion,
           'id': profile.id,
           'ageBand': profile.ageBand.name,
           'position': position,
         }.jsify()));
+        if (!existingIds.contains(profile.id)) {
+          await _writeLearnerPreferences(
+              t, LearnerPreferences(profileId: profile.id));
+        }
       }
     });
     _lastProfiles = List.unmodifiable(replacement);
@@ -482,7 +719,7 @@ final class IndexedDbLearningRepository implements LearningRepository {
         now: now,
       );
       final record = {
-        'schemaVersion': _schemaVersion,
+        'schemaVersion': _learningRecordVersion,
         'profileId': profileId,
         'glyph': glyph,
         'attempts': next.attempts,

@@ -148,6 +148,16 @@ async function screenshot(name) {
   await writeFile(join(artifactDirectory, `${name}.png`), Buffer.from(result.data, 'base64'));
 }
 
+async function enableProductionSemantics() {
+  await evaluate(`(() => {
+    const placeholder = ${deepElements}.find(element => element.localName === 'flt-semantics-placeholder' || element.getAttribute('aria-label') === 'Enable accessibility');
+    // Flutter deliberately places this assistive-technology control outside
+    // the viewport, so activate its public DOM click rather than screen pixels.
+    placeholder?.dispatchEvent(new MouseEvent('click', {bubbles:true}));
+    return Boolean(placeholder);
+  })()`);
+}
+
 async function ready(previousBoot) {
   await waitFor(() => evaluate(`Boolean(window.fidelSmoke?.ready && window.fidelSmoke.bootId !== ${JSON.stringify(previousBoot ?? '')})`), 'the actual Flutter smoke entry');
   bridgeReady = true;
@@ -175,15 +185,34 @@ try {
   // It is served on a separate origin so its worker cannot mask the test build.
   await client.send('Page.navigate', { url: productionAddress }, sessionId);
   await waitFor(() => evaluate(`Boolean(document.querySelector('flutter-view, flt-glass-pane') && !document.getElementById('fidel-loading'))`), 'standard production first frame');
-  await evaluate(`(() => {
-    const placeholder = ${deepElements}.find(element => element.localName === 'flt-semantics-placeholder' || element.getAttribute('aria-label') === 'Enable accessibility');
-    // Flutter deliberately places this assistive-technology control outside
-    // the viewport, so activate its public DOM click rather than screen pixels.
-    placeholder?.dispatchEvent(new MouseEvent('click', {bubbles:true}));
-    return Boolean(placeholder);
-  })()`);
-  await waitForText('Let’s play');
+  await enableProductionSemantics();
   assert.equal(await evaluate('typeof window.fidelSmoke'), 'undefined', 'Production build must not contain the smoke bridge.');
+  // This first-run flow uses the actual production UI and only the owned
+  // temporary browser profile. It never enters a real child's name or photo.
+  await waitForText('Which language shall we explore together?');
+  await clickLabel('English');
+  await screenshot('onboarding-language');
+  await clickLabel('Continue');
+  await waitForText('Grown-ups: what is 7 + 5?');
+  await clickLabel('12');
+  await waitForText('No name or photo needed.');
+  await screenshot('onboarding-grown-up');
+  await clickLabel('Continue');
+  await waitForText('Choose an age group.');
+  await clickLabel('Ages 4–5');
+  await screenshot('onboarding-age');
+  await clickLabel('Continue');
+  await waitForText('Every adventure needs a friend.');
+  await clickLabel('Tera');
+  await screenshot('onboarding-companion');
+  await clickLabel('Let’s explore');
+  await waitForText('Let’s play');
+  const productionBoot = await evaluate('performance.timeOrigin');
+  await client.send('Page.reload', {}, sessionId);
+  await waitFor(() => evaluate(`Boolean(performance.timeOrigin !== ${JSON.stringify(productionBoot)} && document.querySelector('flutter-view, flt-glass-pane') && !document.getElementById('fidel-loading'))`), 'production hydration after full reload');
+  await enableProductionSemantics();
+  await waitForText('Let’s play');
+  assert.equal(await evaluate('typeof window.fidelSmoke'), 'undefined', 'Production reload must not expose the smoke bridge.');
   productionRenderers = await evaluate('(window._flutter?.buildConfig?.builds ?? []).map(build => build.renderer)');
   await screenshot('production-home');
   await clickLabel('Learn'); await waitForText('Hello, letters!');
@@ -193,6 +222,12 @@ try {
   await screenshot('production-family');
   await client.send('Page.navigate', { url: address }, sessionId);
   let boot = await ready();
+  // Seed before inspecting Home or navigating: a fresh real app correctly
+  // presents onboarding until this isolated synthetic setup is committed.
+  const seeded = JSON.parse(await evaluate('window.fidelSmoke.seed()'));
+  assert.deepEqual(seeded.preferences, { activeProfileId: 'smoke-a', language: 'en', soundEnabled: false, reduceMotion: true, setupComplete: true });
+  assert.deepEqual(seeded.learnerPreferences, { 'smoke-a': { profileId: 'smoke-a', companion: 'tera' }, 'smoke-b': { profileId: 'smoke-b', companion: 'anbessa' } });
+  assert.equal(seeded.attemptsA, 3); assert.equal(seeded.streakA, 3); assert.equal(seeded.attemptsB, 1); assert.equal(seeded.streakB, 0);
   await waitForText('Let’s play');
   await screenshot('home-desktop');
   await clickLabel('Learn'); await waitForText('Hello, letters!');
@@ -206,14 +241,20 @@ try {
   assert.ok(fonts.some((font) => font.family === 'Nunito' && font.status === 'loaded'), 'Bundled Nunito must load.');
   assert.ok(fonts.some((font) => font.family === 'NotoSansEthiopic' && font.status === 'loaded'), 'Bundled Ethiopic font must load.');
   assert.ok(fonts.some((font) => font.family === 'packages/cupertino_icons/CupertinoIcons' && font.status === 'loaded'), 'Bundled Cupertino navigation icon font must load.');
-  const seeded = JSON.parse(await evaluate('window.fidelSmoke.seed()'));
-  assert.equal(seeded.attemptsA, 3); assert.equal(seeded.streakA, 3); assert.equal(seeded.attemptsB, 1); assert.equal(seeded.streakB, 0);
   await clickLabel('Family profiles'); await waitForText('Explorer 1'); await screenshot('family');
-  await clickLabel('Explorer 1');
   await client.send('Page.reload', {}, sessionId); boot = await ready(boot);
-  assert.deepEqual(await inspect(), seeded, 'IndexedDB data must survive a complete browser page reload.');
-  await clickLabel('Family profiles'); await waitForText('Explorer 1'); await clickLabel('Explorer 1');
+  assert.deepEqual(await inspect(), seeded, 'Profiles, preferences and aggregates must survive a complete browser page reload.');
+  await waitForText('Let’s play');
+  await clickLabel('Family profiles'); await waitForText('Explorer 2');
+  await clickLabel('Explorer 2');
+  await waitFor(async () => (await inspect()).preferences.activeProfileId === 'smoke-b', 'the second learner selection to commit');
+  await waitForText('Ages 2–3 · Playing now');
+  const selected = { ...seeded, preferences: { ...seeded.preferences, activeProfileId: 'smoke-b' } };
+  assert.deepEqual(await inspect(), selected, 'Selecting a sibling must preserve both learners’ preferences and isolated aggregates.');
+  await screenshot('family-selected');
   await client.send('Page.reload', {}, sessionId); boot = await ready(boot);
+  assert.deepEqual(await inspect(), selected, 'The selected sibling must remain selected after a complete reload.');
+  await waitForText('Let’s play');
   await evaluate('(async () => {await navigator.serviceWorker.ready; if (!navigator.serviceWorker.controller) throw new Error("No service worker controls /fidel/"); return true;})()');
   await client.send('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 }, sessionId);
   // Stop the owned origin too: a service-worker request must not escape a
@@ -223,22 +264,23 @@ try {
     server.closeAllConnections();
   });
   await client.send('Page.reload', {}, sessionId); boot = await ready(boot);
-  assert.deepEqual(await inspect(), seeded, 'IndexedDB data must survive an offline full reload.');
+  assert.deepEqual(await inspect(), selected, 'The selected learner, all preferences and isolated aggregates must survive an offline full reload.');
   await waitForText('Let’s play'); await screenshot('offline-home');
   await clickLabel('Learn'); await waitForText('Hello, letters!');
   await clickLabel('Play'); await waitForText('Fidel Detective');
   await clickLabel('Read'); await waitForText('Reading Academy');
-  await clickLabel('Family profiles'); await waitForText('Explorer 1');
+  await clickLabel('Family profiles'); await waitForText('Ages 2–3 · Playing now');
   server.listen(port, '127.0.0.1');
   await once(server, 'listening');
   await client.send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 }, sessionId);
   await client.send('Page.reload', {}, sessionId); boot = await ready(boot);
+  assert.deepEqual(await inspect(), selected, 'Reconnecting must preserve the offline journey.');
   await client.send('Emulation.setDeviceMetricsOverride', { width: 320, height: 740, deviceScaleFactor: 1, mobile: true }, sessionId);
   await client.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] }, sessionId);
   await waitForText('Let’s play'); await screenshot('home-320');
   assert.deepEqual(exceptions, [], 'Browser must not report uncaught JavaScript/Dart exceptions.');
-  await writeFile(join(artifactDirectory, 'result.json'), JSON.stringify({ browser: browserName, browserVersion, urlPath: '/fidel/', productionEntry: { origin: productionAddress, separateFromSmokeOrigin: new URL(productionAddress).origin !== new URL(address).origin, navigation: true, rendererBuilds: productionRenderers, smokeBridgeAbsent: true }, testEntryRenderer: 'html', fullReload: true, offlineReload: true, originStoppedDuringOffline: true, fonts, syntheticData: seeded, uncaughtExceptions: exceptions }, null, 2));
-  console.log(`${browserName} smoke passed: Home/Learn/Play/Read/Family, fonts, missing audio, full reload, IndexedDB durability, offline reload and 320px rendering.`);
+  await writeFile(join(artifactDirectory, 'result.json'), JSON.stringify({ browser: browserName, browserVersion, urlPath: '/fidel/', productionEntry: { origin: productionAddress, separateFromSmokeOrigin: new URL(productionAddress).origin !== new URL(address).origin, onboarding: true, fullReload: true, navigation: true, rendererBuilds: productionRenderers, smokeBridgeAbsent: true }, testEntryRenderer: 'html', fullReload: true, preferencesPersisted: true, learnerSwitchPersisted: true, offlineReload: true, originStoppedDuringOffline: true, fonts, initialSyntheticData: seeded, syntheticData: selected, uncaughtExceptions: exceptions }, null, 2));
+  console.log(`${browserName} smoke passed: production onboarding, Home/Learn/Play/Read/Family, fonts, missing audio, preferences and learner-switch persistence, origin-stopped offline reload and 320px rendering.`);
 } catch (error) {
   if (client && sessionId) { try { await screenshot('failure'); } catch {} }
   let page;
