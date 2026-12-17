@@ -1,0 +1,45 @@
+✔ reviewed native wrappers and brand manifest validate from an isolated checkout (328.1396ms)
+✔ unapproved identities and minimums fail (264.6892ms)
+✔ release debug signing, local paths and private files fail (371.5352ms)
+✔ wrapper binary or distribution checksum drift fails (206.6407ms)
+✔ missing or nonportable CocoaPods locks fail (284.5087ms)
+✔ Podfile changes require an updated dependency lock (174.1845ms)
+✔ missing native assets fail (158.8908ms)
+✔ nonopaque iOS app icons and changed asset bytes fail (180.0748ms)
+✔ brand manifest checks dimensions, hashes, coverage and path boundaries (157.738ms)
+✔ orientation locks and unbranded launch images fail (162.97ms)
+✔ invalid PNG headers fail before interpreting dimensions (0.7019ms)
+✔ a complete fixture validates all twenty phases and local links (75.0816ms)
+✔ a missing roadmap phase is rejected (53.6018ms)
+✔ a duplicate roadmap phase is rejected (56.0873ms)
+✔ missing or duplicate status rows are rejected (40.0179ms)
+✔ a broken local Markdown link is rejected (46.5231ms)
+✔ a missing phase prompt is rejected (34.2218ms)
+✔ a unchecked complete phase is rejected (36.1881ms)
+✔ a checked incomplete phase is rejected (51.6843ms)
+✔ a Complete status requires an evidence link (46.6132ms)
+✔ an invalid status is rejected (55.1709ms)
+✔ Complete rows may cite a defined reference-style evidence link (35.188ms)
+✔ local paths may be encoded, root-relative, reference links or angle-wrapped (40.3094ms)
+✔ all build assets support offline navigation and queries at / (72.4975ms)
+✔ all build assets support offline navigation and queries at /fidel/ (46.884ms)
+✔ unrelated origins, scopes, methods and unknown assets are not intercepted (20.7066ms)
+✔ an asset failure rejects installation and removes only the new version cache (76.9721ms)
+✔ successful activation cleans only obsolete versions at the exact scope (74.6478ms)
+✔ update messages require a same-origin client inside the registration scope (19.5199ms)
+✔ registration at an unexpected scope rejects installation (19.5842ms)
+✔ output is deterministic across separate build directories (66.4816ms)
+✔ a modified or unsupported generated template is not executed or overwritten (10.6652ms)
+✔ missing, modified and unsafe resources fail before changing the worker (43.9872ms)
+✔ missing builds, already finalized workers and relative base paths fail closed (34.0729ms)
+✔ literal dollar sequences in asset names remain data in emitted JavaScript (23.118ms)
+✔ Windows cross-drive and sibling paths cannot escape the build boundary (0.2255ms)
+✔ preview serves only build assets at /fidel/, including offline worker MIME (138.5188ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2386.7398

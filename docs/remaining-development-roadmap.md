@@ -9,7 +9,7 @@ Phase 00 merged in [PR #23](https://github.com/abyhai/fidel/pull/23); PR #21 was
 - [x] [Phase 00 — Repository reconciliation and technical audit](prompts/00-repository-audit.md)
 - [x] [Phase 01 — Actual Flutter browser preview](prompts/01-browser-preview.md)
 - [ ] [Phase 02 — Permanent native configuration and reproducible builds](prompts/02-native-configuration.md)
-- [ ] [Phase 03 — Onboarding and continuous learning](prompts/03-learning-journey.md)
+- [ ] [Phase 03 — Onboarding and continuous learning](prompts/03-learning-journey.md) — implemented/reviewed; [local validation](learning-journey.md) passes. Stacked PR CI and base privacy decision remain; not merged.
 - [ ] [Phase 04 — Shared learning session and evidence](prompts/04-learning-evidence.md)
 - [ ] [Phase 05 — Curriculum and Fidel intelligence](prompts/05-fidel-intelligence.md)
 - [ ] [Phase 06 — Native Amharic pronunciation](prompts/06-audio-engine.md)

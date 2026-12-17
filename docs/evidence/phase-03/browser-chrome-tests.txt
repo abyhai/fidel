@@ -1,0 +1,65 @@
+The HTML Renderer is deprecated. Do not use "--web-renderer=html".
+See: https://docs.flutter.dev/to/web-html-renderer-deprecation
+00:00 +0: loading J:/fidel/fidel/.tools/worktrees/phase03/mobile/test/browser_repository_test.dart
+00:00 +0: IndexedDB backend schema 1 migrates without rewriting profiles or mastery record 1
+00:00 +1: IndexedDB backend an empty schema 1 store needs first setup after migration
+00:00 +2: IndexedDB backend future legacy profile aborts the entire schema migration
+00:00 +3: IndexedDB backend future legacy mastery aborts the entire schema migration
+00:00 +4: IndexedDB backend corrupt legacy counter aborts the entire schema migration
+00:00 +5: IndexedDB backend orphaned legacy mastery aborts the entire schema migration
+00:00 +6: IndexedDB backend a blocked migration aborts when released and leaks no connection
+00:00 +7: IndexedDB backend two tabs patch independent fields without replacing other choices
+00:00 +8: IndexedDB backend concurrent first setups create exactly one consistent learner
+00:00 +9: IndexedDB backend concurrent selection and deletion leave no active deleted learner
+00:00 +10: IndexedDB backend a syntactically valid missing active learner is cleared durably
+00:00 +11: IndexedDB backend invalid companion coverage rolls back a missing-active repair
+00:00 +12: IndexedDB backend two connections atomically increment the same learner and glyph
+00:00 +13: IndexedDB backend close is idempotent and a closed connection cannot accept work
+00:00 +14: IndexedDB backend stale profile edits reject without deleting another tab learner
+00:00 +15: IndexedDB backend version changes close the old connection and future versions survive
+00:00 +16: IndexedDB backend unknown schema stores are rejected without recreating the database
+00:00 +17: IndexedDB backend future app preference record fails without resetting learner data
+00:00 +18: IndexedDB backend unknown app preference field fails without resetting learner data
+00:00 +19: IndexedDB backend unknown preference language fails without resetting learner data
+00:00 +20: IndexedDB backend invalid sound preference fails without resetting learner data
+00:00 +21: IndexedDB backend invalid motion preference fails without resetting learner data
+00:00 +22: IndexedDB backend malformed active learner fails without resetting learner data
+00:00 +23: IndexedDB backend future learner preference record fails without resetting learner data
+00:00 +24: IndexedDB backend unknown companion fails without resetting learner data
+00:00 +25: IndexedDB backend orphaned learner preference fails without resetting learner data
+00:00 +26: IndexedDB backend future profile record fails without resetting stored data
+00:00 +27: IndexedDB backend unknown profile field fails without resetting stored data
+00:00 +28: IndexedDB backend unknown age band fails without resetting stored data
+00:00 +29: IndexedDB backend invalid identifier fails without resetting stored data
+00:00 +30: IndexedDB backend noncontiguous ordering fails without resetting stored data
+00:00 +31: IndexedDB backend future mastery record fails without resetting stored data
+00:00 +32: IndexedDB backend unknown glyph fails without resetting stored data
+00:00 +33: IndexedDB backend orphaned mastery fails without resetting stored data
+00:00 +34: IndexedDB backend negative attempts fails without resetting stored data
+00:00 +35: IndexedDB backend fractional counter fails without resetting stored data
+00:00 +36: IndexedDB backend correct exceeds attempts fails without resetting stored data
+00:00 +37: IndexedDB backend streak exceeds correct fails without resetting stored data
+00:00 +38: IndexedDB backend missing due date fails without resetting stored data
+00:00 +39: IndexedDB backend invalid due date fails without resetting stored data
+00:00 +40: IndexedDB backend counter overflow rejects the attempt and preserves previous evidence
+00:00 +41: IndexedDB backend an abandoned queued open cannot leak a later database connection
+00:10 +42: Shared browser repository contract IndexedDB learning repository contract new learners have no fabricated matching evidence
+00:10 +43: Shared browser repository contract IndexedDB learning repository contract profiles and saved evidence remain isolated
+00:10 +44: Shared browser repository contract IndexedDB learning repository contract reordering and changing age preserve retained evidence
+00:10 +45: Shared browser repository contract IndexedDB learning repository contract deletion cascades and a reused id starts without old progress
+00:10 +46: Shared browser repository contract IndexedDB learning repository contract wrong and assisted retries remain evidence without independent streak
+00:10 +47: Shared browser repository contract IndexedDB learning repository contract due review uses the boundary and sorts by due time then glyph
+00:10 +48: Shared browser repository contract IndexedDB learning repository contract invalid replacement collections preserve profiles and progress
+00:10 +49: Shared browser repository contract IndexedDB learning repository contract invalid targets fail without creating learners or progress
+00:10 +50: Shared browser repository contract IndexedDB learning repository contract concurrent distinct attempts atomically update aggregates
+00:10 +51: Shared browser repository contract IndexedDB learning repository contract closing and reopening preserves profile order and aggregate values
+00:10 +52: Shared browser repository contract IndexedDB journey preferences a fresh store has no selected learner or invented setup
+00:10 +53: Shared browser repository contract IndexedDB journey preferences initial setup creates one learner and all preferences atomically
+00:10 +54: Shared browser repository contract IndexedDB journey preferences setup never replaces existing learners
+00:10 +55: Shared browser repository contract IndexedDB journey preferences field patches preserve selection and independently saved fields
+00:10 +56: Shared browser repository contract IndexedDB journey preferences companions stay isolated when profiles reorder or change age
+00:10 +57: Shared browser repository contract IndexedDB journey preferences deletion clears active and child data while retaining app choices
+00:10 +58: Shared browser repository contract IndexedDB journey preferences invalid selection and companion targets leave preferences unchanged
+00:10 +59: Shared browser repository contract IndexedDB journey preferences clearing selection never chooses a sibling automatically
+00:10 +60: Shared browser repository contract IndexedDB journey preferences preferences and real aggregates survive closing and reopening
+00:10 +61: All tests passed!

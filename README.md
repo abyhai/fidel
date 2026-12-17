@@ -4,6 +4,6 @@ Amharic Fidel and reading education for children ages 2–7.
 
 Flutter development application. Production release is not yet approved.
 
-The Flutter app has a cohesive illustrated redesign, custom icons, offline English/Ethiopic typography, interactive learning activities, and retained tab sessions. Open the [design gallery](design/premium-preview.html) for rendered screens, or read the [implementation review and roadmap](docs/premium-redesign.md). The actual Flutter browser target and durable local storage are documented in [browser preview setup](docs/browser-preview.md). See [mobile setup](mobile/README.md) for validation and native build instructions.
+The Flutter app has an illustrated redesign, custom icons, offline English/Ethiopic typography, interactive activities and retained tabs. Character-led setup and durable learner/language/companion settings are documented in [the learning journey](docs/learning-journey.md). Open the [design gallery](design/premium-preview.html) for actual renders, or read the [implementation review](docs/premium-redesign.md). See [browser preview setup](docs/browser-preview.md) and [mobile setup](mobile/README.md) for local launch and validation.
 
 Development follows [AGENTS.md](AGENTS.md) and the [remaining development roadmap](docs/remaining-development-roadmap.md). Check the [current implementation audit](docs/current-implementation-audit.md), [phase status](docs/implementation-status.md), and [changelog](CHANGELOG.md) before starting work so existing features and validation gaps are preserved accurately.

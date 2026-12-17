@@ -1,0 +1,3 @@
+00:00 +0: loading J:/fidel/fidel/.tools/worktrees/phase03/mobile/tool/capture_design_test.dart
+00:00 +0: capture rendered design
+00:04 +1: All tests passed!

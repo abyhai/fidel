@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-17 — Phase 03 learning journey (in progress)
+
+- Added Buna-led bilingual setup, grown-up settings, age-band and companion selection without requesting names/photos/accounts.
+- Persisted active learner, language, per-learner companion, sound and reduced motion in the existing repositories. Transactional SQLite schema 3 and IndexedDB database version 2 migrations preserve original profiles and matching aggregates.
+- Added honest Home matching recommendations and retained committed-state recovery. Learner changes reset their uncommitted game/reading state while within-learner tabs and responsive navigation remain stable; pushed practice keeps its original learner binding.
+- Added migration, concurrency, controller, restart, failed-save, assistance, navigation, localization and large-text regressions, plus actual onboarding captures. Analysis, all 87-file formatting, 132 native tests, 61 per browser, 37 Node tests, both web builds and real Chrome/Edge onboarding/reload/offline checks pass. Independent source and screenshot review passed. Stacked PR/base acceptance remains pending; see [journey evidence](docs/learning-journey.md).
+
 ## 2026-12-17 — Phase 02 native foundation (in progress)
 
 - Imported reviewed Android/iOS projects with approved `com.fidelkids.app` identifiers, matching Fidel launcher/launch-screen branding and the existing responsive orientation support.
