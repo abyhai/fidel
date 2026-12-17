@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/profiles/child_profile.dart';
 import '../../core/storage/profile_providers.dart';
 
+import 'learning_report_screen.dart';
+
 final activeChildProvider = StateProvider<String?>((ref) => null);
 
 class ProfileScreen extends ConsumerStatefulWidget {
@@ -92,6 +94,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 onPressed: busy ? null : () => remove(items[i]),
                 icon: const Icon(Icons.delete_outline)) : null,
             )),
+          if (unlocked) ...[
+            for (var i = 0; i < items.length; i++)
+              OutlinedButton(onPressed: busy ? null : () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => LearningReportScreen(profileId: items[i].id))),
+                child: Text('Learning report: Explorer ${i + 1}')),
+          ],
           if (!unlocked) ...[
             const Text('Grown-ups: what is 7 + 5?'),
             Wrap(spacing: 8, children: [

@@ -2,6 +2,7 @@ import 'package:sqlite3/sqlite3.dart';
 import '../profiles/child_profile.dart';
 import '../curriculum/fidel_catalog.dart';
 import '../progress/mastery.dart';
+import '../progress/learning_report.dart';
 import '../profiles/profile_repository.dart';
 
 /// SQLite adapter. Owns its connection; callers must close it.
@@ -107,6 +108,14 @@ final class SqliteProfileRepository implements ProfileRepository {
     return List.unmodifiable(_db.select(
       'SELECT glyph FROM mastery WHERE profile_id = ? AND due_ms <= ? ORDER BY due_ms, glyph',
       [profileId, now.millisecondsSinceEpoch]).map((row) => row['glyph'] as String));
+  }
+
+  Future<LearningReport> learningReport(String profileId, DateTime now) async {
+    if (_db.select('SELECT id FROM profiles WHERE id = ?', [profileId]).isEmpty) {
+      throw const FormatException('Unknown profile');
+    }
+    final rows = _db.select('SELECT * FROM mastery WHERE profile_id = ? ORDER BY glyph', [profileId]);
+    return LearningReport({for (final row in rows) row['glyph'] as String: _decode(row)}, now);
   }
 
   void close() => _db.dispose();
