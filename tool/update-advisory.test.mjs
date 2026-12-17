@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
+import { once } from 'node:events';
 import { readFileSync } from 'node:fs';
+import { createServer, get } from 'node:http';
 import test from 'node:test';
 import { createUpdateNotice, observeWaitingUpdate, startUpdateAdvisory } from '../mobile/web/update_advisory.mjs';
+import { observeFixtureResponse } from './browser-update-fixture.mjs';
 
 const scope = 'https://example.test/fidel/';
 const flush = async () => { await Promise.resolve(); await Promise.resolve(); await Promise.resolve(); };
@@ -34,6 +37,46 @@ class Element extends EventTarget {
   text() { return this.textContent + this.children.map((child) => child.text()).join(' '); }
 }
 const documentFixture = () => ({ baseURI: scope, body: new Element('body'), createElement: (tag) => new Element(tag) });
+
+test('fixture response settles exactly once when normal finish is followed by close', { timeout: 5000 }, async (context) => {
+  const outcomes = []; let pending = 1; let resolveClosed;
+  const closed = new Promise((resolve) => { resolveClosed = resolve; });
+  const server = createServer((_request, response) => {
+    observeFixtureResponse(response, (outcome) => { outcomes.push(outcome); pending--; });
+    response.once('close', resolveClosed);
+    response.end('Complete');
+  });
+  server.listen(0, '127.0.0.1'); await once(server, 'listening');
+  context.after(async () => {
+    const stopped = new Promise((resolve) => server.close(resolve));
+    server.closeAllConnections(); await stopped;
+  });
+  const request = get(`http://127.0.0.1:${server.address().port}/`);
+  const [response] = await once(request, 'response');
+  response.resume(); await once(response, 'end'); await closed;
+  assert.deepEqual(outcomes, ['finished']); assert.equal(pending, 0);
+});
+
+test('fixture response settles when the client aborts before finish', { timeout: 5000 }, async (context) => {
+  const outcomes = []; let pending = 1; let finished = false; let resolveClosed;
+  const closed = new Promise((resolve) => { resolveClosed = resolve; });
+  const server = createServer((_request, response) => {
+    observeFixtureResponse(response, (outcome) => { outcomes.push(outcome); pending--; });
+    response.once('finish', () => { finished = true; });
+    response.once('close', resolveClosed);
+    response.writeHead(200, { 'Content-Type': 'text/plain' });
+    response.write('Incomplete response');
+  });
+  server.listen(0, '127.0.0.1'); await once(server, 'listening');
+  context.after(async () => {
+    const stopped = new Promise((resolve) => server.close(resolve));
+    server.closeAllConnections(); await stopped;
+  });
+  const request = get(`http://127.0.0.1:${server.address().port}/`);
+  const [response] = await once(request, 'response');
+  await once(response, 'data'); response.destroy(); await closed;
+  assert.equal(finished, false); assert.deepEqual(outcomes, ['aborted']); assert.equal(pending, 0);
+});
 
 test('already-waiting update is discovered at the exact app scope', async () => {
   const worker = new Worker(); const registration = new Registration({ waiting: worker });

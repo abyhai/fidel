@@ -4,6 +4,23 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { prepareWebOffline } from './prepare-web-offline.mjs';
 
+// Cache.addAll may cancel sibling requests after one response fails. A cancelled
+// ServerResponse closes without finishing, but must still leave the pending set.
+export function observeFixtureResponse(response, onSettled) {
+  let settled = false;
+  const settle = (outcome) => {
+    if (settled) return;
+    settled = true;
+    response.off('finish', finished);
+    response.off('close', closed);
+    onSettled(outcome);
+  };
+  const finished = () => settle('finished');
+  const closed = () => settle(response.writableFinished ? 'finished' : 'aborted');
+  response.once('finish', finished);
+  response.once('close', closed);
+}
+
 export function createBrowserUpdateFixture(directory, version) {
   if (!['A', 'B', 'failed'].includes(version)) throw new Error('Unknown fixture version');
   const reference = readFileSync(new URL('./flutter-service-worker-3.27.template.txt', import.meta.url), 'utf8').replaceAll('\r\n', '\n');
