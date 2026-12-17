@@ -1,0 +1,34 @@
+✔ a complete fixture validates all twenty phases and local links (96.5325ms)
+✔ a missing roadmap phase is rejected (46.275ms)
+✔ a duplicate roadmap phase is rejected (63.9846ms)
+✔ missing or duplicate status rows are rejected (37.8819ms)
+✔ a broken local Markdown link is rejected (33.6402ms)
+✔ a missing phase prompt is rejected (27.5587ms)
+✔ a unchecked complete phase is rejected (29.3074ms)
+✔ a checked incomplete phase is rejected (27.3175ms)
+✔ a Complete status requires an evidence link (29.2415ms)
+✔ an invalid status is rejected (31.026ms)
+✔ Complete rows may cite a defined reference-style evidence link (30.1748ms)
+✔ local paths may be encoded, root-relative, reference links or angle-wrapped (28.7188ms)
+✔ all build assets support offline navigation and queries at / (106.0144ms)
+✔ all build assets support offline navigation and queries at /fidel/ (48.2591ms)
+✔ unrelated origins, scopes, methods and unknown assets are not intercepted (19.5384ms)
+✔ an asset failure rejects installation and removes only the new version cache (45.1478ms)
+✔ successful activation cleans only obsolete versions at the exact scope (48.8634ms)
+✔ update messages require a same-origin client inside the registration scope (18.6963ms)
+✔ registration at an unexpected scope rejects installation (14.7861ms)
+✔ output is deterministic across separate build directories (28.2412ms)
+✔ a modified or unsupported generated template is not executed or overwritten (8.4231ms)
+✔ missing, modified and unsafe resources fail before changing the worker (30.7967ms)
+✔ missing builds, already finalized workers and relative base paths fail closed (27.8519ms)
+✔ literal dollar sequences in asset names remain data in emitted JavaScript (18.5217ms)
+✔ Windows cross-drive and sibling paths cannot escape the build boundary (0.2751ms)
+✔ preview serves only build assets at /fidel/, including offline worker MIME (161.7664ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 614.728
