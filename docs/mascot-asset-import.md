@@ -1,0 +1,2 @@
+# Original mascot asset import
+Three original WebP images extracted byte-for-byte from the approved design/consolidated-preview.html art object: buna, tera, anbessa. Bundled locally in Flutter with a reusable accessible image component and decode tests. No runtime network dependency. Commercial rights review remains a release gate. Adventure SVGs, fonts, audio and committed native wrappers are deferred; no substitute artwork introduced.
