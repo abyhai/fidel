@@ -38,9 +38,10 @@ class _FidelKidsAppState extends State<FidelKidsApp> {
             0 => ListView(padding: const EdgeInsets.all(20), children: [
               Text(strings.welcome, style: Theme.of(context).textTheme.headlineMedium),
               const SizedBox(height: 16),
-              GridView.count(crossAxisCount: wide ? 3 : 2,
+              GridView.count(crossAxisCount: wide ? 3 : (constraints.maxWidth < 360 ? 1 : 2),
                 shrinkWrap: true, physics: const NeverScrollableScrollPhysics(),
-                childAspectRatio: 1.15, crossAxisSpacing: 12, mainAxisSpacing: 12,
+                mainAxisExtent: 220 * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 3.0),
+                crossAxisSpacing: 12, mainAxisSpacing: 12,
                 children: [
                   AdventureCard(title: strings.explore, icon: icons[1],
                     color: FidelColors.lavender, onTap: () => select(1)),
