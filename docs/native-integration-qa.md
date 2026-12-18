@@ -28,9 +28,20 @@ turn a failing validation job into a pass.
 
 ## Evidence boundaries
 
-Local analysis passes. Full regression and hosted native integration results
-must be recorded after execution. The new SDK plugin requires an actual macOS
-resolved lock; until committed, strict native validation is expected to fail.
+Local analysis passes; all 669 VM tests, 377 Chrome tests, 377 Edge tests and
+90 Node tooling tests pass. Formatting checks 238 Dart files. The source audit
+inventories 141 application sources and 67 hosted packages with zero tripwire
+findings; license/security approval remains separate.
+
+The actual macOS lock artifact from [dispatch 50378899527](https://github.com/abyhai/fidel/actions/runs/50378899527)
+on `9f2e905a5bd61b71819cfc44a4b00f35020488f0` was reviewed. Its only changes
+are the SDK `integration_test` pod, relative source and generated checksum;
+all existing pod versions/checksums and the Podfile checksum are preserved.
+The exact proposed lock SHA-256 is
+`c21ea44cc14ceead91c570252efb559569d76749e32c9f8323424dc945a76ada`.
+The [captured diff](evidence/phase18-native/actual-sdk-lock.patch) is retained.
+The first strict iOS run failed at deployment resolution as expected before
+this lock was committed. New hosted integration results remain pending.
 There is no Android emulator execution claim yet. Existing debug builds and
 browser walkthroughs do not establish physical-device or release acceptance.
 

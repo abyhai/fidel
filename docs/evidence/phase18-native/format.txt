@@ -1,0 +1,2 @@
+Formatted test\sqlite_safety_test.dart
+Formatted 238 files (1 changed) in 5.09 seconds.
