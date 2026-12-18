@@ -38,9 +38,17 @@ Connection defensive/untrusted-schema safeguards remain enabled.
 
 ## Validation record
 
-Actual lock generation, native runtime and artifact results are pending for this
-follow-up. They must be attached with the exact source SHA; prior 43-case native
-passes on 3.49.x establish the baseline, not this dependency update's result.
+Actual lock generation was reviewed from [run50387066511](https://github.com/abyhai/fidel/actions/runs/50387066511)
+on `3298990745035428d92f92b33b462a257973c9b0`, artifact17267465093.
+It resolves SQLite3.51.1 and the maintainer's math/session subspecs, updates only
+the SQLite/plugin checksums and preserves all other pod versions/checksums and
+the Podfile checksum. Exact lock SHA256:
+`6eea84bb60472c124485cb4834be346690aafce563421723b59a18065f71d32d`.
+The [actual diff](evidence/native-sqlite-library-update/actual-lock.patch) is
+retained. Native integration now also requires runtime SQLite >=3.51.1 so an
+accidentally linked older system/plugin copy cannot pass unnoticed.
+Native runtime/artifact results remain pending; prior 43-case native passes on
+3.49.x establish the baseline, not this dependency update's result.
 Local analysis and all 669 VM regressions pass. The first review-artifact
 resolution correctly refused to retain the incompatible old 3.49.2 lock. The
 manual artifact-only producer now uses targeted `pod update sqlite3
