@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:async';
 
 import 'package:fidel_kids/core/design/fidel_theme.dart';
 import 'package:fidel_kids/core/games/framework/game_registry.dart';
@@ -24,6 +25,46 @@ class LifecycleFaultRepository extends FaultLearningRepository {
   LifecycleFaultRepository(super.delegate);
   DurableEvidenceCommandKind? failKind, loseKind;
   final observed = <DurableEvidenceCommand>[];
+  bool failPrepare = false, failIssue = false, loseIssueReply = false;
+  int prepares = 0;
+  final issues = <SessionIssueCommand>[];
+  Completer<void>? issueEntered, issueBarrier;
+  Completer<void>? issueReplyEntered, issueReplyBarrier;
+  Completer<void>? selectEntered, selectBarrier;
+  final selections = <String?>[];
+
+  @override
+  Future<AppPreferences> selectActiveProfile(String? profileId) async {
+    selections.add(profileId);
+    if (selectEntered?.isCompleted == false) selectEntered!.complete();
+    if (selectBarrier != null) await selectBarrier!.future;
+    return super.selectActiveProfile(profileId);
+  }
+
+  @override
+  Future<SessionIssueTicket> prepareEvidenceSession(String learnerId) async {
+    prepares++;
+    if (failPrepare) {
+      throw StateError('Synthetic preparation failure before commit');
+    }
+    return super.prepareEvidenceSession(learnerId);
+  }
+
+  @override
+  Future<DurableEvidenceSession> issueEvidenceSession(
+      SessionIssueCommand command) async {
+    issues.add(command);
+    if (issueEntered?.isCompleted == false) issueEntered!.complete();
+    if (issueBarrier != null) await issueBarrier!.future;
+    if (failIssue) throw StateError('Synthetic issue failure before commit');
+    final saved = await super.issueEvidenceSession(command);
+    if (issueReplyEntered?.isCompleted == false) issueReplyEntered!.complete();
+    if (issueReplyBarrier != null) await issueReplyBarrier!.future;
+    if (loseIssueReply) {
+      throw StateError('Synthetic issue acknowledgement lost');
+    }
+    return saved;
+  }
 
   @override
   Future<EvidenceReduction> applyEvidenceCommand(
@@ -155,6 +196,12 @@ class LifecycleWidgetFixture {
       if (command != null && !command.isCompleted) command.complete();
       final patch = connection.patchBarrier;
       if (patch != null && !patch.isCompleted) patch.complete();
+      final issue = connection.issueBarrier;
+      if (issue != null && !issue.isCompleted) issue.complete();
+      final reply = connection.issueReplyBarrier;
+      if (reply != null && !reply.isCompleted) reply.complete();
+      final select = connection.selectBarrier;
+      if (select != null && !select.isCompleted) select.complete();
     }
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump();

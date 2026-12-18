@@ -13,6 +13,7 @@ import '../../core/learning/evidence_game_driver.dart';
 import '../../core/learning/evidence_providers.dart';
 import '../games/game_evidence_status.dart';
 import '../games/game_lifecycle_controls.dart';
+import '../games/learner_switch_providers.dart';
 import '../games/matching_framework_providers.dart';
 import '../games/presentation/game_presentation_providers.dart';
 
@@ -31,6 +32,9 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
   // target, learner identity or additional outcome history is copied here.
   List<GameChoice>? completedTiles;
   late final GameLifecycleBridge lifecycle;
+  final Object switchOwner = Object();
+  void Function()? unregisterSwitch;
+  String? launchLearnerId;
   String? feedback;
   bool? correct;
   EvidenceGameDriver? _evidence;
@@ -50,12 +54,23 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
         refresh: () {
           if (mounted) setState(() {});
         },
-        reject: _rejectAcknowledgement);
+        reject: _rejectAcknowledgement,
+        switchOwnerIdentity: switchOwner);
     replaceEvidence();
+    unregisterSwitch = ref.read(learnerSwitchCoordinatorProvider).register(
+        GameLearnerSwitchParticipant(
+            ownerIdentity: switchOwner,
+            driver: () => evidence,
+            round: () => builder,
+            launchLearnerId: () => launchLearnerId,
+            busy: () => ref.read(learningStorageBusyProvider),
+            bridge: lifecycle,
+            reset: resetAfterLearnerSwitch));
   }
 
   void _clearRound() {
     lifecycle.clear();
+    launchLearnerId = null;
     builder?.invalidate();
     builder = null;
     completedTiles = null;
@@ -90,6 +105,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
 
   @override
   void dispose() {
+    unregisterSwitch?.call();
     _clearRound();
     _evidence?.removeListener(evidenceChanged);
     _evidence?.dispose();
@@ -127,6 +143,17 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
   }
 
   void _returnToIntro() => _navigateTo(index);
+
+  bool resetAfterLearnerSwitch(Object expectedDriver) {
+    if (!mounted ||
+        !identical(evidence, expectedDriver) ||
+        evidence.busy ||
+        evidence.hasPending) {
+      return false;
+    }
+    _navigateTo(0);
+    return true;
+  }
 
   void requestRestart(GameViewStamp stamp) {
     lifecycle.retire(stamp,
@@ -171,6 +198,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
     final candidate = ref.read(gameRoundFactoryProvider)(
         'word-builder', WordBuilderConfiguration(vocabulary[index]));
     final writing = evidence;
+    launchLearnerId = child.id;
     await writing.start(
         learnerId: child.id,
         activity: candidate.activity,
@@ -254,12 +282,17 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
   Widget build(BuildContext context) {
     ref.listen(journeyProvider.select((state) => state.snapshot),
         (_, snapshot) {
-      final id = evidence.learnerId;
+      final id = evidence.learnerId ?? launchLearnerId;
       if (id != null &&
           snapshot != null &&
           !snapshot.profiles.any((profile) => profile.id == id)) {
+        final unbound = evidence.learnerId == null;
         _clearRound();
-        evidence.reconcile();
+        if (unbound) {
+          replaceEvidence();
+        } else {
+          evidence.reconcile();
+        }
       }
     });
     final snapshot = ref.watch(journeyProvider).snapshot;

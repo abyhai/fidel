@@ -9,6 +9,8 @@ import '../../core/journey/journey_controller.dart';
 import '../../core/journey/journey_preferences.dart';
 import '../../core/grownups/grown_up_gate.dart';
 import '../journey/companion_picker.dart';
+import '../games/learner_switch_notice.dart';
+import '../games/learner_switch_providers.dart';
 import 'learning_report_screen.dart';
 
 export '../../core/journey/journey_controller.dart' show activeChildProvider;
@@ -21,13 +23,68 @@ class ProfileScreen extends ConsumerStatefulWidget {
 
 class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   bool busy = false;
-  bool get saving => busy || ref.read(learningStorageBusyProvider);
+  final switchNoticeKey = GlobalKey();
+  FamilySwitchRequesterLease? requester;
+  bool get saving =>
+      busy ||
+      ref.read(learningStorageBusyProvider) ||
+      ref.read(learnerSwitchStateProvider).request != null;
   bool unlocked = false;
   String? error;
   bool get amharic =>
       ref.read(journeyProvider).snapshot?.preferences.language ==
       AppLanguage.am;
   String tr(String en, String am) => amharic ? am : en;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    requester ??= ref
+        .read(familySwitchRequesterRegistryProvider)
+        .register(context, FamilySwitchRequesterRole.family);
+  }
+
+  @override
+  void dispose() {
+    requester?.close();
+    super.dispose();
+  }
+
+  Future<void> selectLearner(String id, Object token) async {
+    if (saving ||
+        !ref.read(familySwitchRequesterRegistryProvider).isCurrent(token)) {
+      return;
+    }
+    setState(() => error = null);
+    final coordinator = ref.read(learnerSwitchCoordinatorProvider);
+    final saved = await coordinator.request(id, requester: token);
+    if (!mounted ||
+        !ref.read(familySwitchRequesterRegistryProvider).isCurrent(token)) {
+      return;
+    }
+    final request = coordinator.state.request;
+    if (request != null && coordinator.isRequestFor(request, token)) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted ||
+            !ref.read(familySwitchRequesterRegistryProvider).isCurrent(token) ||
+            !identical(coordinator.state.request, request)) {
+          return;
+        }
+        final notice = switchNoticeKey.currentContext;
+        if (notice != null) {
+          Scrollable.ensureVisible(notice, alignment: 0);
+        }
+      });
+    }
+    if (!saved && coordinator.state.request == null) {
+      setState(() => error = coordinator.state.selectionCommitted
+          ? tr(
+              'Your learner choice was saved. Return to the selected explorer.',
+              'የተጫዋች ምርጫህ ተቀምጧል። ወደ ተመረጠው ተጫዋች ተመለስ።')
+          : tr('Unable to open this learner. Please retry.',
+              'መለያውን መክፈት አልተቻለም። እንደገና ይሞክሩ።'));
+    }
+  }
 
   Future<void> save(
       List<ChildProfile> Function(List<ChildProfile>) change) async {
@@ -53,6 +110,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   }
 
   Future<void> add() async {
+    if (saving) return;
     final age = await showDialog<AgeBand>(
         context: context,
         builder: (context) =>
@@ -73,6 +131,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   }
 
   Future<void> remove(ChildProfile profile) async {
+    if (saving) return;
     final confirmed = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
@@ -101,6 +160,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     ref.watch(learningStorageBusyProvider);
+    final switchState = ref.watch(learnerSwitchStateProvider);
+    ref.watch(familySwitchRequesterRegistryProvider);
     final journey = ref.watch(journeyProvider);
     final snapshot = journey.snapshot;
     final AsyncValue<List<ChildProfile>> profiles = snapshot != null
@@ -163,7 +224,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       ),
                     ],
                     const SizedBox(height: 20),
-                    if (saving) ...[
+                    LearnerSwitchNotice(
+                        key: switchNoticeKey,
+                        requester: requester?.token,
+                        amharic: amharic),
+                    if (busy ||
+                        ref.watch(learningStorageBusyProvider) ||
+                        switchState.phase == LearnerSwitchPhase.retiring ||
+                        switchState.phase == LearnerSwitchPhase.selecting) ...[
                       const LinearProgressIndicator(),
                       const SizedBox(height: 12),
                     ],
@@ -250,6 +318,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   Widget _preferences(JourneyState state) {
     final preferences = state.snapshot!.preferences;
     Future<void> save(AppPreferencesPatch patch) async {
+      if (saving) return;
       final saved = await ref.read(journeyProvider.notifier).preferences(patch);
       if (mounted) {
         setState(() => error = saved
@@ -301,6 +370,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   }
 
   Widget _profileCard(ChildProfile profile, int index, bool selected) {
+    final token = requester?.token;
     final color =
         [FidelColors.mint, FidelColors.peach, FidelColors.lavender][index % 3];
     return Semantics(
@@ -338,19 +408,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       '${ageLabel(profile.ageBand)}${selected ? ' · Playing now' : ''}',
                       style: const TextStyle(
                           fontSize: 12, color: FidelColors.muted))),
-              onTap: saving
+              onTap: saving || token == null
                   ? null
-                  : () async {
-                      final saved = await ref
-                          .read(journeyProvider.notifier)
-                          .selectLearner(profile.id);
-                      if (mounted) {
-                        setState(() => error = saved
-                            ? null
-                            : tr('Unable to open this learner. Please retry.',
-                                'መለያውን መክፈት አልተቻለም። እንደገና ይሞክሩ።'));
-                      }
-                    },
+                  : () => selectLearner(profile.id, token),
               trailing: unlocked
                   ? IconButton(
                       tooltip: 'Delete Explorer ${index + 1}',
@@ -374,6 +434,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                           ?.companion,
                       enabled: !saving && !ref.watch(journeyProvider).busy,
                       onSelected: (companion) async {
+                        if (saving) return;
                         final saved = await ref
                             .read(journeyProvider.notifier)
                             .companion(profile.id, companion);

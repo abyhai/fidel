@@ -11,6 +11,7 @@ import '../../core/learning/evidence_game_driver.dart';
 import '../../core/learning/evidence_providers.dart';
 import 'game_evidence_status.dart';
 import 'game_lifecycle_controls.dart';
+import 'learner_switch_providers.dart';
 import 'matching_framework_providers.dart';
 import 'presentation/game_adventure_grid.dart';
 import 'presentation/game_presentation_catalog.dart';
@@ -26,6 +27,9 @@ class GameScreen extends ConsumerStatefulWidget {
 class _GameScreenState extends ConsumerState<GameScreen> {
   late EvidenceGameDriver driver;
   late final GameLifecycleBridge lifecycle;
+  final Object switchOwner = Object();
+  void Function()? unregisterSwitch;
+  String? launchLearnerId;
   GameRound? session;
   GamePresentation? activePresentation;
   // One answered card remains visible until Next; it is never used for writing.
@@ -48,8 +52,18 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         refresh: () {
           if (mounted) setState(() {});
         },
-        reject: _rejectAcknowledgement);
+        reject: _rejectAcknowledgement,
+        switchOwnerIdentity: switchOwner);
     _newDriver();
+    unregisterSwitch = ref.read(learnerSwitchCoordinatorProvider).register(
+        GameLearnerSwitchParticipant(
+            ownerIdentity: switchOwner,
+            driver: () => driver,
+            round: () => session,
+            launchLearnerId: () => launchLearnerId,
+            busy: () => storageBusy,
+            bridge: lifecycle,
+            reset: resetAfterLearnerSwitch));
   }
 
   void _newDriver() {
@@ -59,6 +73,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
 
   void _clearRound() {
     lifecycle.clear();
+    launchLearnerId = null;
     session?.invalidate();
     session = null;
     activePresentation = null;
@@ -141,7 +156,9 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           'ከመጀመርህ በፊት በቤተሰብ ክፍል ተማሪ ምረጥ።'));
       return;
     }
-    if (driver.requiresNewRound) {
+    if (driver.requiresNewRound ||
+        (session == null && driver.session?.session.terminal == true)) {
+      _clearRound();
       driver.removeListener(_changed);
       driver.dispose();
       _newDriver();
@@ -151,6 +168,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         presentation.definitionId,
         MatchingConfiguration(ageBand: child.ageBand, choices: choiceOverride));
     final writing = driver;
+    launchLearnerId = child.id;
     await writing.start(
         learnerId: child.id,
         activity: candidate.activity,
@@ -280,6 +298,18 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     });
   }
 
+  bool resetAfterLearnerSwitch(Object expectedDriver) {
+    if (!mounted ||
+        !identical(driver, expectedDriver) ||
+        driver.busy ||
+        driver.hasPending) {
+      return false;
+    }
+    choiceOverride = null;
+    _returnToMenu();
+    return true;
+  }
+
   void requestLeave(GameViewStamp stamp) {
     lifecycle.retire(stamp,
         onRetired: _returnToMenu,
@@ -295,6 +325,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
 
   @override
   void dispose() {
+    unregisterSwitch?.call();
     _clearRound();
     driver.removeListener(_changed);
     driver.dispose();
@@ -306,12 +337,20 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     ref.watch(journeyProvider.select((state) => state.snapshot));
     ref.listen(journeyProvider.select((state) => state.snapshot),
         (_, snapshot) {
-      final id = driver.learnerId;
+      final id = driver.learnerId ?? launchLearnerId;
       if (id != null &&
           snapshot != null &&
           !snapshot.profiles.any((profile) => profile.id == id)) {
+        final unbound = driver.learnerId == null;
         _clearRound();
-        driver.reconcile();
+        if (unbound) {
+          // Dispose fences an outstanding load/late ACK without issuing writes.
+          driver.removeListener(_changed);
+          driver.dispose();
+          _newDriver();
+        } else {
+          driver.reconcile();
+        }
       }
     });
     final busy = ref.watch(learningStorageBusyProvider);
