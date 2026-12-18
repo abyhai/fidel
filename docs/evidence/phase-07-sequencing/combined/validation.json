@@ -1,0 +1,162 @@
+{
+  "schemaVersion": "1",
+  "completedAtUtc": "2026-12-17T23:30:43.433Z",
+  "finalSource": {
+    "head": "b2b20e2fc8a7c57c0a8ca862f4190f666bf81f87",
+    "tree": "850844def0206373b3b7109b77fc755194e2274d",
+    "status": []
+  },
+  "originalFullRun": "full-run09cbcd5.json",
+  "originalSource": {
+    "head": "09cbcd5ed9acbfdf2aef30bdf45f9d0998e8da9e",
+    "tree": "dcd04049b24d64d3e0931be3d4d56ab63afe7174",
+    "status": ""
+  },
+  "postFullRunDelta": {
+    "changed": [
+      {
+        "path": "tool/browser-update-fixture.mjs",
+        "before": "b8d614552978885b2de2f7d62d96aab4222afc68fa8b34f2dd54518f66f4a3ec",
+        "after": "fa641842d3f4cf56b1f06e08d5afd2dd9b6f7b1df12450c5bf53cb860e4f6cad"
+      },
+      {
+        "path": "tool/run-browser-update-smoke.mjs",
+        "before": "b3d4bb898c38bba087c353f97bf91249f0bec25f9d3321cf67a1662e523147e2",
+        "after": "0b4724540106577689e19a693c43e6c7b4cef79e7364e285442cd2da69a1fe65"
+      },
+      {
+        "path": "tool/update-advisory.test.mjs",
+        "before": "18053d46403d32598d99f8a7439b98817cdda734dea7a64f2ac781006f820392",
+        "after": "b316d25d9268817ed22b2e906abb7b6a6898ab577526dc5a64bfae4de2ebf7cb"
+      }
+    ],
+    "unchangedSourceFileCount": 191,
+    "fullManifestFileCount": 194,
+    "scope": "Exactly three test-tool files. No Dart, application, worker, style, finalizer, dependencies, timeouts,250ms quiet condition or existing acceptance assertions changed.",
+    "implementation": "Idempotent finish-or-close settlement removes both listeners and decrements once; outcome and always-written request diagnostics distinguish finished/aborted. Two real HTTP regressions prove normal finish+close once and abort without finish once.",
+    "validationPolicy": "No Flutter/Dart/build/full-app reruns after the harness-only patch; original application checks retain exact09 source boundary."
+  },
+  "postRepairChecks": {
+    "node": {
+      "passed": 54,
+      "failed": 0,
+      "processExitCode": 0,
+      "command": "node --test --test-isolation=none tool/check-planning-docs.test.mjs tool/check-native-config.test.mjs tool/prepare-web-offline.test.mjs tool/serve-web.test.mjs tool/update-advisory.test.mjs",
+      "log": "node-guards-after-harness.txt"
+    },
+    "updateFixtures": [
+      {
+        "browser": "chrome",
+        "command": "node tool/run-browser-update-smoke.mjs --browser=chrome --executable=C:/Program Files/Google/Chrome/Application/chrome.exe --artifacts=mobile/build/phase07-all-games-validation/browser-update-artifacts/chrome-repaired",
+        "log": "chrome-update-fixture-repaired.txt",
+        "processExitCode": 0,
+        "result": "browser-update-artifacts/chrome-repaired/result.json",
+        "responseOutcomes": {
+          "finished": 45,
+          "aborted": 0
+        },
+        "cleanup": {
+          "receipt": "browser-update-artifacts/chrome-repaired/teardown.json",
+          "exited": true,
+          "profileRemoved": true,
+          "processExitCode": 0
+        }
+      },
+      {
+        "browser": "edge",
+        "command": "node tool/run-browser-update-smoke.mjs --browser=edge --executable=C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe --artifacts=mobile/build/phase07-all-games-validation/browser-update-artifacts/edge-repaired",
+        "log": "edge-update-fixture-repaired.txt",
+        "processExitCode": 0,
+        "result": "browser-update-artifacts/edge-repaired/result.json",
+        "responseOutcomes": {
+          "finished": 43,
+          "aborted": 2
+        },
+        "cleanup": {
+          "receipt": "browser-update-artifacts/edge-repaired/teardown.json",
+          "exited": true,
+          "profileRemoved": true,
+          "processExitCode": 0
+        }
+      }
+    ]
+  },
+  "captures": [
+    {
+      "path": "web-smoke-artifacts/chrome/train-complete.png",
+      "sha256": "2d8d37ca9d9f4ea79879d6aba094de83897de927f3af8eea48247bac9c29c6b3",
+      "review": "Independent peer inspected"
+    },
+    {
+      "path": "web-smoke-artifacts/chrome/word-builder-complete.png",
+      "sha256": "5352f5e63cade3f45cdcd59667b2811661387fbcdddd9772c534b85be4c2c6eb",
+      "review": "Independent peer inspected"
+    },
+    {
+      "path": "web-smoke-artifacts/chrome/learning-report.png",
+      "sha256": "fbb428073f0a5d2224e4962e6f88d7b7a66c4d21fff70ed73d2c66209992e0cf",
+      "review": "Independent peer inspected"
+    },
+    {
+      "path": "web-smoke-artifacts/chrome/learning-report-320.png",
+      "sha256": "3c858f13407781bf37da8e58517276c531b6a746bccfef8273e16ae9b404658f",
+      "review": "Independent peer inspected"
+    },
+    {
+      "path": "web-smoke-artifacts/chrome/home-320.png",
+      "sha256": "ae47c8666f3c36b7b6be463298d4d6ab3d40b12e24328ea5f43c763f9172214b",
+      "review": "Independent peer inspected"
+    },
+    {
+      "path": "web-smoke-artifacts/edge/train-complete.png",
+      "sha256": "2d8d37ca9d9f4ea79879d6aba094de83897de927f3af8eea48247bac9c29c6b3",
+      "review": "Directly inspected"
+    },
+    {
+      "path": "web-smoke-artifacts/edge/word-builder-complete.png",
+      "sha256": "ffd50a61c0f32d316a9c81480600dda6bb4e8944de80a25ac6451e449a668c0c",
+      "review": "Directly inspected"
+    },
+    {
+      "path": "web-smoke-artifacts/edge/learning-report.png",
+      "sha256": "d5f335e90d6b68e45ef87bc55d8abcc812988ca92964c5678a4dc50f589f619d",
+      "review": "Directly inspected"
+    },
+    {
+      "path": "web-smoke-artifacts/edge/learning-report-320.png",
+      "sha256": "3c858f13407781bf37da8e58517276c531b6a746bccfef8273e16ae9b404658f",
+      "review": "Directly inspected"
+    },
+    {
+      "path": "web-smoke-artifacts/edge/home-320.png",
+      "sha256": "62969e1b15c2a032c394183892e71a9120c3a24f8af452a7d3a0b7f444eddb8c",
+      "review": "Directly inspected"
+    },
+    {
+      "path": "browser-update-artifacts/chrome-repaired/update-ready.png",
+      "sha256": "01385be3f1da0c479c577f98daaf0752a35064dfe8869833ce40205cc183b26a",
+      "review": "Captured, behavior assertions passed"
+    },
+    {
+      "path": "browser-update-artifacts/chrome-repaired/update-ready-320.png",
+      "sha256": "2a78d8c5921f9a1e6f46ace41ca278b51e22da76f3849b8277209428b28f1379",
+      "review": "Directly inspected: readable bilingual advice/dismissal, no horizontal clipping"
+    },
+    {
+      "path": "browser-update-artifacts/edge-repaired/update-ready.png",
+      "sha256": "7c137c0b4769c4dd9bf0fc466305e375e294b793433e39dd039af228cf690699",
+      "review": "Directly inspected: readable bilingual advice/dismissal, no horizontal clipping"
+    },
+    {
+      "path": "browser-update-artifacts/edge-repaired/update-ready-320.png",
+      "sha256": "a23ab0edd5886ce315e09a7135c884d4395da972f125e6527e56a902c38b802c",
+      "review": "Captured, behavior assertions passed"
+    }
+  ],
+  "limitations": [
+    "Minimal two-version update fixture is synthetic pages plus actual finalized worker and synthetic IndexedDB1->2; it does not prove Flutter app schema migration.",
+    "Final exact-SHA remote CI is owned by the parent and remains separate.",
+    "Full Phase07 remains partial: lifecycle core has no shared pause/resume/restart/exit UI in this candidate. No new approved educational content, recordings or media supplied."
+  ],
+  "review": "Root and independent peer approved the narrow harness-only repair; independent Chrome and direct Edge game/report captures inspected. No remaining confirmed local validation blocker."
+}

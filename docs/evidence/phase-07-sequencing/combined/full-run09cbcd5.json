@@ -1,0 +1,266 @@
+{
+  "schemaVersion": "1",
+  "source": {
+    "head": "09cbcd5ed9acbfdf2aef30bdf45f9d0998e8da9e",
+    "tree": "dcd04049b24d64d3e0931be3d4d56ab63afe7174",
+    "status": ""
+  },
+  "toolchain": {
+    "flutter": "3.27.4",
+    "frameworkRevision": "d8a9f9a52e5af486f80d932e838ee93861ffd863",
+    "engineRevision": "82bd5b7209295a5b7ff8cae0df96e7870171e3a5",
+    "dart": "3.6.2",
+    "node": "v25.8.0",
+    "browsers": [
+      {
+        "Path": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+        "ProductVersion": "158.0.8127.108"
+      },
+      {
+        "Path": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+        "ProductVersion": "159.0.4402.55"
+      }
+    ]
+  },
+  "sourceManifest": {
+    "path": "source-hashes.json",
+    "fileCount": 194,
+    "sha256": "9a57c98881df880d51ec5206fff6a769a2613fd2c3214cf39e273483a49dc284"
+  },
+  "dependencies": [
+    {
+      "path": "mobile/pubspec.yaml",
+      "sha256": "a17a84ca151939db9400fb1e595c2ba87539ed44f58ca5e2911796f37ae97f3e"
+    },
+    {
+      "path": "mobile/pubspec.lock",
+      "sha256": "fdfd4764dbdaa40d78dc229a2dc67299503c7a3e549e293968a9e9fab01e13ed"
+    }
+  ],
+  "environment": {
+    "pubCache": "J:/fidel/fidel/.tools/pub-cache",
+    "nativeSqliteDirectory": "J:/fidel/fidel/.tools/native",
+    "pinnedSdk": "TEMP/fidel-sdk/flutter",
+    "browserUnitRenderer": "html (documented pinned3.27 test host)",
+    "ciNode": "22 (local Node differs)"
+  },
+  "successfulChecks": [
+    {
+      "name": "locked offline dependencies",
+      "command": "flutter pub get --offline --enforce-lockfile",
+      "log": "pub-get.txt",
+      "exitCode": 0,
+      "logSha256": "c083f9ce64654caa4975b431c9e24916bd2b0af137a60f0e49f45dfb26fee81c"
+    },
+    {
+      "name": "format142 files0changes",
+      "command": "dart format --output=none --set-exit-if-changed lib test tool",
+      "log": "format-check.txt",
+      "exitCode": 0,
+      "logSha256": "8f55de1a33adc7fc0a0aa79cd2fa9233900ee83a72890bf8a9d72d709b3c528e"
+    },
+    {
+      "name": "analysis0issues",
+      "command": "flutter analyze --no-pub",
+      "log": "full-analysis.txt",
+      "exitCode": 0,
+      "logSha256": "4704ace7650a0b26ef055c59ea70d0bd4e543e417dbaaeca7946042d9136dcf8"
+    },
+    {
+      "name": "native401passed",
+      "command": "flutter test --no-pub",
+      "log": "full-native-tests.txt",
+      "exitCode": 0,
+      "logSha256": "e1ed1bf24b89798028c5a4c9526cc4e79d430ab7db3b94752e42e24633dbbe89"
+    },
+    {
+      "name": "Chrome263passed",
+      "command": "flutter test --no-pub --platform chrome --web-renderer html test/browser_repository_test.dart --reporter expanded",
+      "log": "chrome-html-tests.txt",
+      "exitCode": 0,
+      "logSha256": "c7de0df59f0db24e7815ee1a16d3c9a05e89261906e999ae2b497346e83ddfd5"
+    },
+    {
+      "name": "Edge263passed",
+      "command": "flutter test --no-pub --platform chrome --web-renderer html test/browser_repository_test.dart --reporter expanded",
+      "log": "edge-html-tests.txt",
+      "exitCode": 0,
+      "logSha256": "e589175d9fe1a79f1282151923fe309466307ebdfd7d66b43c4e39ddc27dd004"
+    },
+    {
+      "name": "Node52passed before repair",
+      "command": "node --test --test-isolation=none tool/check-planning-docs.test.mjs tool/check-native-config.test.mjs tool/prepare-web-offline.test.mjs tool/serve-web.test.mjs tool/update-advisory.test.mjs",
+      "log": "node-guards.txt",
+      "exitCode": 0,
+      "logSha256": "837e719e42f7e23b8b87da193adb081e0bde4ce2580565cd78830a74d6a31d7d"
+    },
+    {
+      "name": "planning checker",
+      "command": "node tool/check-planning-docs.mjs",
+      "log": "planning-docs-check.txt",
+      "exitCode": 0,
+      "logSha256": "35505aa60c672124d071a87acdfbf0ee57db26e3c2b663e2303b413f1f90c1da"
+    },
+    {
+      "name": "native config checker",
+      "command": "node tool/check-native-config.mjs",
+      "log": "native-config-verified.txt",
+      "exitCode": 0,
+      "logSha256": "0edb77a5911b712311a8898ee931051af7900175e5c742404aa4e77afa6ac4f4"
+    },
+    {
+      "name": "CanvasKit release",
+      "command": "flutter build web --release --no-pub --base-href /fidel/ --no-web-resources-cdn",
+      "log": "build-normal.txt",
+      "exitCode": 0,
+      "logSha256": "9d5106e8d8233901131ca4654b864f7087d30682de14bbad9e2148dbd9f474c9"
+    },
+    {
+      "name": "production offline finalizer",
+      "command": "node tool/prepare-web-offline.mjs --build=mobile/build/web",
+      "log": "finalize-normal.txt",
+      "exitCode": 0,
+      "logSha256": "bb1a247366fa76b27d2cc932e6216b952155fcc881acf28145f267c1a33a38b0"
+    },
+    {
+      "name": "HTML smoke release",
+      "command": "flutter build web --release --no-pub --web-renderer html --base-href /fidel/ --no-web-resources-cdn --target tool/browser_smoke.dart --output build/web-smoke",
+      "log": "build-smoke.txt",
+      "exitCode": 0,
+      "logSha256": "a5c0b5224b36dc41b972314a4d11c6251f2919ca099bdbc4e325fb2288384960"
+    },
+    {
+      "name": "smoke offline finalizer",
+      "command": "node tool/prepare-web-offline.mjs --build=mobile/build/web-smoke",
+      "log": "finalize-smoke.txt",
+      "exitCode": 0,
+      "logSha256": "27f1cec4f161abe7c8d4860b3dcb7919ba4a6304f69d8f89b4db90a3b9e4f2cb"
+    },
+    {
+      "name": "Chrome full app flow",
+      "command": "node tool/run-web-smoke.mjs --browser=chrome --executable=C:/Program Files/Google/Chrome/Application/chrome.exe --artifacts=mobile/build/phase07-all-games-validation/web-smoke-artifacts/chrome",
+      "log": "chrome-full-smoke.txt",
+      "exitCode": 0,
+      "logSha256": "84eab951fe49c7187fe9d5fb6b389ded4e6b95d5708531dc6597290badd7179b"
+    },
+    {
+      "name": "Edge full app flow",
+      "command": "node tool/run-web-smoke.mjs --browser=edge --executable=C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe --artifacts=mobile/build/phase07-all-games-validation/web-smoke-artifacts/edge",
+      "log": "edge-full-smoke.txt",
+      "exitCode": 0,
+      "logSha256": "7c778c0a57231ce15d854230797a378e6432ce7443b0e428500cde80ab285141"
+    }
+  ],
+  "finalizers": [
+    {
+      "name": "normal",
+      "basePath": "/fidel/",
+      "revision": "b602d232fbda5ec49cb767dd0cd684bc89534fedcd78ae570faabd421e2ff411",
+      "assetsCached": 41,
+      "workerPath": "J:\\fidel\\fidel\\.tools\\worktrees\\phase07-sequencing\\mobile\\build\\web\\flutter_service_worker.js"
+    },
+    {
+      "name": "smoke",
+      "basePath": "/fidel/",
+      "revision": "54ad475e14b9c0127cb56b42a84c947ea88b765c69017762aee8a817c2211c34",
+      "assetsCached": 41,
+      "workerPath": "J:\\fidel\\fidel\\.tools\\worktrees\\phase07-sequencing\\mobile\\build\\web-smoke\\flutter_service_worker.js"
+    }
+  ],
+  "appFlows": [
+    {
+      "browser": "chrome",
+      "result": "web-smoke-artifacts/chrome/result.json",
+      "processExitCode": 0,
+      "cleanup": {
+        "receipt": "web-smoke-artifacts/chrome/teardown.json",
+        "exited": true,
+        "profileRemoved": true,
+        "processExitCode": 0
+      }
+    },
+    {
+      "browser": "edge",
+      "result": "web-smoke-artifacts/edge/result.json",
+      "processExitCode": 0,
+      "cleanup": {
+        "receipt": "web-smoke-artifacts/edge/teardown.json",
+        "exited": true,
+        "profileRemoved": true,
+        "processExitCode": 0
+      }
+    }
+  ],
+  "originalFailure": {
+    "log": "chrome-update-fixture.txt",
+    "artifacts": "browser-update-artifacts/chrome",
+    "processExitCode": 1,
+    "stage": "failed deployment responses settled",
+    "diagnosis": "Test-only server pending counter decremented only on finish. Cache.addAll can abort sibling HTTP responses, which close without finish.",
+    "cleanup": {
+      "receipt": "browser-update-artifacts/chrome/teardown.json",
+      "exited": true,
+      "profileRemoved": true,
+      "processExitCode": 0
+    }
+  },
+  "captures": [
+    {
+      "path": "web-smoke-artifacts/chrome/train-complete.png",
+      "sha256": "2d8d37ca9d9f4ea79879d6aba094de83897de927f3af8eea48247bac9c29c6b3",
+      "review": "Independent peer inspected"
+    },
+    {
+      "path": "web-smoke-artifacts/chrome/word-builder-complete.png",
+      "sha256": "5352f5e63cade3f45cdcd59667b2811661387fbcdddd9772c534b85be4c2c6eb",
+      "review": "Independent peer inspected"
+    },
+    {
+      "path": "web-smoke-artifacts/chrome/learning-report.png",
+      "sha256": "fbb428073f0a5d2224e4962e6f88d7b7a66c4d21fff70ed73d2c66209992e0cf",
+      "review": "Independent peer inspected"
+    },
+    {
+      "path": "web-smoke-artifacts/chrome/learning-report-320.png",
+      "sha256": "3c858f13407781bf37da8e58517276c531b6a746bccfef8273e16ae9b404658f",
+      "review": "Independent peer inspected"
+    },
+    {
+      "path": "web-smoke-artifacts/chrome/home-320.png",
+      "sha256": "ae47c8666f3c36b7b6be463298d4d6ab3d40b12e24328ea5f43c763f9172214b",
+      "review": "Independent peer inspected"
+    },
+    {
+      "path": "web-smoke-artifacts/edge/train-complete.png",
+      "sha256": "2d8d37ca9d9f4ea79879d6aba094de83897de927f3af8eea48247bac9c29c6b3",
+      "review": "Directly inspected"
+    },
+    {
+      "path": "web-smoke-artifacts/edge/word-builder-complete.png",
+      "sha256": "ffd50a61c0f32d316a9c81480600dda6bb4e8944de80a25ac6451e449a668c0c",
+      "review": "Directly inspected"
+    },
+    {
+      "path": "web-smoke-artifacts/edge/learning-report.png",
+      "sha256": "d5f335e90d6b68e45ef87bc55d8abcc812988ca92964c5678a4dc50f589f619d",
+      "review": "Directly inspected"
+    },
+    {
+      "path": "web-smoke-artifacts/edge/learning-report-320.png",
+      "sha256": "3c858f13407781bf37da8e58517276c531b6a746bccfef8273e16ae9b404658f",
+      "review": "Directly inspected"
+    },
+    {
+      "path": "web-smoke-artifacts/edge/home-320.png",
+      "sha256": "62969e1b15c2a032c394183892e71a9120c3a24f8af452a7d3a0b7f444eddb8c",
+      "review": "Directly inspected"
+    }
+  ],
+  "visualReview": "Train7/7 with1retry; original scenery/palette/glyphs intact. Word filled+disabled tiles remain; celebration continues below viewport. Reports separate tasks and preserved matching totals, explicitly qualify visible copying rather than comprehension/pronunciation/independent spelling. Narrow Home/report wrap with usable navigation. Narrow report capture shows first cards only.",
+  "limitations": [
+    "No physical-device/store or screen-reader testing in this run.",
+    "Production CanvasKit entry tested onboarding/reload/navigation separately from the HTML test entry, which uses real Flutter screens/adapters with synthetic local learners and plays four activities.",
+    "Initial sandbox-only native checker failed Git spawn permission; native-config-verified.txt is the successful authorized rerun, without source workaround.",
+    "Original failed update fixture is preserved and superseded only by the separately recorded post-repair checks."
+  ]
+}

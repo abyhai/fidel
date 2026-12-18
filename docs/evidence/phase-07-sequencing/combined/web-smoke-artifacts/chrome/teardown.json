@@ -1,0 +1,29 @@
+{
+  "pid": 45568,
+  "executable": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "profileDirectory": "C:\\Users\\elias\\AppData\\Local\\Temp\\fidel-browser-smoke-8oQLDI",
+  "events": [
+    {
+      "event": "close-requested",
+      "at": "2026-12-17T23:20:33.798Z"
+    },
+    {
+      "event": "close-acknowledged",
+      "at": "2026-12-17T23:20:33.798Z"
+    },
+    {
+      "event": "exit",
+      "at": "2026-12-17T23:20:34.079Z",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "event": "close",
+      "at": "2026-12-17T23:20:34.086Z",
+      "code": 0,
+      "signal": null
+    }
+  ],
+  "profileRemoved": true,
+  "exited": true
+}

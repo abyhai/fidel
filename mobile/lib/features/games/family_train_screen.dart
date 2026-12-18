@@ -3,12 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/design/fidel_icon.dart';
 import '../../core/design/fidel_theme.dart';
-import '../../core/games/family_train.dart';
+import '../../core/curriculum/curriculum_reference.dart';
+import '../../core/curriculum/versioned_fidel_catalog.dart';
+import '../../core/games/framework/game_configuration.dart';
+import '../../core/games/framework/game_round.dart';
 import '../../core/journey/journey_controller.dart';
 import '../../core/learning/evidence_game_driver.dart';
 import '../../core/learning/evidence_providers.dart';
-import '../../core/learning/learning_evidence.dart';
 import 'game_evidence_status.dart';
+import 'matching_framework_providers.dart';
 
 class FamilyTrainScreen extends ConsumerStatefulWidget {
   const FamilyTrainScreen({super.key, required this.amharic});
@@ -19,13 +22,11 @@ class FamilyTrainScreen extends ConsumerStatefulWidget {
 }
 
 class _FamilyTrainScreenState extends ConsumerState<FamilyTrainScreen> {
-  final FamilyTrain preview = FamilyTrain(Random());
-  FamilyTrain? round;
+  GameRound? round;
+  CurriculumItemReference? trainFamily;
   late EvidenceGameDriver driver;
-  String? feedback;
-  String? picked;
+  String? feedback, picked, notice;
   bool? correct;
-  String? notice;
   String tr(String en, String am) => widget.amharic ? am : en;
 
   @override
@@ -39,15 +40,19 @@ class _FamilyTrainScreenState extends ConsumerState<FamilyTrainScreen> {
     driver.addListener(_changed);
   }
 
+  void _clearRound() {
+    round?.invalidate();
+    round = null;
+    trainFamily = null;
+    feedback = null;
+    picked = null;
+    correct = null;
+  }
+
   void _changed() {
     if (!mounted) return;
     setState(() {
-      if (driver.requiresNewRound) {
-        round = null;
-        feedback = null;
-        picked = null;
-        correct = null;
-      }
+      if (driver.requiresNewRound) _clearRound();
     });
   }
 
@@ -75,99 +80,159 @@ class _FamilyTrainScreenState extends ConsumerState<FamilyTrainScreen> {
       driver.session?.prompt?.id == promptId &&
       driver.session?.prompt?.hintUsed == true;
 
-  Future<void> start({FamilyTrain? expected}) async {
+  List<String> get familyOrders {
+    final reference = trainFamily;
+    if (reference == null) return const [];
+    final family = VersionedFidelCatalog.current.resolve(reference);
+    if (family is! FidelFamilyDefinition) {
+      throw StateError('The active train family is unavailable');
+    }
+    return family.glyphReferences
+        .map((ref) => resolveGameGlyph(ref).glyph)
+        .toList();
+  }
+
+  void _rejectAcknowledgement(GameRound candidate) {
+    candidate.invalidate();
+    if (!mounted) return;
+    driver.removeListener(_changed);
+    driver.dispose();
+    _newDriver();
+    setState(() {
+      _clearRound();
+      notice =
+          tr('This round ended. Start a new round.', 'ይህ ዙር አልቋል። አዲስ ዙር ጀምር።');
+    });
+  }
+
+  Future<void> start({GameRound? expected}) async {
     if (!mounted || !identical(round, expected)) return;
     if (storageBusy || driver.busy || driver.hasPending) return;
-    final id = ref.read(activeChildProvider);
-    final profiles = ref.read(journeyProvider).snapshot?.profiles;
-    if (id == null ||
-        profiles == null ||
-        !profiles.any((profile) => profile.id == id)) {
+    final child = ref.read(journeyProvider).snapshot?.activeProfile;
+    if (child == null) {
       setState(() => notice = tr('Choose a learner in Family before starting.',
           'ከመጀመርህ በፊት በቤተሰብ ክፍል ተማሪ ምረጥ።'));
       return;
     }
     if (driver.requiresNewRound || driver.session != null) {
+      _clearRound();
       driver.removeListener(_changed);
       driver.dispose();
       _newDriver();
-      setState(() => round = null);
     }
-    final candidate = FamilyTrain(Random());
-    await driver.start(
-        learnerId: id,
-        activity: const LearningActivity(LearningActivityKind.familyTrain),
-        plannedItemCount: candidate.orders.length,
+    final candidate = ref.read(gameRoundFactoryProvider)(
+        'family-train', const FamilyTrainConfiguration());
+    final writing = driver;
+    await writing.start(
+        learnerId: child.id,
+        activity: candidate.activity,
+        plannedItemCount: candidate.plannedItemCount,
         onCommitted: () {
-          if (!mounted) return;
-          setState(() {
-            round = candidate;
-            feedback = null;
-            picked = null;
-            correct = null;
-            notice = null;
-          });
-        });
-  }
-
-  Future<void> answer(FamilyTrain game, int position, String glyph) async {
-    if (!mounted ||
-        !identical(round, game) ||
-        game.position != position ||
-        blocked ||
-        game.finished ||
-        !game.choices.contains(glyph) ||
-        game.orders.take(game.position).contains(glyph)) {
-      return;
-    }
-    final target = game.target!;
-    await driver.answer(
-        promptId: 'slot.${game.position + 1}',
-        target: target,
-        correct: glyph == target,
-        onCommitted: () {
-          if (!mounted || !identical(round, game)) return;
-          setState(() {
-            final outcome = driver.session?.attempts.lastOrNull;
-            if (outcome != null &&
-                outcome.result.assistance != AssistanceLevel.none) {
-              game.hint();
+          if (!mounted || !identical(driver, writing)) {
+            candidate.invalidate();
+            return;
+          }
+          try {
+            final committed = writing.session;
+            if (committed == null || writing.requiresNewRound) {
+              throw StateError('The round ended before acknowledgement');
             }
-            picked = glyph;
-            correct = game.answer(glyph);
-            feedback = correct!
-                ? tr('Well done!', 'በጣም ጥሩ!')
-                : tr('Try again', 'እንደገና ሞክር');
-          });
+            candidate.bind(committed);
+            final prompt = candidate.currentPrompt;
+            if (prompt == null) {
+              throw StateError('The train prompt is unavailable');
+            }
+            setState(() {
+              round = candidate;
+              trainFamily = resolveGameGlyph(prompt.target).familyReference;
+              feedback = null;
+              picked = null;
+              correct = null;
+              notice = null;
+            });
+          } on StateError {
+            _rejectAcknowledgement(candidate);
+          }
         });
   }
 
-  Future<void> hint(FamilyTrain game, int position) async {
+  Future<void> answer(
+      GameRound game, GamePrompt prompt, String choiceId) async {
+    if (!mounted || !identical(round, game) || blocked) return;
+    final evaluated = game.evaluate(choiceId, prompt: prompt);
+    if (evaluated == null) return;
+    final writing = driver;
+    await writing.answer(
+        promptId: prompt.id,
+        target: prompt.targetGlyph,
+        correct: evaluated.correct,
+        onCommitted: () {
+          if (!mounted ||
+              !identical(round, game) ||
+              !identical(driver, writing)) {
+            game.invalidate();
+            return;
+          }
+          try {
+            final committed = writing.session;
+            if (committed == null || writing.requiresNewRound) {
+              throw StateError('The round ended before acknowledgement');
+            }
+            game.acknowledgeAnswer(evaluated, committed: committed);
+            setState(() {
+              picked = evaluated.choice.glyph;
+              correct = evaluated.correct;
+              feedback = evaluated.correct
+                  ? tr('Well done!', 'በጣም ጥሩ!')
+                  : tr('Try again', 'እንደገና ሞክር');
+            });
+          } on StateError {
+            _rejectAcknowledgement(game);
+          }
+        });
+  }
+
+  Future<void> hint(GameRound game, GamePrompt prompt) async {
     if (!mounted ||
         !identical(round, game) ||
-        game.position != position ||
         blocked ||
-        game.finished ||
-        hinted('slot.${game.position + 1}')) {
+        !game.supportsHint ||
+        !identical(game.currentPrompt, prompt) ||
+        hinted(prompt.id)) {
       return;
     }
-    final target = game.target!;
-    await driver.hint(
-        promptId: 'slot.${game.position + 1}',
-        target: target,
+    final writing = driver;
+    await writing.hint(
+        promptId: prompt.id,
+        target: prompt.targetGlyph,
         onCommitted: () {
-          if (!mounted || !identical(round, game)) return;
-          setState(() {
-            game.hint();
-            correct = null;
-            picked = null;
-            feedback = tr('Next letter: $target', 'ቀጣይ ፊደል: $target');
-          });
+          if (!mounted ||
+              !identical(round, game) ||
+              !identical(driver, writing)) {
+            game.invalidate();
+            return;
+          }
+          try {
+            final committed = writing.session;
+            if (committed == null || writing.requiresNewRound) {
+              throw StateError('The round ended before acknowledgement');
+            }
+            game.acknowledgeHint(prompt, committed: committed);
+            setState(() {
+              correct = null;
+              picked = null;
+              feedback = tr('Next letter: ${prompt.targetGlyph}',
+                  'ቀጣይ ፊደል: ${prompt.targetGlyph}');
+            });
+          } on StateError {
+            _rejectAcknowledgement(game);
+          }
         });
   }
 
   @override
   void dispose() {
+    _clearRound();
     driver.removeListener(_changed);
     driver.dispose();
     super.dispose();
@@ -182,14 +247,26 @@ class _FamilyTrainScreenState extends ConsumerState<FamilyTrainScreen> {
       if (id != null &&
           snapshot != null &&
           !snapshot.profiles.any((profile) => profile.id == id)) {
+        _clearRound();
         driver.reconcile();
       }
     });
     final busy = ref.watch(learningStorageBusyProvider);
     final removed = learnerRemoved;
-    final activeRound = driver.session != null && round != null && !removed;
-    final game = activeRound ? round! : preview;
-    final position = game.position;
+    if (driver.checkExpiry(notify: false) ||
+        driver.requiresNewRound ||
+        round?.invalidated == true ||
+        removed) {
+      _clearRound();
+    }
+    final current = round;
+    final prompt = current?.currentPrompt;
+    if (current?.invalidated == true) _clearRound();
+    final game = driver.session != null && !removed ? round : null;
+    final question = game == null ? null : prompt;
+    final activeRound = game != null;
+    final position = game?.completedItemCount ?? 0;
+    final orders = game == null ? const <String>[] : familyOrders;
     return Scaffold(
       appBar: AppBar(title: Text(tr('Family Train', 'የፊደል ባቡር'))),
       body: SafeArea(
@@ -262,28 +339,26 @@ class _FamilyTrainScreenState extends ConsumerState<FamilyTrainScreen> {
                               runSpacing: 12,
                               alignment: WrapAlignment.center,
                               children: [
-                                for (var i = 0; i < game.orders.length; i++)
+                                for (var i = 0; i < 7; i++)
                                   _TrainCar(
                                       order: i + 1,
-                                      glyph: i < game.position
-                                          ? game.orders[i]
-                                          : null,
-                                      active: i == game.position,
+                                      glyph: i < position ? orders[i] : null,
+                                      active: i == position,
                                       amharic: widget.amharic),
                               ]),
                           const SizedBox(height: 18),
                           Semantics(
-                              label: tr('${game.position} of 7 letters placed',
-                                  '${game.position} / 7'),
+                              label: tr('$position of 7 letters placed',
+                                  '$position / 7'),
                               child: ClipRRect(
                                   borderRadius: BorderRadius.circular(8),
                                   child: LinearProgressIndicator(
-                                      value: game.position / 7,
+                                      value: position / 7,
                                       minHeight: 7,
                                       color: FidelColors.primary,
                                       backgroundColor: FidelColors.border))),
                           const SizedBox(height: 8),
-                          Text('${game.position} / 7',
+                          Text('$position / 7',
                               textAlign: TextAlign.right,
                               style: const TextStyle(
                                   fontSize: 12,
@@ -300,7 +375,7 @@ class _FamilyTrainScreenState extends ConsumerState<FamilyTrainScreen> {
                         ? null
                         : () => start(expected: null),
                     child: Text(tr('Start Family Train', 'የፊደል ባቡርን ጀምር')))
-              else if (!game.finished) ...[
+              else if (!game.finished && question != null) ...[
                 Text(tr('Which letter comes next?', 'ቀጣዩን ፊደል ምረጥ'),
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.titleLarge),
@@ -310,20 +385,17 @@ class _FamilyTrainScreenState extends ConsumerState<FamilyTrainScreen> {
                     runSpacing: 10,
                     alignment: WrapAlignment.center,
                     children: [
-                      for (final glyph in game.choices)
+                      for (final choice in question.choices)
                         SizedBox(
                             width: 80,
                             height: 84,
                             child: OutlinedButton(
-                              onPressed: blocked ||
-                                      game.orders
-                                          .take(game.position)
-                                          .contains(glyph)
+                              onPressed: blocked || !choice.enabled
                                   ? null
-                                  : () => answer(game, position, glyph),
+                                  : () => answer(game, question, choice.id),
                               style: OutlinedButton.styleFrom(
                                   padding: const EdgeInsets.all(12),
-                                  backgroundColor: picked == glyph
+                                  backgroundColor: picked == choice.glyph
                                       ? (correct == true
                                           ? FidelColors.mint
                                           : FidelColors.peach)
@@ -332,15 +404,15 @@ class _FamilyTrainScreenState extends ConsumerState<FamilyTrainScreen> {
                                   disabledForegroundColor: FidelColors.primary
                                       .withValues(alpha: .45),
                                   side: BorderSide(
-                                      color: picked == glyph
+                                      color: picked == choice.glyph
                                           ? FidelColors.primary
                                           : FidelColors.border,
-                                      width: picked == glyph ? 2 : 1),
+                                      width: picked == choice.glyph ? 2 : 1),
                                   shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(22))),
                               child: FittedBox(
                                   fit: BoxFit.scaleDown,
-                                  child: Text(glyph,
+                                  child: Text(choice.glyph,
                                       style: const TextStyle(fontSize: 38))),
                             )),
                     ]),
@@ -352,12 +424,11 @@ class _FamilyTrainScreenState extends ConsumerState<FamilyTrainScreen> {
                     child: TextButton.icon(
                         icon: const FidelIcon(FidelIconType.spark,
                             size: 18, color: FidelColors.primary),
-                        onPressed:
-                            blocked || hinted('slot.${game.position + 1}')
-                                ? null
-                                : () => hint(game, position),
+                        onPressed: blocked || hinted(question.id)
+                            ? null
+                            : () => hint(game, question),
                         label: Text(tr('Hint', 'ፍንጭ')))),
-              ] else
+              ] else if (game.finished)
                 Container(
                     padding: const EdgeInsets.all(24),
                     decoration: BoxDecoration(
@@ -380,8 +451,8 @@ class _FamilyTrainScreenState extends ConsumerState<FamilyTrainScreen> {
                           textAlign: TextAlign.center),
                       const SizedBox(height: 8),
                       Text(
-                          tr('Retries: ${game.mistakes}',
-                              'ድጋሚ ሙከራ: ${game.mistakes}'),
+                          tr('Retries: ${game.completion?.incorrectCount ?? 0}',
+                              'ድጋሚ ሙከራ: ${game.completion?.incorrectCount ?? 0}'),
                           style: const TextStyle(
                               fontSize: 13, color: FidelColors.muted)),
                       const SizedBox(height: 20),
