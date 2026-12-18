@@ -43,6 +43,11 @@ Phases 00–04 are accepted through PRs #23/#24/#25/#26/#28/#29/[#30](https://gi
 
 ## Next milestone and decisions
 
+Release follow-up: [candidate gate record](release-gate-record.md) adds a
+machine-checked inventory of eleven blocked release gates. Final-package mode
+requires matching source and reviewer/time/evidence metadata for every gate.
+It is preparation only; no owner decision, review or device result is inferred.
+
 Audio engineering, the framework, all four consumers, lifecycle API, browser guidance, visible controls and live registry discovery are merged after six exact-head checks. Phase 07 is accepted through PR #40. Phase 08 remains separate and partial; the owner directed the current Phase 09 catalog/reader slice, documented in phase-09-handoff.md. Preserve aggregates and premium interactions. Native-speaker/reviewed content dependencies remain tracked; no recordings or approvals are fabricated. No public Pages or store deployment is approved.
 
 The owner explicitly approved `com.fidelkids.app` for both Android and iOS on 2026-12-17. Later content, native-speaker/educator, privacy, commercial, device/beta and release dependencies remain tracked in the audit and phase prompts.

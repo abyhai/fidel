@@ -2,6 +2,10 @@
 
 Status: development foundation, NOT approved for commercial distribution.
 
+The [candidate gate record](release-gate-record.md) tracks required decisions
+and evidence with a validator that rejects incomplete final packages. All
+eleven gates currently remain blocked.
+
 [Native toolchain preparation](release-toolchain.md) records the current store
 SDK requirements, unsigned review-artifact builds and the owner release package.
 These changes do not satisfy signing, device, content, commerce or legal gates.

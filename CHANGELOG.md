@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-18 — Candidate release gate tracking
+
+- Added an explicit record of eleven blocked release gates and tested source-bound review metadata validation.
+- Planning CI validates the record; a separate strict command rejects incomplete final packages. Human approval, billing and device work remain pending.
+
 ## 2026-12-18 — Native QA evidence and owner operator record
 
 - Recorded 43 passing real SQLite/assessed-UI integration cases on each Android API35 and iOS18.5, alongside exact-SHA review-stack checks and explicit physical-device/beta limitations.
