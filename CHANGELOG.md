@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-18 — Phase 08 Balloon visual foundation
+
+- Added an immutable validated presentation of existing matching questions with stationary choice identities, without new scoring, sessions, persistence or UI.
+- Added six portable foundation tests covering age defaults/overrides, fixed seed vectors, retry assistance, immutability and invalid inputs. Local focused validation passes 17 tests and analysis; hosted platform acceptance remains pending. See [scope and next migration boundary](docs/balloon-visual-foundation.md).
+
 ## 2026-12-17 — Explicit learner-switch coordination foundation
 
 - Added an ephemeral parent request/owner contract and one-use callback fences for exact pending retry, acknowledged retirement and truthful preference/cleanup results through the existing driver queue.
