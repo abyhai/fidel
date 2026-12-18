@@ -173,11 +173,9 @@ async function clickLabel(label) {
     if (!candidates.length) return null;
     const target = candidates[0].element;
     const initial = target.getBoundingClientRect();
-    if (initial.x + initial.width/2 < 0 || initial.x + initial.width/2 > innerWidth ||
-        initial.y + initial.height/2 < 0 || initial.y + initial.height/2 > innerHeight) {
-      target.scrollIntoView({block:'center'});
-    }
-    const first = target.getBoundingClientRect();
+    // HTML semantics nodes can scroll independently from Flutter's painted
+    // surface. Only real wheel input may bring an offscreen control into view.
+    const first = initial;
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     if (!target.isConnected || target.getAttribute('aria-disabled') === 'true') return null;
     const box = target.getBoundingClientRect();
@@ -327,6 +325,7 @@ async function playMatchingRound(kind) {
 
 async function playEvidenceActivities() {
   await clickLabel('Play'); await waitForText('Fidel Detective');
+  await waitFor(() => evaluate(`${deepElements}.some(element => element.getAttribute('role') === 'radio' && (element.getAttribute('aria-label') ?? '').includes('3 choices') && element.getAttribute('aria-checked') === 'true')`), 'checked matching choice radio semantics');
   assert.deepEqual((await inspect()).evidence['smoke-a'].activities, [], 'Browsing creates no assessed evidence.');
   assert.equal(await storedSessionCount(), 0, 'Exploration and browsing must not even reserve a session.');
   await clickLabel('Let’s play');
@@ -558,15 +557,16 @@ try {
   await screenshot('family-selected');
   await clickLabel('Back'); await waitForText('Fidel Detective');
   await waitForText('3 matches · take your time');
-  // Flutter 3.27 HTML exposes these as buttons without selected-state ARIA.
-  // The real-SQL native switch regression checks 2 selected and 3/4 unselected;
-  // here retain actual control, toddler-length, no-auto-start and data checks.
+  // The explicit wrapper exposes mutually exclusive checked radio controls.
   assert.deepEqual(await evaluate(`${deepElements}.filter(element =>
-    element.matches('[flt-tappable], [role="button"], button') &&
+    element.matches('[role="radio"]') &&
     element.getAttribute('aria-disabled') !== 'true' &&
     element.getBoundingClientRect().width > 0 && element.getBoundingClientRect().height > 0)
-    .map(element => (element.textContent ?? '').trim()).filter(text => /^[234] choices$/.test(text)).sort()`),
+    .map(element => (element.getAttribute('aria-label') ?? '').trim()).filter(text => /^[234] choices$/.test(text)).sort()`),
   ['2 choices', '3 choices', '4 choices'], 'The reset toddler menu retains all three enabled choice controls.');
+  assert.deepEqual(await evaluate(`${deepElements}.filter(element => element.getAttribute('role') === 'radio' &&
+    element.getAttribute('aria-checked') === 'true').map(element => element.getAttribute('aria-label')).sort()`),
+    ['2 choices'], 'Only the toddler default is checked after the learner switch.');
   await screenshot('switched-play-intro');
   await clickLabel('Read'); await waitForText('Reading Academy');
   await waitForText('Word 1: Honey');
@@ -611,7 +611,7 @@ try {
   await waitForText('Let’s play'); await screenshot('home-320');
   assert.deepEqual(exceptions, [], 'Browser must not report uncaught JavaScript/Dart exceptions.');
   assert.deepEqual(mediaRequests, [], 'The empty approved recording catalog must make no media requests.');
-  await writeFile(join(artifactDirectory, 'result.json'), JSON.stringify({ browser: browserName, browserVersion, urlPath: '/fidel/', productionEntry: { origin: productionAddress, separateFromSmokeOrigin: new URL(productionAddress).origin !== new URL(address).origin, onboarding: true, fullReload: true, navigation: true, rendererBuilds: productionRenderers, smokeBridgeAbsent: true }, testEntryRenderer: 'html', fullReload: true, preferencesPersisted: true, learnerSwitchPersisted: true, learnerSwitchRetiresOriginalRound: true, choiceChipSelectionAriaExposed: false, completedEnvelopesRetainedExactly: 4, abandonedEnvelopes: 1, fourActivitiesPlayed: true, wrongAndHintAssistance: true, skillReports: true, realAudioBundleGate: true, mediaRequests, offlineReload: true, originStoppedDuringOffline: true, fonts, initialSyntheticData: seeded, syntheticData: selected, uncaughtExceptions: exceptions }, null, 2));
+  await writeFile(join(artifactDirectory, 'result.json'), JSON.stringify({ browser: browserName, browserVersion, urlPath: '/fidel/', productionEntry: { origin: productionAddress, separateFromSmokeOrigin: new URL(productionAddress).origin !== new URL(address).origin, onboarding: true, fullReload: true, navigation: true, rendererBuilds: productionRenderers, smokeBridgeAbsent: true }, testEntryRenderer: 'html', fullReload: true, preferencesPersisted: true, learnerSwitchPersisted: true, learnerSwitchRetiresOriginalRound: true, choiceChipSelectionAriaExposed: true, completedEnvelopesRetainedExactly: 4, abandonedEnvelopes: 1, fourActivitiesPlayed: true, wrongAndHintAssistance: true, skillReports: true, realAudioBundleGate: true, mediaRequests, offlineReload: true, originStoppedDuringOffline: true, fonts, initialSyntheticData: seeded, syntheticData: selected, uncaughtExceptions: exceptions }, null, 2));
   console.log(`${browserName} smoke passed: production onboarding, four assessed activities, skill reports, real audio-bundle gate with zero approved recordings/media requests, persistence, origin-stopped offline reload and 320px rendering.`);
 } catch (error) {
   if (client && sessionId) { try { await screenshot('failure'); } catch {} }

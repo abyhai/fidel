@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18 — Accessible UI refinement
+
+- Added checked radio semantics and visible checkmarks to Play difficulty choices, preserving Material keyboard and pointer behavior.
+- Excluded hidden retained tabs from focus and made Family/report/map status panels scroll safely at large text and in landscape.
+- Added keyboard, semantics, contrast and narrow-layout regressions plus four actual bilingual captures. See [Phase 12 evidence](docs/phase-12-refinement.md).
+
 ## 2026-12-18 — Adventure quests and earned keepsakes
 
 - Added optional daily quests, completion-derived stars/badges and deterministic original collectibles, with an original Treasure Island scene and four-world adventure map.

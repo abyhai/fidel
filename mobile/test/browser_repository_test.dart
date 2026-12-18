@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'adaptive_learning_test.dart' as adaptive_learning;
 import 'retained_progress_test.dart' as retained_progress;
 import 'adventure_progress_test.dart' as adventure_progress;
+import 'ui_refinement_test.dart' as ui_refinement;
 import 'reading_catalog_test.dart' as reading_catalog;
 import 'story_forest_test.dart' as story_forest;
 
@@ -37,6 +38,7 @@ void main() {
   group('Adaptive skill mastery and planning', adaptive_learning.main);
   group('Retained adaptive progress and review policy', retained_progress.main);
   group('Completion-based adventure rewards', adventure_progress.main);
+  group('Accessible status and selection controls', ui_refinement.main);
   group('Reading package review gates', reading_catalog.main);
   group('Offline story reader', story_forest.main);
   group('Balloon visual plan', balloon_visual.main);

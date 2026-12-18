@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/learning/evidence_providers.dart';
 import '../../core/design/fidel_icon.dart';
 import '../../core/design/fidel_theme.dart';
+import '../../core/design/fidel_status_panel.dart';
 import '../../core/profiles/child_profile.dart';
 import '../../core/journey/journey_controller.dart';
 import '../../core/journey/journey_preferences.dart';
@@ -173,26 +174,20 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(tr('Family profiles', 'የቤተሰብ መለያዎች'))),
       body: profiles.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stack) => Center(
-            child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Semantics(
-                liveRegion: true,
-                child: const Text(
-                  'Learning data could not be opened. Your saved data has not been reset.',
-                  textAlign: TextAlign.center,
-                )),
-            const SizedBox(height: 16),
-            FilledButton(
-              onPressed: () {
-                ref.read(journeyProvider.notifier).retry();
-              },
-              child: const Text('Retry loading profiles'),
-            ),
-          ]),
-        )),
+        loading: () => FidelStatusPanel(
+            message: tr('Opening saved profiles…', 'የተቀመጡ መለያዎችን በመክፈት ላይ…'),
+            loading: true),
+        error: (error, stack) => FidelStatusPanel(
+          message: tr(
+              'Learning data could not be opened. Your saved data has not been reset.',
+              'የመማር መረጃን መክፈት አልተቻለም። የተቀመጠው መረጃ አልተሰረዘም።'),
+          action: FilledButton(
+            onPressed: () {
+              ref.read(journeyProvider.notifier).retry();
+            },
+            child: Text(tr('Retry loading profiles', 'መለያዎችን እንደገና ክፈት')),
+          ),
+        ),
         data: (items) => ListView(
           padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),
           children: [

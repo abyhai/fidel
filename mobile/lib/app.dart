@@ -120,57 +120,72 @@ class _FidelKidsAppState extends ConsumerState<FidelKidsApp>
       home:
           JourneyLanding(child: LayoutBuilder(builder: (context, constraints) {
         final wide = constraints.maxWidth >= 900;
-        final stack = IndexedStack(key: journeyKey, index: selected, children: [
-          AudioVisibilityScope(
-              visible: activeJourney && selected == 0,
-              child: AdventureHome(
-                  strings: strings,
-                  onSelect: select,
-                  companion: mascotFor(
-                      journey.snapshot?.activeLearnerPreferences?.companion ??
+        final stack = IndexedStack(
+            key: journeyKey,
+            index: selected,
+            children: [
+              AudioVisibilityScope(
+                  visible: activeJourney && selected == 0,
+                  child: AdventureHome(
+                      strings: strings,
+                      onSelect: select,
+                      companion: mascotFor(journey
+                              .snapshot?.activeLearnerPreferences?.companion ??
                           JourneyCompanion.buna),
-                  onCompanionSelected: storageBusy
-                      ? null
-                      : (friend) {
-                          final id = journey.snapshot?.activeProfile?.id;
-                          if (id != null) {
-                            ref.read(journeyProvider.notifier).companion(id,
-                                JourneyCompanion.values.byName(friend.name));
-                          }
-                        },
-                  recommendation: ref.watch(homeRecommendationProvider),
-                  onRetryRecommendation: storageBusy
-                      ? null
-                      : () async {
-                          if (ref.read(learningStorageBusyProvider)) return;
-                          await ref
-                              .read(journeyProvider.notifier)
-                              .retry(reopen: true);
-                          if (mounted) {
-                            ref.invalidate(homeRecommendationProvider);
-                          }
-                        })),
-          if (visited.contains(1))
-            AudioVisibilityScope(
-                visible: activeJourney && selected == 1,
-                child: FidelLibrary(strings: strings))
-          else
-            const SizedBox.shrink(),
-          if (visited.contains(2))
-            AudioVisibilityScope(
-                visible: activeJourney && selected == 2,
-                child: GameScreen(
-                    key: const ValueKey('games-surface'), amharic: amharic))
-          else
-            const SizedBox.shrink(),
-          if (visited.contains(3))
-            AudioVisibilityScope(
-                visible: activeJourney && selected == 3,
-                child: ReadingScreen(
-                    key: const ValueKey('reading-surface'), amharic: amharic))
-          else
-            const SizedBox.shrink(),
-        ]);
+                      onCompanionSelected: storageBusy
+                          ? null
+                          : (friend) {
+                              final id = journey.snapshot?.activeProfile?.id;
+                              if (id != null) {
+                                ref.read(journeyProvider.notifier).companion(
+                                    id,
+                                    JourneyCompanion.values
+                                        .byName(friend.name));
+                              }
+                            },
+                      recommendation: ref.watch(homeRecommendationProvider),
+                      onRetryRecommendation: storageBusy
+                          ? null
+                          : () async {
+                              if (ref.read(learningStorageBusyProvider)) return;
+                              await ref
+                                  .read(journeyProvider.notifier)
+                                  .retry(reopen: true);
+                              if (mounted) {
+                                ref.invalidate(homeRecommendationProvider);
+                              }
+                            })),
+              if (visited.contains(1))
+                AudioVisibilityScope(
+                    visible: activeJourney && selected == 1,
+                    child: FidelLibrary(strings: strings))
+              else
+                const SizedBox.shrink(),
+              if (visited.contains(2))
+                AudioVisibilityScope(
+                    visible: activeJourney && selected == 2,
+                    child: GameScreen(
+                        key: const ValueKey('games-surface'), amharic: amharic))
+              else
+                const SizedBox.shrink(),
+              if (visited.contains(3))
+                AudioVisibilityScope(
+                    visible: activeJourney && selected == 3,
+                    child: ReadingScreen(
+                        key: const ValueKey('reading-surface'),
+                        amharic: amharic))
+              else
+                const SizedBox.shrink(),
+            ]
+                .asMap()
+                .entries
+                .map((entry) => ExcludeFocus(
+                      excluding: selected != entry.key,
+                      child: FocusTraversalGroup(
+                          policy: ReadingOrderTraversalPolicy(),
+                          child: entry.value),
+                    ))
+                .toList());
         final content = Column(children: [
           _header(context, wide),
           if (journey.failure != null)

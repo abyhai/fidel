@@ -1,0 +1,33 @@
+{
+  "base": "a87b85e10beb5e491395b6397dcba88513657130",
+  "flutter": "3.27.4",
+  "dart": "3.6.2",
+  "nativeTests": 597,
+  "chromeTests": 333,
+  "edgeTests": 333,
+  "nodeTests": 62,
+  "analysis": "pass",
+  "formatFiles": 185,
+  "formatChanged": 0,
+  "offlineEnforcedLock": "pass",
+  "productionBuildSeconds": 46.4,
+  "offlineAssets": 41,
+  "smokeBuildSeconds": 95.8,
+  "actualCaptures": 4,
+  "physicalDevices": "not available",
+  "humanReview": "pending",
+  "sourceHashes": {
+    "mobile/lib/core/design/fidel_choice_chip.dart": "a490410313a817ab679dbc542304c3cc75e5d48feb795e7b614390e51e309c35",
+    "tool/run-web-smoke.mjs": "bf6cd44cb4044f00423a7076d00cc02238abedebddc484c6fa416429167c20d4",
+    "mobile/lib/features/profiles/learning_report_screen.dart": "ca2d1daca25f1dc7a7ac390e858f41b478935666422e4052e2bf7076afcffd4c",
+    "mobile/lib/features/profiles/profile_screen.dart": "1554c604d1df9f49b7e51a6005b838c627c85a84f2d7b9fb488d7f650e6b16b8",
+    "mobile/test/navigation_test.dart": "d150429a2728ce218657d552bad8c614afd5a462f098f017856839dff7dda032",
+    "mobile/lib/app.dart": "7270f31d06222c7676bc93a83a2cd75c4e9a0161864ca27e171d3b7f0f99aa8d",
+    "mobile/lib/features/adventure/adventure_screen.dart": "a6b174d86f18fde9b339433d2cfbf25bdf1b214f7384d5353ec0ac74fb4788c4",
+    "mobile/lib/features/games/game_screen.dart": "0db16ac408dd4715f73be91f2959a1dac2f261c2cdeddadc38bef0a1e09712af",
+    "mobile/lib/core/design/fidel_status_panel.dart": "69db5929b6df29f3bff7ebcd0667df9cd7ae31a162025002418e4433960c0a67",
+    "mobile/test/browser_repository_test.dart": "f122d68ea21bf66fa053a8e0b7c2fec536a3b47e65c5468f3b17c4312e287c77",
+    "mobile/tool/capture_refinement_test.dart": "457c62cdb8f9cb12330eaaa5347cb972c50cf6ba1078275c86d7728e82327bfd",
+    "mobile/test/ui_refinement_test.dart": "ac79e3883ccd7ca537bd3a211e25d89df0374211d175813dbc0650be90334cd1"
+  }
+}

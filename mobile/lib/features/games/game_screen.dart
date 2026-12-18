@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/design/celebration_frame.dart';
 import '../../core/design/fidel_icon.dart';
 import '../../core/design/fidel_theme.dart';
+import '../../core/design/fidel_choice_chip.dart';
 import '../../core/design/mascot.dart';
 import '../../core/games/framework/game_configuration.dart';
 import '../../core/games/framework/game_round.dart';
@@ -443,8 +444,8 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                     const SizedBox(height: 10),
                     Wrap(spacing: 8, runSpacing: 8, children: [
                       for (final count in [2, 3, 4])
-                        ChoiceChip(
-                          label: Text(tr('$count choices', '$count ምርጫዎች')),
+                        FidelChoiceChip(
+                          label: tr('$count choices', '$count ምርጫዎች'),
                           selected: choiceCount == count,
                           onSelected:
                               storageBusy || driver.busy || driver.hasPending
@@ -455,12 +456,6 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                                         setState(() => choiceOverride = count);
                                       }
                                     },
-                          showCheckmark: false,
-                          selectedColor: FidelColors.lavender,
-                          side: BorderSide(
-                              color: choiceCount == count
-                                  ? FidelColors.primary
-                                  : FidelColors.border),
                         ),
                     ]),
                     const SizedBox(height: 18),

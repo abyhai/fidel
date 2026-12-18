@@ -4,6 +4,7 @@ import '../../core/design/celebration_frame.dart';
 import '../../core/design/fidel_icon.dart';
 import '../../core/design/fidel_scene.dart';
 import '../../core/design/fidel_theme.dart';
+import '../../core/design/fidel_status_panel.dart';
 import '../../core/design/mascot.dart';
 import '../../core/journey/journey_controller.dart';
 import '../../core/learning/evidence_providers.dart';
@@ -86,32 +87,29 @@ class AdventureScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(tr('My adventure map', 'የእኔ የጀብዱ ካርታ'))),
       body: view.when(
-          loading: () => Center(
-              child: Text(
-                  tr('Opening saved adventures…', 'የተቀመጡ ጀብዱዎችን በመክፈት ላይ…'))),
-          error: (_, __) => Center(
-              child: Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Column(mainAxisSize: MainAxisSize.min, children: [
-                    Text(tr(
-                        'Saved adventures could not be opened. Please retry.',
-                        'የተቀመጡ ጀብዱዎችን መክፈት አልተቻለም። እንደገና ሞክር።')),
-                    TextButton(
-                        onPressed: ref.watch(learningStorageBusyProvider)
-                            ? null
-                            : () {
-                                if (ref
-                                    .read(learningStorageReopenerProvider)()) {
-                                  ref.invalidate(adventureViewProvider);
-                                }
-                              },
-                        child: Text(tr('Retry', 'እንደገና ሞክር'))),
-                  ]))),
+          loading: () => FidelStatusPanel(
+              message:
+                  tr('Opening saved adventures…', 'የተቀመጡ ጀብዱዎችን በመክፈት ላይ…'),
+              loading: true),
+          error: (_, __) => FidelStatusPanel(
+                message: tr(
+                    'Saved adventures could not be opened. Please retry.',
+                    'የተቀመጡ ጀብዱዎችን መክፈት አልተቻለም። እንደገና ሞክር።'),
+                action: TextButton(
+                    onPressed: ref.watch(learningStorageBusyProvider)
+                        ? null
+                        : () {
+                            if (ref.read(learningStorageReopenerProvider)()) {
+                              ref.invalidate(adventureViewProvider);
+                            }
+                          },
+                    child: Text(tr('Retry', 'እንደገና ሞክር'))),
+              ),
           data: (data) => data == null ||
                   data.profile.id != ref.watch(activeChildProvider)
-              ? Center(
-                  child: Text(tr('Choose an explorer in Family first.',
-                      'መጀመሪያ ከቤተሰብ ውስጥ ተጫዋች ምረጥ።')))
+              ? FidelStatusPanel(
+                  message: tr('Choose an explorer in Family first.',
+                      'መጀመሪያ ከቤተሰብ ውስጥ ተጫዋች ምረጥ።'))
               : ListView(
                   key: const PageStorageKey('adventure-map'),
                   padding: const EdgeInsets.all(20),

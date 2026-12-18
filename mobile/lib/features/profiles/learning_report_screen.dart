@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/design/fidel_icon.dart';
 import '../../core/design/fidel_theme.dart';
+import '../../core/design/fidel_status_panel.dart';
 import '../../core/journey/journey_controller.dart';
 import '../../core/journey/journey_preferences.dart';
 import '../../core/learning/durable_evidence.dart';
@@ -63,27 +64,23 @@ class _LearningReportScreenState extends ConsumerState<LearningReportScreen> {
         future: report,
         builder: (context, snapshot) {
           if (snapshot.hasError) {
-            return Center(
-                child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                const FidelIcon(FidelIconType.heart,
-                    size: 36, color: FidelColors.primary),
-                const SizedBox(height: 16),
-                Text(
-                    tr('The report could not be opened. Your saved progress has not been reset.',
-                        'ሪፖርቱን መክፈት አልተቻለም። የተቀመጠው እድገት አልተሰረዘም።'),
-                    textAlign: TextAlign.center),
-                const SizedBox(height: 16),
-                FilledButton(
-                    onPressed: busy ? null : retry,
-                    child: Text(tr('Retry report', 'ሪፖርቱን እንደገና ክፈት'))),
-              ]),
-            ));
+            return FidelStatusPanel(
+              leading: const FidelIcon(FidelIconType.heart,
+                  size: 36, color: FidelColors.primary),
+              message: tr(
+                  'The report could not be opened. Your saved progress has not been reset.',
+                  'ሪፖርቱን መክፈት አልተቻለም። የተቀመጠው እድገት አልተሰረዘም።'),
+              action: FilledButton(
+                  onPressed: busy ? null : retry,
+                  child: Text(tr('Retry report', 'ሪፖርቱን እንደገና ክፈት'))),
+            );
           }
           final data = snapshot.data;
           if (data == null) {
-            return const Center(child: CircularProgressIndicator());
+            return FidelStatusPanel(
+                message:
+                    tr('Opening saved progress…', 'የተቀመጠውን እድገት በመክፈት ላይ…'),
+                loading: true);
           }
           final matching = data.matching;
           return ListView(
