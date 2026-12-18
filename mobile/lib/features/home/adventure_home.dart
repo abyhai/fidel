@@ -10,6 +10,7 @@ import '../../core/design/fidel_scene.dart';
 import '../../core/design/fidel_theme.dart';
 import '../../core/design/mascot.dart';
 import '../../core/localization/fidel_strings.dart';
+import '../adventure/adventure_screen.dart';
 
 class AdventureHome extends StatefulWidget {
   const AdventureHome(
@@ -65,6 +66,8 @@ class _AdventureHomeState extends State<AdventureHome> {
             if (widget.recommendation != null) ...[
               const SizedBox(height: 22),
               _nextActivity(context),
+              const SizedBox(height: 18),
+              AdventureEntry(amharic: widget.strings.amharic),
             ],
             const SizedBox(height: 24),
             Row(children: [
@@ -112,6 +115,19 @@ class _AdventureHomeState extends State<AdventureHome> {
                       mascot: FidelMascot.buna,
                       color: FidelColors.lavender,
                       onTap: () => widget.onSelect(3),
+                    )),
+                SizedBox(
+                    width: width,
+                    child: _WorldCard(
+                      title: tr('Treasures', 'ስጦታዎች'),
+                      worldName: tr('Treasure Island', 'የስጦታ ደሴት'),
+                      world: FidelWorld.island,
+                      mascot: guide,
+                      color: FidelColors.mint,
+                      onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                              builder: (_) => AdventureScreen(
+                                  amharic: widget.strings.amharic))),
                     )),
               ]);
             }),

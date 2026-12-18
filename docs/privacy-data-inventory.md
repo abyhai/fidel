@@ -22,4 +22,11 @@ selected-answer payload. Initial legacy summaries migrate with empty target
 records rather than invented history. Home/practice plans are ephemeral and
 use UTC day plus injected randomness, with no daily child activity log. Reviewed
 confusion-pair configuration is compiled content, not collected answers.
+Phase 11 summary payload 3 adds a single current UTC day plus per-activity
+completion counts for optional daily goals. Storage maintenance/open/restore
+clears non-current day counts, including after late completion receipts. No
+dated quest list is retained. Lifetime stars, collectibles and badges are
+deterministic views of existing real `completedSessions` totals; there is no
+second reward ledger or child financial data. All summaries cascade on learner
+deletion. Map views/companion reactions never create evidence or transmission.
 Do not collect production child data or enable analytics without approved privacy design.

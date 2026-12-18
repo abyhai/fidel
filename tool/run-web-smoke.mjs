@@ -161,7 +161,8 @@ async function waitForText(text) {
 }
 
 async function clickLabel(label) {
-  const rectangle = await waitFor(() => evaluate(`(async () => {
+  const rectangle = await waitFor(async () => {
+    const found = await evaluate(`(async () => {
     const label = ${JSON.stringify(label)};
     const candidates = ${deepElements}.filter(element => element.matches('[flt-tappable], [role="button"], [role="tab"], button')).map(element => {
       const text = [element.getAttribute('aria-label') ?? '', element.innerText ?? '', element.getAttribute('title') ?? ''].join(' ').trim();
@@ -181,8 +182,19 @@ async function clickLabel(label) {
     if (!target.isConnected || target.getAttribute('aria-disabled') === 'true') return null;
     const box = target.getBoundingClientRect();
     if ([box.x-first.x,box.y-first.y,box.width-first.width,box.height-first.height].some(value => Math.abs(value) > 0.5)) return null;
+    if (box.y + box.height/2 < 0 || box.y + box.height/2 > innerHeight) {
+      return { scroll: true, x: Math.max(1,Math.min(innerWidth-1,box.x+box.width/2)), y:innerHeight/2,
+        deltaY:Math.max(-500,Math.min(500,box.y+box.height/2-innerHeight/2)) };
+    }
     return { x:box.x+box.width/2, y:box.y+box.height/2 };
-  })()`), `click target: ${label}`);
+  })()`);
+    if (found?.scroll) {
+      const {scroll, ...wheel} = found;
+      await client.send('Input.dispatchMouseEvent', {type:'mouseWheel',...wheel,deltaX:0}, sessionId);
+      return null;
+    }
+    return found;
+  }, `click target: ${label}`);
   await client.send('Input.dispatchMouseEvent', { type: 'mousePressed', ...rectangle, button: 'left', clickCount: 1 }, sessionId);
   await client.send('Input.dispatchMouseEvent', { type: 'mouseReleased', ...rectangle, button: 'left', clickCount: 1 }, sessionId);
 }
@@ -439,6 +451,11 @@ try {
   assert.equal(seeded.attemptsA, 3); assert.equal(seeded.streakA, 3); assert.equal(seeded.attemptsB, 1); assert.equal(seeded.streakB, 0);
   await waitForText('Let’s play');
   await screenshot('home-desktop');
+  await clickLabel('My adventure map'); await waitForText('Today’s little quests'); await waitForText('0 earned stars');
+  await screenshot('adventure-map-empty');
+  assert.deepEqual(await inspect(), seeded, 'Map browsing cannot manufacture rewards, dated quests or learning evidence.');
+  await clickLabel('Back');
+  await waitForText('Pick your adventure!');
   await clickLabel('Learn'); await waitForText('Hello, letters!');
   await clickLabel('ሀ family, seven letters'); await waitForText('Recording coming soon');
   assert.equal(await evaluate(`${deepElements}.some(element => element.matches('[role="button"]') && (element.getAttribute('aria-label') ?? element.innerText ?? '').includes('Listen') && element.getAttribute('aria-disabled') === 'true')`), true, 'Unapproved audio must stay disabled.');
@@ -462,11 +479,17 @@ try {
   await client.send('Page.reload', {}, sessionId); boot = await ready(boot);
   assert.deepEqual(await inspect(), played, 'Profiles, preferences, aggregates and all four activity summaries must survive a complete browser page reload.');
   await waitForText('Let’s play');
+  await clickLabel('My adventure map'); await waitForText('Today’s little quests'); await waitForText('4 earned stars');
+  await waitForText('Your trail · 2 / 4 treasures');
+  await screenshot('adventure-map-earned');
+  assert.deepEqual(await inspect(), played, 'Opening earned treasures after restart must preserve all completion summaries exactly.');
+  await clickLabel('Back');
+  await waitForText('Pick your adventure!');
   const completedRecords = await storedSessionRecords();
   assert.equal(completedRecords.length, 4);
   assert.ok(completedRecords.every(record => record.recordType === 'session' &&
     record.payload.session.status === 'completed' && record.payload.completion !== null));
-  await clickLabel('Play'); await waitForText('Fidel Detective');
+  await clickLabel('Play Tab 3 of 4'); await waitForText('Fidel Detective');
   await clickLabel('Let’s play');
   const fifthTarget = await matchingTarget();
   await clickLabel(fifthTarget);
@@ -565,6 +588,10 @@ try {
   assert.equal(await storedSessionCount(), 5, 'Four completed and one explicitly abandoned envelope survive the origin-stopped offline reload.');
   assert.deepEqual(await storedSessionRecords(), switchedRecords, 'Full and offline reloads retain every original envelope and the one explicitly retired A round.');
   await waitForText('Let’s play'); await screenshot('offline-home');
+  await clickLabel('My adventure map'); await waitForText('Today’s little quests'); await waitForText('0 earned stars');
+  await screenshot('offline-sibling-adventure-map');
+  assert.deepEqual(await inspect(), selected, 'Offline sibling map must expose no original-learner rewards and must not change persistent data.');
+  await clickLabel('Back');
   await clickLabel('Learn'); await waitForText('Hello, letters!');
   await clickLabel('Play'); await waitForText('Fidel Detective');
   await clickLabel('Read'); await waitForText('Reading Academy');

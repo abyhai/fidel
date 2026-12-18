@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18 — Adventure quests and earned keepsakes
+
+- Added optional daily quests, completion-derived stars/badges and deterministic original collectibles, with an original Treasure Island scene and four-world adventure map.
+- Kept rewards atomic and replay-safe through existing completion receipts. Added expiring current-day aggregates, legacy summary migration, isolated learner views and storage-error recovery.
+- Added native/browser regression coverage, full browser map/offline assertions and actual bilingual large-text captures. See [Phase 11 architecture](docs/adventure-quests.md); no release approval or Phase 12 work is implied.
+
 ## 2026-12-18 — Durable adaptive practice and daily recommendations
 
 - Folded skill-specific progress into version-2 summaries atomically with committed answers on SQLite and IndexedDB, preserving legacy totals, receipt replay, deletion and detail retention.

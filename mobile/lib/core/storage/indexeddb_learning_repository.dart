@@ -833,6 +833,15 @@ final class IndexedDbLearningRepository
               .delete(stored.id.toJS));
         }
         await _writeEvidenceMetadata(transaction, metadata);
+        final summaries =
+            await _rows(transaction.objectStore(_learningSummaries).getAll());
+        for (final row in summaries) {
+          final current = _decodeEvidenceSummary(row);
+          final pruned = current.expireDaily(metadata.observedNow);
+          if (!identical(current, pruned)) {
+            await _writeEvidenceSummary(transaction, pruned);
+          }
+        }
         return rows.length;
       }, maintainEvidence: false);
 
@@ -950,7 +959,8 @@ final class IndexedDbLearningRepository
           if (reduction.attempt != null || reduction.completion != null) {
             final summary =
                 await _readEvidenceSummary(transaction, stored.profileId);
-            await _writeEvidenceSummary(transaction, summary.record(reduction));
+            await _writeEvidenceSummary(transaction,
+                summary.record(reduction).expireDaily(metadata.observedNow));
           }
           final glyph = reduction.legacyMasteryGlyph;
           if (glyph != null) {

@@ -179,7 +179,7 @@ void main() {
       ),
     ];
     for (final (record, decode) in records) {
-      final currentVersion = record.containsKey('progress') ? '2' : '1';
+      final currentVersion = record.containsKey('adventure') ? '3' : '1';
       expect(record['schemaVersion'], currentVersion);
       for (final version in <Object?>[
         1,
@@ -187,7 +187,7 @@ void main() {
         true,
         null,
         if (currentVersion == '1') '2',
-        '3',
+        '4',
         '01'
       ]) {
         expect(() => decode({...record, 'schemaVersion': version}),
