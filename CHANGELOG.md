@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-18 — Isolated offline content storage
+
+- Added separate SQLite/IndexedDB content databases with atomic activation, digest/version conflicts, previous-package rollback and offline corruption recovery.
+- Added shared adapter regressions, actual SQL failure injection and concurrent browser/restart coverage. Teacher import/lesson controls remain a subsequent slice; see [runtime architecture](docs/content-runtime.md).
+
 ## 2026-12-18 — Data-only content packages and local review tooling
 
 - Added bounded schemas for curriculum references and authored content, exact review hashes/provenance, dependency/asset validation and stable progress identities.

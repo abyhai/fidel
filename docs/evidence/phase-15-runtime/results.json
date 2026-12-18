@@ -1,0 +1,8 @@
+{
+  "note": "Full native/browser suites precede final canonical-size guard; final native storage suite and analysis passed after guard; hosted final checks pending.",
+  "native": 640,
+  "chrome": 364,
+  "edge": 364,
+  "base": "4b96238d1063ad747fcac5781d106bf5fca64807",
+  "finalStorageFocused": 8
+}

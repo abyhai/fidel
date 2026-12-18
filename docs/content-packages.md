@@ -1,9 +1,9 @@
 # Content packages and local maintainer tooling
 
 Phase 15 is partial. The first slice supplies a shared Dart schema and local CLI;
-it does not yet install a package into the application. Runtime storage,
-known-good recovery/rollback and the gated teacher import/lesson path follow in
-a separate PR. No production content or reviewer approval was invented.
+the [separate runtime storage slice](content-runtime.md) adds transactional
+activation and known-good rollback. The gated teacher import/lesson path follows
+in a subsequent PR. No production content or reviewer approval was invented.
 
 ## Data and identity
 

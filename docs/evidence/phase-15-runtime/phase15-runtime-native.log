@@ -1,0 +1,10 @@
+00:00 +0: loading J:/fidel/fidel/mobile/test/content_repository_test.dart
+00:00 +0: Native content transactions empty is safe; activation is idempotent and explicit rollback retains history
+00:00 +1: Native content transactions same version different digest rejected; invalid import preserves active
+00:00 +2: Native content transactions storage failure rolls back the whole mutation
+00:00 +3: Native content transactions corrupt active recovers previous offline and preserves damaged storage
+00:00 +4: Native content transactions no valid package falls back to bundled content without clearing evidence
+00:01 +5: Native content transactions unknown storage schema fails visibly and cannot be overwritten
+00:01 +6: restart reuses the same content database and never creates learner tables
+00:01 +7: actual SQLite write failure preserves known-good package
+00:01 +8: All tests passed!
