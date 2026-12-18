@@ -121,3 +121,6 @@
 - Added an evidence-backed [implementation audit](docs/current-implementation-audit.md) and [status tracker](docs/implementation-status.md); reconciled historical font, illustration, workflow and test claims.
 - Added dependency-free planning-document validation and regression tests for phase inventories, local links and completion/evidence consistency, with CI.
 - Identified the ignored browser preview and permanent native configuration as the next foundation work. Public deployment, educational approval, commercial decisions and release remain separately gated.
+
+- Completed coordinated learner switching (PR #40), preserving exact pending saves and safely resetting all four activity views.
+- Stabilized browser worker registration URLs across Flutter build tokens to prevent duplicate same-build update notices; natural activation and local data remain preserved.
