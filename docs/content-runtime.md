@@ -1,8 +1,9 @@
 # Offline content package storage
 
 The Phase 15 storage slice adds `ContentRepository` and separate native SQLite
-and browser IndexedDB adapters. It does not yet add the teacher import or lesson
-launch UI. The [authoring schema/CLI](content-packages.md) remains shared.
+and browser IndexedDB adapters. The subsequent [teacher import and lesson
+practice slice](teacher-content-lessons.md) connects these to the application.
+The [authoring schema/CLI](content-packages.md) remains shared.
 
 ## Transactions and recovery
 
@@ -31,6 +32,8 @@ previous snapshot with the recorded digest is used offline and recovery is
 reported. If neither payload is valid, bundled content is selected and recovery
 is reported. Reads preserve the damaged values rather than silently rewriting
 history. Explicit new activation preserves the last valid snapshot as rollback.
+Selection reports whether a validated previous snapshot exists, so Teacher
+controls disable unavailable rollback.
 Unknown storage envelopes/schema versions fail visibly and cannot be overwritten
 by activation. Storage failures are not replaced with ephemeral success.
 

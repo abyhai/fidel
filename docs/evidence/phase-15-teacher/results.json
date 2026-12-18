@@ -1,0 +1,117 @@
+{
+  "productionBuildSeconds": 54.3,
+  "walkthroughs": [
+    "chrome",
+    "edge"
+  ],
+  "translationMessages": 419,
+  "smokeBuildSeconds": 58.0,
+  "sources": [
+    {
+      "sha256": "a629962b306a6bd7d7fbc7056239a9eb6e83c3dc96aee8905175fbe5a88ba973",
+      "path": "mobile/lib/core/content/content_editor.dart"
+    },
+    {
+      "sha256": "3d1ff959a21a5c470382d2ad430fbdb09fabaaea437e1fda0573bca4cd583c3d",
+      "path": "mobile/lib/core/content/content_entry.dart"
+    },
+    {
+      "sha256": "a9c0ed321b64a3737e886699ef33c4fd98f65a77b3042ae63b57ef9a9726a2bf",
+      "path": "mobile/lib/core/content/content_json.dart"
+    },
+    {
+      "sha256": "b476bc92d1fcf00205a115740ff48cc262a18e65d9dd04973d7379fe6a26fc3d",
+      "path": "mobile/lib/core/content/content_package.dart"
+    },
+    {
+      "sha256": "1c44027c78cb0e635e9cd00ef70a7b3d5fbed1c3042cab79cdd963575eb1541f",
+      "path": "mobile/lib/core/content/content_providers.dart"
+    },
+    {
+      "sha256": "638c944eaa538425c01c80a659abd0c9e82d08ab18857dc673122513f5d59cc9",
+      "path": "mobile/lib/core/content/content_repository.dart"
+    },
+    {
+      "sha256": "c266ae9ad1e704f4ca888386997994d1e93df2bce05c0b7d6ed5037533f90dab",
+      "path": "mobile/lib/core/content/content_review.dart"
+    },
+    {
+      "sha256": "a997e4008339d9924ef0bc0785769af9f7518608a7a2ebecc23311c4b141b77c",
+      "path": "mobile/lib/core/content/content_storage_native.dart"
+    },
+    {
+      "sha256": "f11a05ab22c4db4ea60a6bb48226086e42d30b1091d69e3e322d7a319f5b5701",
+      "path": "mobile/lib/core/content/content_storage_unsupported.dart"
+    },
+    {
+      "sha256": "9ecd71bca28d662ef55e8f4437211ed4c5b280af499bae1175978d66a6da10cb",
+      "path": "mobile/lib/core/content/content_storage_web.dart"
+    },
+    {
+      "sha256": "4be4e0eb2fe8ee16bc6f13e16ea56f245f32007fb091db6f121618a83368e1ce",
+      "path": "mobile/lib/core/content/content_storage.dart"
+    },
+    {
+      "sha256": "f7577f5daddaf792f6b1fb3d8be4eeece87646cc77c41283437770fc57995606",
+      "path": "mobile/lib/core/content/lesson_matching.dart"
+    },
+    {
+      "sha256": "9fe87df386f300d76d5986cc47f61987ece85357652743598e97df1802aecb54",
+      "path": "mobile/lib/features/teacher/content_package_screen.dart"
+    },
+    {
+      "sha256": "142575b226dd8048832faf3e75fb2bb793f40f05c9663f2c2f50e0cd913173e3",
+      "path": "mobile/lib/features/teacher/teacher_screen.dart"
+    },
+    {
+      "sha256": "c08e0a10ffa1ab07a78030e900aed3fb91ab96d76b882431b419e9a09a0cb3b4",
+      "path": "mobile/lib/features/games/personalized_practice.dart"
+    },
+    {
+      "sha256": "df225a125b50c90f473a6ead47bf83a6e99930093f1e8606a21c31f05c171c71",
+      "path": "mobile/lib/core/localization/messages.json"
+    },
+    {
+      "sha256": "a5ffbd815c4248318d8e4206668852fe4974793bdcd3f260b799bedd283468e2",
+      "path": "mobile/lib/core/localization/messages.g.dart"
+    },
+    {
+      "sha256": "ad6d63f079e6da6409d9a560ae599c13043a81a78080e84fa7d7da542e6ac6ef",
+      "path": "mobile/tool/browser_smoke.dart"
+    },
+    {
+      "sha256": "9e48103500acc5217862c7fc67edcfafa725ddfc1aeb3ab9b5121264d93f84c9",
+      "path": "mobile/tool/content_tool.dart"
+    },
+    {
+      "sha256": "daa65f15347786c9731460b7e8a5eda1f7f56db294c9e2e484aa2c2efd70a469",
+      "path": "mobile/test/content_package_screen_test.dart"
+    },
+    {
+      "sha256": "57e9971190693b1158aa013b02fdd69f14b0e4ee519fa2d630c6d606a45e86cc",
+      "path": "mobile/test/lesson_matching_test.dart"
+    },
+    {
+      "sha256": "3d3b27a373d8f1b0bf5278b3edf0d0b1de08f2621e227846b971698bb56143ff",
+      "path": "mobile/test/support/content_repository_contract.dart"
+    },
+    {
+      "sha256": "7e97fa93479914493905500f56dc379a2a0b0a443a669cc3cad836c00419b486",
+      "path": "tool/run-web-smoke.mjs"
+    }
+  ],
+  "chrome": 367,
+  "reviewedTranslations": 0,
+  "limitations": [
+    "No physical-device import/export/storage/process-kill validation",
+    "Other authored content-kind runtime consumers unavailable",
+    "Real educational and translation reviews pending"
+  ],
+  "offlineAssets": 41,
+  "base": "6b963fd6e6841d39b9bea689d54525402fccb7f2",
+  "node": 78,
+  "finalAffectedNative": 35,
+  "edge": 367,
+  "formatted": 227,
+  "nativeFullBeforeAvailabilityGuard": 648
+}

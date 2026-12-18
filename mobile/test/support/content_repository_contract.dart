@@ -15,12 +15,15 @@ void contentRepositoryContract(Future<ContentStorage> Function() open) {
       'empty is safe; activation is idempotent and explicit rollback retains history',
       () async {
     expect((await repository.load()).active, isNull);
+    expect((await repository.load()).canRollback, isFalse);
     final first = reviewedContentFixture();
     await repository.activate(first.encode());
+    expect((await repository.load()).canRollback, isFalse);
     final raw = await storage.read();
     await repository.activate(first.encode());
     expect(await storage.read(), raw);
     await repository.activate(reviewedContentFixture(version: 2).encode());
+    expect((await repository.load()).canRollback, isTrue);
     await repository.rollback();
     expect((await repository.load()).active!.version, 1);
     await expectLater(

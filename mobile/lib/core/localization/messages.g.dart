@@ -5,6 +5,93 @@ const fidelMessages = <String, (String, String, int)>{
   "brand.tagline": ("LITTLE ROOTS. BIG WORLDS.", "ትንሽ መሠረት። ትልቅ ዓለም።", 0),
   "brand.wordmark": ("fidel", "fidel", 0),
   "close": ("Close", "ዝጋ", 0),
+  "content.activate": ("Use this reviewed package", "ይህን የተገመገመ ጥቅል ተጠቀም", 0),
+  "content.active": (
+    "Active package: {p0}, version {p1}",
+    "በአገልግሎት ላይ ያለ ጥቅል፦ {p0}፣ እትም {p1}",
+    2
+  ),
+  "content.active_learner": (
+    "Lessons use the current learner. To practice with another learner, select them in Family first.",
+    "ትምህርቶች የአሁኑን ተማሪ ይጠቀማሉ። ከሌላ ተማሪ ጋር ለመለማመድ መጀመሪያ በቤተሰብ ውስጥ ይምረጡት።",
+    0
+  ),
+  "content.boundary": (
+    "For grown-ups: import a package from a trusted maintainer. Review records are supplied by its author. This version supports reviewed visual matching lessons. Packages contain curriculum and reviewer references, not learner history. Exports use your chosen device destination.",
+    "ለአዋቂዎች፦ ከሚታመን አዘጋጅ የትምህርት ጥቅል ያስገቡ። የግምገማ መረጃውን አዘጋጁ ያቀርባል። ይህ እትም የተገመገሙ የምስል ማዛመድ ትምህርቶችን ይደግፋል። ጥቅሎች የትምህርትና የገምጋሚ ማጣቀሻዎችን ይይዛሉ፤ የተማሪ ታሪክ አይይዙም። የሚላኩ ቅጂዎች የመረጡትን የመሣሪያ መድረሻ ይጠቀማሉ።",
+    0
+  ),
+  "content.bundled": (
+    "Using bundled reference content.",
+    "የመተግበሪያውን የማጣቀሻ ይዘት እየተጠቀመ ነው።",
+    0
+  ),
+  "content.cancel": ("Cancel", "ይቅር", 0),
+  "content.confirm": ("Confirm", "አረጋግጥ", 0),
+  "content.confirm_body": (
+    "Change the lesson package on this device? Learner history stays saved. An activity already running keeps its current targets.",
+    "በዚህ መሣሪያ ላይ ያለውን የትምህርት ጥቅል ይቀይሩ? የተማሪ ታሪክ ተቀምጦ ይቆያል። እየተካሄደ ያለ እንቅስቃሴ የአሁኑን ግቦች ይጠብቃል።",
+    0
+  ),
+  "content.export": ("Export package", "ጥቅል ላክ", 0),
+  "content.export_cancelled": (
+    "Package export was cancelled or unavailable.",
+    "ጥቅሉን መላክ ተሰርዟል ወይም አልተቻለም።",
+    0
+  ),
+  "content.exported": ("Package exported.", "ጥቅሉ ተልኳል።", 0),
+  "content.failed": (
+    "The package could not be loaded or changed. The saved content was preserved. Check the package review, version and supported lesson type, then retry.",
+    "ጥቅሉን መክፈት ወይም መቀየር አልተቻለም። የተቀመጠው ይዘት ተጠብቋል። ግምገማውን፣ እትሙንና የሚደገፈውን የትምህርት ዓይነት አረጋግጠው ደግመው ይሞክሩ።",
+    0
+  ),
+  "content.input": ("Package text", "የጥቅል ጽሑፍ", 0),
+  "content.invalid": (
+    "This is not a valid lesson package. Nothing was installed.",
+    "ይህ ትክክለኛ የትምህርት ጥቅል አይደለም። ምንም አልተጫነም።",
+    0
+  ),
+  "content.lesson_start": ("Practice lesson: {p0}", "ትምህርቱን ተለማመድ፦ {p0}", 1),
+  "content.paste": ("Paste package from clipboard", "ጥቅል ከቅንጥብ ሰሌዳ ለጥፍ", 0),
+  "content.preview": ("Preview package", "ጥቅሉን ቀድመህ ተመልከት", 0),
+  "content.preview_summary": (
+    "{p0}, version {p1}: {p2} records",
+    "{p0}፣ እትም {p1}፦ {p2} መዝገቦች",
+    3
+  ),
+  "content.recovered": (
+    "A saved package needs attention. A valid previous package or bundled content is being used.",
+    "የተቀመጠ ጥቅል ማስተካከያ ይፈልጋል። ትክክለኛው የቀድሞ ጥቅል ወይም የመተግበሪያው ይዘት እየተጠቀመ ነው።",
+    0
+  ),
+  "content.retry": ("Retry package storage", "የጥቅል ማከማቻውን እንደገና ሞክር", 0),
+  "content.review_approved": (
+    "The author supplied review evidence. Check its source before use.",
+    "አዘጋጁ የግምገማ ማስረጃ አቅርቧል። ከመጠቀምዎ በፊት ምንጩን ያረጋግጡ።",
+    0
+  ),
+  "content.review_draft": (
+    "Draft: review is still needed.",
+    "ረቂቅ፦ ግምገማ ገና ያስፈልጋል።",
+    0
+  ),
+  "content.review_evidence": (
+    "Reviewer: {p0}\nEvidence: {p1}\nReview date: {p2}",
+    "ገምጋሚ፦ {p0}\nማስረጃ፦ {p1}\nየግምገማ ቀን፦ {p2}",
+    3
+  ),
+  "content.review_rejected": (
+    "Rejected: this package cannot be used.",
+    "ውድቅ፦ ይህን ጥቅል መጠቀም አይቻልም።",
+    0
+  ),
+  "content.rollback": ("Return to previous package", "ወደ ቀድሞው ጥቅል ተመለስ", 0),
+  "content.saved": (
+    "Lesson package saved on this device.",
+    "የትምህርት ጥቅሉ በዚህ መሣሪያ ተቀምጧል።",
+    0
+  ),
+  "content.title": ("Lesson packages", "የትምህርት ጥቅሎች", 0),
   "count.due_letters.one": (
     "{p0} letter due for review",
     "{p0} ለክለሳ የደረሰ ፊደል",

@@ -11,9 +11,11 @@ abstract interface class ContentStorage {
 }
 
 final class ContentSelection {
-  const ContentSelection(this.active, {this.recovered = false});
+  const ContentSelection(this.active,
+      {this.recovered = false, this.canRollback = false});
   final ContentPackage? active;
   final bool recovered;
+  final bool canRollback;
 }
 
 /// This runtime consumes reviewed lesson selections for the existing visual
@@ -65,10 +67,14 @@ final class ContentRepository {
     }
 
     final active = valid(state.active);
-    if (active != null) return ContentSelection(active);
+    final previous = valid(state.previous);
+    if (active != null) {
+      return ContentSelection(active, canRollback: previous != null);
+    }
     // Preserve the damaged value for diagnosis until an explicit mutation. A
     // valid previous snapshot remains usable offline; otherwise use bundled data.
-    return ContentSelection(valid(state.previous), recovered: true);
+    return ContentSelection(previous,
+        recovered: true, canRollback: previous != null);
   }
 
   Future<void> activate(String source) async {

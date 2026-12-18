@@ -424,6 +424,16 @@ async function playEvidenceActivities() {
   await clickLabel('Teacher Academy');
   await waitForText('No educator-approved lessons are bundled yet.');
   await waitForText('not a reading placement');
+  await clickLabel('Lesson packages');
+  await waitForText('Using bundled reference content.');
+  await screenshot('lesson-packages');
+  await client.send('Emulation.setDeviceMetricsOverride', { width: 320, height: 740, deviceScaleFactor: 1, mobile: true }, sessionId);
+  await waitForText('Lesson packages');
+  await screenshot('lesson-packages-320');
+  await client.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false }, sessionId);
+  await clickLabel('Back');
+  await waitForText('No educator-approved lessons are bundled yet.');
+  assert.deepEqual(await inspect(), played, 'Package controls must not fabricate or change learner history.');
   await revealLowerControl('ሀ'); await clickLabel('ሀ');
   await clickLabel('Export draft copy sheet');
   const worksheet = await waitFor(() => documentDownloads.find(item => item.suggestedFilename === 'fidel-family-1200-en.pdf'), 'the actual worksheet download');

@@ -2,8 +2,9 @@
 
 Phase 15 is partial. The first slice supplies a shared Dart schema and local CLI;
 the [separate runtime storage slice](content-runtime.md) adds transactional
-activation and known-good rollback. The gated teacher import/lesson path follows
-in a subsequent PR. No production content or reviewer approval was invented.
+activation and known-good rollback. The subsequent [gated teacher import/lesson
+path](teacher-content-lessons.md) is implemented. No production content or
+reviewer approval was invented.
 
 ## Data and identity
 
@@ -53,6 +54,7 @@ dart run tool/content_tool.dart reject edited.json --reviewer=REVIEWER --referen
 dart run tool/content_tool.dart version reviewed-entry.json --number=2 --out=v2.json
 dart run tool/content_tool.dart export v2.json --out=export.json
 dart run tool/content_tool.dart import export.json --out=validated.json
+dart run tool/content_tool.dart rollback v2.json --previous-file=reviewed-package-v1.json --out=rollback.json
 ```
 
 Approve dependencies before their dependents and finally approve the package

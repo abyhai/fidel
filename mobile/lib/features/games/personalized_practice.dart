@@ -19,10 +19,25 @@ import 'game_lifecycle_controls.dart';
 import 'learner_switch_providers.dart';
 import 'matching_framework_providers.dart';
 import '../profiles/profile_screen.dart';
+import '../../core/content/content_providers.dart';
+import '../../core/content/lesson_matching.dart';
+import '../../core/profiles/child_profile.dart';
+
+class _LessonUnavailable implements Exception {
+  const _LessonUnavailable();
+}
 
 class PersonalizedPractice extends ConsumerStatefulWidget {
-  const PersonalizedPractice({super.key, this.amharic = false});
+  const PersonalizedPractice(
+      {super.key,
+      this.amharic = false,
+      this.contentHash,
+      this.lessonId,
+      this.lessonLearnerId})
+      : assert((contentHash == null) == (lessonId == null)),
+        assert((lessonId == null) == (lessonLearnerId == null));
   final bool amharic;
+  final String? contentHash, lessonId, lessonLearnerId;
   @override
   ConsumerState<PersonalizedPractice> createState() =>
       _PersonalizedPracticeState();
@@ -158,6 +173,22 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
     });
   }
 
+  Future<MatchingConfiguration> lessonConfiguration(AgeBand age) async {
+    try {
+      if (ref.read(activeChildProvider) != widget.lessonLearnerId) {
+        throw const FormatException('Lesson learner changed');
+      }
+      final repository = await ref.read(contentRepositoryProvider.future);
+      final selection = await repository.load();
+      if (selection.active?.contentHash != widget.contentHash) {
+        throw const FormatException('Lesson package changed');
+      }
+      return lessonMatching(selection.active!, widget.lessonId!, age);
+    } catch (_) {
+      throw const _LessonUnavailable();
+    }
+  }
+
   Future<void> start(
       {EvidenceGameDriver? expectedDriver,
       GameRound? expectedGame,
@@ -225,18 +256,28 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
           launchLearnerId != id) {
         return;
       }
-      final configuration = MatchingConfiguration(
-          ageBand: child.ageBand,
-          confusionChoices: bundledAdaptivePolicy.activeConfusions,
-          length:
-              plan.recommendations.isEmpty ? null : plan.recommendations.length,
-          reviewTargets: summary.progress.isEmpty && legacyDue.isNotEmpty
-              ? legacyDue.map(gameGlyphReference)
-              : plan.recommendations.map((r) => r.target.item));
-      suggestedHints = plan.recommendations
-          .where((r) => r.support == AdaptiveSupport.offerHint)
-          .map((r) => resolveGameGlyph(r.target.item).glyph)
-          .toSet();
+      final configuration = widget.lessonId != null
+          ? await lessonConfiguration(child.ageBand)
+          : MatchingConfiguration(
+              ageBand: child.ageBand,
+              confusionChoices: bundledAdaptivePolicy.activeConfusions,
+              length: plan.recommendations.isEmpty
+                  ? null
+                  : plan.recommendations.length,
+              reviewTargets: summary.progress.isEmpty && legacyDue.isNotEmpty
+                  ? legacyDue.map(gameGlyphReference)
+                  : plan.recommendations.map((r) => r.target.item));
+      if (!mounted ||
+          !identical(evidence, preparing) ||
+          launchLearnerId != id) {
+        return;
+      }
+      suggestedHints = widget.lessonId != null
+          ? {}
+          : plan.recommendations
+              .where((r) => r.support == AdaptiveSupport.offerHint)
+              .map((r) => resolveGameGlyph(r.target.item).glyph)
+              .toSet();
       final candidate = ref.read(matchingRoundFactoryProvider)(
           'personalized-practice', configuration);
       final writing = evidence;
@@ -267,6 +308,13 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
               _rejectAcknowledgement(candidate);
             }
           });
+    } on _LessonUnavailable {
+      if (mounted && identical(evidence, preparing)) {
+        setState(() {
+          failed = true;
+          message = FidelMessage('content.failed');
+        });
+      }
     } catch (_) {
       if (mounted && identical(evidence, preparing)) {
         setState(() {

@@ -200,6 +200,13 @@ final class ContentPackage {
           kind(entry.data['readingId'], {ContentKind.reading});
         case ContentKind.lesson:
           kind(entry.data['gameConfigId'], {ContentKind.gameConfig});
+          final config = entries[entry.data['gameConfigId']];
+          if (config != null &&
+              !entry.lessonItems
+                  .every(contentIds(config.data['items']).contains)) {
+            throw const FormatException(
+                'Lesson targets differ from game configuration');
+          }
           for (final id in contentIds(entry.data['prerequisites'])) {
             kind(id, {ContentKind.lesson});
           }

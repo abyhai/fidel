@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18 — Gated package controls and reviewed lesson practice
+
+- Added explicit package paste/preview, source/reviewer evidence, confirmed activation/rollback and local export under Teacher controls, with draft bilingual copy.
+- Connected reviewed age-sized visual matching lessons to the existing receipt/lifecycle/hint engine, rejecting stale package/learner starts and preserving actual history. Added CLI snapshot rollback.
+- Added bilingual large-text confirmation/history regressions, actual assisted lesson completion and browser package captures. Other authored content consumers and human/device review remain; see [teacher content architecture](docs/teacher-content-lessons.md).
+
 ## 2026-12-18 — Isolated offline content storage
 
 - Added separate SQLite/IndexedDB content databases with atomic activation, digest/version conflicts, previous-package rollback and offline corruption recovery.

@@ -12,6 +12,9 @@ import '../../core/learning/evidence_providers.dart';
 import '../../core/progress/adaptive_plan.dart';
 import '../../core/progress/matching_recommendations.dart';
 import 'fidel_worksheet.dart';
+import '../../core/content/content_providers.dart';
+import '../games/personalized_practice.dart';
+import 'content_package_screen.dart';
 
 final teacherPlanProvider =
     FutureProvider.family<AdaptivePlan?, String>((ref, id) async {
@@ -71,7 +74,10 @@ class _TeacherScreenState extends ConsumerState<TeacherScreen> {
   @override
   Widget build(BuildContext context) {
     final snapshot = ref.watch(journeyProvider).snapshot;
-    final catalog = VersionedFidelCatalog.current..requireValid();
+    final content = ref.watch(contentSelectionProvider);
+    final catalog = content.valueOrNull?.active?.toCatalog() ??
+        VersionedFidelCatalog.current;
+    catalog.requireValid();
     final profiles = snapshot?.profiles ?? [];
     final selected = profiles.any((p) => p.id == learnerId)
         ? learnerId
@@ -83,6 +89,12 @@ class _TeacherScreenState extends ConsumerState<TeacherScreen> {
           Text(tr('s_911d745d71ac'),
               style: Theme.of(context).textTheme.titleLarge),
           Text(tr('s_3ebfbf26db64')),
+          OutlinedButton(
+              onPressed: busy
+                  ? null
+                  : () => Navigator.of(context).push(MaterialPageRoute<void>(
+                      builder: (_) => const ContentPackageScreen())),
+              child: Text(tr('content.title'))),
           if (profiles.isNotEmpty) ...[
             const SizedBox(height: 20),
             DropdownButtonFormField<String>(
@@ -139,7 +151,49 @@ class _TeacherScreenState extends ConsumerState<TeacherScreen> {
           const SizedBox(height: 24),
           Text(tr('s_32a3402df2cf'),
               style: Theme.of(context).textTheme.titleLarge),
-          if (catalog.approvedLessons.isEmpty) Text(tr('s_96765d8bcc81')),
+          if (catalog.approvedLessons.isEmpty &&
+              ref
+                      .watch(contentSelectionProvider)
+                      .valueOrNull
+                      ?.active
+                      ?.approvedLessons
+                      .isNotEmpty !=
+                  true)
+            Text(tr('s_96765d8bcc81')),
+          ref.watch(contentSelectionProvider).when(
+              loading: () => const SizedBox.shrink(),
+              error: (_, __) => Text(tr('content.failed')),
+              data: (selection) => Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (selection.recovered) Text(tr('content.recovered')),
+                        if (selection.active != null) ...[
+                          Text(tr('content.active', [
+                            selection.active!.id,
+                            selection.active!.version
+                          ])),
+                          Text(tr('content.active_learner')),
+                          for (final lesson
+                              in selection.active!.approvedLessons)
+                            if ((lesson.data['ageBands'] as List).contains(
+                                snapshot?.activeProfile?.ageBand.name))
+                              OutlinedButton(
+                                  onPressed: busy ||
+                                          selected == null ||
+                                          selected !=
+                                              snapshot?.activeProfile?.id
+                                      ? null
+                                      : () => Navigator.of(context).push(
+                                          MaterialPageRoute<void>(
+                                              builder: (_) => PersonalizedPractice(
+                                                  contentHash: selection
+                                                      .active!.contentHash,
+                                                  lessonId: lesson.id,
+                                                  lessonLearnerId: selected))),
+                                  child:
+                                      Text(tr('content.lesson_start', [lesson.title(am)]))),
+                        ],
+                      ])),
           for (final lesson in catalog.approvedLessons)
             Text(lesson.items
                 .map((r) => switch (catalog.resolve(r)) {

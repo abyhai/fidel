@@ -11,6 +11,8 @@ import 'package:fidel_kids/core/journey/journey_preferences.dart';
 import 'package:fidel_kids/core/profiles/child_profile.dart';
 import 'package:fidel_kids/core/storage/indexeddb_learning_repository.dart';
 import 'package:fidel_kids/core/storage/profile_providers.dart';
+import 'package:fidel_kids/core/content/content_providers.dart';
+import 'package:fidel_kids/core/content/content_storage_web.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
@@ -55,6 +57,8 @@ Future<void> main() async {
   );
   final container = ProviderContainer(overrides: [
     learningRepositoryOpenerProvider.overrideWithValue(() async => repository),
+    contentStorageOpenerProvider.overrideWithValue(
+        () => IndexedDbContentStorage.open(name: '${databaseName}_content')),
   ]);
   final controller = container.read(journeyProvider.notifier);
   await controller.ready;

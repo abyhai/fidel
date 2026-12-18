@@ -77,9 +77,22 @@ abstract final class ContentEditor {
             }),
             writes: false);
       case 'import':
+        package.requireCompatible();
+        complete();
+        return ContentEditResult(package.encode());
       case 'export':
         complete();
         return ContentEditResult(package.encode());
+      case 'rollback':
+        final previous = ContentPackage.decode(take('previous-json'));
+        package.requireApprovedActivation();
+        previous.requireApprovedActivation();
+        if (previous.id != package.id || previous.version >= package.version) {
+          throw const FormatException(
+              'Rollback requires an earlier reviewed snapshot of the same package');
+        }
+        complete();
+        return ContentEditResult(previous.encode());
       case 'version':
         final version = int.tryParse(take('number'));
         if (version == null || version <= package.version) {

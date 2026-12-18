@@ -9,7 +9,7 @@ Future<void> main(List<String> args) async {
       throw const FormatException(
           'Usage: dart run tool/content_tool.dart COMMAND FILE [--name=value]\n'
           'Commands: draft, put-entry, preview, review, approve, reject, version, '
-          'import, export. Writes require a new --out=PATH.\n'
+          'import, export, rollback. Writes require a new --out=PATH.\n'
           'Review: --reviewer=ID --reference=EVIDENCE --at=UTC --hash=SHA256 '
           '[--entry=ID] [--reason=TEXT]. No production approvals are bundled.');
     }
@@ -24,6 +24,9 @@ Future<void> main(List<String> args) async {
     final input = args[0] == 'draft' ? null : await _read(args[1]);
     if (options['entry-file'] != null) {
       options['entry-json'] = await _read(options.remove('entry-file')!);
+    }
+    if (options['previous-file'] != null) {
+      options['previous-json'] = await _read(options.remove('previous-file')!);
     }
     final output = options.remove('out');
     final result =
