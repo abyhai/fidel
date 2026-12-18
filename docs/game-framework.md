@@ -10,7 +10,9 @@ seeded engine factories, immutable prompt snapshots, pure evaluation and
 receipt-gated adapters. Detective and My practice now consume those adapters
 through the [matching integration](matching-framework-integration.md), while
 the existing evidence driver remains the sole writer. Train and Word Builder
-consumer migrations remain separate. Premium art and controls are preserved.
+are also migrated through [PR #36](https://github.com/abyhai/fidel/pull/36), accepted
+after all six checks, 401 native/263 each browser and 3/3 iOS tests. Premium art
+and controls are preserved.
 `PracticePlan` delegates its existing choices and length getters to the same
 shared defaults. Detective now uses those age defaults with manual 2–4 choice
 overrides and existing same-family distractors. Its hints and draft translations still
@@ -19,9 +21,13 @@ older in-memory-only description is superseded by the shared durable evidence
 driver already used by these screens.
 
 No new game, lesson, linguistic rule, recording, framework dependency, database
-schema, stored seed or child-data field is introduced. Registry-driven screen
-discovery, remaining consumer migrations and shared pause/restart/exit controls remain
-separate work. This foundation alone does not complete the Phase 07 acceptance
+schema, stored seed or child-data field is introduced. [Registry-driven
+presentation](game-presentation-catalog.md) now supplies the existing Play menu and
+Read header, with guarded local destination construction; the candidate passes
+452 native/277 each browser tests, both builds and full app/offline flows.
+Shell coordination remains separate work. [Visible pause/restart/exit
+controls](game-lifecycle-controls.md) also pass local validation on all four consumers
+and await hosted acceptance. This foundation alone does not complete the Phase 07 acceptance
 criteria or establish release readiness.
 
 ## Modules and contracts
@@ -153,9 +159,11 @@ moving backwards cannot resurrect an invalidated round. A local clock cannot
 prove real-world elapsed time. The driver and repository retain their existing
 monotonic-clock and maintenance responsibilities.
 
-Do not automatically complete or abandon sessions from widget disposal. Shared
-pause, interruption, resume, explicit exit and restart policies still need their
-own small driver/consumer integration PR using the existing durable commands.
+Do not automatically complete or abandon sessions from widget disposal. The
+[explicit lifecycle API](game-lifecycle-api.md) is accepted in PR #35; the visible
+controls use those existing durable commands and keep normal route/tab actions
+separate from persistence. Explicit learner switching still needs coordinated
+retry/retirement before root-view replacement.
 
 ## Registering and testing a definition
 
@@ -165,14 +173,18 @@ mapped to its declared existing activity. New custom adapters implement the
 documented engine hooks and use the inherited evaluation/receipt gate; renderers
 use the public round operations rather than calling engine hooks directly.
 Register the corresponding renderer and bilingual/accessibility presentation in
-the later consumer layer. The current screens are not yet registry-driven.
+the [typed presentation catalog](game-presentation-catalog.md). The existing Play
+menu delegates guarded destination construction to those mappings; Word Builder
+stays embedded in Read. A new presentation of an existing task needs no unrelated
+screen edit. A genuinely new assessed activity still needs its intentional
+evidence and compatibility contracts.
 
 `SeededGameRandom` implements `Random` using specified Park–Miller integer steps,
 rejection sampling for bounded integers and a 53-bit fractional construction. Its
 integer products stay within JavaScript's exact range. Fixed raw and engine
 vectors run unchanged on VM and actual browsers. A seed is an ephemeral factory
-input, not a learner ID or an additional persisted field. Existing screens keep
-their current randomness until their individual migration.
+input, not a learner ID or an additional persisted field. All four current
+consumers obtain their round through the injected registry/random/clock factories.
 
 The pure suites cover age/API parity, references, immutable configuration and
 prompts, registration, fixed random/engine traces, invalid and used controls,

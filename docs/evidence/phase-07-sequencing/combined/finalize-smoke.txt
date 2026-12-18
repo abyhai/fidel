@@ -1,0 +1,1 @@
+{"basePath":"/fidel/","revision":"54ad475e14b9c0127cb56b42a84c947ea88b765c69017762aee8a817c2211c34","assetsCached":41,"workerPath":"J:\\fidel\\fidel\\.tools\\worktrees\\phase07-sequencing\\mobile\\build\\web-smoke\\flutter_service_worker.js"}

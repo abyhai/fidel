@@ -1,0 +1,23 @@
+✔ fixture response settles exactly once when normal finish is followed by close (27.6578ms)
+✔ fixture response settles when the client aborts before finish (5.4933ms)
+✔ already-waiting update is discovered at the exact app scope (0.6594ms)
+✔ updatefound watches installation, including a late waiting-slot assignment (0.4805ms)
+✔ a first installation is not described as a pending update (0.4239ms)
+✔ a redundant or failed installation leaves active A untouched and shows no false update (0.4359ms)
+✔ a first registration created after observation is covered by ready (0.4434ms)
+✔ unavailable, rejected or indefinitely pending registration never blocks startup (0.6981ms)
+✔ a parent-scope or unrelated registration cannot show a Fidel update (0.4061ms)
+✔ a denied ready getter does not throw or interfere with startup (0.312ms)
+✔ controllerchange only rediscovers state; no worker message, update or reload occurs (0.4857ms)
+✔ the compact bilingual notice is nonmodal, explicit about all tabs and has an accessible dismissal (0.4916ms)
+✔ dismissal persists for the same waiting worker and permits a different later update (0.1395ms)
+✔ disposal removes observers and ignores late registration promises (0.1622ms)
+✔ the shipped advisory contains no activation, navigation, cache or database operations (0.5762ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 75.4839

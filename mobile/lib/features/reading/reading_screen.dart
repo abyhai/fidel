@@ -14,6 +14,7 @@ import '../../core/learning/evidence_providers.dart';
 import '../games/game_evidence_status.dart';
 import '../games/game_lifecycle_controls.dart';
 import '../games/matching_framework_providers.dart';
+import '../games/presentation/game_presentation_providers.dart';
 
 class ReadingScreen extends ConsumerStatefulWidget {
   const ReadingScreen({super.key, required this.amharic});
@@ -294,6 +295,8 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
     final boundIndex = snapshot?.profiles
         .indexWhere((profile) => profile.id == evidence.learnerId);
     final theme = Theme.of(context).textTheme;
+    final presentation =
+        ref.watch(gamePresentationCatalogProvider).require('word-builder');
     final duration = MediaQuery.disableAnimationsOf(context)
         ? Duration.zero
         : const Duration(milliseconds: 220);
@@ -309,7 +312,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
               padding: const EdgeInsets.fromLTRB(24, 28, 24, 28),
               children: [
                 Row(children: [
-                  const FidelIcon(FidelIconType.read,
+                  FidelIcon(presentation.icon,
                       size: 18, color: FidelColors.primary),
                   const SizedBox(width: 8),
                   Expanded(
@@ -320,12 +323,10 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                               color: FidelColors.primary))),
                 ]),
                 const SizedBox(height: 12),
-                Text(tr('Reading Academy', 'የንባብ ትምህርት'),
+                Text(presentation.title.resolve(amharic: widget.amharic),
                     style: theme.headlineMedium),
                 const SizedBox(height: 8),
-                Text(
-                    tr('Pick a picture. Build its word!',
-                        'ፊደሎቹን በቅደም ተከተል ምረጥ'),
+                Text(presentation.subtitle.resolve(amharic: widget.amharic),
                     style:
                         const TextStyle(color: FidelColors.muted, height: 1.5)),
                 const SizedBox(height: 24),

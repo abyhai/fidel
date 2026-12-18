@@ -1,0 +1,1 @@
+{"basePath":"/fidel/","revision":"94946603eafc54170ff22d0152f8fca61f7bb698fb28f423e7a2b7fa1921579e","assetsCached":41,"workerPath":"J:\\fidel\\fidel\\.tools\\worktrees\\phase07-lifecycle-ui\\mobile\\build\\web\\flutter_service_worker.js"}

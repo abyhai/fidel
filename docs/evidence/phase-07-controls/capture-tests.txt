@@ -1,0 +1,4 @@
+00:00 +0: loading J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/build/phase07-lifecycle-ui-validation/capture_lifecycle_test.dart
+00:00 +0: capture actual four-game lifecycle UI with bundled fonts, AM=false
+00:02 +1: capture actual four-game lifecycle UI with bundled fonts, AM=true
+00:04 +2: All tests passed!

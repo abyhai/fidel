@@ -25,15 +25,15 @@
     },
     {
       "path": "tool/update-advisory.test.mjs",
-      "sha256": "d859ecdebf11fac680348262ec0466dc6b2534c2d42d5c87cf1ff344a4da1f0d"
+      "sha256": "2312e60a52a454f8318e1b2fed65f0a97a7f1642a899c2e582b5159f4a3f4590"
     },
     {
       "path": "tool/browser-update-fixture.mjs",
-      "sha256": "3972a2ff7036d4d8522f3e109823a2492c1792815964549d4394321d090ec543"
+      "sha256": "aaaaf6ced50ce5ceb2a8bd057dbb9e9237bcb8d41fbb299931320510fde72e12"
     },
     {
       "path": "tool/run-browser-update-smoke.mjs",
-      "sha256": "860fd09ca622b79a6575bdaf4f9a306f339532731000cd95f10c21e80a67bd8d"
+      "sha256": "cc360b16eee616ab4b57bc6ce3ffc94a6957a98596147f4e4bb086add4c7d34a"
     },
     {
       "path": ".github/workflows/web.yml",
@@ -41,7 +41,7 @@
     }
   ],
   "sourceReview": "Independent source review approved; root reviewed MIME and denied-ready handling, then added matrix CI integration.",
-  "nodeTests": 52,
+  "nodeTests": 54,
   "flutter": "3.27.4",
   "dart": "3.6.2",
   "dependenciesUnchanged": true,
@@ -88,5 +88,53 @@
     "No automatic activation/reload/storage operations; first cached-old-build handoff still requires all scoped tabs close.",
     "No physical-device, human translation review or release claim."
   ],
-  "evidenceProcessing": "Archived copies of two Flutter build logs trim generated trailing spaces only; raw logs remain unchanged under ignored mobile/build/browser-update-validation. Results and source hashes unchanged."
+  "evidenceProcessing": "Archived copies of two Flutter build logs trim generated trailing spaces only; raw logs remain unchanged under ignored mobile/build/browser-update-validation. Results and source hashes unchanged.",
+  "reconciledMain": "d6fb1524805b861d2684ff4f02d1e3c3cbe19c6c",
+  "finalCandidateBoundary": "Includes accepted matching consumers from main after the recorded local web-only build boundary. Shipped advisory, server, harness and workflow hashes remain unchanged. Fresh exact-head CI must validate this combination.",
+  "initialNodeTests": 52,
+  "initialSourceHashes": [
+    {
+      "path": "mobile/web/index.html",
+      "sha256": "d6d224c67a3920ab89e7a9862626640b6f4d39544410a75b861f1ccab832e507"
+    },
+    {
+      "path": "mobile/web/update_advisory.mjs",
+      "sha256": "93071024ec97f57d018e614d92a4705024bddd1d1bc1f3a85fd9b959ea3c7753"
+    },
+    {
+      "path": "mobile/web/update_advisory.css",
+      "sha256": "bbd1a38e76665006c77085c6e6c37281d6cd93229a218a9cafb850771264cb34"
+    },
+    {
+      "path": "tool/serve-web.mjs",
+      "sha256": "a9ce1885bc5d9d48107284693005cead2eef08226b023d46b2bcabdc76723f6f"
+    },
+    {
+      "path": "tool/serve-web.test.mjs",
+      "sha256": "6805c841f616910f6fc1e53f8f488092d63d122c699a96a7a6bd24ced6459c2e"
+    },
+    {
+      "path": "tool/update-advisory.test.mjs",
+      "sha256": "d859ecdebf11fac680348262ec0466dc6b2534c2d42d5c87cf1ff344a4da1f0d"
+    },
+    {
+      "path": "tool/browser-update-fixture.mjs",
+      "sha256": "3972a2ff7036d4d8522f3e109823a2492c1792815964549d4394321d090ec543"
+    },
+    {
+      "path": "tool/run-browser-update-smoke.mjs",
+      "sha256": "860fd09ca622b79a6575bdaf4f9a306f339532731000cd95f10c21e80a67bd8d"
+    },
+    {
+      "path": ".github/workflows/web.yml",
+      "sha256": "b26847895fb3afe0c01d546d3a686c0337ca768ac93edd16684275448909c5b4"
+    }
+  ],
+  "responseAccountingRepair": {
+    "sourceCommit": "000532e6fcf09a160558b635e0a6adeaf386e0c1",
+    "failureObservedAt": "Combined game candidate09cbcd5 Chrome minimal fixture quiet gate",
+    "scope": "Three test-only tool files; shipped advisory/Dart/worker/finalizer unchanged. Aborted responses settle exactly once with original250ms quietgate/timeouts/assertions.",
+    "validation": "54Node with default worker isolation; both final actual two-version fixtures exit0 and clean owned profiles. See response-accounting/validation.json.",
+    "rootReview": "Actual three-file patch independently approved; two new cases use real HTTP, including abort-before-finish."
+  }
 }

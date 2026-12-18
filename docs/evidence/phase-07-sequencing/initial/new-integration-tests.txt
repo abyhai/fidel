@@ -1,0 +1,14 @@
+00:00 +0: loading J:/fidel/fidel/.tools/worktrees/phase07-sequencing/mobile/test/sequencing_framework_integration_test.dart
+00:00 +0: generic composition preserves matching registry, clock and override seams
+00:00 +1: Train browses without a round and registry start always keeps seven slots
+00:01 +2: Train refreshes same-target hint and wrong snapshots before further writes
+00:01 +3: Train acknowledgement rejection preserves the one real commit
+00:01 +4: Train clears selected family and placed glyph views, deleted false
+00:01 +5: Train clears selected family and placed glyph views, deleted true
+00:02 +6: Word browsing issues nothing and registry start keeps visible-copy configuration
+00:02 +7: Word repeated visible glyph controls retain IDs and reject stale identical-tile input
+00:02 +8: Word lost final finish keeps navigation blocked until exact retry
+00:02 +9: Word acknowledgement rejection retains the one real outcome only
+00:03 +10: Word clears completed tile layout, deleted false
+00:03 +11: Word clears completed tile layout, deleted true
+00:03 +12: All tests passed!

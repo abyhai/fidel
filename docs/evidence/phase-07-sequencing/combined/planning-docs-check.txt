@@ -1,0 +1,1 @@
+Planning docs passed: 25 documents, phases 00–19, local link targets and status/evidence consistency. Evidence claims and anchor fragments require review.

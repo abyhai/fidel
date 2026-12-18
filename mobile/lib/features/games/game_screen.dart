@@ -9,11 +9,12 @@ import '../../core/games/framework/game_round.dart';
 import '../../core/journey/journey_controller.dart';
 import '../../core/learning/evidence_game_driver.dart';
 import '../../core/learning/evidence_providers.dart';
-import 'family_train_screen.dart';
 import 'game_evidence_status.dart';
 import 'game_lifecycle_controls.dart';
 import 'matching_framework_providers.dart';
-import 'personalized_practice.dart';
+import 'presentation/game_adventure_grid.dart';
+import 'presentation/game_presentation_catalog.dart';
+import 'presentation/game_presentation_providers.dart';
 
 class GameScreen extends ConsumerStatefulWidget {
   const GameScreen({super.key, required this.amharic});
@@ -26,6 +27,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   late EvidenceGameDriver driver;
   late final GameLifecycleBridge lifecycle;
   GameRound? session;
+  GamePresentation? activePresentation;
   // One answered card remains visible until Next; it is never used for writing.
   GamePrompt? answeredPrompt;
   String? feedback;
@@ -59,6 +61,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     lifecycle.clear();
     session?.invalidate();
     session = null;
+    activePresentation = null;
     answeredPrompt = null;
     feedback = null;
     pickedGlyph = null;
@@ -121,8 +124,15 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     });
   }
 
-  Future<void> start({GameViewStamp? expectedView}) async {
+  Future<void> start(
+      {GameViewStamp? expectedView,
+      GamePresentationCatalog? expectedCatalog}) async {
     if (expectedView != null && !lifecycle.accepts(expectedView)) return;
+    if (expectedCatalog != null &&
+        !identical(
+            ref.read(gamePresentationCatalogProvider), expectedCatalog)) {
+      return;
+    }
     if (!mounted || (session != null && !driver.requiresNewRound)) return;
     if (storageBusy || driver.busy || driver.hasPending) return;
     final child = ref.read(journeyProvider).snapshot?.activeProfile;
@@ -136,7 +146,9 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       driver.dispose();
       _newDriver();
     }
-    final candidate = ref.read(matchingRoundFactoryProvider)('detective',
+    final presentation = ref.read(gamePresentationCatalogProvider).featured;
+    final candidate = ref.read(matchingRoundFactoryProvider)(
+        presentation.definitionId,
         MatchingConfiguration(ageBand: child.ageBand, choices: choiceOverride));
     final writing = driver;
     await writing.start(
@@ -156,6 +168,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
             candidate.bind(committed);
             setState(() {
               session = candidate;
+              activePresentation = presentation;
               answeredPrompt = null;
               feedback = null;
               pickedGlyph = null;
@@ -355,6 +368,8 @@ class _GameScreenState extends ConsumerState<GameScreen> {
 
   Widget _menu(BuildContext context) {
     final view = lifecycle.stamp();
+    final catalog = ref.watch(gamePresentationCatalogProvider);
+    final featured = catalog.featured;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -378,10 +393,10 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(tr('Fidel Detective', 'ፊደል ፈልግ'),
+                    Text(featured.title.resolve(amharic: widget.amharic),
                         style: Theme.of(context).textTheme.titleLarge),
                     const SizedBox(height: 8),
-                    Text(tr('Can you find the same letter?', 'ተመሳሳይ ፊደል ፈልግ።')),
+                    Text(featured.subtitle.resolve(amharic: widget.amharic)),
                     const SizedBox(height: 22),
                     Text(tr('How many letters?', 'ምርጫዎች'),
                         style: const TextStyle(
@@ -416,7 +431,9 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                           onPressed:
                               storageBusy || driver.busy || driver.hasPending
                                   ? null
-                                  : () => start(expectedView: view),
+                                  : () => start(
+                                      expectedView: view,
+                                      expectedCatalog: catalog),
                           child: Row(mainAxisSize: MainAxisSize.min, children: [
                             Flexible(
                                 child: Text(tr('Let’s play', 'እንጫወት'),
@@ -441,44 +458,44 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         Text(tr('Pick another adventure', 'ተጨማሪ ጨዋታዎች'),
             style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: 14),
-        LayoutBuilder(builder: (context, constraints) {
-          final width = constraints.maxWidth >= 600
-              ? (constraints.maxWidth - 16) / 2
-              : constraints.maxWidth;
-          return Wrap(spacing: 16, runSpacing: 14, children: [
-            SizedBox(
-                width: width,
-                child: _ExploreCard(
-                  title: tr('Family Train', 'የፊደል ባቡር'),
-                  subtitle: tr('Put the seven letters in order.',
-                      'ፊደሎቹን በቅደም ተከተል ምረጥ።'),
-                  icon: FidelIconType.train,
-                  color: FidelColors.peach,
-                  onTap: () {
-                    if (!lifecycle.accepts(view) || lifecycle.blocked) return;
-                    Navigator.of(context).push(MaterialPageRoute<void>(
-                        builder: (_) =>
-                            FamilyTrainScreen(amharic: widget.amharic)));
-                  },
-                )),
-            SizedBox(
-                width: width,
-                child: _ExploreCard(
-                  title: tr('My practice', 'የእኔ ልምምድ'),
-                  subtitle: tr('A little review, just for you.', 'የፊደል ልምምድ።'),
-                  icon: FidelIconType.leaf,
-                  color: FidelColors.mint,
-                  onTap: () {
-                    if (!lifecycle.accepts(view) || lifecycle.blocked) return;
-                    Navigator.of(context).push(MaterialPageRoute<void>(
-                        builder: (_) =>
-                            PersonalizedPractice(amharic: widget.amharic)));
-                  },
-                )),
-          ]);
-        }),
+        GameAdventureGrid(
+            catalog: catalog,
+            amharic: widget.amharic,
+            onOpen: lifecycle.blocked
+                ? null
+                : (entry) => _openAdventure(entry, catalog, view)),
       ],
     );
+  }
+
+  Future<void> _openAdventure(GamePresentation entry,
+      GamePresentationCatalog catalog, GameViewStamp view) async {
+    bool current() =>
+        mounted &&
+        lifecycle.accepts(view) &&
+        !lifecycle.blocked &&
+        identical(ref.read(gamePresentationCatalogProvider), catalog);
+    if (!current() || entry.destination is! AdventureGameDestination) return;
+    await lifecycle.retire(view, onRetired: () {
+      if (!mounted ||
+          !gameViewIsActive(context) ||
+          !identical(lifecycle.driver(), view.driver) ||
+          !identical(lifecycle.round(), view.round) ||
+          lifecycle.blocked ||
+          !identical(ref.read(gamePresentationCatalogProvider), catalog)) {
+        return;
+      }
+      final retiredView = lifecycle.stamp();
+      final child = (entry.destination as AdventureGameDestination)
+          .build(amharic: widget.amharic);
+      if (!lifecycle.accepts(retiredView) ||
+          lifecycle.blocked ||
+          !identical(ref.read(gamePresentationCatalogProvider), catalog)) {
+        return;
+      }
+      Navigator.of(context)
+          .push(MaterialPageRoute<void>(builder: (_) => child));
+    });
   }
 
   Widget _activity(BuildContext context, GameRound game) {
@@ -505,7 +522,9 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                   onPressed: blocked ? null : () => requestLeave(view),
                   child: Text(tr('Back to games', 'ወደ ጨዋታ')))),
         const SizedBox(height: 12),
-        Text(tr('Fidel Detective', 'ፊደል ፈልግ'),
+        Text(
+            activePresentation?.title.resolve(amharic: widget.amharic) ??
+                tr('Fidel Detective', 'ፊደል ፈልግ'),
             style: Theme.of(context).textTheme.headlineMedium),
         const SizedBox(height: 20),
         Semantics(
@@ -720,55 +739,6 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       ]),
     ));
   }
-}
-
-class _ExploreCard extends StatelessWidget {
-  const _ExploreCard(
-      {required this.title,
-      required this.subtitle,
-      required this.icon,
-      required this.color,
-      required this.onTap});
-  final String title, subtitle;
-  final FidelIconType icon;
-  final Color color;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) => Material(
-        color: FidelColors.paper,
-        borderRadius: BorderRadius.circular(24),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(24),
-          child: Container(
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(24),
-                border: Border.all(color: FidelColors.border)),
-            child: Row(children: [
-              Container(
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                      color: color, borderRadius: BorderRadius.circular(18)),
-                  child: FidelIcon(icon, size: 28, color: FidelColors.primary)),
-              const SizedBox(width: 16),
-              Expanded(
-                  child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                    Text(title,
-                        style: const TextStyle(
-                            fontWeight: FontWeight.w800, fontSize: 17)),
-                    const SizedBox(height: 5),
-                    Text(subtitle,
-                        style: const TextStyle(
-                            color: FidelColors.muted, fontSize: 13)),
-                  ])),
-            ]),
-          ),
-        ),
-      );
 }
 
 class _DetectiveArt extends StatelessWidget {

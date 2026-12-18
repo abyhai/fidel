@@ -1,0 +1,36 @@
+{
+  "recordedAtUtc": "2026-12-18T00:28:55.9433269Z",
+  "normalizations": [
+    {
+      "path": "docs/evidence/phase-07-discovery\\foundation\\focused-vm.txt",
+      "change": "Removed terminal trailing spaces only; original bytes preserved in .raw.gz",
+      "rawSha256": "19525e63a1583f7c3e73c1fc00b829c3a8125197a6dff07afaa69701ce429802",
+      "readableSha256": "31b7e1d77343676e765f0c0813355a54ce502e96673c2a6369754480e8901656"
+    },
+    {
+      "path": "docs/evidence/phase-07-discovery\\foundation\\analyze.txt",
+      "change": "Removed terminal trailing spaces only; original bytes preserved in .raw.gz",
+      "rawSha256": "b3eb7fc7545cbbc5dca606e785dfab8c044ae2bfe10436ed539cf122d16546f6",
+      "readableSha256": "33453df0e2a15d3be4cf9e14ffa7b63feca0788e7f8b3a837a0f9721b7729dac"
+    },
+    {
+      "path": "docs/evidence/phase-07-discovery\\integration\\smoke-build.txt",
+      "change": "Removed terminal trailing spaces only; original bytes preserved in .raw.gz",
+      "rawSha256": "3fda809294a662f90b6ac502613675d1696a942b392561f146d0a67da3cf038e",
+      "readableSha256": "c9b8891162060ad79bcb6605774ed970e12ad0039c54685d76a2d869f15d3885"
+    },
+    {
+      "path": "docs/evidence/phase-07-discovery\\integration\\production-build.txt",
+      "change": "Removed terminal trailing spaces only; original bytes preserved in .raw.gz",
+      "rawSha256": "e03013653e527be3b51b5149c6922fccf48e31a8db14484956e9815913a3fe04",
+      "readableSha256": "fa6dad9794501ed1a20aea51b39abf195873e802214f70c0dc9e7bcabe11cf52"
+    },
+    {
+      "path": "docs/evidence/phase-07-discovery\\integration\\analyze.txt",
+      "change": "Removed terminal trailing spaces only; original bytes preserved in .raw.gz",
+      "rawSha256": "e1396f62660a3bc70f87a8d1ba2e1f36a8b379fb1f038337fead1c4546524ba1",
+      "readableSha256": "fb6ba48622d22e62be1c8230045f336489ab6d1becb640cc60431d7b91078a6b"
+    }
+  ],
+  "scope": "Historical foundation and current integration retain their distinct source boundaries; no application or assertion changes."
+}

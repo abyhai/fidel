@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1",
+  "recordedAtUtc": "2026-12-18T00:17:22.6540473Z",
+  "baselineHead": "2f9b3bac2641045c6a174f75686e4dd2bc829696",
+  "baselineTree": "9614a95b315bf1a481490d0657f7d737825cf21f",
+  "workingCopyStatus": " M docs/game-presentation-catalog.md\r\n M mobile/lib/features/games/game_screen.dart\r\n M mobile/lib/features/games/presentation/game_presentation_providers.dart\r\n M mobile/lib/features/reading/reading_screen.dart\r\n M mobile/test/browser_repository_test.dart\r\n M mobile/test/support/game_lifecycle_widget_fixture.dart\r\n?? docs/game-framework-acceptance.md\r\n?? mobile/test/game_discovery_integration_test.dart",
+  "dirtyIntegrationFiles": [
+    {
+      "path": "mobile/lib/features/games/game_screen.dart",
+      "sha256": "1789abedb70ee37924d4c19cadff9665ddd213bc1aa03963ec298173f647b4fd"
+    },
+    {
+      "path": "mobile/lib/features/reading/reading_screen.dart",
+      "sha256": "856e01276a3cdc9c6cfb7ee466d24993bc6cee80dd8b8816f303c188e7a8733a"
+    },
+    {
+      "path": "mobile/lib/features/games/presentation/game_presentation_providers.dart",
+      "sha256": "a6bb31f917ff899edcc5e40c8ecc88ac50c99cc94acd4a1e61b7d241317188ae"
+    },
+    {
+      "path": "mobile/test/browser_repository_test.dart",
+      "sha256": "895a6d098440173c05910de0e2db94b4e95c634843a8e7a45cf2282a33cb0fe4"
+    },
+    {
+      "path": "mobile/test/support/game_lifecycle_widget_fixture.dart",
+      "sha256": "98e6f86e4e2143d51352ccee8b8a09ff5467231be1ccdd9387b6e52bcfb4496a"
+    },
+    {
+      "path": "mobile/test/game_discovery_integration_test.dart",
+      "sha256": "50cd4562f1e27eceb1b859d2aa8aa91a20a3a9f16d38b668756eb637b2f6d101"
+    }
+  ],
+  "pubspecSha256": "a17a84ca151939db9400fb1e595c2ba87539ed44f58ca5e2911796f37ae97f3e",
+  "lockSha256": "fdfd4764dbdaa40d78dc229a2dc67299503c7a3e549e293968a9e9fab01e13ed",
+  "catalogFoundationFiles": [
+    {
+      "path": "mobile/lib/features/games/presentation/game_presentation_catalog.dart",
+      "sha256": "da0fcfc4f6dcb39d4f5ced09bdcdef0d714f95cf822d5efcc828511a93246892"
+    },
+    {
+      "path": "mobile/lib/features/games/presentation/game_adventure_grid.dart",
+      "sha256": "fff0f86d9975ddc93ad60441a8836bb06208a4f5c10689be44b2e9d772e87b98"
+    },
+    {
+      "path": "mobile/lib/features/games/presentation/game_presentation_providers.dart",
+      "sha256": "a6bb31f917ff899edcc5e40c8ecc88ac50c99cc94acd4a1e61b7d241317188ae"
+    },
+    {
+      "path": "mobile/test/game_presentation_catalog_test.dart",
+      "sha256": "42a89638dd9a3432158856cddf82347ad50c264f4c5e45d395c03ba156241d61"
+    },
+    {
+      "path": "mobile/test/game_adventure_grid_test.dart",
+      "sha256": "959f95cb2bde50ca7098380eb934bf25026d2d1424551c538fbe5e58b84bf4c8"
+    }
+  ],
+  "foundationBoundary": "Five catalog foundation files are in baseline; the provider comment is also one of six dirty integration files. All hashes describe current validated bytes."
+}

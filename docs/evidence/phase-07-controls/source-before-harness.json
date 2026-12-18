@@ -1,0 +1,42 @@
+{
+  "baselineHead": "09cbcd5ed9acbfdf2aef30bdf45f9d0998e8da9e",
+  "recordedAtUtc": "2026-12-17T23:33:21.5963730Z",
+  "files": [
+    {
+      "path": "mobile/lib/features/games/game_lifecycle_controls.dart",
+      "sha256": "84161cc71c86e1e9b890d26d73f83df996d8903d6ea72f3f4b600fca6419997a"
+    },
+    {
+      "path": "mobile/lib/features/games/game_evidence_status.dart",
+      "sha256": "d56e40f0138d4fc58c6c1c9a7c8616766380406bbbf6ba8774db61c0c8f5f8db"
+    },
+    {
+      "path": "mobile/lib/features/games/game_screen.dart",
+      "sha256": "a88710c447f01f01ae492ea353a0aaacf214ea8861353737e1eff3f964d837c2"
+    },
+    {
+      "path": "mobile/lib/features/games/personalized_practice.dart",
+      "sha256": "fb70414abc1ab0e176d36ed0f1df41ea441ce6fe53aa523206beac677af19e46"
+    },
+    {
+      "path": "mobile/lib/features/games/family_train_screen.dart",
+      "sha256": "fff230b716f5c199bb76bafad70499065b183f374c9ed29a82c78b5e2a580f39"
+    },
+    {
+      "path": "mobile/lib/features/reading/reading_screen.dart",
+      "sha256": "d3cd687d9f017652ca42a13e33fc628b7e67476c2b3f972b15aa44508183d752"
+    },
+    {
+      "path": "mobile/test/support/game_lifecycle_widget_fixture.dart",
+      "sha256": "839b8b2bdd029fc699fdac9b17279576bf52e5d90b7949a65745b422ee46e5d7"
+    },
+    {
+      "path": "mobile/test/matching_lifecycle_controls_test.dart",
+      "sha256": "cd04a94ae47fefb9c0d9015bc259da8bac84c220bde6d6fc9e5f617820c99d36"
+    },
+    {
+      "path": "mobile/test/sequencing_lifecycle_controls_test.dart",
+      "sha256": "f336d2c5d9b310242c9b938cb8c31ee608d831adc99399dace005fa28b2ff6b4"
+    }
+  ]
+}

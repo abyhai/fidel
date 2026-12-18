@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1",
+  "base": "mobile/build/phase07-discovery-integration-validation",
+  "implementationCheckpoint": "6462ee0b0a0c692a5acc991ddbb9aee358a86b46",
+  "documentationReconciliationHead": "abf784713dd86ca9ec22b924d216b210f773fddf",
+  "finalLogsAndMetadata": [
+    "validation-results.json",
+    "validation-notes.json",
+    "source-hashes.json",
+    "pub-get.txt",
+    "mechanical-format.txt",
+    "analyze.txt",
+    "format.txt",
+    "native-tests.txt",
+    "chrome-tests.txt",
+    "edge-tests.txt",
+    "capture-tests.txt",
+    "capture_discovery_test.dart",
+    "production-build.txt",
+    "production-offline.txt",
+    "smoke-build.txt",
+    "smoke-offline.txt",
+    "chrome-smoke.txt",
+    "edge-smoke.txt",
+    "chrome-smoke/result.json",
+    "chrome-smoke/teardown.json",
+    "edge-smoke/result.json",
+    "edge-smoke/teardown.json"
+  ],
+  "realFontCaptures": [
+    "captures/play-menu-am-320-2x.png",
+    "captures/play-menu-am-wide.png",
+    "captures/play-menu-en-320-2x.png",
+    "captures/play-menu-en-wide.png"
+  ],
+  "representativeActualAppCaptures": [
+    "chrome-smoke/play.png",
+    "chrome-smoke/read.png",
+    "chrome-smoke/learning-report-320.png",
+    "chrome-smoke/offline-home.png",
+    "edge-smoke/play.png",
+    "edge-smoke/read.png",
+    "edge-smoke/learning-report-320.png",
+    "edge-smoke/offline-home.png"
+  ],
+  "notes": [
+    "No runtime failures. Mechanical formatting and pre-run ignored capture-helper correction are recorded separately in validation-notes.json.",
+    "Do not copy the whole build directory or previous24 lifecycle controls captures.",
+    "SDK facts are included in validation-results.json without local flutterRoot; raw sdk.json need not be copied.",
+    "Root can apply its usual local-path normalization to raw teardown/profile paths and log prefixes."
+  ]
+}

@@ -1,0 +1,272 @@
+[
+  {
+    "version": "A",
+    "path": "/observer.html",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "A",
+    "path": "/favicon.ico",
+    "status": 404,
+    "outcome": "finished"
+  },
+  {
+    "version": "A",
+    "path": "/fidel/",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "A",
+    "path": "/fidel/update_advisory.css",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "A",
+    "path": "/fidel/main.dart.js",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "A",
+    "path": "/fidel/update_advisory.mjs",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "A",
+    "path": "/fidel/flutter_bootstrap.js",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "A",
+    "path": "/fidel/flutter_service_worker.js",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "A",
+    "path": "/fidel/assets/AssetManifest.bin.json",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "A",
+    "path": "/fidel/assets/FontManifest.json",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "A",
+    "path": "/fidel/flutter.js",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "A",
+    "path": "/fidel/flutter_bootstrap.js",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "A",
+    "path": "/fidel/index.html",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "A",
+    "path": "/fidel/main.dart.js",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "A",
+    "path": "/fidel/update_advisory.mjs",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "A",
+    "path": "/fidel/update_advisory.css",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "failed",
+    "path": "/fidel/flutter_service_worker.js",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "failed",
+    "path": "/fidel/assets/AssetManifest.bin.json",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "failed",
+    "path": "/fidel/assets/FontManifest.json",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "failed",
+    "path": "/fidel/flutter.js",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "failed",
+    "path": "/fidel/flutter_bootstrap.js",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "failed",
+    "path": "/fidel/index.html",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "failed",
+    "path": "/fidel/main.dart.js",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "failed",
+    "path": "/fidel/unavailable-fixture.txt",
+    "status": 503,
+    "outcome": "finished"
+  },
+  {
+    "version": "failed",
+    "path": "/fidel/update_advisory.css",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "failed",
+    "path": "/fidel/update_advisory.mjs",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "failed",
+    "path": "/fidel/flutter_service_worker.js",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "failed",
+    "path": "/fidel/assets/AssetManifest.bin.json",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "failed",
+    "path": "/fidel/assets/FontManifest.json",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "failed",
+    "path": "/fidel/flutter.js",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "failed",
+    "path": "/fidel/flutter_bootstrap.js",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "failed",
+    "path": "/fidel/main.dart.js",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "failed",
+    "path": "/fidel/index.html",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "failed",
+    "path": "/fidel/unavailable-fixture.txt",
+    "status": 503,
+    "outcome": "finished"
+  },
+  {
+    "version": "failed",
+    "path": "/fidel/update_advisory.css",
+    "status": 200,
+    "outcome": "aborted"
+  },
+  {
+    "version": "failed",
+    "path": "/fidel/update_advisory.mjs",
+    "status": 200,
+    "outcome": "aborted"
+  },
+  {
+    "version": "B",
+    "path": "/fidel/flutter_service_worker.js",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "B",
+    "path": "/fidel/assets/FontManifest.json",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "B",
+    "path": "/fidel/flutter.js",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "B",
+    "path": "/fidel/assets/AssetManifest.bin.json",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "B",
+    "path": "/fidel/main.dart.js",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "B",
+    "path": "/fidel/index.html",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "B",
+    "path": "/fidel/flutter_bootstrap.js",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "B",
+    "path": "/fidel/update_advisory.css",
+    "status": 200,
+    "outcome": "finished"
+  },
+  {
+    "version": "B",
+    "path": "/fidel/update_advisory.mjs",
+    "status": 200,
+    "outcome": "finished"
+  }
+]
