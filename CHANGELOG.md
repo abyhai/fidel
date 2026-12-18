@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18 — Data-only content packages and local review tooling
+
+- Added bounded schemas for curriculum references and authored content, exact review hashes/provenance, dependency/asset validation and stable progress identities.
+- Added local draft/edit/preview/review/approve/reject/version/import/export commands sharing the same Dart validator; no production approval or backend was added.
+- Added native/browser regressions and a synthetic reviewed-lesson authoring test. Runtime installation/rollback remains the next slice; see [content package architecture](docs/content-packages.md).
+
 ## 2026-12-18 — Central bilingual UI and retained language changes
 
 - Centralized English/Amharic UI messages, strict placeholders, plural forms, review metadata and generated-source checks; filled Family/loading/dialog/semantic gaps with draft translations.

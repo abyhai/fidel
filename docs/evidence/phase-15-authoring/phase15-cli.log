@@ -1,0 +1,9 @@
+Wrote ../.tools/phase15-cli-draft.json
+{
+  "identity": "cli-smoke.1",
+  "status": "draft",
+  "contentHash": "15c4debb140ce660d27b678670cc7f2b7a2329b560a3d6751ed2f9357cdf968e",
+  "minimumAppVersion": "0.3.0",
+  "engineVersion": "fidel-content.1",
+  "records": []
+}

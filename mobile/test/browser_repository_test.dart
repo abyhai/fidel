@@ -11,6 +11,7 @@ import 'ui_refinement_test.dart' as ui_refinement;
 import 'weekly_learning_test.dart' as weekly;
 import 'grown_up_challenge_test.dart' as grownups;
 import 'localization_test.dart' as localization;
+import 'content_package_test.dart' as content_package;
 import 'reading_catalog_test.dart' as reading_catalog;
 import 'story_forest_test.dart' as story_forest;
 
@@ -45,6 +46,7 @@ void main() {
   group('Weekly retained observations', weekly.main);
   group('Varied grown-up controls', grownups.main);
   group('Bilingual catalog and plural messages', localization.main);
+  group('Data-only content authoring and review', content_package.main);
   group('Reading package review gates', reading_catalog.main);
   group('Offline story reader', story_forest.main);
   group('Balloon visual plan', balloon_visual.main);

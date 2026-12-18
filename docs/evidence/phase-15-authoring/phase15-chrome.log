@@ -1,0 +1,361 @@
+The HTML Renderer is deprecated. Do not use "--web-renderer=html".
+See: https://docs.flutter.dev/to/web-html-renderer-deprecation
+00:00 +0: loading J:/fidel/fidel/mobile/test/browser_repository_test.dart
+00:00 +0: Adaptive skill mastery and planning empty histories are unseen and produce bounded new recommendations
+00:00 +1: Adaptive skill mastery and planning three consecutive same-session matches remain provisional
+00:00 +2: Adaptive skill mastery and planning due independent cross-session answers advance spaced evidence
+00:00 +3: Adaptive skill mastery and planning early sessions cannot advance spacing or postpone due review
+00:00 +4: Adaptive skill mastery and planning a long session cannot replace cross-session review
+00:00 +5: Adaptive skill mastery and planning all assistance kinds and unflagged retries cannot advance mastery
+00:00 +6: Adaptive skill mastery and planning recovery preserves cumulative observations and resumes conservatively
+00:00 +7: Adaptive skill mastery and planning skills, learners and content versions never transfer confidence
+00:00 +8: Adaptive skill mastery and planning future observations are excluded and local clocks rejected
+00:00 +9: Adaptive skill mastery and planning replay is idempotent, input order irrelevant, conflicting IDs rejected
+00:00 +10: Adaptive skill mastery and planning same-prompt successes cannot build a provisional streak
+00:00 +11: Adaptive skill mastery and planning incorrect prompt remains assisted even with missing retry flag
+00:00 +12: Adaptive skill mastery and planning hint recommendation counts distinct struggling prompts and resets
+00:00 +13: Adaptive skill mastery and planning different histories produce new, review and recovery reasons
+00:00 +14: Adaptive skill mastery and planning review/new balance preserves one new slot for every age
+00:00 +15: Adaptive skill mastery and planning explicit prerequisites require spaced evidence, never provisional streak
+00:00 +16: Adaptive skill mastery and planning invalid dependency graphs fail explicitly
+00:00 +17: Adaptive skill mastery and planning injected seed and canonical candidates produce identical plans
+00:00 +18: Retained adaptive progress and review policy legacy summary migration preserves totals without invented target history
+00:00 +19: Retained adaptive progress and review policy retained wire rejects corrupt versions, counters and incomplete timestamps
+00:00 +20: Retained adaptive progress and review policy retained counters and latest cursors preserve prompt support boundaries
+00:00 +21: Retained adaptive progress and review policy daily matching plans use retained state after old detail is absent
+00:00 +22: Retained adaptive progress and review policy review gate rejects missing review and disables draft pairs/prerequisites
+00:00 +23: Completion-based adventure rewards only committed finish earns a star and receipt replay earns nothing extra
+00:00 +24: Completion-based adventure rewards abandoned completed prompts do not manufacture activity rewards
+00:00 +25: Completion-based adventure rewards milestones and badges use real persisted totals, without skill claims
+00:00 +26: Completion-based adventure rewards age quests are optional bounded completion goals and replay stays available
+00:00 +27: Completion-based adventure rewards UTC rollover resets only daily counts and backwards clock cannot rewind them
+00:00 +28: Completion-based adventure rewards legacy summary versions preserve real awards but invent no dated quests
+00:00 +29: Completion-based adventure rewards daily codecs reject malformed data, future versions and impossible awards
+00:00 +30: Accessible status and selection controls choice chip exposes checked state, keyboard activation and non-color feedback
+00:00 +31: Accessible status and selection controls status actions remain reachable at Size(320.0, 260.0) and 200% text
+00:00 +32: Accessible status and selection controls status actions remain reachable at Size(800.0, 320.0) and 200% text
+00:00 +33: Accessible status and selection controls core text pairs preserve at least 4.5 contrast without changing the palette
+00:00 +34: Weekly retained observations weekly observations separate assistance, exclude future/expired windows and reject mixed learners
+00:00 +35: Varied grown-up controls injected randomness is reproducible and challenges vary
+00:00 +36: Varied grown-up controls incorrect input stays gated and rebuild does not reroll challenge
+00:00 +37: Bilingual catalog and plural messages every catalog entry resolves in both languages without missing placeholders
+00:00 +38: Bilingual catalog and plural messages unknown keys, wrong arity and negative counts fail instead of English fallback
+00:00 +39: Bilingual catalog and plural messages zero, one and many use plural forms with persistent numeric values
+00:00 +40: Bilingual catalog and plural messages feedback keys retain immutable arguments and resolve again after language changes
+00:00 +41: Data-only content authoring and review bounded canonical JSON rejects duplicate escaped keys and nesting
+00:00 +42: Data-only content authoring and review draft round trips without changing base identity or approving content
+00:00 +43: Data-only content authoring and review unknown schema fields and curriculum changes fail closed
+00:00 +44: Data-only content authoring and review reference overlay cannot reinterpret saved progress
+00:00 +45: Data-only content authoring and review entry IDs, duplicate IDs, declared dependencies and kinds validated
+00:00 +46: Data-only content authoring and review future engine/app package can be inspected but never activated
+00:00 +47: Data-only content authoring and review all authored text/config types validate without granting review
+00:00 +48: Data-only content authoring and review review requires exact hash, real calendar date and complete provenance
+00:00 +49: Data-only content authoring and review edit/version/reject retain explicit history and invalidate publication review
+00:00 +50: Data-only content authoring and review CLI import/export is canonical; preview/review do not write
+00:01 +51: Data-only content authoring and review executable/malformed asset rejected before review
+00:01 +52: Data-only content authoring and review approved lessons require full transitive reviewed core dependencies
+00:01 +53: Data-only content authoring and review authored lesson cycles cannot enter even as drafts
+00:01 +54: Data-only content authoring and review reviewed lesson can be authored without changing Flutter code
+00:01 +55: Reading package review gates bundled package preserves vocabulary, artwork and draft boundary
+00:01 +56: Reading package review gates draft passages remain hidden and reviewed passages are immutable
+00:01 +57: Reading package review gates review gates reject missing or stale evidence and draft artwork
+00:01 +58: Reading package review gates page integrity rejects missing artwork, empty pages and blank text
+00:01 +59: Reading package review gates package rejects invalid versions, duplicate IDs and missing provenance
+00:01 +60: Offline story reader bundled Story Forest truthfully has no reviewed stories
+00:01 +61: Offline story reader draft story cannot be opened by direct ID
+00:01 +62: Offline story reader reviewed fixture pages independently, rereads and fences stale actions
+00:01 +63: Offline story reader replacing content resets page and rejects old navigation callbacks
+00:01 +64: Offline story reader reader fits 320px at 200% and large display, Amharic false
+00:02 +65: Offline story reader reader fits 320px at 200% and large display, Amharic true
+00:02 +66: Balloon visual plan all age defaults produce immutable valid visual balloon choices
+00:02 +67: Balloon visual plan seeded questions and stable choice identities are reproducible
+00:02 +68: Balloon visual plan every age permits explicit choice and session length overrides
+00:02 +69: Balloon visual plan wrong answers and rebuilding preserve choice identities and assistance
+00:02 +70: Balloon visual plan presentation preserves explicit choice order and does not score
+00:02 +71: Balloon visual plan invalid targets, duplicate choices and unknown glyphs fail closed
+00:02 +72: IndexedDB backend schema 1 migrates without rewriting profiles or mastery record 1
+00:02 +73: IndexedDB backend an empty schema 1 store needs first setup after migration
+00:02 +74: IndexedDB backend schema 2 preserves every deployed profile/mastery/preference field
+00:02 +75: IndexedDB backend invalid schema 2 preference aborts all evidence store creation: {schemaVersion: 2, id: app, activeProfileId: null, language: en, soundEnabled: true, reduceMotion: false, setupComplete: true}
+00:02 +76: IndexedDB backend invalid schema 2 preference aborts all evidence store creation: {schemaVersion: 1, id: app, activeProfileId: null, language: en, soundEnabled: true, reduceMotion: true, setupComplete: true}
+00:02 +77: IndexedDB backend future legacy profile aborts the entire schema migration
+00:02 +78: IndexedDB backend future legacy mastery aborts the entire schema migration
+00:02 +79: IndexedDB backend corrupt legacy counter aborts the entire schema migration
+00:02 +80: IndexedDB backend orphaned legacy mastery aborts the entire schema migration
+00:02 +81: IndexedDB backend a blocked migration aborts when released and leaks no connection
+00:02 +82: IndexedDB backend two tabs patch independent fields without replacing other choices
+00:02 +83: IndexedDB backend concurrent first setups create exactly one consistent learner
+00:02 +84: IndexedDB backend concurrent selection and deletion leave no active deleted learner
+00:02 +85: IndexedDB backend a syntactically valid missing active learner is cleared durably
+00:03 +86: IndexedDB backend invalid companion coverage rolls back a missing-active repair
+00:03 +87: IndexedDB backend two connections atomically increment the same learner and glyph
+00:03 +88: IndexedDB backend two tabs acknowledge the same assessed command once
+00:03 +89: IndexedDB backend live incarnation corruption cannot allocate or repair evidence: {schemaVersion: 1, profileId: learnerA, generation: 999}
+00:03 +90: IndexedDB backend live incarnation corruption cannot allocate or repair evidence: {schemaVersion: 1, profileId: missing, generation: 1}
+00:03 +91: IndexedDB backend competing assessed payloads cannot both occupy one revision
+00:03 +92: IndexedDB backend projection overflow rolls back already queued session and summary writes
+00:03 +93: IndexedDB backend rejected expired command still commits deletion and monotonic clock
+00:03 +94: IndexedDB backend opening a restored database prunes more than one bounded batch
+00:03 +95: IndexedDB backend a corrupt indexed session wrapper is rejected without changing old records
+00:03 +96: IndexedDB backend close is idempotent and a closed connection cannot accept work
+00:03 +97: IndexedDB backend stale profile edits reject without deleting another tab learner
+00:03 +98: IndexedDB backend version changes close the old connection and future versions survive
+00:03 +99: IndexedDB backend unknown schema stores are rejected without recreating the database
+00:03 +100: IndexedDB backend future app preference record fails without resetting learner data
+00:03 +101: IndexedDB backend unknown app preference field fails without resetting learner data
+00:03 +102: IndexedDB backend unknown preference language fails without resetting learner data
+00:03 +103: IndexedDB backend invalid sound preference fails without resetting learner data
+00:03 +104: IndexedDB backend invalid motion preference fails without resetting learner data
+00:03 +105: IndexedDB backend malformed active learner fails without resetting learner data
+00:03 +106: IndexedDB backend future learner preference record fails without resetting learner data
+00:03 +107: IndexedDB backend unknown companion fails without resetting learner data
+00:03 +108: IndexedDB backend orphaned learner preference fails without resetting learner data
+00:03 +109: IndexedDB backend future profile record fails without resetting stored data
+00:03 +110: IndexedDB backend unknown profile field fails without resetting stored data
+00:03 +111: IndexedDB backend unknown age band fails without resetting stored data
+00:03 +112: IndexedDB backend invalid identifier fails without resetting stored data
+00:03 +113: IndexedDB backend noncontiguous ordering fails without resetting stored data
+00:03 +114: IndexedDB backend future mastery record fails without resetting stored data
+00:03 +115: IndexedDB backend unknown glyph fails without resetting stored data
+00:03 +116: IndexedDB backend orphaned mastery fails without resetting stored data
+00:03 +117: IndexedDB backend negative attempts fails without resetting stored data
+00:03 +118: IndexedDB backend fractional counter fails without resetting stored data
+00:03 +119: IndexedDB backend correct exceeds attempts fails without resetting stored data
+00:03 +120: IndexedDB backend streak exceeds correct fails without resetting stored data
+00:03 +121: IndexedDB backend missing due date fails without resetting stored data
+00:03 +122: IndexedDB backend invalid due date fails without resetting stored data
+00:03 +123: IndexedDB backend counter overflow rejects the attempt and preserves previous evidence
+00:03 +124: IndexedDB backend an abandoned queued open cannot leak a later database connection
+00:13 +125: Shared browser repository contract IndexedDB learning repository contract new learners have no fabricated matching evidence
+00:14 +126: Shared browser repository contract IndexedDB learning repository contract profiles and saved evidence remain isolated
+00:14 +127: Shared browser repository contract IndexedDB learning repository contract reordering and changing age preserve retained evidence
+00:14 +128: Shared browser repository contract IndexedDB learning repository contract deletion cascades and a reused id starts without old progress
+00:14 +129: Shared browser repository contract IndexedDB learning repository contract wrong and assisted retries remain evidence without independent streak
+00:14 +130: Shared browser repository contract IndexedDB learning repository contract due review uses the boundary and sorts by due time then glyph
+00:14 +131: Shared browser repository contract IndexedDB learning repository contract invalid replacement collections preserve profiles and progress
+00:14 +132: Shared browser repository contract IndexedDB learning repository contract invalid targets fail without creating learners or progress
+00:14 +133: Shared browser repository contract IndexedDB learning repository contract concurrent distinct attempts atomically update aggregates
+00:14 +134: Shared browser repository contract IndexedDB learning repository contract closing and reopening preserves profile order and aggregate values
+00:14 +135: Shared browser repository contract IndexedDB journey preferences a fresh store has no selected learner or invented setup
+00:14 +136: Shared browser repository contract IndexedDB journey preferences initial setup creates one learner and all preferences atomically
+00:14 +137: Shared browser repository contract IndexedDB journey preferences setup never replaces existing learners
+00:14 +138: Shared browser repository contract IndexedDB journey preferences field patches preserve selection and independently saved fields
+00:14 +139: Shared browser repository contract IndexedDB journey preferences companions stay isolated when profiles reorder or change age
+00:14 +140: Shared browser repository contract IndexedDB journey preferences deletion clears active and child data while retaining app choices
+00:14 +141: Shared browser repository contract IndexedDB journey preferences invalid selection and companion targets leave preferences unchanged
+00:14 +142: Shared browser repository contract IndexedDB journey preferences clearing selection never chooses a sibling automatically
+00:14 +143: Shared browser repository contract IndexedDB journey preferences preferences and real aggregates survive closing and reopening
+00:14 +144: Curriculum reference wire contract reference roundtrip retains snapshot, kind and stable identity
+00:14 +145: Curriculum reference wire contract all three kinds decode with their own ID namespace
+00:14 +146: Curriculum reference wire contract malformed or future serialized records are rejected
+00:14 +147: Curriculum reference wire contract invalid const references fail before encoding
+00:14 +148: Versioned curriculum validation snapshot preserves the exact inherited roots, order and glyph keys
+00:14 +149: Versioned curriculum validation identity derives from Unicode rather than mutable display position
+00:14 +150: Versioned curriculum validation all inherited metadata is draft with recorded repository provenance
+00:14 +151: Versioned curriculum validation collections cannot mutate catalog inventory or review metadata
+00:14 +152: Versioned curriculum validation lookup rejects malformed syntax and does not resolve another snapshot
+00:14 +153: Versioned curriculum validation duplicate IDs in each core collection are reported
+00:14 +154: Versioned curriculum validation missing core inventory, duplicated glyphs and order mismatches are rejected
+00:14 +155: Versioned curriculum validation unknown, cross-kind and cross-version relationships are rejected
+00:14 +156: Versioned curriculum validation self-consistent non-core family replacement cannot pass by preserving counts
+00:14 +157: Versioned curriculum validation family membership must preserve all seven reciprocal legacy positions
+00:14 +158: Versioned curriculum validation approval without review evidence cannot reach lesson selection
+00:14 +159: Versioned curriculum validation approval evidence must identify reviewer, reference, snapshot and UTC date
+00:14 +160: Versioned curriculum validation provenance needs a revision and unique nonempty source records
+00:14 +161: Versioned curriculum validation draft lessons remain excluded even when evidence records are present
+00:14 +162: Versioned curriculum validation approved lessons reject draft dependencies, including family members
+00:14 +163: Versioned curriculum validation lesson IDs and references cannot duplicate or target unknown items
+00:14 +164: Learning evidence models activity identities describe only the existing observed skills
+00:14 +165: Learning evidence models observed correctness and support classify independently
+00:14 +166: Learning evidence models session and attempt schema round trips preserve bound identity
+00:14 +167: Learning evidence models timestamps use UTC milliseconds without judging time or speed
+00:14 +168: Learning evidence models unknown fields, versions, skills and malformed IDs fail closed
+00:14 +169: Learning evidence models exploration and non-glyph references cannot produce assessed attempts
+00:14 +170: Learning evidence models structural and rules versions require exact String tags, including nested records
+00:14 +171: Learning evidence models count codecs accept integral values consistently within JS-safe bounds
+00:14 +172: Learning evidence models timestamp codecs reject fractional, nonfinite and out-of-range values
+00:14 +173: Learning evidence models completion counts are consistent and never imply a mastery threshold
+00:14 +174: Learning session lifecycle a failed wrong submission stays pending and cannot be skipped
+00:14 +175: Learning session lifecycle transport retry of a correct answer stays independent and commits once
+00:14 +176: Learning session lifecycle hint and wrong-choice support combine and reset only at the next item
+00:14 +177: Learning session lifecycle pauses and interruptions preserve binding and never imply completion
+00:14 +178: Learning session lifecycle a receipt for another learner cannot acknowledge the pending attempt
+00:14 +179: Learning session lifecycle completion is derived, idempotent and terminal
+00:14 +180: Learning session lifecycle abandonment is distinct from completing a learning session
+00:14 +181: Learning attempt replay contract an exact replay returns its receipt without adding evidence
+00:14 +182: Learning attempt replay contract reusing an ID with changed evidence is a conflict
+00:14 +183: Learning attempt replay contract session, learner, activity and curriculum cannot be reassigned
+00:14 +184: Learning attempt replay contract wrong attempts remain and a corrected retry is assisted exactly once
+00:14 +185: Learning attempt replay contract stale ordinals, gaps, changed prompts and extra completions fail
+00:14 +186: Learning attempt replay contract later retries cannot forget a hint already observed for the prompt
+00:14 +187: Durable browser evidence contract IndexedDB durable evidence summary restore is isolated, restart-safe and rejects old same-ID tickets
+00:14 +188: Durable browser evidence contract IndexedDB durable evidence invalid backup version, references, unknown fields and oversized input cannot alter storage
+00:14 +189: Durable browser evidence contract IndexedDB durable evidence empty backup restores safely and does not retain removed learner evidence
+00:14 +190: Durable browser evidence contract IndexedDB durable evidence adventure rewards survive lost replies, restart, expiry and profile deletion
+00:14 +191: Durable browser evidence contract IndexedDB durable evidence a genuinely replayed activity earns a new star; a new day resets only daily goals
+00:14 +192: Durable browser evidence contract IndexedDB durable evidence retained target progress commits once, isolates learners and survives pruning
+00:15 +193: Durable browser evidence contract IndexedDB durable evidence retained spacing requires due different sessions and preserves recovery history
+00:15 +194: Durable browser evidence contract IndexedDB durable evidence retained hints and sequencing cannot inflate matching confidence
+00:15 +195: Durable browser evidence contract IndexedDB durable evidence migration does not manufacture sessions or summary outcomes
+00:15 +196: Durable browser evidence contract IndexedDB durable evidence reservation, activation and exact issuance replay survive reopen
+00:15 +197: Durable browser evidence contract IndexedDB durable evidence wrong and assisted retry commit once with matching projection parity
+00:15 +198: Durable browser evidence contract IndexedDB durable evidence hints are sticky and stale alternate commands cannot erase support
+00:15 +199: Durable browser evidence contract IndexedDB durable evidence conflicting replay and stale revision preserve committed evidence
+00:15 +200: Durable browser evidence contract IndexedDB durable evidence other observed skills never alter the existing practice projection
+00:15 +201: Durable browser evidence contract IndexedDB durable evidence pause, interruption and active learner switch never rebind a session
+00:15 +202: Durable browser evidence contract IndexedDB durable evidence completion counts are derived and exact terminal replay is idempotent
+00:15 +203: Durable browser evidence contract IndexedDB durable evidence deletion cascades evidence and summaries and readd changes incarnation
+00:15 +204: Durable browser evidence contract IndexedDB durable evidence expiry is absolute at ninety days and retains cumulative summaries only
+00:15 +205: Durable browser evidence contract IndexedDB durable evidence expired unactivated reservation and forged unknown tickets cannot issue
+00:15 +206: Durable browser evidence contract IndexedDB durable evidence legacy aggregates survive new outcomes and detail pruning without double count
+00:15 +207: Durable evidence models metadata counters, observation and incarnation codecs are immutable and durable
+00:15 +208: Durable evidence models ticket binding distinguishes a reused profile ID with a fresh incarnation
+00:15 +209: Durable evidence models reservation and session detail expire at the exact absolute 90-day boundary
+00:15 +210: Durable evidence models observed clock rollback and session activity never renew retention
+00:15 +211: Durable evidence models new records use exact string tags and reject malformed future versions
+00:15 +212: Durable evidence models identity, counters, nonfinite values and clock ranges fail closed
+00:15 +213: Durable evidence models commands preserve exact kind-specific payload and deterministic slots
+00:15 +214: Durable evidence models only known current glyphs and observed non-exploration activities issue
+00:15 +215: Durable evidence models each committed command advances once and exact replay does not rewind
+00:15 +216: Durable evidence models duplicate assessed command returns exact original evidence only once
+00:15 +217: Durable evidence models conflicting slots, stale gaps and foreign session commands reject unchanged
+00:15 +218: Durable evidence models wrong and hint support stay sticky and reset only for the next prompt
+00:15 +219: Durable evidence models new no-op support commands reject while their exact receipts replay
+00:15 +220: Durable evidence models unresolved, repeated and over-plan prompts never become evidence
+00:15 +221: Durable evidence models pause, interruption and resumption preserve binding and prompt support
+00:15 +222: Durable evidence models completion is derived, replayable and terminal without double outcomes
+00:15 +223: Durable evidence models abandonment retains observed wrong evidence but never fabricates completion
+00:15 +224: Durable evidence models strict envelope decoding rejects forged bindings, support, receipts and outcomes
+00:15 +225: Durable evidence models receipt map order is immaterial and timestamps never determine assessment order
+00:15 +226: Durable evidence models only fresh personalized practice outcomes route the existing mastery projection
+00:15 +227: Durable evidence models summaries partition actual outcomes and completion without replay inflation
+00:15 +228: Durable evidence models activity summaries remain separate and pruning details cannot rewrite totals
+00:15 +229: Game framework configuration matching defaults preserve all approved age choices and lengths
+00:15 +230: Game framework configuration explicit matching overrides remain available within existing bounds
+00:15 +231: Game framework configuration review selection preserves supplied order, deduplicates and copies
+00:15 +232: Game framework configuration unknown, future and non-glyph selections do not enter current games
+00:15 +233: Game framework configuration visible-copy configuration validates glyphs without approving meaning
+00:15 +234: Game framework seeded randomness fixed Park-Miller vector is identical on VM and JavaScript
+00:15 +235: Game framework seeded randomness equal seeds repeat while distinct seeds produce different streams
+00:15 +236: Game framework seeded randomness bounded samples, booleans and doubles stay in their documented ranges
+00:15 +237: Game framework seeded randomness invalid seeds and bounds fail before producing a stream
+00:15 +238: Game framework registration built-in registry maps exactly the four existing assessed activities
+00:15 +239: Game framework registration a new presentation definition registers through the composition list only
+00:15 +240: Game framework registration duplicate, malformed and exploration registrations reject
+00:15 +241: Game framework registration factory activity and configuration mismatches fail visibly
+00:15 +242: Game framework registration fixed seeded engine traces match on native and actual browsers
+00:15 +243: Game framework receipt-gated rounds matching adapter retains existing generator and next-question behavior
+00:15 +244: Game framework receipt-gated rounds evaluation is pure and invalid controls create no assessed outcome
+00:15 +245: Game framework receipt-gated rounds wrong receipt latches support, invalidates callbacks and cannot advance
+00:15 +246: Game framework receipt-gated rounds hint acknowledgement does not count an answer or apply stale support
+00:15 +247: Game framework receipt-gated rounds final visual advance waits for the final completion receipt
+00:15 +248: Game framework receipt-gated rounds mismatched correctness leaves engine and receipt checkpoint unchanged
+00:15 +249: Game framework receipt-gated rounds different prompt or target cannot acknowledge the captured selection
+00:15 +250: Game framework receipt-gated rounds wrong followed by hint keeps both support categories until resolution
+00:15 +251: Game framework receipt-gated rounds other learner/session and changed issuance time cannot replace binding
+00:15 +252: Game framework receipt-gated rounds bind requires a fresh matching session and never rebinds a round
+00:15 +253: Game framework receipt-gated rounds unrelated lifecycle commands in a receipt do not advance the engine
+00:15 +254: Game framework receipt-gated rounds more than one unacknowledged outcome cannot be collapsed into one tap
+00:15 +255: Game framework receipt-gated rounds an exact transport replay acknowledges once without duplicate scoring
+00:15 +256: Game framework receipt-gated rounds matching next remains explicit and invalidates the prior prompt
+00:15 +257: Game framework receipt-gated rounds train keeps seven ordered slots and previously used controls disabled
+00:15 +258: Game framework receipt-gated rounds word copying uses per-index repeated tiles without spelling claims
+00:15 +259: Game framework receipt-gated rounds sequencing engines wait for wrong receipts and reset support next slot
+00:15 +260: Game framework receipt-gated rounds prompt collections are immutable and malformed controls are rejected
+00:15 +261: Game framework receipt-gated rounds exact 90-day expiry clears binding, question and completion with no renewal
+00:15 +262: Game framework receipt-gated rounds explicit invalidation releases an unfinished round and blocks late ack
+00:15 +263: Game framework receipt-gated rounds already expired session cannot bind a fresh candidate engine
+00:15 +264: Game framework receipt-gated rounds expiry during a view read clears the view without throwing
+00:15 +265: Game framework receipt-gated rounds expiry observed at answer or hint acknowledgement stays invalidated
+00:15 +266: Game framework receipt-gated rounds explicit lifecycle acknowledgements active pause hides controls without recording an outcome
+00:15 +267: Game framework receipt-gated rounds explicit lifecycle acknowledgements paused interrupt is explicit and does not resume the prompt
+00:15 +268: Game framework receipt-gated rounds explicit lifecycle acknowledgements resume from DurableEvidenceCommandKind.pause refreshes identity and rejects stale input
+00:15 +269: Game framework receipt-gated rounds explicit lifecycle acknowledgements resume from DurableEvidenceCommandKind.interrupt refreshes identity and rejects stale input
+00:15 +270: Game framework receipt-gated rounds explicit lifecycle acknowledgements wrong and hint support survive pause, interruption and resume
+00:15 +271: Game framework receipt-gated rounds explicit lifecycle acknowledgements pause at matching awaiting-Next keeps the engine position on resume
+00:15 +272: Game framework receipt-gated rounds explicit lifecycle acknowledgements abandon from null releases views without a completion
+00:15 +273: Game framework receipt-gated rounds explicit lifecycle acknowledgements abandon from DurableEvidenceCommandKind.pause releases views without a completion
+00:15 +274: Game framework receipt-gated rounds explicit lifecycle acknowledgements abandon from DurableEvidenceCommandKind.interrupt releases views without a completion
+00:15 +275: Game framework receipt-gated rounds explicit lifecycle acknowledgements wrong-kind, unsupported, multiple and unchanged suffixes reject
+00:15 +276: Game framework receipt-gated rounds explicit lifecycle acknowledgements different learner, issuance or start cannot acknowledge lifecycle
+00:15 +277: Game framework receipt-gated rounds explicit lifecycle acknowledgements single lifecycle suffix cannot conceal changed prompt or outcomes
+00:15 +278: Game framework receipt-gated rounds explicit lifecycle acknowledgements a completed round rejects lifecycle acknowledgements
+00:15 +279: Game framework receipt-gated rounds explicit lifecycle acknowledgements expiry at lifecycle receipt validation latches engine invalidation
+00:15 +280: Game framework receipt-gated rounds explicit lifecycle acknowledgements unbound evaluation remains pure and cannot accept lifecycle receipts
+00:15 +281: Audio manifest wire and review gate compiled audio manifest/inventory are empty; 231 recording paths remain stable
+00:15 +282: Audio manifest wire and review gate strict JSON roundtrip preserves references, rights and exact-byte review records
+00:15 +283: Audio manifest wire and review gate only approved and matching bundled facts produce a typed playable descriptor
+00:15 +284: Audio manifest wire and review gate draft content stays unavailable even with complete fixture evidence and bundle facts
+00:15 +285: Audio manifest wire and review gate each approved recording requires all four explicit evidence roles
+00:15 +286: Audio manifest wire and review gate review evidence cannot survive changed bytes, snapshot or duplicate evidence identity
+00:15 +287: Audio manifest wire and review gate provenance requires explicit revision, source and unique identity
+00:15 +288: Audio manifest wire and review gate duplicate IDs, glyph references and asset paths fail closed
+00:15 +289: Audio manifest wire and review gate only existing stable glyphs with their derived audio IDs may be targeted
+00:15 +290: Audio manifest wire and review gate URLs, traversal, encodings and noncanonical MP3 asset paths are rejected
+00:15 +291: Audio manifest wire and review gate hash, format and finite integral size metadata are strict on VM and JS
+00:15 +292: Audio manifest wire and review gate all wire versions require exact String 1, including nested references
+00:15 +293: Audio manifest wire and review gate unknown fields, future content and unapproved target kinds are rejected
+00:15 +294: Audio manifest wire and review gate missing or mismatched build inventory never activates approved metadata
+00:15 +295: Audio manifest wire and review gate all content, evidence and inventory collections are immutable copies
+00:15 +296: Audio generated bundle and byte validation tool compares actual bytes/hash/length and exact generated inventory
+00:15 +297: Audio generated bundle and byte validation changed bytes, truncated files and incorrect reviewed lengths fail closed
+00:15 +298: Audio generated bundle and byte validation approved missing/unbundled assets and undeclared audio reject before playback
+00:15 +299: Audio generated bundle and byte validation actual inventory rejects aliases, variants, traversal and malformed maps
+00:15 +300: Audio generated bundle and byte validation header-shaped MPEG1/2/2.5 and variable bitrate frames are plausible only
+00:15 +301: Audio generated bundle and byte validation ID3v2 tag sizes, reserved flags, footer and following frames are checked
+00:15 +302: Audio generated bundle and byte validation extension/hash alone cannot pass malformed or unsupported MP3 headers
+00:16 +303: Offline audio ownership and lifecycle request accepts without awaiting playback completion; stop remains available
+00:16 +304: Offline audio ownership and lifecycle latest rapid request waits pending-load cancellation and coalesces obsolete taps
+00:16 +305: Offline audio ownership and lifecycle stale route disposal cannot stop a newer owner
+00:16 +306: Offline audio ownership and lifecycle mute cancels a pending load and unmute never replays old intent
+00:16 +307: Offline audio ownership and lifecycle inactive lifecycle stops playback and resume requires an explicit request
+00:16 +308: Offline audio ownership and lifecycle missing local audio reports a typed failure and later valid request can recover
+00:16 +309: Offline audio ownership and lifecycle late completion or error from an obsolete clip cannot replace the latest state
+00:16 +310: Offline audio ownership and lifecycle current playback failure stops safely and does not claim completion
+00:16 +311: Offline audio ownership and lifecycle interruption stops without automatically replaying the clip
+00:16 +312: Offline audio ownership and lifecycle volume rejects invalid values and serializes the latest requested setting
+00:16 +313: Offline audio ownership and lifecycle failed cancellation closes the transport and blocks another load
+00:16 +314: Offline audio ownership and lifecycle volume failure stops playback and remains a recoverable typed failure
+00:16 +315: Offline audio ownership and lifecycle disposal cancels held load, closes once and ignores later playback failures
+00:16 +316: Offline audio ownership and lifecycle disposed service never emits a late error or restores playback
+00:16 +317: Audio transport ordering empty/disabled use allocates no player for volume, stop or disposal
+00:16 +318: Audio transport ordering one lazy player uses reviewed bundled setAsset and retained volume
+00:16 +319: Audio transport ordering load cancellation settles only after stop ack and ignores old native failure
+00:16 +320: Audio transport ordering a cancelled load that later succeeds cannot cause old playback
+00:16 +321: Audio transport ordering stop resolves a playback wrapper even if native play future replies late
+00:16 +322: Audio transport ordering an interrupted native play is distinguished from natural completion
+00:16 +323: Audio transport ordering dispose fences pending loads/playbacks and never allocates a replacement
+00:16 +324: Audio transport ordering invalid volume never reaches or allocates a player
+00:16 +325: Audio transport ordering dispose cancels a held load and observes its later native error
+00:16 +326: Audio transport ordering load-time volume and later changes share one native update queue
+00:16 +327: Audio widget owner and context gates empty compiled audio stays disabled in locale false and reduced motion
+00:16 +328: Audio widget owner and context gates empty compiled audio stays disabled in locale true and reduced motion
+00:16 +329: Audio widget owner and context gates rapid callbacks load once, Stop cancels, and completion allows replay
+00:16 +330: Audio widget owner and context gates glyph replacement rejects a late load and the previous glyph callback
+00:16 +331: Audio widget owner and context gates hidden retained tab stops playback and cannot restart through a stale callback
+00:16 +332: Audio widget owner and context gates route push and pop cancel playback without stale route resurrection
+00:16 +333: Audio widget owner and context gates disposing an older button never stops the newer playback owner
+00:16 +334: Audio widget owner and context gates mute during load cancels and sound-on never automatically replays
+00:17 +335: Audio widget owner and context gates inactive lifecycle cancels load and resume requires a fresh gesture
+00:17 +336: Audio widget owner and context gates load failures remain bilingual and retryable in locale false
+00:17 +337: Audio widget owner and context gates terminal stop failure requires reopening in locale false
+00:17 +338: Audio widget owner and context gates load failures remain bilingual and retryable in locale true
+00:17 +339: Audio widget owner and context gates terminal stop failure requires reopening in locale true
+00:17 +340: Compiled pronunciation availability recording plan covers 231 unique core glyphs
+00:17 +341: Compiled pronunciation availability unrecorded glyph cannot trigger playback
+00:17 +342: Compiled pronunciation availability saved sound-off preference disables playback honestly
+00:17 +343: Game presentation catalog current mappings retain exact IDs, order and surface placement
+00:17 +344: Game presentation catalog existing bilingual copy, original icons and palette stay intact
+00:17 +345: Game presentation catalog catalog copies its input and every exposed collection is immutable
+00:17 +346: Game presentation catalog duplicate, unknown and missing registry mappings reject
+00:17 +347: Game presentation catalog every placement rejects a mismatched destination
+00:17 +348: Game presentation catalog zero or multiple featured slots reject without inventing another surface
+00:17 +349: Game presentation catalog both languages require nonblank presentation copy
+00:17 +350: Game presentation catalog adventure destinations construct only the existing localized widgets
+00:17 +351: Game presentation catalog provider follows the existing registry override and extensions fail closed
+00:17 +352: Accessible game adventure grid wide grid keeps Train then Practice, two columns and original card styling
+00:17 +353: Accessible game adventure grid 320px2xtext preserves both localized cards, Amharic false
+00:17 +354: Accessible game adventure grid 320px2xtext preserves both localized cards, Amharic true
+00:17 +355: Accessible game adventure grid disabled owner callback exposes disabled buttons and opens nothing
+00:17 +356: Accessible game adventure grid registered existing-task variant renders without consumer edits or factory side effects
+00:18 +357: All tests passed!
