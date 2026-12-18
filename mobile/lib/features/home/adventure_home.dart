@@ -42,11 +42,12 @@ class _AdventureHomeState extends State<AdventureHome> {
     if (oldWidget.companion != widget.companion) highFives = 0;
   }
 
-  String tr(String en, String am) => widget.strings.amharic ? am : en;
+  String tr(String key, [List<Object?> args = const []]) =>
+      FidelStrings(widget.strings.amharic).message(key, args);
   String friendName(FidelMascot friend) => switch (friend) {
-        FidelMascot.buna => tr('Buna', 'ቡና'),
-        FidelMascot.tera => tr('Tera', 'ቴራ'),
-        FidelMascot.anbessa => tr('Anbessa', 'አንበሳ'),
+        FidelMascot.buna => tr('s_ce08e5b34c2b'),
+        FidelMascot.tera => tr('s_b6f0443f1d91'),
+        FidelMascot.anbessa => tr('s_7659962eadeb'),
       };
 
   @override
@@ -75,7 +76,7 @@ class _AdventureHomeState extends State<AdventureHome> {
                   color: FidelColors.primary, size: 26),
               const SizedBox(width: 10),
               Expanded(
-                  child: Text(tr('Pick your adventure!', 'የት እንሂድ?'),
+                  child: Text(tr('s_df5f6cfe25b1'),
                       style: Theme.of(context)
                           .textTheme
                           .titleLarge
@@ -89,8 +90,8 @@ class _AdventureHomeState extends State<AdventureHome> {
                 SizedBox(
                     width: width,
                     child: _WorldCard(
-                      title: tr('Letters', 'ፊደል'),
-                      worldName: tr('Fidel Mountain', 'የፊደል ተራራ'),
+                      title: tr('s_25749f51b5f7'),
+                      worldName: tr('s_31c8e8df06e5'),
                       world: FidelWorld.mountain,
                       mascot: FidelMascot.tera,
                       color: FidelColors.sky,
@@ -99,8 +100,8 @@ class _AdventureHomeState extends State<AdventureHome> {
                 SizedBox(
                     width: width,
                     child: _WorldCard(
-                      title: tr('Games', 'ጨዋታ'),
-                      worldName: tr('Magic Market', 'የጨዋታ ገበያ'),
+                      title: tr('s_0e8aba9a1286'),
+                      worldName: tr('s_90a83720e891'),
                       world: FidelWorld.market,
                       mascot: FidelMascot.anbessa,
                       color: FidelColors.sunbeam,
@@ -109,8 +110,8 @@ class _AdventureHomeState extends State<AdventureHome> {
                 SizedBox(
                     width: width,
                     child: _WorldCard(
-                      title: tr('Words', 'ቃላት'),
-                      worldName: tr('Story Forest', 'የንባብ ደን'),
+                      title: tr('s_1a2016cbdb4f'),
+                      worldName: tr('s_80cfddcbc917'),
                       world: FidelWorld.forest,
                       mascot: FidelMascot.buna,
                       color: FidelColors.lavender,
@@ -119,8 +120,8 @@ class _AdventureHomeState extends State<AdventureHome> {
                 SizedBox(
                     width: width,
                     child: _WorldCard(
-                      title: tr('Treasures', 'ስጦታዎች'),
-                      worldName: tr('Treasure Island', 'የስጦታ ደሴት'),
+                      title: tr('s_acb3e0c354de'),
+                      worldName: tr('s_6e8bb117b1b1'),
                       world: FidelWorld.island,
                       mascot: guide,
                       color: FidelColors.mint,
@@ -139,9 +140,7 @@ class _AdventureHomeState extends State<AdventureHome> {
                   color: FidelColors.primary, size: 18),
               const SizedBox(width: 8),
               Flexible(
-                  child: Text(
-                      tr('Made for little explorers. Made with love.',
-                          'አማርኛን በፍቅር እንማር።'),
+                  child: Text(tr('s_bdf34f73a496'),
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                           color: FidelColors.muted, fontSize: 12))),
@@ -156,36 +155,35 @@ class _AdventureHomeState extends State<AdventureHome> {
       decoration: BoxDecoration(
           color: FidelColors.mint, borderRadius: BorderRadius.circular(24)),
       child: widget.recommendation!.when(
-          loading: () => Text(tr('Opening your saved matching practice…',
-              'የተቀመጠውን ልምምድ በመክፈት ላይ…')),
+          loading: () => Text(tr('s_8d32fd4bd1e2')),
           error: (_, __) =>
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(tr('Saved matching progress could not be opened.',
-                    'የተቀመጠውን ልምምድ መክፈት አልተቻለም።')),
+                Text(tr('s_065059b7437e')),
                 TextButton(
                     onPressed: widget.onRetryRecommendation,
-                    child: Text(tr('Retry', 'እንደገና ሞክር'))),
+                    child: Text(tr('s_517826a5aef0'))),
               ]),
           data: (next) => next == null
               ? const SizedBox.shrink()
               : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(
                       next.dueCount > 0
-                          ? tr('A little review, just for you', 'ለአንተ ትንሽ ክለሳ')
-                          : tr('Your next little adventure', 'የሚቀጥለው ትንሽ ጉዞ'),
+                          ? tr('s_ba3a55be45a7')
+                          : tr('s_4dca2ab8e219'),
                       style: Theme.of(context).textTheme.titleLarge),
                   const SizedBox(height: 8),
                   Text(next.report.attempts == 0
-                      ? tr('Ready for your first letter game?',
-                          'የመጀመሪያውን የፊደል ጨዋታ እንጀምር?')
-                      : tr(
-                          '${next.report.attempts} saved matching ${next.report.attempts == 1 ? 'answer' : 'answers'} · ${next.dueCount} ${next.dueCount == 1 ? 'letter' : 'letters'} due for review',
-                          '${next.report.attempts} የተቀመጡ መልሶች · ${next.dueCount} ለክለሳ የደረሱ ፊደሎች')),
+                      ? tr('s_75c41f9fc298')
+                      : widget.strings.matchingSummary(
+                          next.report.attempts, next.dueCount)),
                   const SizedBox(height: 14),
                   if (next.plan != null)
-                    Text(tr(
-                        'Today: ${next.plan!.recommendations.length} matching choices to explore · ${next.plan!.recommendations.where((r) => r.reason != AdaptiveReason.newTarget).length} for review',
-                        'ዛሬ፦ ${next.plan!.recommendations.length} የማዛመድ ልምምዶች · ${next.plan!.recommendations.where((r) => r.reason != AdaptiveReason.newTarget).length} ለክለሳ')),
+                    Text(tr('s_6b920486289f', [
+                      next.plan!.recommendations.length,
+                      next.plan!.recommendations
+                          .where((r) => r.reason != AdaptiveReason.newTarget)
+                          .length
+                    ])),
                   FilledButton.icon(
                       onPressed: () async {
                         await Navigator.of(context).push(
@@ -198,7 +196,7 @@ class _AdventureHomeState extends State<AdventureHome> {
                       },
                       icon: const FidelIcon(FidelIconType.play,
                           color: Colors.white),
-                      label: Text(tr('My matching practice', 'የእኔ ልምምድ'))),
+                      label: Text(tr('s_31b4643c90f5'))),
                 ])));
 
   Widget _hero(BuildContext context, bool wide) => Container(
@@ -218,13 +216,13 @@ class _AdventureHomeState extends State<AdventureHome> {
                         child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                          Text(tr('Hello, little explorer!', 'ሰላም ጀግና!'),
+                          Text(tr('s_c0b7348987ba'),
                               style: const TextStyle(
                                   fontSize: 17,
                                   fontWeight: FontWeight.w800,
                                   color: FidelColors.primary)),
                           const SizedBox(height: 12),
-                          Text(tr('Let’s play\nwith Fidel!', 'አብረን\nእንጫወት!'),
+                          Text(tr('s_ff842f34e2c9'),
                               style: Theme.of(context)
                                   .textTheme
                                   .displaySmall
@@ -245,15 +243,13 @@ class _AdventureHomeState extends State<AdventureHome> {
                               child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                Text(tr('Hello, explorer!', 'ሰላም ጀግና!'),
+                                Text(tr('s_de6fea46c092'),
                                     style: const TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w800,
                                         color: FidelColors.primary)),
                                 const SizedBox(height: 8),
-                                Text(
-                                    tr('Let’s play\nwith Fidel!',
-                                        'አብረን\nእንጫወት!'),
+                                Text(tr('s_ff842f34e2c9'),
                                     style: Theme.of(context)
                                         .textTheme
                                         .headlineMedium
@@ -286,10 +282,8 @@ class _AdventureHomeState extends State<AdventureHome> {
           Expanded(
               child: Text(
                   highFives > 0
-                      ? tr(
-                          'High-five! Let’s learn together!', 'ጎበዝ! አብረን እንማር!')
-                      : tr('I’m ${friendName(guide)}. Tap me for a high-five!',
-                          '${friendName(guide)} ነኝ። ነካ አድርገኝ!'),
+                      ? tr('s_31ef3b67cc25')
+                      : tr('s_6089624a840b', [friendName(guide)]),
                   style: const TextStyle(
                       fontSize: 14, fontWeight: FontWeight.w700))),
         ]),
@@ -359,12 +353,10 @@ class _AdventureHomeState extends State<AdventureHome> {
                     key: ValueKey(highFives),
                     celebrate: highFives > 0,
                     child: Tooltip(
-                      message: tr('High-five ${friendName(guide)}',
-                          '${friendName(guide)} ነካ አድርግ'),
+                      message: tr('s_311398a08e5a', [friendName(guide)]),
                       child: Semantics(
                           button: true,
-                          label: tr('High-five ${friendName(guide)}',
-                              '${friendName(guide)} ነካ አድርግ'),
+                          label: tr('s_311398a08e5a', [friendName(guide)]),
                           child: Material(
                             color: const Color(0xFFFFF1D9),
                             shape: const CircleBorder(
@@ -417,7 +409,7 @@ class _AdventureHomeState extends State<AdventureHome> {
             borderRadius: BorderRadius.circular(28),
             border: Border.all(color: FidelColors.border)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(tr('Who’s coming along?', 'የጉዞ ጓደኛ ምረጥ'),
+          Text(tr('s_34680ab1e7f6'),
               style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 16),
           LayoutBuilder(
@@ -480,14 +472,9 @@ class _AdventureHomeState extends State<AdventureHome> {
               liveRegion: true,
               child: Text(
                   switch (guide) {
-                    FidelMascot.buna => tr(
-                        'Buna says: “Let’s play with letters!”',
-                        'ቡና፦ አብረን እንማር!'),
-                    FidelMascot.tera => tr(
-                        'Tera says: “Let’s go on an adventure!”',
-                        'ቴራ፦ አብረን እንማር!'),
-                    FidelMascot.anbessa =>
-                      tr('Anbessa says: “You can do it!”', 'አንበሳ፦ አብረን እንማር!'),
+                    FidelMascot.buna => tr('s_6c5a8a5b2e5e'),
+                    FidelMascot.tera => tr('s_f321bca23fd6'),
+                    FidelMascot.anbessa => tr('s_8b6b99c8bacc'),
                   },
                   style: const TextStyle(
                       fontSize: 14,

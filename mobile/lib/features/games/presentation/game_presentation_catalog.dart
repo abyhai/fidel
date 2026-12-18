@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import '../../../core/localization/fidel_strings.dart';
 
 import '../../../core/design/fidel_icon.dart';
 import '../../../core/games/framework/game_registry.dart';
@@ -7,6 +8,9 @@ enum GamePlacement { playFeatured, playAdventure, readEmbedded }
 
 /// Existing display copy, not a curriculum, skill or persisted activity ID.
 final class GamePresentationText {
+  factory GamePresentationText.localized(String key) => GamePresentationText(
+      english: FidelStrings(false).message(key),
+      amharic: FidelStrings(true).message(key));
   GamePresentationText({required this.english, required this.amharic}) {
     if (english.trim().isEmpty || amharic.trim().isEmpty) {
       throw const FormatException(

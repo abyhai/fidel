@@ -202,7 +202,7 @@ void main() {
     expect(
         tester.widget<EditableText>(find.byType(EditableText)).controller.text,
         'ሙ');
-    expect(find.text('1 Fidel families'), findsOneWidget);
+    expect(find.text('1 Fidel family'), findsOneWidget);
     await tapVisible(tester, find.text('Read'));
     await tapVisible(tester, find.text('Build this word'));
     await tapVisible(tester, find.widgetWithText(OutlinedButton, 'ማ'));

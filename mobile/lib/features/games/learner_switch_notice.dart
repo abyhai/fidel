@@ -1,3 +1,4 @@
+import 'package:fidel_kids/core/localization/fidel_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -26,31 +27,19 @@ class LearnerSwitchNotice extends ConsumerWidget {
         !coordinator.isRequestFor(request, token)) {
       return const SizedBox.shrink();
     }
-    String tr(String en, String am) => amharic ? am : en;
+    String tr(String key, [List<Object?> args = const []]) =>
+        FidelStrings(amharic).message(key, args);
     final working = state.phase == LearnerSwitchPhase.retiring ||
         state.phase == LearnerSwitchPhase.selecting;
     final busy = working || ref.watch(learningStorageBusyProvider);
     final message = switch (state.phase) {
-      LearnerSwitchPhase.waitingForSave => tr(
-          'A turn is waiting to be saved. Save it before switching explorers.',
-          'አንድ ተራ ለመቀመጥ እየጠበቀ ነው። ተጫዋች ከመቀየር በፊት አስቀምጠው።'),
-      LearnerSwitchPhase.needsConfirmation => tr(
-          'Switch explorers? Your saved answers stay. Open rounds will end.',
-          'ተጫዋች ትቀይራለህ? የተቀመጡ መልሶች ይቆያሉ። ክፍት ዙሮች ያበቃሉ።'),
-      LearnerSwitchPhase.retiring =>
-        tr('Ending the open rounds…', 'ክፍት ዙሮችን በማብቃት ላይ…'),
-      LearnerSwitchPhase.selecting =>
-        tr('Opening the selected explorer…', 'የተመረጠውን ተጫዋች በመክፈት ላይ…'),
-      LearnerSwitchPhase.blocked => tr(
-          'Finish the current save before switching.',
-          'ከመቀየርህ በፊት የአሁኑ ማስቀመጥ ያብቃ።'),
-      LearnerSwitchPhase.failed => state.selectionCommitted
-          ? tr(
-              'Your learner choice was saved. Try again to return to the selected explorer.',
-              'የተጫዋች ምርጫህ ተቀምጧል። ወደ ተመረጠው ተጫዋች ለመመለስ እንደገና ሞክር።')
-          : tr(
-              'We could not confirm the switch. Saved answers stay. Try again.',
-              'መቀየሩን ማረጋገጥ አልተቻለም። የተቀመጡ መልሶች ይቆያሉ። እንደገና ሞክር።'),
+      LearnerSwitchPhase.waitingForSave => tr('s_9da3b5f9a0cb'),
+      LearnerSwitchPhase.needsConfirmation => tr('s_b364a95255db'),
+      LearnerSwitchPhase.retiring => tr('s_939336cd8925'),
+      LearnerSwitchPhase.selecting => tr('s_d1da774c185a'),
+      LearnerSwitchPhase.blocked => tr('s_86ed16e79787'),
+      LearnerSwitchPhase.failed =>
+        state.selectionCommitted ? tr('s_455e6c09a15e') : tr('s_37ab4611d768'),
       _ => '',
     };
     if (message.isEmpty) return const SizedBox.shrink();
@@ -101,10 +90,10 @@ class LearnerSwitchNotice extends ConsumerWidget {
                         }
                       },
                 child: Text(state.phase == LearnerSwitchPhase.needsConfirmation
-                    ? tr('End rounds and switch', 'ዙሮችን ጨርስና ቀይር')
+                    ? tr('s_abb1f8d05a98')
                     : state.phase == LearnerSwitchPhase.waitingForSave
-                        ? tr('Retry saved turn', 'ተራውን እንደገና አስቀምጥ')
-                        : tr('Retry switch', 'መቀየርን እንደገና ሞክር')),
+                        ? tr('s_e75ba1564ea7')
+                        : tr('s_88fa68255d58')),
               ),
               TextButton(
                   key: const ValueKey('learner-switch-cancel'),
@@ -112,8 +101,8 @@ class LearnerSwitchNotice extends ConsumerWidget {
                     if (fresh()) coordinator.cancel(request);
                   },
                   child: Text(state.selectionCommitted
-                      ? tr('Close notice', 'መልእክቱን ዝጋ')
-                      : tr('Cancel switch', 'መቀየርን ተው'))),
+                      ? tr('s_ec42fb22e462')
+                      : tr('s_f7e6408d8900'))),
             ]),
         ]),
       ),

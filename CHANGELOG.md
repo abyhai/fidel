@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18 — Central bilingual UI and retained language changes
+
+- Centralized English/Amharic UI messages, strict placeholders, plural forms, review metadata and generated-source checks; filled Family/loading/dialog/semantic gaps with draft translations.
+- Added a shared route language scope and immutable temporary feedback messages so language changes retain games, assistance and exact saved evidence.
+- Added catalog/route regressions and actual bilingual large-text captures. Native-speaker review remains pending; see [localization architecture](docs/bilingual-localization.md).
+
 ## 2026-12-18 — Teacher reference and printable Ethiopic sheets
 
 - Added a gated curriculum browser with actual draft/review status, per-learner provisional visual-matching starting points and an honest empty reviewed-lesson list.

@@ -1,3 +1,4 @@
+import 'package:fidel_kids/core/localization/fidel_strings.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/audio/audio_preference_scope.dart';
@@ -248,28 +249,26 @@ final class _LifecycleIntent {
 
 Future<bool> confirmGameRetirement(BuildContext context,
     {required bool amharic, bool restarting = false}) async {
-  String tr(String en, String am) => amharic ? am : en;
+  String tr(String key, [List<Object?> args = const []]) =>
+      FidelStrings(amharic).message(key, args);
   return await showDialog<bool>(
           context: context,
           builder: (dialogContext) => AlertDialog(
                 scrollable: true,
-                title: Text(restarting
-                    ? tr('Start this round over?', 'ይህን ዙር እንደገና ጀምር?')
-                    : tr('Leave this round?', 'ከዚህ ዙር ትወጣለህ?')),
-                content: Text(tr(
-                    'Your saved answers stay. This round will end.',
-                    'የተቀመጡ መልሶች ይቆያሉ። ይህ ዙር ያበቃል።')),
+                title: Text(
+                    restarting ? tr('s_d55185fc1735') : tr('s_bd2bcc06e589')),
+                content: Text(tr('s_0228ca28e1d2')),
                 actions: [
                   TextButton(
                       key: const ValueKey('round-keep-playing'),
                       onPressed: () => Navigator.of(dialogContext).pop(false),
-                      child: Text(tr('Keep playing', 'መጫወት ቀጥል'))),
+                      child: Text(tr('s_9622abd1bcbb'))),
                   FilledButton(
                       key: const ValueKey('round-confirm-retirement'),
                       onPressed: () => Navigator.of(dialogContext).pop(true),
                       child: Text(restarting
-                          ? tr('Start over', 'እንደገና ጀምር')
-                          : tr('Leave round', 'ከዙሩ ውጣ'))),
+                          ? tr('s_255df0f74451')
+                          : tr('s_88a644a1594a'))),
                 ],
               )) ??
       false;
@@ -340,7 +339,8 @@ class GameLifecycleControls extends StatelessWidget {
   final String? leaveLabel;
   @override
   Widget build(BuildContext context) {
-    String tr(String en, String am) => amharic ? am : en;
+    String tr(String key, [List<Object?> args = const []]) =>
+        FidelStrings(amharic).message(key, args);
     final stamp = bridge.stamp();
     final paused = bridge.showPausePanel;
     final blocked = bridge.blocked;
@@ -355,15 +355,15 @@ class GameLifecycleControls extends StatelessWidget {
                 key: const ValueKey('round-pause'),
                 onPressed: blocked ? null : () => bridge.pause(stamp),
                 icon: const Icon(Icons.pause_rounded, size: 20),
-                label: Text(tr('Pause', 'ለአፍታ አቁም'))),
+                label: Text(tr('s_664eff481fa1'))),
           TextButton(
               key: const ValueKey('round-restart'),
               onPressed: blocked ? null : () => onRestart(stamp),
-              child: Text(tr('Restart', 'እንደገና ጀምር'))),
+              child: Text(tr('s_0bc2aa6d0cdb'))),
           TextButton(
               key: const ValueKey('round-leave'),
               onPressed: blocked ? null : () => onLeave(stamp),
-              child: Text(leaveLabel ?? tr('Leave game', 'ከጨዋታው ውጣ'))),
+              child: Text(leaveLabel ?? tr('s_31fb0e589431'))),
         ]);
     if (!paused) {
       return Padding(
@@ -381,10 +381,7 @@ class GameLifecycleControls extends StatelessWidget {
         const Icon(Icons.pause_circle_outline_rounded,
             size: 48, color: FidelColors.primary),
         const SizedBox(height: 12),
-        Text(
-            bridge.suspended
-                ? tr('A little break', 'ትንሽ እረፍት')
-                : tr('One moment…', 'አንድ አፍታ…'),
+        Text(bridge.suspended ? tr('s_164c9c71cca3') : tr('s_ac886f24892a'),
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: 8),
@@ -403,7 +400,7 @@ class GameLifecycleControls extends StatelessWidget {
                 ? null
                 : () => bridge.resume(stamp),
             icon: const Icon(Icons.play_arrow_rounded),
-            label: Text(tr('Resume', 'ቀጥል'))),
+            label: Text(tr('s_5b78d809dd6c'))),
         const SizedBox(height: 8),
         actions,
       ]),

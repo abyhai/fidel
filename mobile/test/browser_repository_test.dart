@@ -10,6 +10,7 @@ import 'adventure_progress_test.dart' as adventure_progress;
 import 'ui_refinement_test.dart' as ui_refinement;
 import 'weekly_learning_test.dart' as weekly;
 import 'grown_up_challenge_test.dart' as grownups;
+import 'localization_test.dart' as localization;
 import 'reading_catalog_test.dart' as reading_catalog;
 import 'story_forest_test.dart' as story_forest;
 
@@ -43,6 +44,7 @@ void main() {
   group('Accessible status and selection controls', ui_refinement.main);
   group('Weekly retained observations', weekly.main);
   group('Varied grown-up controls', grownups.main);
+  group('Bilingual catalog and plural messages', localization.main);
   group('Reading package review gates', reading_catalog.main);
   group('Offline story reader', story_forest.main);
   group('Balloon visual plan', balloon_visual.main);

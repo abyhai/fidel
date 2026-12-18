@@ -26,6 +26,8 @@ jobs:
           channel: stable
       - run: node --test ../tool/check-native-config.test.mjs
       - run: node ../tool/check-native-config.mjs --root=..
+      - run: node --test tool/generate-localization.test.mjs
+        working-directory: .
       - run: flutter pub get --enforce-lockfile
       - run: dart format --output=none --set-exit-if-changed lib test tool
       - run: flutter analyze

@@ -20,7 +20,7 @@ Phases 00–04 are accepted through [PR #30](https://github.com/abyhai/fidel/pul
 - [ ] [Phase 11 — Adventure quests and motivation](prompts/11-adventure-quests.md) — [engineering implemented](adventure-quests.md): optional daily quests, original Treasure Island/map, actual completion-derived stars/badges/collectibles and restart-safe local progress. [Validation/handoff](phase-11-handoff.md); Merged in [PR #46](https://github.com/abyhai/fidel/pull/46) as `a87b85e10beb5e491395b6397dcba88513657130` after all six exact-head checks; human/device QA remains.
 - [ ] [Phase 12 — Premium UI/UX refinement](prompts/12-premium-ui-ux.md) — [accessible refinement](phase-12-refinement.md): checked choice controls, hidden-tab focus exclusion, safe large-text/landscape status panels and actual captures; device/human review remains.
 - [ ] [Phase 13 — Parent and Teacher Academy](prompts/13-parent-teacher-academy.md) — [Family slice](phase-13-family-tools.md): varied gate, age editing, actual weekly/target evidence and atomic summary backup; [teacher reference/printable sheet slice](phase-13-teacher-tools.md) implemented; reviewed placement/lessons and human/device validation remain.
-- [ ] [Phase 14 — Complete bilingual localization](prompts/14-localization.md)
+- [ ] [Phase 14 — Complete bilingual localization](prompts/14-localization.md) — [central catalog and retained-route engineering](bilingual-localization.md); native-speaker and physical-device review remains.
 - [ ] [Phase 15 — Content management and expansion](prompts/15-content-management.md)
 - [ ] [Phase 16 — Lifetime purchase integration](prompts/16-lifetime-purchase.md)
 - [ ] [Phase 17 — Privacy, security and child safety](prompts/17-privacy-security.md)

@@ -1,3 +1,4 @@
+import 'package:fidel_kids/core/localization/fidel_strings.dart';
 import 'package:flutter/material.dart';
 import 'dart:math';
 import 'grown_up_challenge.dart';
@@ -22,7 +23,8 @@ class _GrownUpGateState extends State<GrownUpGate> {
   bool incorrect = false;
   late final challenge = widget.createChallenge?.call() ??
       GrownUpChallenge.generate(Random.secure());
-  String tr(String en, String am) => widget.amharic ? am : en;
+  String tr(String key, [List<Object?> args = const []]) =>
+      FidelStrings(widget.amharic).message(key, args);
   @override
   Widget build(BuildContext context) => Container(
       padding: const EdgeInsets.all(20),
@@ -34,14 +36,13 @@ class _GrownUpGateState extends State<GrownUpGate> {
               size: 22, color: FidelColors.primary),
           const SizedBox(width: 10),
           Expanded(
-              child: Text(tr('A moment for grown-ups', 'ለወላጆች ትንሽ ጊዜ'),
+              child: Text(tr('s_2bb15e6fdec1'),
                   style: const TextStyle(
                       fontWeight: FontWeight.w800,
                       color: FidelColors.primary))),
         ]),
         const SizedBox(height: 12),
-        Text(tr('Grown-ups: what is ${challenge.left} + ${challenge.right}?',
-            'ወላጆች፦ ${challenge.left} + ${challenge.right} ስንት ነው?')),
+        Text(tr('s_97ecfa0cfee0', [challenge.left, challenge.right])),
         const SizedBox(height: 14),
         Wrap(spacing: 10, runSpacing: 10, children: [
           for (final answer in challenge.answers)
@@ -62,7 +63,6 @@ class _GrownUpGateState extends State<GrownUpGate> {
           Padding(
               padding: const EdgeInsets.only(top: 12),
               child: Semantics(
-                  liveRegion: true,
-                  child: Text(tr('Please try again.', 'እንደገና ይሞክሩ።')))),
+                  liveRegion: true, child: Text(tr('s_06c632b58224')))),
       ]));
 }

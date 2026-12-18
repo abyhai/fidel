@@ -1,3 +1,4 @@
+import 'package:fidel_kids/core/localization/fidel_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/design/fidel_icon.dart';
@@ -69,9 +70,10 @@ class _LearningReportScreenState extends ConsumerState<LearningReportScreen> {
     final amharic = ref.watch(journeyProvider.select(
         (state) => state.snapshot?.preferences.language == AppLanguage.am));
     final busy = ref.watch(learningStorageBusyProvider);
-    String tr(String en, String am) => amharic ? am : en;
+    String tr(String key, [List<Object?> args = const []]) =>
+        FidelStrings(amharic).message(key, args);
     return Scaffold(
-      appBar: AppBar(title: Text(tr('Learning report', 'የመማር ሪፖርት'))),
+      appBar: AppBar(title: Text(tr('s_5d4127908ffd'))),
       body: FutureBuilder<_ReportData>(
         future: report,
         builder: (context, snapshot) {
@@ -79,20 +81,16 @@ class _LearningReportScreenState extends ConsumerState<LearningReportScreen> {
             return FidelStatusPanel(
               leading: const FidelIcon(FidelIconType.heart,
                   size: 36, color: FidelColors.primary),
-              message: tr(
-                  'The report could not be opened. Your saved progress has not been reset.',
-                  'ሪፖርቱን መክፈት አልተቻለም። የተቀመጠው እድገት አልተሰረዘም።'),
+              message: tr('s_497ffb627a1e'),
               action: FilledButton(
                   onPressed: busy ? null : retry,
-                  child: Text(tr('Retry report', 'ሪፖርቱን እንደገና ክፈት'))),
+                  child: Text(tr('s_a9992d6a5f30'))),
             );
           }
           final data = snapshot.data;
           if (data == null) {
             return FidelStatusPanel(
-                message:
-                    tr('Opening saved progress…', 'የተቀመጠውን እድገት በመክፈት ላይ…'),
-                loading: true);
+                message: tr('s_21f98704f1e0'), loading: true);
           }
           final matching = data.matching;
           return ListView(
@@ -104,26 +102,20 @@ class _LearningReportScreenState extends ConsumerState<LearningReportScreen> {
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Text(
-                          tr('ONE LITTLE STEP AT A TIME',
-                              'አንድ ትንሽ እርምጃ በአንድ ጊዜ'),
+                      Text(tr('s_55c1d8d04737'),
                           style: const TextStyle(
                               color: FidelColors.primary,
                               fontSize: 11,
                               letterSpacing: 1.7,
                               fontWeight: FontWeight.w800)),
                       const SizedBox(height: 10),
-                      Text(
-                          tr('Watch their confidence grow.',
-                              'እምነታቸው ሲያድግ ይመልከቱ።'),
+                      Text(tr('s_42908b8d10ce'),
                           style: Theme.of(context).textTheme.headlineMedium),
                       const SizedBox(height: 24),
-                      Text(tr('Recorded activities', 'የተመዘገቡ ልምምዶች'),
+                      Text(tr('s_99e617971ac1'),
                           style: Theme.of(context).textTheme.titleLarge),
                       const SizedBox(height: 10),
-                      Text(
-                          tr('These totals cover activities played after this update. Earlier matching progress is preserved below.',
-                              'እነዚህ ድምሮች ከዚህ ማሻሻያ በኋላ የተጫወቱ ልምምዶችን ያካትታሉ። የቀድሞው የማዛመድ እድገት ከታች ተጠብቋል።'),
+                      Text(tr('s_592690f89655'),
                           style: const TextStyle(
                               color: FidelColors.muted, height: 1.5)),
                       const SizedBox(height: 16),
@@ -149,68 +141,61 @@ class _LearningReportScreenState extends ConsumerState<LearningReportScreen> {
                         ]);
                       }),
                       const SizedBox(height: 16),
-                      Text(
-                          tr('Independent correct means no hint or earlier incorrect answer for that prompt. Activity counts describe the tasks shown; copying word tiles does not establish reading comprehension, pronunciation or independent spelling.',
-                              'ያለ እገዛ ትክክለኛ ማለት ለዚያ ጥያቄ ፍንጭ ወይም ቀደም ያለ የተሳሳተ መልስ አልነበረም ማለት ነው። የቃል ፊደሎችን መቅዳት የንባብ ግንዛቤን፣ አጠራርን ወይም ያለ እገዛ ፊደል ማስቀመጥን አያረጋግጥም።'),
+                      Text(tr('s_a254dceceb48'),
                           style: const TextStyle(
                               color: FidelColors.muted,
                               fontSize: 13,
                               height: 1.6)),
                       const SizedBox(height: 26),
-                      Text(
-                          tr('Last seven days · retained observations',
-                              'ያለፉት ሰባት ቀናት · የተቀመጡ ምልከታዎች'),
+                      Text(tr('s_3559a38d0877'),
                           style: Theme.of(context).textTheme.titleLarge),
                       Text(data.weekly == null
-                          ? tr('Detailed history is unavailable.',
-                              'ዝርዝር ታሪክ አይገኝም።')
-                          : tr(
-                              '${data.weekly!.attempts} answers · ${data.weekly!.independentCorrect} independent correct · ${data.weekly!.assistedCorrect} assisted correct · ${data.weekly!.incorrect} incorrect · ${data.weekly!.completed} completed activities',
-                              '${data.weekly!.attempts} መልሶች · ${data.weekly!.independentCorrect} ያለ እገዛ ትክክል · ${data.weekly!.assistedCorrect} በእገዛ ትክክል · ${data.weekly!.incorrect} የተሳሳቱ · ${data.weekly!.completed} የተጠናቀቁ ተግባራት')),
-                      Text(tr(
-                          'Detailed sessions expire after 90 days and are excluded from summary backups. No dated history is inferred from older totals. Specific confusion pairs are not measured; selected wrong answers are not collected.',
-                          'ዝርዝር ታሪክ ከ90 ቀናት በኋላ ይወገዳል፤ በድምር ቅጂ ውስጥ አይካተትም። የተመረጡ የተሳሳቱ ፊደሎች አይሰበሰቡም።')),
+                          ? tr('s_6f6cacce24ec')
+                          : tr('s_c5def2789d79', [
+                              data.weekly!.attempts,
+                              data.weekly!.independentCorrect,
+                              data.weekly!.assistedCorrect,
+                              data.weekly!.incorrect,
+                              data.weekly!.completed
+                            ])),
+                      Text(tr('s_191acd891a71')),
                       const SizedBox(height: 20),
-                      Text(tr('Observed skill targets', 'የታዩ የክህሎት ግቦች'),
+                      Text(tr('s_abd62312dc40'),
                           style: Theme.of(context).textTheme.titleLarge),
                       if (data.activities.progress.isEmpty)
-                        Text(tr(
-                            'No target evidence yet.', 'እስካሁን የግብ ማስረጃ የለም።')),
+                        Text(tr('s_807692a55beb')),
                       for (final row in data.activities.progress.values)
                         Padding(
                             padding: const EdgeInsets.symmetric(vertical: 8),
                             child: Text(
                                 '${String.fromCharCode(int.parse(row.target.item.itemId.split('.u').last, radix: 16))} · ${switch (row.target.skill) {
                               LearningSkill.visualMatching =>
-                                tr('Visual matching', 'በእይታ ማዛመድ'),
-                              LearningSkill.familyOrderSequencing => tr(
-                                  'Family-order sequencing',
-                                  'የፊደል ቤተሰብ ቅደም ተከተል'),
-                              LearningSkill.wordTileSequencing => tr(
-                                  'Copying shown word tiles',
-                                  'የታዩ የቃል ፊደሎችን መቅዳት'),
-                            }}\n${tr('${row.state.independentCorrect} independent correct · ${row.state.assistedCorrect} assisted correct · ${row.state.incorrect} incorrect · review stage ${row.state.reviewStage} (provisional)', '${row.state.independentCorrect} ያለ እገዛ ትክክል · ${row.state.assistedCorrect} በእገዛ ትክክል · ${row.state.incorrect} የተሳሳቱ · የክለሳ ደረጃ ${row.state.reviewStage} (ጊዜያዊ)')}')),
+                                tr('s_fdb405a49ad3'),
+                              LearningSkill.familyOrderSequencing =>
+                                tr('s_bfb79dd071b7'),
+                              LearningSkill.wordTileSequencing =>
+                                tr('s_a18cc7484a09'),
+                            }}\n${tr('s_8be783136fa3', [
+                                  row.state.independentCorrect,
+                                  row.state.assistedCorrect,
+                                  row.state.incorrect,
+                                  row.state.reviewStage
+                                ])}')),
                       const SizedBox(height: 26),
                       Container(
                         key: const ValueKey('report-matching-totals'),
                         child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              Text(
-                                  tr('Matching practice totals',
-                                      'የማዛመድ ልምምድ ድምሮች'),
+                              Text(tr('s_aaf30a0cba1a'),
                                   style:
                                       Theme.of(context).textTheme.titleLarge),
                               const SizedBox(height: 10),
-                              Text(
-                                  tr('Visual matching progress',
-                                      'የቅርጽ ማዛመድ እድገት'),
+                              Text(tr('s_bdbef8971a12'),
                                   style: const TextStyle(
                                       color: FidelColors.muted)),
                               const SizedBox(height: 10),
-                              Text(
-                                  tr('This includes earlier matching progress and new My practice answers. New practice answers also appear above, so these sections must not be added together.',
-                                      'ይህ የቀድሞውን የማዛመድ እድገት እና አዲስ የእኔ ልምምድ መልሶችን ይዟል። አዲሶቹ መልሶች ከላይም ስለሚታዩ የክፍሎቹን ድምሮች አንድ ላይ አይደምሩ።'),
+                              Text(tr('s_f3f1c185d38c'),
                                   style: const TextStyle(
                                       color: FidelColors.muted, height: 1.5)),
                               const SizedBox(height: 20),
@@ -227,12 +212,9 @@ class _LearningReportScreenState extends ConsumerState<LearningReportScreen> {
                                           child: _MetricCard(
                                               icon: FidelIconType.leaf,
                                               value: '${matching.practiced}',
-                                              label: tr(
-                                                  'Practiced: ${matching.practiced} / 231',
-                                                  'የተለማመዱ፦ ${matching.practiced} / 231'),
-                                              description: tr(
-                                                  'Letters with submitted matching answers',
-                                                  'የማዛመድ መልስ የተሰጠባቸው ፊደሎች'),
+                                              label: tr('s_9f12fbd0fef5',
+                                                  [matching.practiced]),
+                                              description: tr('s_123e0d2b4a05'),
                                               progress:
                                                   matching.practiced / 231,
                                               color: FidelColors.mint)),
@@ -241,12 +223,9 @@ class _LearningReportScreenState extends ConsumerState<LearningReportScreen> {
                                           child: _MetricCard(
                                               icon: FidelIconType.spark,
                                               value: '${matching.mastered}',
-                                              label: tr(
-                                                  'Provisional matching milestone: ${matching.mastered} / 231',
-                                                  'ጊዜያዊ የማዛመድ ደረጃ፦ ${matching.mastered} / 231'),
-                                              description: tr(
-                                                  'Three consecutive independent matches; not confirmed mastery',
-                                                  'ሦስት ተከታታይ ያለ እገዛ ትክክለኛ ማዛመዶች'),
+                                              label: tr('s_0cf52b60c64b',
+                                                  [matching.mastered]),
+                                              description: tr('s_af1f961001b9'),
                                               progress: matching.mastered / 231,
                                               color: FidelColors.peach)),
                                     ]);
@@ -257,30 +236,28 @@ class _LearningReportScreenState extends ConsumerState<LearningReportScreen> {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
-                                    Text(tr('A closer look', 'በቅርበት እንመልከት'),
+                                    Text(tr('s_09b4c9df2627'),
                                         style: Theme.of(context)
                                             .textTheme
                                             .titleLarge),
                                     const SizedBox(height: 16),
                                     Text(
-                                        tr('Submitted answers: ${matching.attempts}',
-                                            'የተሰጡ መልሶች፦ ${matching.attempts}'),
+                                        tr('s_6400d29b478c',
+                                            [matching.attempts]),
                                         style: const TextStyle(
                                             fontWeight: FontWeight.w800)),
                                     const SizedBox(height: 10),
                                     Text(
                                         matching.accuracy == null
-                                            ? tr('Accuracy: No attempts yet',
-                                                'ትክክለኛነት፦ እስካሁን መልስ የለም')
-                                            : tr(
-                                                'Accuracy: ${(matching.accuracy! * 100).round()}%',
-                                                'ትክክለኛነት፦ ${(matching.accuracy! * 100).round()}%'),
+                                            ? tr('s_40442650cb19')
+                                            : tr('s_f682785c2ec4', [
+                                                (matching.accuracy! * 100)
+                                                    .round()
+                                              ]),
                                         style: const TextStyle(
                                             fontWeight: FontWeight.w800)),
                                     const SizedBox(height: 8),
-                                    Text(
-                                        tr('Accuracy includes assisted correct answers.',
-                                            'ትክክለኛነት በእገዛ የተሰጡ ትክክለኛ መልሶችንም ያካትታል።'),
+                                    Text(tr('s_6d7bbeea64a4'),
                                         style: const TextStyle(
                                             color: FidelColors.muted,
                                             fontSize: 13)),
@@ -299,8 +276,8 @@ class _LearningReportScreenState extends ConsumerState<LearningReportScreen> {
                                           const SizedBox(width: 12),
                                           Expanded(
                                               child: Text(
-                                                  tr('Due for review: ${matching.due.length}',
-                                                      'ለክለሳ የደረሱ፦ ${matching.due.length}'),
+                                                  tr('s_3e8bffc22437',
+                                                      [matching.due.length]),
                                                   style: Theme.of(context)
                                                       .textTheme
                                                       .titleMedium
@@ -314,12 +291,8 @@ class _LearningReportScreenState extends ConsumerState<LearningReportScreen> {
                                         if (matching.due.isEmpty)
                                           Text(
                                               matching.attempts == 0
-                                                  ? tr(
-                                                      'Their first little adventure is still ahead.',
-                                                      'የመጀመሪያው ትንሽ ጉዞ ገና ይጠብቃል።')
-                                                  : tr(
-                                                      'No letters are due right now. A lovely moment to explore something new.',
-                                                      'አሁን ለክለሳ የደረሰ ፊደል የለም። አዲስ ነገር ለማሰስ ጥሩ ጊዜ ነው።'),
+                                                  ? tr('s_f2ff4ff84b89')
+                                                  : tr('s_94a726cf22fd'),
                                               style: const TextStyle(
                                                   color: FidelColors.primary))
                                         else
@@ -364,9 +337,7 @@ class _LearningReportScreenState extends ConsumerState<LearningReportScreen> {
                                 size: 19, color: FidelColors.muted),
                             const SizedBox(width: 10),
                             Expanded(
-                                child: Text(
-                                    tr('Use My practice to review these letters. Matching progress does not establish reading or pronunciation proficiency.',
-                                        'እነዚህን ፊደሎች ለመከለስ የእኔ ልምምድን ይጠቀሙ። የማዛመድ እድገት የንባብ ወይም የአጠራር ችሎታን አያረጋግጥም።'),
+                                child: Text(tr('s_ab3c57b01913'),
                                     style: const TextStyle(
                                         fontSize: 13,
                                         color: FidelColors.muted,
@@ -394,29 +365,30 @@ class _ActivityCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    String tr(String en, String am) => amharic ? am : en;
+    String tr(String key, [List<Object?> args = const []]) =>
+        FidelStrings(amharic).message(key, args);
     final (title, skill, icon, color) = switch (kind) {
       LearningActivityKind.personalizedPractice => (
-          tr('My practice', 'የእኔ ልምምድ'),
-          tr('Visual matching', 'የፊደል ቅርጽ ማዛመድ'),
+          tr('s_ccdca2bce8bb'),
+          tr('s_f4d8b72639ac'),
           FidelIconType.leaf,
           FidelColors.mint
         ),
       LearningActivityKind.detective => (
-          tr('Fidel Detective', 'የፊደል መርማሪ'),
-          tr('Visual matching', 'የፊደል ቅርጽ ማዛመድ'),
+          tr('s_81d7f9286060'),
+          tr('s_f4d8b72639ac'),
           FidelIconType.search,
           FidelColors.sky
         ),
       LearningActivityKind.familyTrain => (
-          tr('Family Train', 'የፊደል ባቡር'),
-          tr('Family-order sequencing', 'የፊደል ቤተሰብ ቅደም ተከተል'),
+          tr('s_cfa312857a98'),
+          tr('s_bfb79dd071b7'),
           FidelIconType.train,
           FidelColors.peach
         ),
       LearningActivityKind.wordBuilder => (
-          tr('Word Builder', 'ቃል ገንቢ'),
-          tr('Copying visible word tiles', 'የሚታዩ የቃል ፊደሎችን ማስቀመጥ'),
+          tr('s_932d5fbc21db'),
+          tr('s_ff1647e9d5b3'),
           FidelIconType.read,
           FidelColors.lavender
         ),
@@ -446,25 +418,19 @@ class _ActivityCard extends StatelessWidget {
       ]),
       const SizedBox(height: 16),
       if (summary == null)
-        Text(tr('No recorded answers yet.', 'እስካሁን የተመዘገበ መልስ የለም።'),
+        Text(tr('s_fa4c7f33342e'),
             style: const TextStyle(color: FidelColors.muted))
       else ...[
-        Text(
-            tr('Submitted answers: ${summary!.attempts}',
-                'የተሰጡ መልሶች፦ ${summary!.attempts}'),
+        Text(tr('s_6400d29b478c', [summary!.attempts]),
             style: const TextStyle(fontWeight: FontWeight.w800)),
         const SizedBox(height: 8),
-        Text(tr('Incorrect answers: ${summary!.incorrect}',
-            'የተሳሳቱ መልሶች፦ ${summary!.incorrect}')),
+        Text(tr('s_255e25babdf1', [summary!.incorrect])),
         const SizedBox(height: 8),
-        Text(tr('Independent correct: ${summary!.independentCorrect}',
-            'ያለ እገዛ ትክክለኛ፦ ${summary!.independentCorrect}')),
+        Text(tr('s_03d908e2cf7c', [summary!.independentCorrect])),
         const SizedBox(height: 8),
-        Text(tr('Assisted correct: ${summary!.assistedCorrect}',
-            'በእገዛ ትክክለኛ፦ ${summary!.assistedCorrect}')),
+        Text(tr('s_81ce8b8da9aa', [summary!.assistedCorrect])),
         const SizedBox(height: 8),
-        Text(tr('Completed rounds: ${summary!.completedSessions}',
-            'የተጠናቀቁ ዙሮች፦ ${summary!.completedSessions}')),
+        Text(tr('s_6526a340c744', [summary!.completedSessions])),
       ],
     ]));
   }

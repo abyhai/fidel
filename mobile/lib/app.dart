@@ -10,6 +10,7 @@ import 'core/design/fidel_icon.dart';
 import 'core/design/fidel_brand.dart';
 import 'core/design/fidel_theme.dart';
 import 'core/localization/fidel_strings.dart';
+import 'core/localization/fidel_language_scope.dart';
 import 'features/games/game_screen.dart';
 import 'features/games/learner_switch_providers.dart';
 import 'features/home/adventure_home.dart';
@@ -115,7 +116,7 @@ class _FidelKidsAppState extends ConsumerState<FidelKidsApp>
       FidelIconType.read
     ];
     return MaterialApp(
-      title: 'Fidel Kids · ፊደል ልጆች',
+      title: strings.message('app.title'),
       debugShowCheckedModeBanner: false,
       locale: Locale(amharic ? 'am' : 'en'),
       supportedLocales: const [Locale('en'), Locale('am')],
@@ -129,8 +130,10 @@ class _FidelKidsAppState extends ConsumerState<FidelKidsApp>
           data: MediaQuery.of(context).copyWith(
               disableAnimations: preferences.effectiveReduceMotion(
                   MediaQuery.disableAnimationsOf(context))),
-          child: AudioPreferenceScope(
-              soundEnabled: preferences.soundEnabled, child: child!)),
+          child: FidelLanguageScope(
+              amharic: amharic,
+              child: AudioPreferenceScope(
+                  soundEnabled: preferences.soundEnabled, child: child!))),
       home:
           JourneyLanding(child: LayoutBuilder(builder: (context, constraints) {
         final wide = constraints.maxWidth >= 900;
@@ -212,16 +215,15 @@ class _FidelKidsAppState extends ConsumerState<FidelKidsApp>
                       Expanded(
                           child: Semantics(
                               liveRegion: true,
-                              child: Text(amharic
-                                  ? 'ምርጫዎቹን ማረጋገጥ አልተቻለም። እንደገና ይሞክሩ።'
-                                  : 'We couldn’t confirm your saved choices. Try again.'))),
+                              child: Text(FidelStrings(amharic)
+                                  .message('s_de8accfb65f6')))),
                       TextButton(
                           onPressed: journey.busy
                               ? null
                               : () =>
                                   ref.read(journeyProvider.notifier).retry(),
                           child: Text(
-                              amharic ? 'እንደገና ክፈት' : 'Reload saved choices')),
+                              FidelStrings(amharic).message('s_2e9970ae4100'))),
                     ]))),
           Expanded(
               child: Align(
@@ -293,18 +295,18 @@ class _FidelKidsAppState extends ConsumerState<FidelKidsApp>
                                                     size: 28),
                                                 const SizedBox(height: 12),
                                                 Text(
-                                                    amharic
-                                                        ? 'በደስታ እንደግ።'
-                                                        : 'You’ve got this!',
+                                                    FidelStrings(amharic)
+                                                        .message(
+                                                            's_5313254aeb86'),
                                                     style: const TextStyle(
                                                         fontWeight:
                                                             FontWeight.w800,
                                                         height: 1.5)),
                                                 const SizedBox(height: 6),
                                                 Text(
-                                                    amharic
-                                                        ? 'ፊደል ልጆች'
-                                                        : 'Let’s find something fun.',
+                                                    FidelStrings(amharic)
+                                                        .message(
+                                                            's_883b6836ad04'),
                                                     style: const TextStyle(
                                                         fontSize: 11,
                                                         color:
@@ -352,7 +354,7 @@ class _FidelKidsAppState extends ConsumerState<FidelKidsApp>
                     Align(alignment: Alignment.centerLeft, child: FidelBrand()))
           else
             Expanded(
-                child: Text(amharic ? 'ፊደል እንማር!' : 'Ready, set, explore!',
+                child: Text(FidelStrings(amharic).message('s_63825adf921b'),
                     style: const TextStyle(
                         fontSize: 13, color: FidelColors.muted))),
           TextButton(
@@ -363,7 +365,7 @@ class _FidelKidsAppState extends ConsumerState<FidelKidsApp>
                           language: amharic ? AppLanguage.en : AppLanguage.am)),
               style: TextButton.styleFrom(
                   padding: const EdgeInsets.symmetric(horizontal: 12)),
-              child: Text(amharic ? 'English' : 'አማርኛ',
+              child: Text(FidelStrings(amharic).message('s_d9652d0b5098'),
                   style: const TextStyle(
                       fontFamily: 'NotoSansEthiopic', fontSize: 13))),
           const SizedBox(width: 6),
@@ -373,13 +375,14 @@ class _FidelKidsAppState extends ConsumerState<FidelKidsApp>
                     MaterialPageRoute<void>(
                         builder: (_) => const ProfileScreen())),
                 icon: const FidelIcon(FidelIconType.people, size: 18),
-                label: const Text('Family profiles'),
+                label:
+                    Text(FidelStrings(amharic).message('nav.family_profiles')),
                 style: OutlinedButton.styleFrom(
                     minimumSize: const Size(48, 44),
                     padding: const EdgeInsets.symmetric(horizontal: 16)))
           else
             IconButton(
-                tooltip: 'Family profiles',
+                tooltip: FidelStrings(amharic).message('nav.family_profiles'),
                 onPressed: () => Navigator.of(context).push(
                     MaterialPageRoute<void>(
                         builder: (_) => const ProfileScreen())),

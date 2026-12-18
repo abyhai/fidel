@@ -1,3 +1,4 @@
+import 'package:fidel_kids/core/localization/fidel_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/curriculum/curriculum_metadata.dart';
@@ -36,7 +37,8 @@ class _TeacherScreenState extends ConsumerState<TeacherScreen> {
   bool get am =>
       ref.read(journeyProvider).snapshot?.preferences.language ==
       AppLanguage.am;
-  String tr(String en, String am) => this.am ? am : en;
+  String tr(String key, [List<Object?> args = const []]) =>
+      FidelStrings(am).message(key, args);
   Future<void> worksheet(int root) async {
     if (exporting || ref.read(learningStorageBusyProvider)) return;
     setState(() {
@@ -52,21 +54,14 @@ class _TeacherScreenState extends ConsumerState<TeacherScreen> {
           bytes);
       if (mounted) {
         setState(() => notice = switch (result) {
-              DocumentExportResult.exported => tr(
-                  'Worksheet export requested. Check your chosen destination.',
-                  'ወረቀቱ እንዲላክ ተጠይቋል። የመረጡትን ቦታ ይፈትሹ።'),
-              DocumentExportResult.cancelled =>
-                tr('Export cancelled.', 'መላክ ተሰርዟል።'),
-              DocumentExportResult.unavailable => tr(
-                  'Document export is unavailable on this device.',
-                  'በዚህ መሣሪያ ሰነድ መላክ አይገኝም።'),
+              DocumentExportResult.exported => tr('s_3d38bb23fd25'),
+              DocumentExportResult.cancelled => tr('s_9df2eff5b43f'),
+              DocumentExportResult.unavailable => tr('s_6341e2bb8e64'),
             });
       }
     } catch (_) {
       if (mounted) {
-        setState(() => notice = tr(
-            'Worksheet could not be exported. Please retry.',
-            'ወረቀቱን መላክ አልተቻለም። እንደገና ይሞክሩ።'));
+        setState(() => notice = tr('s_d3f225304427'));
       }
     } finally {
       if (mounted) setState(() => exporting = false);
@@ -83,52 +78,41 @@ class _TeacherScreenState extends ConsumerState<TeacherScreen> {
         : snapshot?.activeProfile?.id;
     final busy = ref.watch(learningStorageBusyProvider) || exporting;
     return Scaffold(
-        appBar: AppBar(title: Text(tr('Teacher Academy', 'የአስተማሪ አካዳሚ'))),
+        appBar: AppBar(title: Text(tr('s_fae2d32edd34'))),
         body: ListView(padding: const EdgeInsets.all(24), children: [
-          Text(
-              tr('Explore the curriculum with a grown-up',
-                  'ከአዋቂ ጋር የትምህርት ይዘቱን ይመልከቱ'),
+          Text(tr('s_911d745d71ac'),
               style: Theme.of(context).textTheme.titleLarge),
-          Text(tr(
-              'The inherited letter inventory is draft. Pronunciation, stroke order and beginner lesson sequences await educator review. Browsing and worksheets do not earn learning progress.',
-              'የፊደል ዝርዝሩ ረቂቅ ነው። አጠራር፣ የአጻጻፍ ቅደም ተከተልና የጀማሪ ትምህርቶች የአስተማሪ ግምገማ ይጠብቃሉ። ማሰስና ወረቀቶች የመማር እድገት አይጨምሩም።')),
+          Text(tr('s_3ebfbf26db64')),
           if (profiles.isNotEmpty) ...[
             const SizedBox(height: 20),
             DropdownButtonFormField<String>(
                 isExpanded: true,
                 itemHeight: null,
                 value: selected,
-                decoration: InputDecoration(
-                    labelText: tr('Learner starting point', 'የተማሪ መነሻ')),
+                decoration: InputDecoration(labelText: tr('s_1b0c0b40d60a')),
                 items: [
                   for (var i = 0; i < profiles.length; i++)
                     DropdownMenuItem(
                         value: profiles[i].id,
-                        child: Text(tr('Explorer ${i + 1}', 'ተጫዋች ${i + 1}')))
+                        child: Text(tr('s_6d0b3c9c51f2', [i + 1])))
                 ],
                 onChanged:
                     busy ? null : (value) => setState(() => learnerId = value)),
             if (selected != null)
               ref.watch(teacherPlanProvider(selected)).when(
-                  loading: () => Text(tr('Opening saved observations…',
-                      'የተቀመጡ ምልከታዎችን በመክፈት ላይ…')),
+                  loading: () => Text(tr('s_f9081b73c1a7')),
                   error: (_, __) => TextButton(
                       onPressed: busy
                           ? null
                           : () => ref.invalidate(teacherPlanProvider(selected)),
-                      child:
-                          Text(tr('Retry starting point', 'መነሻውን እንደገና ክፈት'))),
+                      child: Text(tr('s_b3d009fb2bea'))),
                   data: (plan) => Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             const SizedBox(height: 12),
-                            Text(tr(
-                                'Visual matching only - provisional suggestion, not a reading placement.',
-                                'በእይታ ማዛመድ ብቻ - ጊዜያዊ ሀሳብ ነው፤ የንባብ ደረጃ አይደለም።')),
+                            Text(tr('s_967eec53ceb9')),
                             if (plan != null) ...[
-                              Text(tr(
-                                  '${plan.choices} choices per prompt; allow hints and stop whenever comfortable.',
-                                  'በእያንዳንዱ ጥያቄ ${plan.choices} ምርጫዎች፤ ፍንጭ ይፍቀዱ፣ ሲፈልጉ ያቁሙ።')),
+                              Text(tr('s_4b5f67ef009a', [plan.choices])),
                               Wrap(spacing: 8, runSpacing: 8, children: [
                                 for (final item in plan.recommendations)
                                   Container(
@@ -142,22 +126,20 @@ class _TeacherScreenState extends ConsumerState<TeacherScreen> {
                                       child: Text(
                                           '${String.fromCharCode(int.parse(item.target.item.itemId.split('.u').last, radix: 16))} · ${switch (item.reason) {
                                         AdaptiveReason.newTarget =>
-                                          tr('Explore', 'ይመልከቱ'),
+                                          tr('s_c1d75c760f96'),
                                         AdaptiveReason.dueReview =>
-                                          tr('Review', 'ክለሳ'),
+                                          tr('s_be427b43912b'),
                                         AdaptiveReason.recovery =>
-                                          tr('Supported practice', 'በእገዛ ልምምድ'),
+                                          tr('s_2dd3aef06ef1'),
                                       }}'))
                               ]),
                             ],
                           ])),
           ],
           const SizedBox(height: 24),
-          Text(tr('Reviewed lessons', 'የተገመገሙ ትምህርቶች'),
+          Text(tr('s_32a3402df2cf'),
               style: Theme.of(context).textTheme.titleLarge),
-          if (catalog.approvedLessons.isEmpty)
-            Text(tr('No educator-approved lessons are bundled yet.',
-                'እስካሁን በአስተማሪ የጸደቁ ትምህርቶች አልተካተቱም።')),
+          if (catalog.approvedLessons.isEmpty) Text(tr('s_96765d8bcc81')),
           for (final lesson in catalog.approvedLessons)
             Text(lesson.items
                 .map((r) => switch (catalog.resolve(r)) {
@@ -169,7 +151,7 @@ class _TeacherScreenState extends ConsumerState<TeacherScreen> {
                     })
                 .join(' ')),
           const SizedBox(height: 24),
-          Text(tr('Letter reference and copy sheets', 'የፊደል ማጣቀሻና የመቅጃ ወረቀቶች'),
+          Text(tr('s_789b0f099707'),
               style: Theme.of(context).textTheme.titleLarge),
           for (final family in catalog.families)
             ExpansionTile(
@@ -179,16 +161,14 @@ class _TeacherScreenState extends ConsumerState<TeacherScreen> {
                     .join('  ')),
                 subtitle: Text(
                     family.metadata.status == CurriculumReviewStatus.approved
-                        ? tr('Reviewed', 'የተገመገመ')
-                        : tr('Draft - review pending', 'ረቂቅ - ግምገማ ይጠብቃል')),
+                        ? tr('s_9a342afa0cad')
+                        : tr('s_bb0786c2417b')),
                 children: [
-                  Text(tr('Reference snapshot: ${catalog.version}',
-                      'የማጣቀሻ ስሪት፦ ${catalog.version}')),
+                  Text(tr('s_0cea9e1e4ba0', [catalog.version])),
                   OutlinedButton(
                       onPressed:
                           busy ? null : () => worksheet(family.rootCodePoint),
-                      child: Text(
-                          tr('Export draft copy sheet', 'ረቂቅ የመቅጃ ወረቀት ላክ')))
+                      child: Text(tr('s_547e1441e6b3')))
                 ]),
           if (notice != null)
             Semantics(

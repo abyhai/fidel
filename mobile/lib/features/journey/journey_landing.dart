@@ -1,3 +1,4 @@
+import 'package:fidel_kids/core/localization/fidel_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/design/fidel_brand.dart';
@@ -34,6 +35,7 @@ class _JourneyLandingState extends ConsumerState<JourneyLanding> {
       if (shellStarted) Offstage(offstage: !active, child: widget.child),
       if (snapshot == null)
         JourneyLoading(
+            amharic: Localizations.localeOf(context).languageCode == 'am',
             failed: journey.failure != null,
             busy: journey.busy,
             onRetry: () => ref.read(journeyProvider.notifier).retry())
@@ -52,8 +54,10 @@ class JourneyLoading extends StatelessWidget {
       {super.key,
       required this.failed,
       required this.busy,
-      required this.onRetry});
+      required this.onRetry,
+      this.amharic = false});
   final bool failed, busy;
+  final bool amharic;
   final VoidCallback onRetry;
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -68,8 +72,10 @@ class JourneyLoading extends StatelessWidget {
                         const SizedBox(height: 18),
                         Text(
                             failed
-                                ? 'Your adventure is still here.'
-                                : 'Buna is opening your adventure…',
+                                ? FidelStrings(amharic)
+                                    .message('loading.preserved')
+                                : FidelStrings(amharic)
+                                    .message('loading.opening'),
                             textAlign: TextAlign.center,
                             style: Theme.of(context).textTheme.headlineMedium),
                         const SizedBox(height: 16),
@@ -77,12 +83,14 @@ class JourneyLoading extends StatelessWidget {
                           Semantics(
                               liveRegion: true,
                               child: Text(
-                                  'Learning data could not be opened. Your saved data has not been reset.',
+                                  FidelStrings(amharic)
+                                      .message('loading.failure'),
                                   textAlign: TextAlign.center)),
                           const SizedBox(height: 18),
                           FilledButton(
                               onPressed: busy ? null : onRetry,
-                              child: const Text('Retry opening Fidel')),
+                              child: Text(FidelStrings(amharic)
+                                  .message('loading.retry'))),
                         ] else
                           const SizedBox(
                               width: 28,
@@ -108,7 +116,8 @@ class _JourneySetupScreenState extends ConsumerState<JourneySetupScreen> {
   JourneyCompanion? companion;
   String? draftId;
   final scroll = ScrollController();
-  String tr(String en, String am) => amharic ? am : en;
+  String tr(String key, [List<Object?> args = const []]) =>
+      FidelStrings(amharic).message(key, args);
   @override
   void dispose() {
     scroll.dispose();
@@ -135,10 +144,10 @@ class _JourneySetupScreenState extends ConsumerState<JourneySetupScreen> {
   Widget build(BuildContext context) {
     final state = ref.watch(journeyProvider);
     final titles = [
-      tr('Little roots.\nA wonderful adventure.', 'ትንሽ ጅማሬ።\nአስደሳች ጉዞ።'),
-      tr('Let’s get ready together.', 'አብረን እንዘጋጅ።'),
-      tr('Growing at their own pace.', 'በራሳቸው ፍጥነት ያድጋሉ።'),
-      tr('Every adventure needs a friend.', 'ለጉዟችን ጓደኛ እንምረጥ።')
+      tr('s_997495b47fab'),
+      tr('s_b835b627c448'),
+      tr('s_e258aa3c635c'),
+      tr('s_9b755f4231e2')
     ];
     final enabled = !state.busy &&
         (step != 1 || unlocked) &&
@@ -165,8 +174,7 @@ class _JourneySetupScreenState extends ConsumerState<JourneySetupScreen> {
                           const FidelBrand(),
                           const Spacer(),
                           Semantics(
-                              label: tr('Step ${step + 1} of 4',
-                                  'ደረጃ ${step + 1} ከ 4'),
+                              label: tr('s_5f03880003e8', [step + 1]),
                               child: Row(
                                   children: List.generate(
                                       4,
@@ -216,7 +224,7 @@ class _JourneySetupScreenState extends ConsumerState<JourneySetupScreen> {
                                         onPressed: state.busy
                                             ? null
                                             : () => moveTo(step - 1),
-                                        child: Text(tr('Back', 'ተመለስ'))),
+                                        child: Text(tr('s_170e89560201'))),
                                   const Spacer(),
                                   Flexible(
                                       flex: 3,
@@ -231,10 +239,10 @@ class _JourneySetupScreenState extends ConsumerState<JourneySetupScreen> {
                                               FidelIconType.arrow,
                                               color: Colors.white),
                                           label: Text(state.busy
-                                              ? tr('Saving…', 'በማስቀመጥ ላይ…')
+                                              ? tr('s_e373420ba77f')
                                               : step == 3
-                                                  ? tr('Let’s explore', 'እንጀምር')
-                                                  : tr('Continue', 'ቀጥል')))),
+                                                  ? tr('s_d065e8322862')
+                                                  : tr('s_11bd1f7c90bf')))),
                                 ]))),
                       ])));
         }))));
@@ -283,12 +291,11 @@ class _JourneySetupScreenState extends ConsumerState<JourneySetupScreen> {
         Text(title, style: Theme.of(context).textTheme.headlineLarge),
         const SizedBox(height: 18),
         if (step == 0) ...[
-          Text(tr('I’m Buna! Which language shall we explore together?',
-              'ቡና ነኝ! በየትኛው ቋንቋ እንጀምር?')),
+          Text(tr('s_95c941e17b9c')),
           const SizedBox(height: 20),
           Wrap(spacing: 12, runSpacing: 12, children: [
-            _language('English', false),
-            _language('አማርኛ', true),
+            _language(FidelStrings(amharic).message('language.english'), false),
+            _language(FidelStrings(amharic).message('language.amharic'), true),
           ]),
         ] else if (step == 1) ...[
           if (!unlocked)
@@ -296,37 +303,30 @@ class _JourneySetupScreenState extends ConsumerState<JourneySetupScreen> {
                 amharic: amharic,
                 onUnlocked: () => setState(() => unlocked = true))
           else ...[
-            Text(tr(
-                'A few choices for a comfortable start. No name or photo needed.',
-                'ለጥሩ ጅማሬ ጥቂት ምርጫዎች። ስም ወይም ፎቶ አያስፈልግም።')),
+            Text(tr('s_49423aacbc5b')),
             const SizedBox(height: 12),
             SwitchListTile(
                 contentPadding: EdgeInsets.zero,
                 value: sound,
                 onChanged: (value) => setState(() => sound = value),
-                title: Text(tr('Sound', 'ድምፅ')),
-                subtitle: Text(tr('Pronunciation recordings are coming later.',
-                    'የአነባበብ ድምፆች በቅርቡ ይጨመራሉ።'))),
+                title: Text(tr('s_fa4ab421984b')),
+                subtitle: Text(tr('s_603b1e8ee9f5'))),
             SwitchListTile(
                 contentPadding: EdgeInsets.zero,
                 value: reduceMotion,
                 onChanged: (value) => setState(() => reduceMotion = value),
-                title: Text(tr('Gentler motion', 'እንቅስቃሴ ይቀንስ')),
-                subtitle: Text(
-                    tr('Fewer animated movements.', 'የምስሎች እንቅስቃሴ ይቀንሳል።'))),
+                title: Text(tr('s_79c3ebdaba5d')),
+                subtitle: Text(tr('s_004dd4982bca'))),
           ],
         ] else if (step == 2) ...[
-          Text(tr(
-              'Choose an age group. The first matching activities start gently.',
-              'የዕድሜ ቡድን ይምረጡ። ልምምዱ ቀስ ብሎ ይጀምራል።')),
+          Text(tr('s_02d5f22647be')),
           const SizedBox(height: 16),
           for (final band in AgeBand.values)
             Padding(
                 padding: const EdgeInsets.only(bottom: 12),
                 child: _ageChoice(band)),
         ] else ...[
-          Text(tr('Tap a friend to come along. You can choose again later.',
-              'አብሮ የሚጓዝ ጓደኛ ንካ። በኋላ መቀየር ይቻላል።')),
+          Text(tr('s_10a8e3c02c68')),
           const SizedBox(height: 20),
           CompanionPicker(
               selected: companion,
@@ -342,9 +342,7 @@ class _JourneySetupScreenState extends ConsumerState<JourneySetupScreen> {
                   children: [
                     Semantics(
                         liveRegion: true,
-                        child: Text(
-                            tr('We couldn’t confirm your saved choices. Your choices are still here. Try again.',
-                                'ምርጫዎቹን ማስቀመጥ አልተረጋገጠም። እንደገና ይሞክሩ።'),
+                        child: Text(tr('s_58b5d317adfb'),
                             style: const TextStyle(
                                 color: FidelColors.primary,
                                 fontWeight: FontWeight.w700))),
@@ -354,8 +352,7 @@ class _JourneySetupScreenState extends ConsumerState<JourneySetupScreen> {
                             : () => ref
                                 .read(journeyProvider.notifier)
                                 .retry(reopen: true),
-                        child: Text(tr(
-                            'Reload saved choices', 'የተቀመጡ ምርጫዎችን እንደገና ክፈት'))),
+                        child: Text(tr('s_517ddb78f29d'))),
                   ])),
       ]);
 
@@ -410,21 +407,18 @@ class _JourneySetupScreenState extends ConsumerState<JourneySetupScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                             Text(
-                                tr(['Ages 2–3', 'Ages 4–5', 'Ages 6–7'][index],
-                                    ['ዕድሜ 2–3', 'ዕድሜ 4–5', 'ዕድሜ 6–7'][index]),
+                                [
+                                  tr('s_309bcc4f0a95'),
+                                  tr('s_91073a12e280'),
+                                  tr('s_80510adb4a8c')
+                                ][index],
                                 style: const TextStyle(
                                     fontSize: 19, fontWeight: FontWeight.w800)),
-                            Text(tr(
-                                [
-                                  'Little steps · two choices',
-                                  'Growing curiosity · three choices',
-                                  'A little more challenge'
-                                ][index],
-                                [
-                                  'ቀላል ጅማሬ · ሁለት ምርጫዎች',
-                                  'ሦስት ምርጫዎች',
-                                  'ተጨማሪ ልምምድ'
-                                ][index])),
+                            Text([
+                              tr('s_b2f4d503a677'),
+                              tr('s_83315743ebe9'),
+                              tr('s_50bcc596770a'),
+                            ][index]),
                           ])),
                       if (age == band)
                         const FidelIcon(FidelIconType.check,
@@ -493,7 +487,8 @@ class _LearnerChooserState extends ConsumerState<LearnerChooser> {
     final token = requester?.token;
     final snapshot = state.snapshot!;
     final am = snapshot.preferences.language == AppLanguage.am;
-    String tr(String en, String amharic) => am ? amharic : en;
+    String tr(String key, [List<Object?> args = const []]) =>
+        FidelStrings(am).message(key, args);
     return Scaffold(
         body: SafeArea(
             child: Center(
@@ -510,13 +505,11 @@ class _LearnerChooserState extends ConsumerState<LearnerChooser> {
                           const Center(
                               child: MascotImage(
                                   mascot: FidelMascot.buna, size: 150)),
-                          Text(tr('Who’s coming to play?', 'ማን ይጫወታል?'),
+                          Text(tr('s_55c0689d52fc'),
                               textAlign: TextAlign.center,
                               style: Theme.of(context).textTheme.headlineLarge),
                           const SizedBox(height: 12),
-                          Text(
-                              tr('Choose an explorer to open their saved journey.',
-                                  'የተቀመጠውን ጉዞ ለመክፈት ተጫዋች ምረጥ።'),
+                          Text(tr('s_bf594c2a0219'),
                               textAlign: TextAlign.center),
                           const SizedBox(height: 24),
                           LearnerSwitchNotice(
@@ -549,12 +542,11 @@ class _LearnerChooserState extends ConsumerState<LearnerChooser> {
                                                 fit: BoxFit.cover,
                                                 alignment:
                                                     Alignment.topCenter)),
-                                        title:
-                                            Text(tr('Explorer ${index + 1}', 'ተጫዋች ${index + 1}'),
-                                                style: const TextStyle(
-                                                    fontSize: 21,
-                                                    fontWeight:
-                                                        FontWeight.w800)),
+                                        title: Text(
+                                            tr('s_6d0b3c9c51f2', [index + 1]),
+                                            style: const TextStyle(
+                                                fontSize: 21,
+                                                fontWeight: FontWeight.w800)),
                                         trailing: const FidelIcon(
                                             FidelIconType.arrow,
                                             color: FidelColors.primary),
@@ -574,9 +566,7 @@ class _LearnerChooserState extends ConsumerState<LearnerChooser> {
                           if (state.failure != null)
                             Semantics(
                                 liveRegion: true,
-                                child: Text(tr(
-                                    'We couldn’t open that journey. Try again. Saved learning has not been reset.',
-                                    'ጉዞውን መክፈት አልተቻለም። እንደገና ሞክር።'))),
+                                child: Text(tr('s_95b91e9c14a6'))),
                           if (state.busy) const LinearProgressIndicator(),
                           const SizedBox(height: 20),
                           OutlinedButton.icon(
@@ -587,7 +577,7 @@ class _LearnerChooserState extends ConsumerState<LearnerChooser> {
                                           builder: (_) =>
                                               const ProfileScreen())),
                               icon: const FidelIcon(FidelIconType.lock),
-                              label: Text(tr('For grown-ups', 'ለወላጆች'))),
+                              label: Text(tr('s_7cb26c4f0313'))),
                         ])))));
   }
 }

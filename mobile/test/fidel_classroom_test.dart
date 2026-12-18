@@ -12,7 +12,7 @@ void main() {
     expect(find.text('33 Fidel families'), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'ሙ');
     await tester.pumpAndSettle();
-    expect(find.text('1 Fidel families'), findsOneWidget);
+    expect(find.text('1 Fidel family'), findsOneWidget);
     await tester.tap(find.text('መ'));
     await tester.pumpAndSettle();
     expect(find.text('ካዕብ · 2/7'), findsOneWidget);

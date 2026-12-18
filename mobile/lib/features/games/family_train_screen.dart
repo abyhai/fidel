@@ -1,3 +1,5 @@
+import 'package:fidel_kids/core/localization/fidel_language_scope.dart';
+import 'package:fidel_kids/core/localization/fidel_strings.dart';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -24,16 +26,20 @@ class FamilyTrainScreen extends ConsumerStatefulWidget {
 }
 
 class _FamilyTrainScreenState extends ConsumerState<FamilyTrainScreen> {
+  bool get amharic =>
+      FidelLanguageScope.amharicOf(context, fallback: widget.amharic);
   GameRound? round;
   CurriculumItemReference? trainFamily;
   late EvidenceGameDriver driver;
-  String? feedback, picked, notice;
+  String? picked;
+  FidelMessage? feedback, notice;
   bool? correct;
   late final GameLifecycleBridge lifecycle;
   final Object switchOwner = Object();
   void Function()? unregisterSwitch;
   String? launchLearnerId;
-  String tr(String en, String am) => widget.amharic ? am : en;
+  String tr(String key, [List<Object?> args = const []]) =>
+      FidelStrings(amharic).message(key, args);
 
   @override
   void initState() {
@@ -130,8 +136,7 @@ class _FamilyTrainScreenState extends ConsumerState<FamilyTrainScreen> {
     _newDriver();
     setState(() {
       _clearRound();
-      notice =
-          tr('This round ended. Start a new round.', 'ይህ ዙር አልቋል። አዲስ ዙር ጀምር።');
+      notice = FidelMessage('s_1cf6997a36dc');
     });
   }
 
@@ -143,8 +148,7 @@ class _FamilyTrainScreenState extends ConsumerState<FamilyTrainScreen> {
     if (storageBusy || driver.busy || driver.hasPending) return;
     final child = ref.read(journeyProvider).snapshot?.activeProfile;
     if (child == null) {
-      setState(() => notice = tr('Choose a learner in Family before starting.',
-          'ከመጀመርህ በፊት በቤተሰብ ክፍል ተማሪ ምረጥ።'));
+      setState(() => notice = FidelMessage('s_a0e7d11bde12'));
       return;
     }
     if (driver.requiresNewRound || driver.session != null) {
@@ -222,8 +226,8 @@ class _FamilyTrainScreenState extends ConsumerState<FamilyTrainScreen> {
               picked = evaluated.choice.glyph;
               correct = evaluated.correct;
               feedback = evaluated.correct
-                  ? tr('Well done!', 'በጣም ጥሩ!')
-                  : tr('Try again', 'እንደገና ሞክር');
+                  ? FidelMessage('s_07ab99780e0d')
+                  : FidelMessage('s_673ab0b30a8f');
             });
           } on StateError {
             _rejectAcknowledgement(game);
@@ -262,8 +266,7 @@ class _FamilyTrainScreenState extends ConsumerState<FamilyTrainScreen> {
             setState(() {
               correct = null;
               picked = null;
-              feedback = tr('Next letter: ${prompt.targetGlyph}',
-                  'ቀጣይ ፊደል: ${prompt.targetGlyph}');
+              feedback = FidelMessage('s_3f4a17e9f97c', [prompt.targetGlyph]);
             });
           } on StateError {
             _rejectAcknowledgement(game);
@@ -293,13 +296,13 @@ class _FamilyTrainScreenState extends ConsumerState<FamilyTrainScreen> {
   void requestRestart(GameViewStamp stamp) {
     lifecycle.retire(stamp,
         onRetired: _returnToIntro,
-        confirm: () => confirmGameRetirement(context,
-            amharic: widget.amharic, restarting: true));
+        confirm: () =>
+            confirmGameRetirement(context, amharic: amharic, restarting: true));
   }
 
   void requestLeave(GameViewStamp stamp) {
     lifecycle.retire(stamp,
-        confirm: () => confirmGameRetirement(context, amharic: widget.amharic),
+        confirm: () => confirmGameRetirement(context, amharic: amharic),
         onRetired: () {
           _clearRound();
           if (!mounted) return;
@@ -361,7 +364,7 @@ class _FamilyTrainScreenState extends ConsumerState<FamilyTrainScreen> {
         rootTab: false,
         onExit: requestLeave,
         child: Scaffold(
-          appBar: AppBar(title: Text(tr('Family Train', 'የፊደል ባቡር'))),
+          appBar: AppBar(title: Text(tr('s_cfa312857a98'))),
           body: SafeArea(
               child: Center(
                   child: ConstrainedBox(
@@ -369,47 +372,40 @@ class _FamilyTrainScreenState extends ConsumerState<FamilyTrainScreen> {
             child: ListView(
                 padding: const EdgeInsets.fromLTRB(24, 20, 24, 32),
                 children: [
-                  Text(tr('ALL ABOARD FOR A LITTLE DISCOVERY', 'የፊደል ባቡር'),
+                  Text(tr('s_8d8206e732c5'),
                       style: const TextStyle(
                           fontSize: 11,
                           letterSpacing: 1.5,
                           fontWeight: FontWeight.w800,
                           color: FidelColors.primary)),
                   const SizedBox(height: 12),
-                  Text(tr('One family. Seven stops.', 'ሰባቱን ፊደሎች እንማር።'),
+                  Text(tr('s_006e1d345c87'),
                       style: Theme.of(context).textTheme.headlineMedium),
                   const SizedBox(height: 8),
-                  Text(
-                      tr('Put the seven orders in sequence',
-                          'ሰባቱን ፊደሎች በቅደም ተከተል አስቀምጥ'),
+                  Text(tr('s_01efb466d429'),
                       style: const TextStyle(
                           color: FidelColors.muted, height: 1.5)),
                   const SizedBox(height: 22),
                   if (!activeRound)
                     GameEvidenceStatus(
                         driver: driver,
-                        amharic: widget.amharic,
+                        amharic: amharic,
                         storageBusy: busy,
                         onRetry: () => lifecycle.retry(stamp)),
                   if (notice != null)
                     Padding(
                         padding: const EdgeInsets.only(bottom: 12),
-                        child: Text(notice!)),
-                  if (removed)
-                    Text(tr(
-                        'This learner was removed. Start a new round to continue.',
-                        'ይህ ተማሪ ተወግዷል። ለመቀጠል አዲስ ዙር ጀምር።')),
+                        child: Text(notice!.resolve(amharic))),
+                  if (removed) Text(tr('s_37fc2a27a77e')),
                   if (activeRound &&
                       ref.watch(activeChildProvider) != driver.learnerId)
                     Padding(
                         padding: const EdgeInsets.only(bottom: 12),
-                        child: Text(tr(
-                            'This round belongs to Explorer $learnerNumber.',
-                            'ይህ ዙር የአሳሽ $learnerNumber ነው።'))),
+                        child: Text(tr('s_0df189f6882e', [learnerNumber]))),
                   if (activeRound && !game.finished)
                     GameLifecycleControls(
                         bridge: lifecycle,
-                        amharic: widget.amharic,
+                        amharic: amharic,
                         onRestart: requestRestart,
                         onLeave: requestLeave),
                   if (!lifecycle.showPausePanel)
@@ -431,7 +427,7 @@ class _FamilyTrainScreenState extends ConsumerState<FamilyTrainScreen> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
-                                Text(tr('YOUR LETTER TRAIN', 'የፊደል ባቡር'),
+                                Text(tr('s_a68c83bf5611'),
                                     style: const TextStyle(
                                         fontSize: 11,
                                         letterSpacing: 1.3,
@@ -449,12 +445,11 @@ class _FamilyTrainScreenState extends ConsumerState<FamilyTrainScreen> {
                                             glyph:
                                                 i < position ? orders[i] : null,
                                             active: i == position,
-                                            amharic: widget.amharic),
+                                            amharic: amharic),
                                     ]),
                                 const SizedBox(height: 18),
                                 Semantics(
-                                    label: tr('$position of 7 letters placed',
-                                        '$position / 7'),
+                                    label: tr('s_6aaf961b4c2c', [position]),
                                     child: ClipRRect(
                                         borderRadius: BorderRadius.circular(8),
                                         child: LinearProgressIndicator(
@@ -480,11 +475,11 @@ class _FamilyTrainScreenState extends ConsumerState<FamilyTrainScreen> {
                         onPressed: busy || driver.busy || driver.hasPending
                             ? null
                             : () => start(expected: null, stamp: stamp),
-                        child: Text(tr('Start Family Train', 'የፊደል ባቡርን ጀምር')))
+                        child: Text(tr('s_c6bc519b0e35')))
                   else if (!lifecycle.showPausePanel &&
                       !game.finished &&
                       question != null) ...[
-                    Text(tr('Which letter comes next?', 'ቀጣዩን ፊደል ምረጥ'),
+                    Text(tr('s_330e0ebb864a'),
                         textAlign: TextAlign.center,
                         style: Theme.of(context).textTheme.titleLarge),
                     const SizedBox(height: 18),
@@ -532,7 +527,7 @@ class _FamilyTrainScreenState extends ConsumerState<FamilyTrainScreen> {
                     const SizedBox(height: 16),
                     GameEvidenceStatus(
                         driver: driver,
-                        amharic: widget.amharic,
+                        amharic: amharic,
                         storageBusy: busy,
                         onRetry: () => lifecycle.retry(stamp)),
                     if (feedback != null) _feedback(),
@@ -543,7 +538,7 @@ class _FamilyTrainScreenState extends ConsumerState<FamilyTrainScreen> {
                             onPressed: blocked || hinted(question.id)
                                 ? null
                                 : () => hint(game, question, stamp),
-                            label: Text(tr('Hint', 'ፍንጭ')))),
+                            label: Text(tr('s_e0ff7d5aa278')))),
                   ] else if (game.finished)
                     Container(
                         padding: const EdgeInsets.all(24),
@@ -556,20 +551,18 @@ class _FamilyTrainScreenState extends ConsumerState<FamilyTrainScreen> {
                           const SizedBox(height: 14),
                           Semantics(
                               liveRegion: true,
-                              child: Text(tr('Train complete!', 'ተጠናቋል!'),
+                              child: Text(tr('s_3144b49a92ac'),
                                   textAlign: TextAlign.center,
                                   style: Theme.of(context)
                                       .textTheme
                                       .headlineMedium)),
                           const SizedBox(height: 8),
-                          Text(
-                              tr('Seven letters, all together. Great exploring!',
-                                  'በጣም ጥሩ!'),
+                          Text(tr('s_f2e582998568'),
                               textAlign: TextAlign.center),
                           const SizedBox(height: 8),
                           Text(
-                              tr('Retries: ${game.completion?.incorrectCount ?? 0}',
-                                  'ድጋሚ ሙከራ: ${game.completion?.incorrectCount ?? 0}'),
+                              tr('s_36335276a9e6',
+                                  [game.completion?.incorrectCount ?? 0]),
                               style: const TextStyle(
                                   fontSize: 13, color: FidelColors.muted)),
                           const SizedBox(height: 20),
@@ -580,7 +573,7 @@ class _FamilyTrainScreenState extends ConsumerState<FamilyTrainScreen> {
                                       ? null
                                       : () =>
                                           start(expected: game, stamp: stamp),
-                                  child: Text(tr('Play again', 'እንደገና ተጫወት')))),
+                                  child: Text(tr('s_3b069a154712')))),
                         ])),
                 ]),
           ))),
@@ -595,7 +588,7 @@ class _FamilyTrainScreenState extends ConsumerState<FamilyTrainScreen> {
           decoration: BoxDecoration(
               color: correct == false ? FidelColors.peach : FidelColors.mint,
               borderRadius: BorderRadius.circular(18)),
-          child: Text(feedback!,
+          child: Text(feedback!.resolve(amharic),
               textAlign: TextAlign.center,
               style: const TextStyle(
                   fontWeight: FontWeight.w800, color: FidelColors.primary))));
@@ -613,9 +606,7 @@ class _TrainCar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-        label: amharic
-            ? '$order: ${glyph ?? ""}'
-            : 'Order $order, ${glyph ?? "waiting"}',
+        label: FidelStrings(amharic).trainOrder(order, glyph),
         child: ExcludeSemantics(
             child: SizedBox(
           width: 66,

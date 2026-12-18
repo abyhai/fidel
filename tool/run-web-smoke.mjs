@@ -383,6 +383,18 @@ async function playEvidenceActivities() {
   // The first inherited illustrated word is ማር. Select an incorrect visible
   // tile, then copy both shown letters; this never claims spelling from memory.
   await clickLabel('ር'); await waitForAttempts('wordBuilder', 1);
+  const beforeLanguage = await inspect();
+  const languageRecords = await storedSessionRecords();
+  await clickLabel('አማርኛ'); await waitForText('እንደገና ሞክር');
+  await waitFor(async () => (await inspect()).preferences.language === 'am', 'saved Amharic UI language');
+  const amharicState = structuredClone(beforeLanguage); amharicState.preferences.language = 'am';
+  assert.deepEqual(await inspect(), amharicState, 'Changing UI language changes only its saved preference.');
+  assert.deepEqual(await storedSessionRecords(), languageRecords, 'A language switch preserves every exact active/completed evidence envelope.');
+  await screenshot('reading-retained-am');
+  await clickLabel('English'); await waitForText('Try again');
+  await waitFor(async () => (await inspect()).preferences.language === 'en', 'saved English UI language');
+  assert.deepEqual(await inspect(), beforeLanguage);
+  assert.deepEqual(await storedSessionRecords(), languageRecords);
   await clickLabel('ማ'); await waitForAttempts('wordBuilder', 2);
   await waitForText('1 of 2 letters placed');
   await clickLabel('ር'); await waitForAttempts('wordBuilder', 3);

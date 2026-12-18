@@ -1,3 +1,4 @@
+import 'package:fidel_kids/core/localization/fidel_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -28,7 +29,8 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
   bool get am =>
       ref.read(journeyProvider).snapshot?.preferences.language ==
       AppLanguage.am;
-  String tr(String en, String am) => this.am ? am : en;
+  String tr(String key, [List<Object?> args = const []]) =>
+      FidelStrings(am).message(key, args);
   Future<void> export() async {
     if (busy || ref.read(learningStorageBusyProvider)) return;
     setState(() {
@@ -45,15 +47,11 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
       if (!mounted) return;
       await Clipboard.setData(ClipboardData(text: archive.encode()));
       if (mounted) {
-        setState(() => notice = tr(
-            'Backup copied. Save it somewhere private; your clipboard may be shared by your operating system.',
-            'ቅጂው ተቀድቷል። በግል ቦታ ያስቀምጡት፤ የመሣሪያው ቅንጥብ ሰሌዳ ሊጋራ ይችላል።'));
+        setState(() => notice = tr('s_2cb972dbc1a4'));
       }
     } catch (_) {
       if (mounted) {
-        setState(() => notice = tr(
-            'Backup could not be copied. Saved learning is unchanged.',
-            'ቅጂውን መቅዳት አልተቻለም። የተቀመጠው መረጃ አልተቀየረም።'));
+        setState(() => notice = tr('s_5bcad4884d3e'));
       }
     } finally {
       if (mounted) setState(() => busy = false);
@@ -66,26 +64,23 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     try {
       archive = LearningArchive.decode(input.text);
     } catch (_) {
-      setState(() => notice = tr(
-          'Invalid or unsupported backup. Nothing was restored.',
-          'ቅጂው ትክክል አይደለም ወይም አይደገፍም። ምንም አልተመለሰም።'));
+      setState(() => notice = tr('s_68c965dcc094'));
       return;
     }
     final confirmed = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-                title: Text(
-                    tr('Replace all local learners?', 'ሁሉንም የአካባቢ መለያዎች ይተኩ?')),
-                content: Text(tr(
-                    'This restores ${archive.journey.profiles.length} learners and replaces current learning. Unfinished activities and detailed history will be removed. Keep a backup of this device first.',
-                    '${archive.journey.profiles.length} መለያዎችን ይመልሳል። ያልተጠናቀቁ ተግባራትና ዝርዝር ታሪክ ይወገዳሉ። መጀመሪያ የዚህን መሣሪያ ቅጂ ያስቀምጡ።')),
+                scrollable: true,
+                title: Text(tr('s_f1288fc9f1b5')),
+                content: Text(
+                    tr('s_d1ca63454db7', [archive.journey.profiles.length])),
                 actions: [
                   TextButton(
                       onPressed: () => Navigator.pop(context, false),
-                      child: Text(tr('Cancel', 'ይቅር'))),
+                      child: Text(tr('s_6ea67784d086'))),
                   FilledButton(
                       onPressed: () => Navigator.pop(context, true),
-                      child: Text(tr('Replace and restore', 'ተክተው ይመልሱ')))
+                      child: Text(tr('s_6e0e4ef05d3e')))
                 ]));
     if (!mounted ||
         confirmed != true ||
@@ -103,9 +98,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     } else {
       setState(() {
         busy = false;
-        notice = tr(
-            'Restore failed. Retry loading saved data before continuing.',
-            'መመለስ አልተቻለም። ከመቀጠልዎ በፊት የተቀመጠውን መረጃ እንደገና ይክፈቱ።');
+        notice = tr('s_66d10b178d13');
       });
     }
   }
@@ -115,16 +108,13 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     ref.watch(journeyProvider);
     final disabled = busy || ref.watch(learningStorageBusyProvider);
     return Scaffold(
-        appBar:
-            AppBar(title: Text(tr('Local learning backup', 'የአካባቢ መረጃ ቅጂ'))),
+        appBar: AppBar(title: Text(tr('s_6f6ec9a01e47'))),
         body: ListView(padding: const EdgeInsets.all(24), children: [
-          Text(tr(
-              'Summary backup includes all local learners, age groups, settings, cumulative learning and achievements. It excludes purchases and detailed sessions. It is unencrypted text; share only with someone you trust.',
-              'ቅጂው መለያዎችን፣ የዕድሜ ቡድኖችን፣ ቅንብሮችንና የመማር ድምሮችን ያካትታል። ግዢዎችንና ዝርዝር ታሪክን አያካትትም። ያልተመሰጠረ ጽሑፍ ነው፤ ለሚያምኑት ሰው ብቻ ያጋሩ።')),
+          Text(tr('s_ff980ff00bfc')),
           const SizedBox(height: 16),
           FilledButton(
               onPressed: disabled ? null : export,
-              child: Text(tr('Copy summary backup', 'የድምር ቅጂ ቅዳ'))),
+              child: Text(tr('s_932cc500fd4f'))),
           const SizedBox(height: 24),
           TextField(
               controller: input,
@@ -133,12 +123,10 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
               maxLines: 8,
               maxLength: LearningArchive.maximumBytes,
               decoration: InputDecoration(
-                  counterText: '',
-                  labelText: tr(
-                      'Paste backup text to restore', 'ለመመለስ የቅጂ ጽሑፍ ይለጥፉ'))),
+                  counterText: '', labelText: tr('s_7f968ca4a8e6'))),
           OutlinedButton(
               onPressed: disabled ? null : restore,
-              child: Text(tr('Review restore', 'መመለስን ይገምግሙ'))),
+              child: Text(tr('s_dde42b70a3b4'))),
           if (notice != null) Semantics(liveRegion: true, child: Text(notice!)),
           if (busy) const Center(child: CircularProgressIndicator()),
         ]));

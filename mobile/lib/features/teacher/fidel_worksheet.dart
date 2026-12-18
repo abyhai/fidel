@@ -1,3 +1,4 @@
+import 'package:fidel_kids/core/localization/fidel_strings.dart';
 import 'package:flutter/services.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
@@ -19,9 +20,11 @@ Future<Uint8List> buildFidelWorksheet(
       fontFallback: [ethiopic],
       fontSize: 11,
       color: const PdfColor.fromInt(0xff29344f));
-  String tr(String en, String am) => amharic ? am : en;
+  String tr(String key, [List<Object?> args = const []]) =>
+      FidelStrings(amharic).message(key, args);
   final document = pw.Document(
-      title: 'Fidel Kids - draft visual copy reference', author: 'Fidel Kids');
+      title: FidelStrings(amharic).message('worksheet.document_title'),
+      author: const FidelStrings(false).message('brand.name'));
   final glyphs = FidelFamily(root).orders;
   document.addPage(pw.Page(
       pageFormat: PdfPageFormat.a4,
@@ -32,16 +35,12 @@ Future<Uint8List> buildFidelWorksheet(
           child: pw.Column(
               crossAxisAlignment: pw.CrossAxisAlignment.start,
               children: [
-                pw.Text(tr('Fidel - look and copy', 'ፊደል - ተመልከትና ቅዳ'),
+                pw.Text(tr('s_8a6360599e76'),
                     style: font.copyWith(fontSize: 22)),
                 pw.SizedBox(height: 10),
-                pw.Text(tr(
-                    'Draft reference - educator review pending. Use with a grown-up.',
-                    'ረቂቅ ማጣቀሻ - የአስተማሪ ግምገማ ይጠብቃል። ከአዋቂ ጋር ይጠቀሙ።')),
+                pw.Text(tr('s_548a00774bbb')),
                 pw.SizedBox(height: 6),
-                pw.Text(tr(
-                    'Look at each shown letter. Copy it in the empty boxes if you wish. This sheet does not teach stroke order or assess reading.',
-                    'እያንዳንዱን ፊደል ተመልከት። ከፈለግህ በባዶ ሳጥኖቹ ቅዳ። ይህ ወረቀት የአጻጻፍ ቅደም ተከተልን አያስተምርም፤ ንባብንም አይገመግምም።')),
+                pw.Text(tr('s_65cf9ec3d699')),
                 pw.SizedBox(height: 18),
                 for (final glyph in glyphs)
                   pw.Padding(
@@ -74,7 +73,10 @@ Future<Uint8List> buildFidelWorksheet(
                       ])),
                 pw.Spacer(),
                 pw.Text(
-                    'Fidel Kids | ${VersionedFidelCatalog.currentVersion} | ${VersionedFidelCatalog.familyId(root)} | DRAFT',
+                    FidelStrings(amharic).message('worksheet.footer', [
+                      VersionedFidelCatalog.currentVersion,
+                      VersionedFidelCatalog.familyId(root)
+                    ]),
                     style: font.copyWith(fontSize: 8)),
               ]))));
   return document.save();

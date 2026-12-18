@@ -1,3 +1,5 @@
+import 'package:fidel_kids/core/localization/fidel_language_scope.dart';
+import 'package:fidel_kids/core/localization/fidel_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/design/celebration_frame.dart';
@@ -26,6 +28,8 @@ class GameScreen extends ConsumerStatefulWidget {
 }
 
 class _GameScreenState extends ConsumerState<GameScreen> {
+  bool get amharic =>
+      FidelLanguageScope.amharicOf(context, fallback: widget.amharic);
   late EvidenceGameDriver driver;
   late final GameLifecycleBridge lifecycle;
   final Object switchOwner = Object();
@@ -35,11 +39,12 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   GamePresentation? activePresentation;
   // One answered card remains visible until Next; it is never used for writing.
   GamePrompt? answeredPrompt;
-  String? feedback;
+  FidelMessage? feedback;
   String? pickedGlyph;
   int? choiceOverride;
-  String? notice;
-  String tr(String en, String am) => widget.amharic ? am : en;
+  FidelMessage? notice;
+  String tr(String key, [List<Object?> args = const []]) =>
+      FidelStrings(amharic).message(key, args);
 
   @override
   void initState() {
@@ -135,8 +140,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     _newDriver();
     setState(() {
       _clearRound();
-      notice =
-          tr('This round ended. Start a new round.', 'ይህ ዙር አልቋል። አዲስ ዙር ጀምር።');
+      notice = FidelMessage('s_1cf6997a36dc');
     });
   }
 
@@ -153,8 +157,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     if (storageBusy || driver.busy || driver.hasPending) return;
     final child = ref.read(journeyProvider).snapshot?.activeProfile;
     if (child == null) {
-      setState(() => notice = tr('Choose a learner in Family before starting.',
-          'ከመጀመርህ በፊት በቤተሰብ ክፍል ተማሪ ምረጥ።'));
+      setState(() => notice = FidelMessage('s_a0e7d11bde12'));
       return;
     }
     if (driver.requiresNewRound ||
@@ -227,8 +230,8 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               answeredPrompt = game.awaitingAdvance ? prompt : null;
               pickedGlyph = evaluated.choice.glyph;
               feedback = evaluated.correct
-                  ? tr('Well done!', 'በጣም ጥሩ!')
-                  : tr('Try again', 'እንደገና ሞክር');
+                  ? FidelMessage('s_07ab99780e0d')
+                  : FidelMessage('s_673ab0b30a8f');
             });
           } on StateError {
             _rejectAcknowledgement(game);
@@ -266,8 +269,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
             game.acknowledgeHint(prompt, committed: committed);
             setState(() {
               answeredPrompt = null;
-              feedback = tr('Compare each shape carefully with the big letter.',
-                  'የፊደሎቹን ቅርጽ አወዳድር።');
+              feedback = FidelMessage('s_b292b8532dff');
             });
           } on StateError {
             _rejectAcknowledgement(game);
@@ -314,14 +316,14 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   void requestLeave(GameViewStamp stamp) {
     lifecycle.retire(stamp,
         onRetired: _returnToMenu,
-        confirm: () => confirmGameRetirement(context, amharic: widget.amharic));
+        confirm: () => confirmGameRetirement(context, amharic: amharic));
   }
 
   void requestRestart(GameViewStamp stamp) {
     lifecycle.retire(stamp,
         onRetired: _returnToMenu,
-        confirm: () => confirmGameRetirement(context,
-            amharic: widget.amharic, restarting: true));
+        confirm: () =>
+            confirmGameRetirement(context, amharic: amharic, restarting: true));
   }
 
   @override
@@ -381,24 +383,20 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                               GameEvidenceStatus(
                                   driver: driver,
                                   onRetry: () => lifecycle.retry(view),
-                                  amharic: widget.amharic,
+                                  amharic: amharic,
                                   storageBusy: busy),
                             if (notice != null)
-                              Text(notice!,
+                              Text(notice!.resolve(amharic),
                                   style: const TextStyle(
                                       color: FidelColors.primary)),
-                            if (removed)
-                              Text(tr(
-                                  'This learner was removed. Start a new round to continue.',
-                                  'ይህ ተማሪ ተወግዷል። ለመቀጠል አዲስ ዙር ጀምር።')),
+                            if (removed) Text(tr('s_37fc2a27a77e')),
                             if (game != null &&
                                 ref.watch(activeChildProvider) !=
                                     driver.learnerId)
                               Padding(
                                   padding: const EdgeInsets.only(bottom: 12),
-                                  child: Text(tr(
-                                      'This round belongs to Explorer $learnerNumber.',
-                                      'ይህ ዙር የአሳሽ $learnerNumber ነው።'))),
+                                  child: Text(
+                                      tr('s_0df189f6882e', [learnerNumber]))),
                             game == null
                                 ? _menu(context)
                                 : _activity(context, game),
@@ -413,10 +411,10 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(tr('Let’s play together!', 'እየተጫወትን እንማር።'),
+        Text(tr('s_47efac415794'),
             style: Theme.of(context).textTheme.headlineMedium),
         const SizedBox(height: 8),
-        Text(tr('Anbessa has a letter game for you.', 'አብረን እንጫወት።'),
+        Text(tr('s_b4e24946b651'),
             style: const TextStyle(color: FidelColors.muted)),
         const SizedBox(height: 20),
         Container(
@@ -433,19 +431,19 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(featured.title.resolve(amharic: widget.amharic),
+                    Text(featured.title.resolve(amharic: amharic),
                         style: Theme.of(context).textTheme.titleLarge),
                     const SizedBox(height: 8),
-                    Text(featured.subtitle.resolve(amharic: widget.amharic)),
+                    Text(featured.subtitle.resolve(amharic: amharic)),
                     const SizedBox(height: 22),
-                    Text(tr('How many letters?', 'ምርጫዎች'),
+                    Text(tr('s_0ea341994641'),
                         style: const TextStyle(
                             fontWeight: FontWeight.w800, fontSize: 13)),
                     const SizedBox(height: 10),
                     Wrap(spacing: 8, runSpacing: 8, children: [
                       for (final count in [2, 3, 4])
                         FidelChoiceChip(
-                          label: tr('$count choices', '$count ምርጫዎች'),
+                          label: tr('s_48c6fd72fb6c', [count]),
                           selected: choiceCount == count,
                           onSelected:
                               storageBusy || driver.busy || driver.hasPending
@@ -470,7 +468,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                                       expectedCatalog: catalog),
                           child: Row(mainAxisSize: MainAxisSize.min, children: [
                             Flexible(
-                                child: Text(tr('Let’s play', 'እንጫወት'),
+                                child: Text(tr('s_18f2cc1ca62b'),
                                     textAlign: TextAlign.center)),
                             const SizedBox(width: 12),
                             const FidelIcon(FidelIconType.arrow,
@@ -479,9 +477,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                         )),
                     const SizedBox(height: 10),
                     Center(
-                        child: Text(
-                            tr('$menuLength matches · take your time',
-                                '$menuLength ጥያቄዎች'),
+                        child: Text(tr('s_611c478c3096', [menuLength]),
                             style: const TextStyle(
                                 fontSize: 12, color: FidelColors.muted))),
                   ],
@@ -489,12 +485,12 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           ]),
         ),
         const SizedBox(height: 24),
-        Text(tr('Pick another adventure', 'ተጨማሪ ጨዋታዎች'),
+        Text(tr('s_48db964a80e6'),
             style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: 14),
         GameAdventureGrid(
             catalog: catalog,
-            amharic: widget.amharic,
+            amharic: amharic,
             onOpen: lifecycle.blocked
                 ? null
                 : (entry) => _openAdventure(entry, catalog, view)),
@@ -521,7 +517,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       }
       final retiredView = lifecycle.stamp();
       final child = (entry.destination as AdventureGameDestination)
-          .build(amharic: widget.amharic);
+          .build(amharic: amharic);
       if (!lifecycle.accepts(retiredView) ||
           lifecycle.blocked ||
           !identical(ref.read(gamePresentationCatalogProvider), catalog)) {
@@ -545,26 +541,25 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         if (!game.finished)
           GameLifecycleControls(
               bridge: lifecycle,
-              amharic: widget.amharic,
+              amharic: amharic,
               onRestart: requestRestart,
               onLeave: requestLeave,
-              leaveLabel: tr('Back to games', 'ወደ ጨዋታ'))
+              leaveLabel: tr('s_2fa1ab2bbc3f'))
         else
           Align(
               alignment: Alignment.centerLeft,
               child: TextButton(
                   onPressed: blocked ? null : () => requestLeave(view),
-                  child: Text(tr('Back to games', 'ወደ ጨዋታ')))),
+                  child: Text(tr('s_2fa1ab2bbc3f')))),
         const SizedBox(height: 12),
         Text(
-            activePresentation?.title.resolve(amharic: widget.amharic) ??
-                tr('Fidel Detective', 'ፊደል ፈልግ'),
+            activePresentation?.title.resolve(amharic: amharic) ??
+                tr('s_a7e5d5ee8e0a'),
             style: Theme.of(context).textTheme.headlineMedium),
         const SizedBox(height: 20),
         Semantics(
-            label: tr(
-                '${game.completedItemCount} of ${game.plannedItemCount} matches complete',
-                '${game.completedItemCount} / ${game.plannedItemCount}'),
+            label: tr('s_10d38372b9ce',
+                [game.completedItemCount, game.plannedItemCount]),
             child: Row(children: [
               for (var i = 0; i < game.plannedItemCount; i++)
                 Expanded(
@@ -586,13 +581,12 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         if (game.finished)
           _completion(context, game)
         else if (question != null && !lifecycle.showPausePanel) ...[
-          Text(tr('Find this letter', 'ይህን ፊደል ፈልግ'),
+          Text(tr('s_384c84188800'),
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 16),
           Semantics(
-              label: tr('Target letter: ${question.targetGlyph}',
-                  'የሚፈለገው ፊደል፦ ${question.targetGlyph}'),
+              label: tr('s_381364c35623', [question.targetGlyph]),
               child: ExcludeSemantics(
                   child: Center(
                       child: Container(
@@ -676,7 +670,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           GameEvidenceStatus(
               driver: driver,
               onRetry: () => lifecycle.retry(view),
-              amharic: widget.amharic,
+              amharic: amharic,
               storageBusy: ref.watch(learningStorageBusyProvider)),
           if (feedback != null)
             Semantics(
@@ -688,7 +682,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                           ? FidelColors.mint
                           : FidelColors.peach,
                       borderRadius: BorderRadius.circular(18)),
-                  child: Text(feedback!,
+                  child: Text(feedback!.resolve(amharic),
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                           fontWeight: FontWeight.w800,
@@ -716,7 +710,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                           pickedGlyph = null;
                         });
                       },
-                child: Text(tr('Next', 'ቀጣይ')))
+                child: Text(tr('s_bcfbf4f173ae')))
           else
             Center(
                 child: TextButton.icon(
@@ -725,7 +719,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               onPressed: blocked || hinted(question.id)
                   ? null
                   : () => hint(game, question, expectedView: view),
-              label: Text(tr('Hint', 'ፍንጭ')),
+              label: Text(tr('s_e0ff7d5aa278')),
             )),
         ],
       ],
@@ -751,15 +745,13 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         const SizedBox(height: 18),
         Semantics(
             liveRegion: true,
-            child: Text(tr('Great work!', 'በጣም ጥሩ!'),
+            child: Text(tr('s_62b62d03f8fa'),
                 style: Theme.of(context).textTheme.headlineMedium)),
         const SizedBox(height: 8),
-        Text(tr('You finished all ${game.plannedItemCount} matches.', 'ተጠናቋል!'),
+        Text(tr('s_62660d02b92e', [game.plannedItemCount]),
             textAlign: TextAlign.center),
         const SizedBox(height: 20),
-        Text(
-            tr('Independent matches: ${game.independentCorrect}',
-                'ያለ እገዛ: ${game.independentCorrect}'),
+        Text(tr('s_48dfcbf337e1', [game.independentCorrect]),
             textAlign: TextAlign.center,
             style: const TextStyle(
                 fontWeight: FontWeight.w800, color: FidelColors.primary)),
@@ -769,7 +761,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
             child: FilledButton(
                 onPressed:
                     blocked ? null : () => reset(game, expectedView: view),
-                child: Text(tr('Play again', 'እንደገና ተጫወት')))),
+                child: Text(tr('s_3b069a154712')))),
       ]),
     ));
   }
