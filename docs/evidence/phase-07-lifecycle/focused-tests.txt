@@ -1,0 +1,65 @@
+00:00 +0: loading J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_lifecycle_test.dart
+00:00 +0: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_lifecycle_test.dart: lost DurableEvidenceCommandKind.pause reply reconciles and replays the exact pending command
+00:00 +1: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_lifecycle_test.dart: lost DurableEvidenceCommandKind.interrupt reply reconciles and replays the exact pending command
+00:00 +2: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_lifecycle_test.dart: lost DurableEvidenceCommandKind.resume reply reconciles and replays the exact pending command
+00:00 +3: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_lifecycle_test.dart: lost DurableEvidenceCommandKind.abandon reply reconciles and replays the exact pending command
+00:00 +4: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_lifecycle_test.dart: pending answer blocks lifecycle replacement and keeps wrong/hint support
+00:00 +5: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_lifecycle_test.dart: a delayed pause holds the same queue and rejects concurrent actions
+00:00 +6: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_lifecycle_test.dart: global storage ownership prevents an explicit transition before I/O
+00:00 +7: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_lifecycle_test.dart: a competing lifecycle slot rejects retry without rewinding the snapshot
+00:00 +8: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_lifecycle_test.dart: expired pending lifecycle details are cleared without issuing a round
+00:00 +9: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_lifecycle_test.dart: a deleted and re-added learner cannot receive a queued lifecycle action
+00:00 +10: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_lifecycle_test.dart: terminal completion cannot pause, resume, interrupt or abandon
+00:00 +11: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_lifecycle_test.dart: lifecycle notifications and disposal never write an automatic transition
+00:01 +12: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: constructing/browsing never prepares and concurrent starts reserve once
+00:01 +13: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: failed wrong answer blocks alternatives and retries the exact command
+00:01 +14: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/game_round_test.dart: matching adapter retains existing generator and next-question behavior
+00:01 +15: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/game_round_test.dart: matching adapter retains existing generator and next-question behavior
+00:01 +16: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/game_round_test.dart: matching adapter retains existing generator and next-question behavior
+00:01 +17: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/game_round_test.dart: matching adapter retains existing generator and next-question behavior
+00:01 +18: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: reconciled terminal state checks the frozen finish receipt: false
+00:01 +19: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: reconciled terminal state checks the frozen finish receipt: false
+00:01 +20: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: reconciled terminal state checks the frozen finish receipt: false
+00:01 +21: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: reconciled terminal state checks the frozen finish receipt: false
+00:01 +22: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: reconciled terminal state checks the frozen finish receipt: false
+00:01 +23: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: ambiguous prepare start details expire without issuing a replacement
+00:01 +24: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: ambiguous prepare start details expire without issuing a replacement
+00:01 +25: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: ambiguous prepare start details expire without issuing a replacement
+00:01 +26: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/game_round_test.dart: wrong followed by hint keeps both support categories until resolution
+00:01 +27: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: ambiguous issue start details expire without issuing a replacement
+00:01 +28: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: ambiguous issue start details expire without issuing a replacement
+00:01 +29: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/game_round_test.dart: bind requires a fresh matching session and never rebinds a round
+00:01 +30: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/game_round_test.dart: unrelated lifecycle commands in a receipt do not advance the engine
+00:01 +31: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: late prepare reply cannot activate after its local deadline
+00:02 +32: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: late prepare reply cannot activate after its local deadline
+00:02 +33: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/game_round_test.dart: an exact transport replay acknowledges once without duplicate scoring
+00:02 +34: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: deferred resume reconciles on global unlock without another action
+00:02 +35: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: deferred resume reconciles on global unlock without another action
+00:02 +36: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/game_round_test.dart: train keeps seven ordered slots and previously used controls disabled
+00:02 +37: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: replaying an old command retains newer snapshot without rewinding UI
+00:02 +38: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: replaying an old command retains newer snapshot without rewinding UI
+00:02 +39: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/game_round_test.dart: sequencing engines wait for wrong receipts and reset support next slot
+00:02 +40: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: unsupported repository capability rejects without a memory fallback
+00:02 +41: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: unsupported repository capability rejects without a memory fallback
+00:02 +42: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: unsupported repository capability rejects without a memory fallback
+00:02 +43: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: unsupported repository capability rejects without a memory fallback
+00:02 +44: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: unsupported repository capability rejects without a memory fallback
+00:02 +45: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: unsupported repository capability rejects without a memory fallback
+00:02 +46: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: unsupported repository capability rejects without a memory fallback
+00:02 +47: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: unsupported repository capability rejects without a memory fallback
+00:02 +48: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/game_round_test.dart: explicit lifecycle acknowledgements paused interrupt is explicit and does not resume the prompt
+00:02 +49: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:02 +50: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:02 +51: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:02 +52: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:02 +53: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:02 +54: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:02 +55: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:02 +56: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:02 +57: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:02 +58: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:02 +59: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:02 +60: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:02 +61: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:02 +62: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:02 +63: All tests passed!

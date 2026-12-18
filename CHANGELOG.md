@@ -1,16 +1,36 @@
 # Changelog
 
+## 2026-12-17 — Explicit game lifecycle controls
+
+- Added acknowledged bilingual Pause/Resume, Restart and Leave behavior to all four existing games, preserving exact pending retries and requiring retirement before unfinished navigation.
+- Corrected the bundled Ethiopic fallback for TextButton labels and retained Train board identity so accessible car/progress labels survive completion.
+- Validated 431 native tests, both release builds and unchanged actual Chrome/Edge game/report/offline flows; 24 accurately staged font-loaded narrow captures cover English/Amharic at 200% text. Hosted acceptance remains; [discovery and learner-switch coordination remain separate](docs/game-lifecycle-controls.md).
+- Recorded PR #36's six accepted checks: 401 native/263 each browser and 3/3 iOS tests, then merge `0076916`.
+
+## 2026-12-17 — Phase 07 Train and Word Builder consumers
+
+- Moved the two sequencing activities onto registry-created rounds and acknowledged receipts, preserving seven-car Train, indexed repeated tiles, artwork and the existing durable recorder.
+- Blocked word navigation during pending final saves; cleared bounded views on expiry/deletion and kept visible copying distinct from reading/spelling.
+- Combined validation passes 401 native/263 each browser tests, both full app/offline flows and release builds. A narrow fixture repair then passes 54 Node and both two-version browser checks with all other 191 inputs unchanged. Current platform CI remains; [exact boundaries](docs/sequencing-framework-integration.md).
+- Corrected mobile storage documentation to existing SQLite schema 4/IndexedDB version 3 and completed evidence/pruning behavior.
+
+## 2026-12-17 — Phase 07 explicit lifecycle API
+
+- Added pause, interrupt, resume and abandon through the existing exact-retry driver and receipt-gated round checkpoint.
+- Suspended rounds reject stale actions; resume preserves support and refreshes prompt identity; acknowledged abandon clears views without manufacturing completion.
+- Validated 380 native/263 each browser tests, 63 focused cases, full analysis and 139-file formatting on the documented foundation base. Both source reviews passed. Shared controls and final combined/platform acceptance remain; see [the API boundary](docs/game-lifecycle-api.md).
+
+## 2026-12-17 — Clear browser update guidance
+
+- Added a compact bilingual waiting-update notice with instructions to finish the activity, close all Fidel tabs and reopen. It performs no forced activation, reload or storage operation.
+- Validated 54 Node tests, real two-version Chrome/Edge fixtures with preserved synthetic data, both Flutter builds and both full app/offline flows. A test-only repair accounts for cancelled HTTP responses without changing timeouts/assertions. Added those fixtures to browser CI; exact final-head checks remain.
+- Recorded accepted audio #32 and pure-framework #31 CI/merges. Reviewed recordings and remaining consumer/lifecycle work stay gated or partial; see [update behavior and limits](docs/browser-update-guidance.md).
+
 ## 2026-12-17 — Phase 07 matching consumers
 
 - Moved Detective and My practice through registry-created rounds and committed receipt acknowledgements while keeping the existing durable writer, retries and premium game controls.
 - Preserved deletion/expiry/stale-callback guards and due-first practice; Detective now uses shared age-specific defaults while retaining explicit choice overrides.
 - Validated the original 299 native tests and nine new real-SQL cases, then reconciled audio/framework consumers: 362 native/248 each browser tests, analysis, 140-file formatting, both release builds and complete browser/offline flows pass. Independent source review passed; hosted acceptance remains. See [the integration boundary](docs/matching-framework-integration.md).
-
-## 2026-12-17 — Clear browser update guidance
-
-- Added a compact bilingual waiting-update notice with instructions to finish the activity, close all Fidel tabs and reopen. It performs no forced activation, reload or storage operation.
-- Validated 52 Node tests, real two-version Chrome/Edge fixtures with preserved synthetic data, both Flutter builds and both full app/offline flows. Added those fixtures to browser CI; exact final-head checks remain.
-- Recorded accepted audio #32 and pure-framework #31 CI/merges. Reviewed recordings and remaining consumer/lifecycle work stay gated or partial; see [update behavior and limits](docs/browser-update-guidance.md).
 
 ## 2026-12-17 — Phase 07 pure game framework
 

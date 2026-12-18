@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1",
+  "kind": "test-harness-response-accounting",
+  "validatedAtUtc": "2026-12-17T23:27:47.5554092Z",
+  "baseHead": "4c1b5fd5925935cc4a9b243097c4662b80cda370",
+  "baseTree": "1eb8e8b71d0a6298861f42f0aaee62f2f15c8040",
+  "status": [
+    " M tool/browser-update-fixture.mjs",
+    " M tool/run-browser-update-smoke.mjs",
+    " M tool/update-advisory.test.mjs"
+  ],
+  "node": "v25.8.0",
+  "files": [
+    {
+      "path": "tool/browser-update-fixture.mjs",
+      "sha256": "aaaaf6ced50ce5ceb2a8bd057dbb9e9237bcb8d41fbb299931320510fde72e12"
+    },
+    {
+      "path": "tool/run-browser-update-smoke.mjs",
+      "sha256": "cc360b16eee616ab4b57bc6ce3ffc94a6957a98596147f4e4bb086add4c7d34a"
+    },
+    {
+      "path": "tool/update-advisory.test.mjs",
+      "sha256": "2312e60a52a454f8318e1b2fed65f0a97a7f1642a899c2e582b5159f4a3f4590"
+    }
+  ],
+  "results": [
+    {
+      "command": "node --test --test-isolation=none tool/update-advisory.test.mjs",
+      "log": "focused-node.txt",
+      "exitCode": 0,
+      "passed": 15
+    },
+    {
+      "command": "node --test --test-isolation=none tool/check-planning-docs.test.mjs tool/check-native-config.test.mjs tool/prepare-web-offline.test.mjs tool/serve-web.test.mjs tool/update-advisory.test.mjs",
+      "log": "all-node-final.txt",
+      "exitCode": 0,
+      "passed": 54
+    },
+    {
+      "command": "node tool/run-browser-update-smoke.mjs --browser=chrome --executable=C:/Program Files/Google/Chrome/Application/chrome.exe --artifacts=mobile/build/response-accounting-validation/chrome-final",
+      "log": "chrome-update-final.txt",
+      "exitCode": 0
+    },
+    {
+      "command": "node tool/run-browser-update-smoke.mjs --browser=edge --executable=C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe --artifacts=mobile/build/response-accounting-validation/edge-final",
+      "log": "edge-update-final.txt",
+      "exitCode": 0
+    }
+  ],
+  "captures": [
+    {
+      "path": "chrome/update-ready.png",
+      "sha256": "01385be3f1da0c479c577f98daaf0752a35064dfe8869833ce40205cc183b26a"
+    },
+    {
+      "path": "chrome/update-ready-320.png",
+      "sha256": "2a78d8c5921f9a1e6f46ace41ca278b51e22da76f3849b8277209428b28f1379"
+    },
+    {
+      "path": "edge/update-ready-320.png",
+      "sha256": "a23ab0edd5886ce315e09a7135c884d4395da972f125e6527e56a902c38b802c"
+    }
+  ],
+  "inspection": "Normal Chrome and narrow320 Chrome/Edge advice captures show readable English/Amharic, visible dismissal and no horizontal clipping. Narrow notice overlays the synthetic fixture content as designed; no claim of Flutter rendering or assistive-technology validation.",
+  "preserved": "Original combined09cbcd5 failed Chrome fixture artifacts retained unchanged in phase07-sequencing/mobile/build/phase07-all-games-validation/browser-update-artifacts/chrome.",
+  "boundaries": "Only three test-tool files changed. No app, worker, finalizer, CSS, timeout,250ms quiet gate or existing acceptance assertion changed. Two-version fixture is synthetic pages plus the actual finalized worker and synthetic IndexedDB1->2, not Flutter engine or app schema migration proof. Prior combined09cbcd5 full SDK/build/full-app checks retain their exact original source boundary.",
+  "metadataCorrection": "Archived Chrome executable text corrected from chrome-final.exe to actual chrome.exe; -final is the artifact-directory suffix. Actual native executable/exit is independently recorded in chrome-teardown.json; raw metadata remains in ignored build.",
+  "patchCommit": "000532e6fcf09a160558b635e0a6adeaf386e0c1",
+  "defaultIsolation": {
+    "command": "node --test tool/check-native-config.test.mjs tool/check-planning-docs.test.mjs tool/prepare-web-offline.test.mjs tool/serve-web.test.mjs tool/update-advisory.test.mjs",
+    "exitCode": 0,
+    "passed": 54,
+    "log": "all-node-default-isolation.txt"
+  }
+}

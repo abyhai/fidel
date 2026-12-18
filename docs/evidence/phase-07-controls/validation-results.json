@@ -1,0 +1,377 @@
+{
+  "schemaVersion": "1",
+  "recordedAtUtc": "2026-12-18T00:13:02.597Z",
+  "overallExitCode": 0,
+  "baselineHead": "278ab7b61c22fd813d218906bca07934dea75878",
+  "baselineTree": "850844def0206373b3b7109b77fc755194e2274d",
+  "implementationCheckpoint": "ed7dc82f9f6e00df0c81d54aa9c6dc88b40d25ee",
+  "finalHead": "a69527f27e0982a49ee73b8dadde52eb02b4c554",
+  "documentationReconciliation": {
+    "applicationInputsUnchanged": true,
+    "changedDocumentationFiles": 101
+  },
+  "sourceBoundary": "Original 278ab7b baseline plus 16 Dart files (7 production UI/design and 9 test/support), frozen and later committed by Root as ed7dc82 without byte changes. Native431/captures2 and final builds exercise those exact bytes.",
+  "sourceHashes": "source-hashes.json",
+  "sourceFiles": [
+    {
+      "path": "mobile/lib/core/design/fidel_theme.dart",
+      "sha256": "6eefa0172d757bf0b34e1a4fc551c2d42a666ed127e4f4d20b546446592ab491"
+    },
+    {
+      "path": "mobile/lib/features/games/family_train_screen.dart",
+      "sha256": "83537e64915037077c419b3ac7946ac81aa5ab0fc86ce082d50ba5217a72592f"
+    },
+    {
+      "path": "mobile/lib/features/games/game_evidence_status.dart",
+      "sha256": "d56e40f0138d4fc58c6c1c9a7c8616766380406bbbf6ba8774db61c0c8f5f8db"
+    },
+    {
+      "path": "mobile/lib/features/games/game_lifecycle_controls.dart",
+      "sha256": "84161cc71c86e1e9b890d26d73f83df996d8903d6ea72f3f4b600fca6419997a"
+    },
+    {
+      "path": "mobile/lib/features/games/game_screen.dart",
+      "sha256": "a88710c447f01f01ae492ea353a0aaacf214ea8861353737e1eff3f964d837c2"
+    },
+    {
+      "path": "mobile/lib/features/games/personalized_practice.dart",
+      "sha256": "fb70414abc1ab0e176d36ed0f1df41ea441ce6fe53aa523206beac677af19e46"
+    },
+    {
+      "path": "mobile/lib/features/reading/reading_screen.dart",
+      "sha256": "d3cd687d9f017652ca42a13e33fc628b7e67476c2b3f972b15aa44508183d752"
+    },
+    {
+      "path": "mobile/test/detective_train_evidence_test.dart",
+      "sha256": "3afdaa50e518e976f49c051ed8185b64f782aaa305a319634bb5ec0b1e30f2ca"
+    },
+    {
+      "path": "mobile/test/journey_controller_recovery_test.dart",
+      "sha256": "2f0d5a79c9ea30f74f67cfd6552d10dc68ed004636cefd84ae728ada0d0bd9c6"
+    },
+    {
+      "path": "mobile/test/journey_flow_test.dart",
+      "sha256": "28a2ed4375c65a56ea3c74a93c0b69acc958a9a26c73c0f1c050242b9b13fe8b"
+    },
+    {
+      "path": "mobile/test/learning_activity_flow_test.dart",
+      "sha256": "d238945bf6ae40e18525c6b9986e2e632d8c29cdf7577b8a73d99feb4dd835d1"
+    },
+    {
+      "path": "mobile/test/matching_lifecycle_controls_test.dart",
+      "sha256": "b25eb4faeb57ecfde32a9d75e364ace9d06ca0d67ce701300c11d8769ad9053f"
+    },
+    {
+      "path": "mobile/test/sequencing_framework_integration_test.dart",
+      "sha256": "a3bce3aa0e7f0758eb7f1272d4b25453acdd024611cecb9d2c90cf2df23df509"
+    },
+    {
+      "path": "mobile/test/sequencing_lifecycle_controls_test.dart",
+      "sha256": "14be19a1f30eaf6f875dcde8b78b2695185378f8e686a44fc75e922fabf7bca9"
+    },
+    {
+      "path": "mobile/test/storage_recovery_test.dart",
+      "sha256": "8f4a4f25d80a63b7d6d37b537819970634b140f4b0a1a1af1eef408e496e62a0"
+    },
+    {
+      "path": "mobile/test/support/game_lifecycle_widget_fixture.dart",
+      "sha256": "839b8b2bdd029fc699fdac9b17279576bf52e5d90b7949a65745b422ee46e5d7"
+    }
+  ],
+  "dependencyLockSha256": "fdfd4764dbdaa40d78dc229a2dc67299503c7a3e549e293968a9e9fab01e13ed",
+  "pubspecSha256": "a17a84ca151939db9400fb1e595c2ba87539ed44f58ca5e2911796f37ae97f3e",
+  "sdk": {
+    "frameworkVersion": "3.27.4",
+    "channel": "stable",
+    "repositoryUrl": "https://github.com/flutter/flutter.git",
+    "frameworkRevision": "d8a9f9a52e5af486f80d932e838ee93861ffd863",
+    "frameworkCommitDate": "2025-01-31 16:07:18 -0500",
+    "engineRevision": "82bd5b7209295a5b7ff8cae0df96e7870171e3a5",
+    "dartSdkVersion": "3.6.2",
+    "devToolsVersion": "2.40.3",
+    "flutterVersion": "3.27.4"
+  },
+  "nodeVersion": "v25.8.0",
+  "commands": {
+    "packageDirectory": "mobile",
+    "pub": "flutter pub get --offline --enforce-lockfile",
+    "format": "dart format --output=none --set-exit-if-changed lib test tool",
+    "analyze": "flutter analyze --no-pub",
+    "native": "flutter test --no-pub --reporter expanded",
+    "browser": "flutter test --no-pub --platform chrome --web-renderer html test/browser_repository_test.dart --reporter expanded",
+    "productionBuild": "flutter build web --release --no-pub --base-href /fidel/ --no-web-resources-cdn",
+    "smokeBuild": "flutter build web --release --no-pub --web-renderer html --base-href /fidel/ --no-web-resources-cdn --target tool/browser_smoke.dart --output build/web-smoke",
+    "finalizeFromRoot": "node tool/prepare-web-offline.mjs --build=mobile/build/web[-smoke]",
+    "smokeFromRoot": "node tool/run-web-smoke.mjs --browser=chrome|edge --artifacts=mobile/build/phase07-lifecycle-ui-validation/chrome-smoke-final|edge-smoke-final"
+  },
+  "results": {
+    "native": 431,
+    "chromeHtml": 263,
+    "edgeHtml": 263,
+    "nonwritingFormattedFiles": 146,
+    "formatChanged": 0,
+    "analyzeIssues": 0,
+    "matchingFontFocused": 14,
+    "sequencingLifecycleFocused": 16,
+    "loadedFontCaptureTests": 2,
+    "loadedFontCapturePngs": 24
+  },
+  "earlierEvidence": {
+    "firstFocused": {
+      "baseline": "09cbcd5ed9acbfdf2aef30bdf45f9d0998e8da9e",
+      "cases": 28,
+      "note": "Original nine WIP Dart files byte-identical after the Node-only baseline update to 278ab7b."
+    },
+    "baselineAdaptationFocused": {
+      "cases": 79,
+      "boundary": "Before the added Amharic actual-label fallback regression."
+    },
+    "diagnosticNative": {
+      "passed": 414,
+      "failed": 15,
+      "log": "native-tests-initial-diagnostic.txt",
+      "resolution": "Six authorized existing widget fixtures adapted lazy reveals, frame settling and the explicit Leave confirmation. Original assertions retained; Leave flow adds no-fake-completion evidence."
+    },
+    "beforeFontFix": {
+      "native": 429,
+      "chromeHtml": 263,
+      "edgeHtml": 263,
+      "note": "Preserved before-font-fix logs and screenshots are distinct from the final 431 native boundary."
+    },
+    "beforeTrainKey": {
+      "native": 430,
+      "chromeHtml": 263,
+      "edgeHtml": 263,
+      "browserUnitBoundary": "Browser aggregate passed after font fix. Subsequent changes affect only FamilyTrainScreen and its VM-only dedicated widget regression; browser aggregate/core dependencies unchanged. Final real-browser app smokes use the rebuilt keyed board.",
+      "failure": "chrome-smoke/failure.json",
+      "diagnostic": "chrome-smoke-semantics-diagnostic/progress-dom-diagnostic.json",
+      "nativeRed": "train-semantics-red.txt",
+      "nativeGreen": "train-semantics-green.txt",
+      "resolution": "Stable assessed-board key preserves the same RenderObject and all progress/order semantics while completed lifecycle controls disappear. No runner/assertion/timeouts changed."
+    }
+  },
+  "builds": [
+    {
+      "name": "production",
+      "directory": "mobile/build/web",
+      "renderer": "canvaskit",
+      "basePath": "/fidel/",
+      "offlineRevision": "94946603eafc54170ff22d0152f8fca61f7bb698fb28f423e7a2b7fa1921579e",
+      "cachedAssets": 41,
+      "mainDartJsSha256": "24f4a62d859f5f2df7a9e58b3bad5e93d190dff5e91ae656fe161b89c5e21b87",
+      "workerSha256": "9f75dc5d1a0510052cf8df227ab6d995622584f717c7d8d89ba578efc182c501",
+      "log": "production-build.txt",
+      "offlineLog": "production-offline.txt"
+    },
+    {
+      "name": "smoke",
+      "directory": "mobile/build/web-smoke",
+      "renderer": "html",
+      "basePath": "/fidel/",
+      "offlineRevision": "4a1a4e171a92316d17365551ea6f3931ed87d8edbe1c7025fa8c68041b06aaa6",
+      "cachedAssets": 41,
+      "mainDartJsSha256": "904dec2454df1666f748bd4c4b4e6e200d1fdc776eec31cab7d4c8d320f8975f",
+      "workerSha256": "a1914bdc2c8bdc12e0136dad8c389d02f0742dfdae5b1c56fa65784165476f0c",
+      "log": "smoke-build.txt",
+      "offlineLog": "smoke-offline.txt"
+    }
+  ],
+  "browsers": [
+    {
+      "name": "chrome",
+      "version": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.108",
+        "revision": "@5ff9b21a37fbc784561076fb23670ae4694bb605",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.84"
+      },
+      "appResult": "chrome-smoke-final/result.json",
+      "teardown": "chrome-smoke-final/teardown.json",
+      "nativeExitCode": 0,
+      "profileRemoved": true,
+      "commandExitCode": 0
+    },
+    {
+      "name": "edge",
+      "version": {
+        "protocolVersion": "1.3",
+        "product": "Edg/159.0.4402.55",
+        "revision": "@981554cd2b984e60274c04ab7a6cbaaa34d644c7",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "jsVersion": "15.9.17.4"
+      },
+      "appResult": "edge-smoke-final/result.json",
+      "teardown": "edge-smoke-final/teardown.json",
+      "nativeExitCode": 0,
+      "profileRemoved": true,
+      "commandExitCode": 0
+    }
+  ],
+  "captures": {
+    "renderer": "Flutter VM widget rasterizer",
+    "realGeneratedFontManifestLoaded": true,
+    "textScale": 2,
+    "reducedMotion": true,
+    "locales": [
+      "en",
+      "am"
+    ],
+    "note": "Final controls images capture the active toolbar/assessed board before Pause; pause images capture the suspended card, and confirmation images capture the dialog. Earlier mislabeled paused-controls copies are preserved separately under captures-before-stage-fix.",
+    "harness": "capture_lifecycle_test.dart",
+    "harnessSha256": "c778d7c5d042b2ab59479af8fa3db8cd47a9d1770de162d55cea71df8bfb22ab",
+    "files": [
+      {
+        "path": "captures/detective-controls-am-320-2x.png",
+        "width": 320,
+        "height": 740,
+        "sha256": "69a390f0d23619cea32af03fdf46e3eb4c879eac94cfb94bed38c50bedef1463"
+      },
+      {
+        "path": "captures/detective-controls-en-320-2x.png",
+        "width": 320,
+        "height": 740,
+        "sha256": "988ba6f17b6d93436c24a4e8f028c8394ccaeb841f57c10114c12694b885db34"
+      },
+      {
+        "path": "captures/detective-pause-am-320-2x.png",
+        "width": 320,
+        "height": 740,
+        "sha256": "6ca791be902dc8557ed28449a5135ccb03c94fff3b40c775a8f7fc045e5cc9b5"
+      },
+      {
+        "path": "captures/detective-pause-en-320-2x.png",
+        "width": 320,
+        "height": 740,
+        "sha256": "34c19b56b4c95841a71efa19304b207a410f3034e1e60b0608033136384fc50b"
+      },
+      {
+        "path": "captures/detective-restart-confirmation-am-320-2x.png",
+        "width": 320,
+        "height": 740,
+        "sha256": "5a86bcaae9d97f442cece1cb9942f7d41d934db31d3fc4db263d8bcb242e936e"
+      },
+      {
+        "path": "captures/detective-restart-confirmation-en-320-2x.png",
+        "width": 320,
+        "height": 740,
+        "sha256": "39eac561a7926ba0caadafa2c0635eb95122585ffd604c5d4346de1f2456f7cf"
+      },
+      {
+        "path": "captures/practice-controls-am-320-2x.png",
+        "width": 320,
+        "height": 740,
+        "sha256": "4980fc6d6040cbb3189bc2914d17e3ab5e6d51326288efdd66929cfea2d88731"
+      },
+      {
+        "path": "captures/practice-controls-en-320-2x.png",
+        "width": 320,
+        "height": 740,
+        "sha256": "ffae67a06eb4674a4e69a4af89103e6922335549db76f684e326c5098c3381a2"
+      },
+      {
+        "path": "captures/practice-pause-am-320-2x.png",
+        "width": 320,
+        "height": 740,
+        "sha256": "83ea4e4a782db10852faab4c7561857bd3fcd731a829dd9d2eb95bf014529315"
+      },
+      {
+        "path": "captures/practice-pause-en-320-2x.png",
+        "width": 320,
+        "height": 740,
+        "sha256": "2b6f4653530037908f1118d8a26c21f004a046b24e25203bf79846ceb30b980d"
+      },
+      {
+        "path": "captures/practice-restart-confirmation-am-320-2x.png",
+        "width": 320,
+        "height": 740,
+        "sha256": "7646bbbf7f6267a53a4074ccce9c4a4423ce40155c8f9a4517a82190bdd66815"
+      },
+      {
+        "path": "captures/practice-restart-confirmation-en-320-2x.png",
+        "width": 320,
+        "height": 740,
+        "sha256": "3d2bd2a357bb11f52f0e47fc87db91a3482029927d50fb3cb5b6e5dd47ac1cc6"
+      },
+      {
+        "path": "captures/train-controls-am-320-2x.png",
+        "width": 320,
+        "height": 740,
+        "sha256": "6519a64cf2030c0107b00cd57fd22530297ba8f64553714de6409f2e4a7a55ec"
+      },
+      {
+        "path": "captures/train-controls-en-320-2x.png",
+        "width": 320,
+        "height": 740,
+        "sha256": "41bbd252642184ea860d876af6edfea043182e130ed6926980f876118b2d6d41"
+      },
+      {
+        "path": "captures/train-pause-am-320-2x.png",
+        "width": 320,
+        "height": 740,
+        "sha256": "d92c509a4b037b7b973ea5b8716cac98b169f2e97b26c8ea9024b64f654ed82b"
+      },
+      {
+        "path": "captures/train-pause-en-320-2x.png",
+        "width": 320,
+        "height": 740,
+        "sha256": "c3d86e89493687b37b0421dadf3f027d148b44f9e8e4a03466cafd5a315d9e96"
+      },
+      {
+        "path": "captures/train-restart-confirmation-am-320-2x.png",
+        "width": 320,
+        "height": 740,
+        "sha256": "9e6b9bfb02400b2cedb56afe3dcb547095e6db330f852e7fb9de4232d961a1d2"
+      },
+      {
+        "path": "captures/train-restart-confirmation-en-320-2x.png",
+        "width": 320,
+        "height": 740,
+        "sha256": "82b33b87b7d5082debe258b20748cfddf096abccc66a3c43cdce278a5e96933d"
+      },
+      {
+        "path": "captures/word-controls-am-320-2x.png",
+        "width": 320,
+        "height": 740,
+        "sha256": "e45a5dfb2cb7ce8f3a880449aab71a4ec84d392f5a3fface17d12ba772abc656"
+      },
+      {
+        "path": "captures/word-controls-en-320-2x.png",
+        "width": 320,
+        "height": 740,
+        "sha256": "39f0677948d164e297a87f72c41d4c93b3358abf7b599ca3bf39bc16440a658f"
+      },
+      {
+        "path": "captures/word-pause-am-320-2x.png",
+        "width": 320,
+        "height": 740,
+        "sha256": "c0712bbb23c6b358436b09b4877bc02d613d968958504cb2e1bba9e97b0b05c6"
+      },
+      {
+        "path": "captures/word-pause-en-320-2x.png",
+        "width": 320,
+        "height": 740,
+        "sha256": "529e3dae4cc88741c0195b0819fda08cfa425e49b901a996bf38edec46b2a825"
+      },
+      {
+        "path": "captures/word-restart-confirmation-am-320-2x.png",
+        "width": 320,
+        "height": 740,
+        "sha256": "7fbc0d2336d9ad865a2247e5e09244daaebe18eeb313f2a85fb681218acf5735"
+      },
+      {
+        "path": "captures/word-restart-confirmation-en-320-2x.png",
+        "width": 320,
+        "height": 740,
+        "sha256": "5c9df22de39b460e1d1bf1723661b3c9c42504af02927fcbd8062a18ed254199"
+      }
+    ]
+  },
+  "limitations": [
+    "Explicit pause/resume/restart/leave/word navigation/system Back only; no automatic background/tab lifecycle writes or sound replay.",
+    "Existing keyed active-learner shell disposal remains separate work; these controls do not make in-memory pending retries survive that disposal.",
+    "New lifecycle widget paths use real file SQLite and injected precommit/lost-ack failures. Browser aggregates cover shared core and IndexedDB; full app smoke covers four activities and persistence, not every new pause widget action.",
+    "No physical Android/iOS device, native screen-reader output or native-speaker wording approval claimed.",
+    "Compiled approved audio remains empty; no real pronunciation playback or content approval claimed."
+  ]
+}

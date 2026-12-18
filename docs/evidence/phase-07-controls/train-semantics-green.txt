@@ -1,0 +1,18 @@
+00:00 +0: loading J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart
+00:00 +0: completed Train keeps its board identity and every progress label
+00:01 +1: covered captured Retry cannot write; fresh visible Retry preserves exact intent
+00:02 +2: covered Word retirement still acknowledges but does not change word
+00:02 +3: Train pause hides cars and keeps hint, retry and used controls
+00:02 +4: Word resume keeps used tile IDs and fences a captured word navigation
+00:03 +5: Word navigation waits for exact abandon ACK, lost false
+00:03 +6: Train restart ends old round before returning to intro, lost false
+00:03 +7: Word navigation waits for exact abandon ACK, lost true
+00:04 +8: Train restart ends old round before returning to intro, lost true
+00:04 +9: Train system Back remains on route until the lost abandon reply retries
+00:04 +10: Word pending finish cannot be replaced by captured navigation or restart
+00:04 +11: a global preference write prevents old Word pause and navigation callbacks
+00:05 +12: Train lifecycle controls support320px and2x text, Amharic false
+00:05 +13: Train lifecycle controls support320px and2x text, Amharic true
+00:05 +14: Word pending retirement clears on deletion or expiry, deleted false
+00:05 +15: Word pending retirement clears on deletion or expiry, deleted true
+00:05 +16: All tests passed!

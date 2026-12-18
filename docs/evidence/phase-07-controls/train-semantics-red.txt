@@ -1,0 +1,28 @@
+00:00 +0: loading J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart
+00:00 +0: completed Train keeps its board identity and every progress label
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: same instance as RenderDecoratedBox:<RenderDecoratedBox#adeb7 DISPOSED>
+  Actual: RenderDecoratedBox:<RenderDecoratedBox#7f2ac relayoutBoundary=up5>
+Removing lifecycle controls must not recreate the assessed board.
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart:82:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:189:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1027:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart line 82
+The test description was:
+  completed Train keeps its board identity and every progress label
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +0 -1: completed Train keeps its board identity and every progress label [E]
+  Test failed. See exception logs above.
+  The test description was: completed Train keeps its board identity and every progress label
+
+00:01 +0 -1: Some tests failed.

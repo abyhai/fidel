@@ -1,0 +1,328 @@
+{
+  "error": "Error: Timed out: failed deployment responses settled\n    at waitFor (file:///J:/fidel/fidel/.tools/worktrees/phase07-sequencing/tool/run-browser-update-smoke.mjs:121:9)\n    at async file:///J:/fidel/fidel/.tools/worktrees/phase07-sequencing/tool/run-browser-update-smoke.mjs:179:3",
+  "serving": "failed",
+  "pageStates": [
+    {
+      "url": "http://127.0.0.1:59824/observer.html",
+      "body": "",
+      "active": "activated",
+      "resources": [
+        {
+          "name": "http://127.0.0.1:59824/favicon.ico",
+          "status": 404
+        }
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:59824/fidel/?database=fidel_update_fixture_2b05ae3d_6dc7_4d2e_b41d_baaa9ff9d257",
+      "body": "Isolated update fixture A\n\nActive fixture round",
+      "installStates": [
+        "installed",
+        "activating",
+        "activated",
+        "redundant",
+        "redundant"
+      ],
+      "active": "activated",
+      "resources": [
+        {
+          "name": "http://127.0.0.1:59824/fidel/update_advisory.css",
+          "status": 200
+        },
+        {
+          "name": "http://127.0.0.1:59824/fidel/flutter_bootstrap.js",
+          "status": 200
+        },
+        {
+          "name": "http://127.0.0.1:59824/fidel/main.dart.js",
+          "status": 200
+        },
+        {
+          "name": "http://127.0.0.1:59824/fidel/update_advisory.mjs",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:59824/fidel/?database=fidel_update_fixture_2b05ae3d_6dc7_4d2e_b41d_baaa9ff9d257",
+      "body": "Isolated update fixture A\n\nActive fixture round",
+      "installStates": [
+        "redundant",
+        "redundant"
+      ],
+      "active": "activated",
+      "resources": [
+        {
+          "name": "http://127.0.0.1:59824/fidel/update_advisory.css",
+          "status": 200
+        },
+        {
+          "name": "http://127.0.0.1:59824/fidel/flutter_bootstrap.js",
+          "status": 200
+        },
+        {
+          "name": "http://127.0.0.1:59824/fidel/main.dart.js",
+          "status": 200
+        },
+        {
+          "name": "http://127.0.0.1:59824/fidel/update_advisory.mjs",
+          "status": 200
+        }
+      ]
+    }
+  ],
+  "serverRequests": [
+    {
+      "version": "A",
+      "path": "/observer.html",
+      "status": 200
+    },
+    {
+      "version": "A",
+      "path": "/favicon.ico",
+      "status": 404
+    },
+    {
+      "version": "A",
+      "path": "/fidel/",
+      "status": 200
+    },
+    {
+      "version": "A",
+      "path": "/fidel/update_advisory.css",
+      "status": 200
+    },
+    {
+      "version": "A",
+      "path": "/fidel/main.dart.js",
+      "status": 200
+    },
+    {
+      "version": "A",
+      "path": "/fidel/flutter_bootstrap.js",
+      "status": 200
+    },
+    {
+      "version": "A",
+      "path": "/fidel/update_advisory.mjs",
+      "status": 200
+    },
+    {
+      "version": "A",
+      "path": "/fidel/flutter_service_worker.js",
+      "status": 200
+    },
+    {
+      "version": "A",
+      "path": "/fidel/assets/AssetManifest.bin.json",
+      "status": 200
+    },
+    {
+      "version": "A",
+      "path": "/fidel/assets/FontManifest.json",
+      "status": 200
+    },
+    {
+      "version": "A",
+      "path": "/fidel/flutter.js",
+      "status": 200
+    },
+    {
+      "version": "A",
+      "path": "/fidel/flutter_bootstrap.js",
+      "status": 200
+    },
+    {
+      "version": "A",
+      "path": "/fidel/index.html",
+      "status": 200
+    },
+    {
+      "version": "A",
+      "path": "/fidel/main.dart.js",
+      "status": 200
+    },
+    {
+      "version": "A",
+      "path": "/fidel/update_advisory.css",
+      "status": 200
+    },
+    {
+      "version": "A",
+      "path": "/fidel/update_advisory.mjs",
+      "status": 200
+    },
+    {
+      "version": "failed",
+      "path": "/fidel/flutter_service_worker.js",
+      "status": 200
+    },
+    {
+      "version": "failed",
+      "path": "/fidel/assets/AssetManifest.bin.json",
+      "status": 200
+    },
+    {
+      "version": "failed",
+      "path": "/fidel/assets/FontManifest.json",
+      "status": 200
+    },
+    {
+      "version": "failed",
+      "path": "/fidel/flutter.js",
+      "status": 200
+    },
+    {
+      "version": "failed",
+      "path": "/fidel/index.html",
+      "status": 200
+    },
+    {
+      "version": "failed",
+      "path": "/fidel/flutter_bootstrap.js",
+      "status": 200
+    },
+    {
+      "version": "failed",
+      "path": "/fidel/main.dart.js",
+      "status": 200
+    },
+    {
+      "version": "failed",
+      "path": "/fidel/unavailable-fixture.txt",
+      "status": 503
+    },
+    {
+      "version": "failed",
+      "path": "/fidel/update_advisory.css",
+      "status": 200
+    },
+    {
+      "version": "failed",
+      "path": "/fidel/update_advisory.mjs",
+      "status": 200
+    },
+    {
+      "version": "failed",
+      "path": "/fidel/flutter_service_worker.js",
+      "status": 200
+    },
+    {
+      "version": "failed",
+      "path": "/fidel/assets/AssetManifest.bin.json",
+      "status": 200
+    },
+    {
+      "version": "failed",
+      "path": "/fidel/assets/FontManifest.json",
+      "status": 200
+    },
+    {
+      "version": "failed",
+      "path": "/fidel/flutter.js",
+      "status": 200
+    },
+    {
+      "version": "failed",
+      "path": "/fidel/flutter_bootstrap.js",
+      "status": 200
+    },
+    {
+      "version": "failed",
+      "path": "/fidel/main.dart.js",
+      "status": 200
+    },
+    {
+      "version": "failed",
+      "path": "/fidel/index.html",
+      "status": 200
+    },
+    {
+      "version": "failed",
+      "path": "/fidel/unavailable-fixture.txt",
+      "status": 503
+    }
+  ],
+  "workerErrors": [
+    {
+      "errorMessage": {
+        "errorMessage": "Failed to find a valid digest in the 'integrity' attribute for resource 'http://127.0.0.1:59824/fidel/unavailable-fixture.txt' with computed SHA-256 integrity '47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='. The resource has been blocked.",
+        "registrationId": "3",
+        "versionId": "4",
+        "sourceURL": "",
+        "lineNumber": 0,
+        "columnNumber": -1
+      }
+    },
+    {
+      "errorMessage": {
+        "errorMessage": "Fetch API cannot load http://127.0.0.1:59824/fidel/unavailable-fixture.txt. SRI's integrity checks failed.",
+        "registrationId": "3",
+        "versionId": "4",
+        "sourceURL": "",
+        "lineNumber": 0,
+        "columnNumber": -1
+      }
+    },
+    {
+      "errorMessage": {
+        "errorMessage": "Failed to update a ServiceWorker for scope ('http://127.0.0.1:59824/fidel/') with script ('http://127.0.0.1:59824/fidel/flutter_service_worker.js'): ServiceWorker failed to install: ServiceWorker failed to handle event (event.waitUntil Promise rejected)",
+        "registrationId": "3",
+        "versionId": "4",
+        "sourceURL": "",
+        "lineNumber": -1,
+        "columnNumber": -1
+      }
+    },
+    {
+      "errorMessage": {
+        "errorMessage": "Uncaught (in promise) TypeError: Failed to fetch",
+        "registrationId": "3",
+        "versionId": "4",
+        "sourceURL": "http://127.0.0.1:59824/fidel/flutter_service_worker.js",
+        "lineNumber": 36,
+        "columnNumber": -1
+      }
+    },
+    {
+      "errorMessage": {
+        "errorMessage": "Failed to find a valid digest in the 'integrity' attribute for resource 'http://127.0.0.1:59824/fidel/unavailable-fixture.txt' with computed SHA-256 integrity '47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='. The resource has been blocked.",
+        "registrationId": "3",
+        "versionId": "5",
+        "sourceURL": "",
+        "lineNumber": 0,
+        "columnNumber": -1
+      }
+    },
+    {
+      "errorMessage": {
+        "errorMessage": "Fetch API cannot load http://127.0.0.1:59824/fidel/unavailable-fixture.txt. SRI's integrity checks failed.",
+        "registrationId": "3",
+        "versionId": "5",
+        "sourceURL": "",
+        "lineNumber": 0,
+        "columnNumber": -1
+      }
+    },
+    {
+      "errorMessage": {
+        "errorMessage": "Failed to update a ServiceWorker for scope ('http://127.0.0.1:59824/fidel/') with script ('http://127.0.0.1:59824/fidel/flutter_service_worker.js'): ServiceWorker failed to install: ServiceWorker failed to handle event (event.waitUntil Promise rejected)",
+        "registrationId": "3",
+        "versionId": "5",
+        "sourceURL": "",
+        "lineNumber": -1,
+        "columnNumber": -1
+      }
+    },
+    {
+      "errorMessage": {
+        "errorMessage": "Uncaught (in promise) TypeError: Failed to fetch",
+        "registrationId": "3",
+        "versionId": "5",
+        "sourceURL": "http://127.0.0.1:59824/fidel/flutter_service_worker.js",
+        "lineNumber": 36,
+        "columnNumber": -1
+      }
+    }
+  ]
+}
