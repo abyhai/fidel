@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/journey/journey_controller.dart';
+import '../../core/progress/adaptive_plan.dart';
 import '../games/personalized_practice.dart';
 import '../../core/design/celebration_frame.dart';
 import '../../core/design/fidel_icon.dart';
@@ -134,6 +135,7 @@ class _AdventureHomeState extends State<AdventureHome> {
       });
 
   Widget _nextActivity(BuildContext context) => Container(
+      key: const ValueKey('daily-matching-card'),
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
           color: FidelColors.mint, borderRadius: BorderRadius.circular(24)),
@@ -164,6 +166,10 @@ class _AdventureHomeState extends State<AdventureHome> {
                           '${next.report.attempts} saved matching ${next.report.attempts == 1 ? 'answer' : 'answers'} · ${next.dueCount} ${next.dueCount == 1 ? 'letter' : 'letters'} due for review',
                           '${next.report.attempts} የተቀመጡ መልሶች · ${next.dueCount} ለክለሳ የደረሱ ፊደሎች')),
                   const SizedBox(height: 14),
+                  if (next.plan != null)
+                    Text(tr(
+                        'Today: ${next.plan!.recommendations.length} matching choices to explore · ${next.plan!.recommendations.where((r) => r.reason != AdaptiveReason.newTarget).length} for review',
+                        'ዛሬ፦ ${next.plan!.recommendations.length} የማዛመድ ልምምዶች · ${next.plan!.recommendations.where((r) => r.reason != AdaptiveReason.newTarget).length} ለክለሳ')),
                   FilledButton.icon(
                       onPressed: () async {
                         await Navigator.of(context).push(

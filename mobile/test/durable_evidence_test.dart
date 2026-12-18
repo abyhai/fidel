@@ -179,8 +179,17 @@ void main() {
       ),
     ];
     for (final (record, decode) in records) {
-      expect(record['schemaVersion'], '1');
-      for (final version in <Object?>[1, 1.0, true, null, '2', '01']) {
+      final currentVersion = record.containsKey('progress') ? '2' : '1';
+      expect(record['schemaVersion'], currentVersion);
+      for (final version in <Object?>[
+        1,
+        1.0,
+        true,
+        null,
+        if (currentVersion == '1') '2',
+        '3',
+        '01'
+      ]) {
         expect(() => decode({...record, 'schemaVersion': version}),
             throwsFormatException);
       }

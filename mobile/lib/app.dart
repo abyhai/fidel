@@ -25,7 +25,8 @@ class FidelKidsApp extends ConsumerStatefulWidget {
   ConsumerState<FidelKidsApp> createState() => _FidelKidsAppState();
 }
 
-class _FidelKidsAppState extends ConsumerState<FidelKidsApp> {
+class _FidelKidsAppState extends ConsumerState<FidelKidsApp>
+    with WidgetsBindingObserver {
   late final AudioContextController audioContext;
   late final FamilySwitchRequesterRegistry switchRequesters;
   bool get amharic =>
@@ -38,6 +39,7 @@ class _FidelKidsAppState extends ConsumerState<FidelKidsApp> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     audioContext = ref.read(audioContextControllerProvider);
     switchRequesters = ref.read(familySwitchRequesterRegistryProvider);
     audioContext.setSoundEnabled(
@@ -46,6 +48,7 @@ class _FidelKidsAppState extends ConsumerState<FidelKidsApp> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     audioContext.contextChanged();
     switchRequesters.exposureChanged();
     super.dispose();
@@ -53,12 +56,20 @@ class _FidelKidsAppState extends ConsumerState<FidelKidsApp> {
 
   void select(int index) {
     if (!mounted || selected == index) return;
+    if (index == 0) ref.invalidate(homeRecommendationProvider);
     audioContext.contextChanged();
     switchRequesters.exposureChanged();
     setState(() {
       selected = index;
       visited.add(index);
     });
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && mounted) {
+      ref.invalidate(homeRecommendationProvider);
+    }
   }
 
   @override

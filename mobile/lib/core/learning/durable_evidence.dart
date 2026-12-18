@@ -2,6 +2,8 @@ import '../curriculum/curriculum_reference.dart';
 import '../curriculum/versioned_fidel_catalog.dart';
 import 'evidence_commit_contract.dart';
 import 'learning_evidence.dart';
+import '../progress/retained_skill_progress.dart';
+import '../progress/skill_mastery.dart';
 
 const evidenceDetailRetention = Duration(days: 90);
 const _schema = '1';
@@ -787,12 +789,34 @@ final class EvidenceActivitySummary {
 final class LearnerEvidenceSummary {
   LearnerEvidenceSummary(
       {required this.learnerId,
-      Iterable<EvidenceActivitySummary> activities = const []})
-      : activities = _summaryMap(learnerId, activities) {
+      Iterable<EvidenceActivitySummary> activities = const [],
+      Iterable<RetainedSkillProgress> progress = const []})
+      : activities = _summaryMap(learnerId, activities),
+        progress = _progressMap(progress) {
     _learner(learnerId);
+    for (final skill in LearningSkill.values) {
+      final retained =
+          this.progress.values.where((row) => row.target.skill == skill);
+      final observed =
+          this.activities.values.where((row) => row.activity.skill == skill);
+      int totalRetained(int Function(RetainedSkillProgress) value) =>
+          retained.fold(0, (sum, row) => sum + value(row));
+      int totalObserved(int Function(EvidenceActivitySummary) value) =>
+          observed.fold(0, (sum, row) => sum + value(row));
+      if (totalRetained((r) => r.state.independentCorrect) >
+              totalObserved((r) => r.independentCorrect) ||
+          totalRetained((r) => r.state.assistedCorrect) >
+              totalObserved((r) => r.assistedCorrect) ||
+          totalRetained((r) => r.state.incorrect) >
+              totalObserved((r) => r.incorrect)) {
+        throw const FormatException(
+            'Retained progress exceeds observed skill totals');
+      }
+    }
   }
   final String learnerId;
   final Map<LearningActivityKind, EvidenceActivitySummary> activities;
+  final Map<SkillTarget, RetainedSkillProgress> progress;
   LearnerEvidenceSummary record(EvidenceReduction result) {
     if (result.next.session.learnerId != learnerId) {
       throw EvidenceConflict('Summary belongs to another learner');
@@ -805,28 +829,68 @@ final class LearnerEvidenceSummary {
     final updated = (activities[activity.kind] ??
             EvidenceActivitySummary(learnerId: learnerId, activity: activity))
         .record(result);
-    return LearnerEvidenceSummary(learnerId: learnerId, activities: [
-      ...activities.values
-          .where((entry) => entry.activity.kind != activity.kind),
-      updated,
-    ]);
+    final nextProgress = {...progress};
+    final attempt = result.attempt;
+    if (attempt != null) {
+      final key = SkillTarget(attempt.skill, attempt.item);
+      nextProgress[key] =
+          (progress[key] ?? RetainedSkillProgress(target: key)).record(attempt);
+    }
+    return LearnerEvidenceSummary(
+        learnerId: learnerId,
+        progress: nextProgress.values,
+        activities: [
+          ...activities.values
+              .where((entry) => entry.activity.kind != activity.kind),
+          updated,
+        ]);
   }
 
   Map<String, Object> toJson() => {
-        'schemaVersion': _schema,
+        'schemaVersion': '2',
         'profileId': learnerId,
+        'progress': progress.values.map((p) => p.toJson()).toList(),
         'activities': [
           for (final kind in LearningActivityKind.values)
             if (activities.containsKey(kind)) activities[kind]!.toJson(),
         ],
       };
   factory LearnerEvidenceSummary.fromJson(Map<String, Object?> json) {
-    _keys(json, {'schemaVersion', 'profileId', 'activities'});
+    final legacy = json['schemaVersion'] == '1';
+    final keys = {
+      'schemaVersion',
+      'profileId',
+      'activities',
+      if (!legacy) 'progress'
+    };
+    if (json['schemaVersion'] != (legacy ? '1' : '2') ||
+        json.length != keys.length ||
+        !json.keys.every(keys.contains)) {
+      throw const FormatException('Unsupported learner summary');
+    }
     return LearnerEvidenceSummary(
         learnerId: _string(json['profileId']),
+        progress: legacy
+            ? const []
+            : _list(json['progress'])
+                .map((v) => RetainedSkillProgress.fromJson(_object(v))),
         activities: _list(json['activities'])
             .map((value) => EvidenceActivitySummary.fromJson(_object(value))));
   }
+}
+
+Map<SkillTarget, RetainedSkillProgress> _progressMap(
+    Iterable<RetainedSkillProgress> rows) {
+  final result = <SkillTarget, RetainedSkillProgress>{};
+  for (final row in rows) {
+    RetainedSkillProgress.fromJson(row.toJson());
+    _knownGlyph(row.target.item);
+    if (result.containsKey(row.target)) {
+      throw const FormatException('Duplicate retained target');
+    }
+    result[row.target] = row;
+  }
+  return Map.unmodifiable(result);
 }
 
 Map<LearningActivityKind, EvidenceActivitySummary> _summaryMap(

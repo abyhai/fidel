@@ -50,6 +50,7 @@ final class AdaptivePlanner {
     required AgeBand ageBand,
     required Iterable<AdaptiveTarget> candidates,
     required Iterable<LearningAttempt> attempts,
+    Map<SkillTarget, SkillMastery>? retainedStates,
   }) {
     final now = clock();
     final catalog = <SkillTarget, AdaptiveTarget>{};
@@ -80,11 +81,15 @@ final class AdaptivePlanner {
     for (final key in catalog.keys) {
       visit(key);
     }
-    final states = const SkillMasteryProjector().project(
+    final projected = const SkillMasteryProjector().project(
         learnerId: learnerId,
         targets: catalog.keys,
         attempts: attempts,
         now: now);
+    final states = {
+      for (final key in catalog.keys)
+        key: retainedStates?[key] ?? projected[key]!
+    };
     final review = <AdaptiveRecommendation>[];
     final fresh = <AdaptiveRecommendation>[];
     // Canonical input ordering before random tie-breaking is reproducible on

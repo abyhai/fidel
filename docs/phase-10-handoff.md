@@ -1,5 +1,31 @@
 # Phase 10 — focused handoff
 
+Current follow-up: `feature/phase-10-durable-adaptation`, based on authorized
+foundation merge `aff59d2a572e7ae485576144b585d12fb0c551f1` (PR #44; all six
+checks passed). Completes the remaining engineering for retained per-target
+summaries, daily/practice integration, adaptive hint offers and reviewed
+prerequisite/confusion-pair configuration. See [current architecture](adaptive-learning.md).
+Thresholds, production prerequisite/pair content and new translations still need
+human educational review; no approvals are invented. These remain acceptance
+blockers, alongside physical-device QA. Phase 11 is separately authorized next.
+
+The tests retain existing assertion coverage. One practice seed expectation
+changes to the deterministic daily target (`ሑ` for the fixture day), while
+Detective's original seed vector and legacy due ordering are preserved. A
+polling prototype exposed pending-timer lifecycle regressions and was replaced
+with Home-entry/resume refreshes. No test timers/assertions were disabled.
+
+## Foundation validation (historical)
+
+Integration local validation: baseline 570 native tests; 578 native and 320 each
+Chrome/Edge pass, clean analysis, 174-file non-writing format check, offline
+enforced lock unchanged, 62 Node regressions and 25 planning documents pass.
+Production release web build passes (48.6s), with 41 offline assets finalized.
+After the final summary/skill-total consistency guard, all 53 affected model,
+real-SQLite and font-loaded capture cases pass. Final exact-head hosted checks
+are recorded in the integration PR, including both real browser repository
+contracts and full app/offline flows. No physical-device acceptance is claimed.
+
 Branch: `feature/phase-10-adaptive-foundation`.
 Base: `dd7c41b3b3394a9163d517d31a88e5c362034cb5`.
 

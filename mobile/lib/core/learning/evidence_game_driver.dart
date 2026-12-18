@@ -21,6 +21,7 @@ class EvidenceGameDriver extends ChangeNotifier with WidgetsBindingObserver {
     required this.clock,
     required this.beginWrite,
     required this.onPracticeCommit,
+    this.onEvidenceCommit,
     this.availability,
     this.binding,
   }) {
@@ -34,6 +35,7 @@ class EvidenceGameDriver extends ChangeNotifier with WidgetsBindingObserver {
   final DateTime Function() clock;
   final VoidCallback Function() beginWrite;
   final VoidCallback onPracticeCommit;
+  final VoidCallback? onEvidenceCommit;
   final ValueListenable<bool>? availability;
   final WidgetsBinding? binding;
 
@@ -281,13 +283,16 @@ class EvidenceGameDriver extends ChangeNotifier with WidgetsBindingObserver {
       throw EvidenceConflict('A reply cannot rewind the committed round');
     }
     final attempt = result.attempt;
-    if (attempt != null &&
-        result.next.session.activity.kind ==
-            LearningActivityKind.personalizedPractice) {
+    if (attempt != null || result.completion != null) {
       if (_disposed ||
           _detailsInvalidated ||
-          _observedPracticeAttempts.add(attempt.id)) {
-        onPracticeCommit();
+          _observedPracticeAttempts.add(attempt?.id ?? result.completion!.id)) {
+        onEvidenceCommit?.call();
+        if (attempt != null &&
+            result.next.session.activity.kind ==
+                LearningActivityKind.personalizedPractice) {
+          onPracticeCommit();
+        }
       }
     }
     _acceptSession(result.next);

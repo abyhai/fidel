@@ -7,6 +7,7 @@ import 'package:fidel_kids/core/profiles/child_profile.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'learning_repository_contract.dart';
+import 'package:fidel_kids/core/progress/skill_mastery.dart';
 
 final class EvidenceTestClock {
   DateTime now = DateTime.utc(2026, 1, 1, 12);
@@ -69,6 +70,85 @@ void registerDurableEvidenceRepositoryContract({
       await fixture.repository.replaceAll([a, b]);
     });
     tearDown(() async => fixture.dispose());
+
+    test(
+        'retained target progress commits once, isolates learners and survives pruning',
+        () async {
+      var session = await prompt(await start());
+      final command = answer(session, true);
+      await evidence().applyEvidenceCommand(command);
+      await evidence().applyEvidenceCommand(command);
+      await fixture.reopen();
+      var rows = (await evidence().evidenceSummary(a.id)).progress;
+      expect(rows.values.single.state.independentCorrect, 1);
+      expect(rows.values.single.state.reviewStage, 1);
+      expect((await evidence().evidenceSummary(b.id)).progress, isEmpty);
+      clock.now = clock.now.add(const Duration(days: 91));
+      await evidence().pruneEvidence();
+      await fixture.reopen();
+      rows = (await evidence().evidenceSummary(a.id)).progress;
+      expect(rows.values.single.state.attempts, 1);
+      expect(rows.values.single.state.reviewStage, 1);
+      await expectLater(evidence().applyEvidenceCommand(command),
+          throwsA(isA<EvidenceExpired>()));
+      session = await prompt(await start());
+      await evidence().applyEvidenceCommand(answer(session, true));
+      expect(
+          (await evidence().evidenceSummary(a.id))
+              .progress
+              .values
+              .single
+              .state
+              .reviewStage,
+          2);
+    });
+
+    test(
+        'retained spacing requires due different sessions and preserves recovery history',
+        () async {
+      for (final day in [0, 1, 4]) {
+        clock.now = DateTime.utc(2026, 1, 1, 12).add(Duration(days: day));
+        final session = await prompt(await start(activity: detective));
+        await evidence().applyEvidenceCommand(answer(session, true));
+        await fixture.reopen();
+      }
+      var state =
+          (await evidence().evidenceSummary(a.id)).progress.values.single.state;
+      expect(state.confidence, SkillConfidence.spacedEvidence);
+      clock.now = clock.now.add(const Duration(days: 1));
+      var session = await prompt(await start());
+      session =
+          (await evidence().applyEvidenceCommand(answer(session, false))).next;
+      await evidence().applyEvidenceCommand(answer(session, true));
+      state =
+          (await evidence().evidenceSummary(a.id)).progress.values.single.state;
+      expect(state.independentCorrect, 3);
+      expect(state.incorrect, 1);
+      expect(state.assistedCorrect, 1);
+      expect(state.reviewStage, 0);
+      expect(state.dueAt, clock.now.add(const Duration(minutes: 10)));
+      await fixture.repository.replaceAll([b]);
+      await fixture.repository.replaceAll([a, b]);
+      expect((await evidence().evidenceSummary(a.id)).progress, isEmpty);
+    });
+
+    test('retained hints and sequencing cannot inflate matching confidence',
+        () async {
+      var session = await prompt(await start(
+          activity: const LearningActivity(LearningActivityKind.familyTrain)));
+      session = (await evidence().applyEvidenceCommand(
+              DurableEvidenceCommand.hint(
+                  sessionId: session.session.id,
+                  expectedRevision: session.session.revision)))
+          .next;
+      await evidence().applyEvidenceCommand(answer(session, true));
+      final summary = await evidence().evidenceSummary(a.id);
+      expect(summary.progress.keys.single.skill,
+          LearningSkill.familyOrderSequencing);
+      expect(summary.progress.values.single.state.independentCorrect, 0);
+      expect(summary.progress.values.single.state.assistedCorrect, 1);
+      expect(summary.progress.values.single.state.reviewStage, 0);
+    });
 
     test('migration does not manufacture sessions or summary outcomes',
         () async {
