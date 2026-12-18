@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18 — Phase 10 adaptive domain foundation
+
+- Added immutable skill/version-specific evidence projections and injected-clock/random planning, retaining legacy aggregates and current game/report behavior.
+- Kept three same-session matches provisional; added due cross-session rules, assistance-safe recovery, explicit prerequisite validation, new/review balancing and hint recommendations.
+- Added portable native/browser regressions and documented provisional thresholds, durable integration boundaries and remaining Phase 09 deliverables. See [the handoff](docs/phase-10-handoff.md); neither phase is complete.
+
 ## 2026-12-18 — Phase 09 Reading Academy and Story Forest foundation
 
 - Added a versioned offline reading catalog with stable content/art IDs, inherited draft provenance and strict text/art review gates; the original eight words and illustrations remain unchanged.

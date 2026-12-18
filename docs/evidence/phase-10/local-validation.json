@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-18",
+  "baseSha": "dd7c41b3b3394a9163d517d31a88e5c362034cb5",
+  "scope": "Pure Phase 10 domain foundation; no durable/UI integration",
+  "flutter": "3.27.4",
+  "dart": "3.6.2",
+  "baselineNativeTests": 552,
+  "finalNativeTests": 570,
+  "chromeTests": 312,
+  "edgeTests": 312,
+  "newRegressionCases": 18,
+  "nodeTests": 62,
+  "planningDocuments": 25,
+  "formattedFilesUnchanged": 169,
+  "analysis": "No issues found",
+  "dependencies": "Offline enforced lock passes; unchanged lock",
+  "webBuildSeconds": 47.6,
+  "finalizedOfflineAssets": 41,
+  "sourceInputs": [
+    {
+      "path": "mobile/lib/core/progress/skill_mastery.dart",
+      "sha256": "af73f8bf6bedc9b6ab6c84db80b075f4f99725e57a3967d87a7980eeea1cffb9"
+    },
+    {
+      "path": "mobile/lib/core/progress/adaptive_plan.dart",
+      "sha256": "47a7a8daefe5d80dc419f8d4edd2e98b61858a698a6677a2c8f238f1445069ce"
+    },
+    {
+      "path": "mobile/test/adaptive_learning_test.dart",
+      "sha256": "d39c946a4d0a166eaefba6af439fda9635365d43faa9a3640ccdc69e198e2139"
+    },
+    {
+      "path": "mobile/test/browser_repository_test.dart",
+      "sha256": "95cee77b2e946c7095e9e0ce7576c2a28a5f73815ee4dc0ce1980c90bb54b5d7"
+    }
+  ],
+  "limitations": [
+    "Thresholds pending independent educational review",
+    "No durable summaries, live daily/practice UI or confusion-pair collection",
+    "No new UI capture or full local app walkthrough; retained UI unchanged",
+    "Hosted native checks and physical-device acceptance separate"
+  ]
+}
