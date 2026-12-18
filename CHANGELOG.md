@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18 — Privacy inventory, request checks and parent data information
+
+- Added source/dependency/license/asset inventory with telemetry/network/credential/permission tripwires and redacted application-target browser request checks.
+- Added tested read-only native artifact inspection and CI metadata/permission/dependency reports, plus bilingual factual backup/retention/export/deletion/shared-device information for parents.
+- Recorded actual development-artifact results, current policy sources and unresolved native/store/legal/device risks. No compliance or release approval is claimed; see [privacy review](docs/privacy-security-review.md).
+
 ## 2026-12-18 — Parent lifetime-access flow preparation
 
 - Added grown-up-gated, bilingual store-offer/restore UI and serialized purchase orchestration that cannot grant access from a callback, pending payment or unavailable verification.

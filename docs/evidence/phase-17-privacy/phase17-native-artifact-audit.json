@@ -1,0 +1,158 @@
+{
+  "schemaVersion": "1",
+  "android": {
+    "artifact": "app-debug.apk",
+    "sha256": "f623a3dcd97311a7bb9607d9a127fa62844c802cd67a289d5dcb9b5c87aa889f",
+    "libraries": [
+      {
+        "path": "lib/arm64-v8a/libVkLayer_khronos_validation.so",
+        "bits": 64,
+        "loadAlignments": [
+          65536,
+          65536,
+          65536,
+          65536
+        ],
+        "loadSegmentsAligned16KiB": true
+      },
+      {
+        "path": "lib/arm64-v8a/libflutter.so",
+        "bits": 64,
+        "loadAlignments": [
+          65536,
+          65536,
+          65536,
+          65536
+        ],
+        "loadSegmentsAligned16KiB": true
+      },
+      {
+        "path": "lib/arm64-v8a/libsqlite3.so",
+        "bits": 64,
+        "loadAlignments": [
+          16384,
+          16384,
+          16384
+        ],
+        "loadSegmentsAligned16KiB": true
+      },
+      {
+        "path": "lib/armeabi-v7a/libflutter.so",
+        "bits": 32,
+        "loadAlignments": [
+          65536,
+          65536,
+          65536,
+          65536
+        ],
+        "loadSegmentsAligned16KiB": null
+      },
+      {
+        "path": "lib/armeabi-v7a/libsqlite3.so",
+        "bits": 32,
+        "loadAlignments": [
+          4096,
+          4096,
+          4096
+        ],
+        "loadSegmentsAligned16KiB": null
+      },
+      {
+        "path": "lib/x86/libflutter.so",
+        "bits": 32,
+        "loadAlignments": [
+          65536,
+          65536,
+          65536,
+          65536
+        ],
+        "loadSegmentsAligned16KiB": null
+      },
+      {
+        "path": "lib/x86/libsqlite3.so",
+        "bits": 32,
+        "loadAlignments": [
+          4096,
+          4096,
+          4096
+        ],
+        "loadSegmentsAligned16KiB": null
+      },
+      {
+        "path": "lib/x86_64/libflutter.so",
+        "bits": 64,
+        "loadAlignments": [
+          65536,
+          65536,
+          65536,
+          65536
+        ],
+        "loadSegmentsAligned16KiB": true
+      },
+      {
+        "path": "lib/x86_64/libsqlite3.so",
+        "bits": 64,
+        "loadAlignments": [
+          16384,
+          16384,
+          16384
+        ],
+        "loadSegmentsAligned16KiB": true
+      }
+    ],
+    "allObserved64BitLoadSegmentsAligned16KiB": true,
+    "manifestPermissions": "not decoded by this tool; inspect merged manifest/aapt separately",
+    "limit": "Development APK ELF segment alignment only; no release AAB/ZIP alignment or physical-device validation"
+  },
+  "ios": {
+    "artifact": "simulator-app.tar.gz",
+    "sha256": "1f64bbc7e3926bee87b0bdc53ecc73638f051712a080258b07ffbff38450de24",
+    "bundle": {
+      "CFBundleIdentifier": "com.fidelkids.app",
+      "CFBundleShortVersionString": "0.3.0",
+      "CFBundleVersion": "2",
+      "DTXcode": "1640",
+      "DTSDKName": "iphonesimulator18.5",
+      "UIDeviceFamily": [
+        1,
+        2
+      ],
+      "NSAppTransportSecurity": null,
+      "usageDescriptions": {
+        "NSLocalNetworkUsageDescription": "Allow Flutter tools on your computer to connect and debug your application. This prompt will not appear on release builds."
+      }
+    },
+    "privacyManifests": [
+      {
+        "path": "Runner.app/Frameworks/path_provider_foundation.framework/path_provider_foundation_privacy.bundle/PrivacyInfo.xcprivacy",
+        "tracking": false,
+        "trackingDomains": [],
+        "collectedDataTypes": [],
+        "accessedApiTypes": []
+      },
+      {
+        "path": "Runner.app/Frameworks/Flutter.framework/PrivacyInfo.xcprivacy",
+        "tracking": false,
+        "trackingDomains": [],
+        "collectedDataTypes": [],
+        "accessedApiTypes": [
+          {
+            "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryFileTimestamp",
+            "NSPrivacyAccessedAPITypeReasons": [
+              "0A2A.1",
+              "C617.1"
+            ]
+          },
+          {
+            "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategorySystemBootTime",
+            "NSPrivacyAccessedAPITypeReasons": [
+              "35F9.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "limit": "Simulator metadata only; no signed device archive, runtime traffic or professional privacy approval"
+  },
+  "releaseApproved": false
+}

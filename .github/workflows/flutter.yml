@@ -1,10 +1,10 @@
 name: Flutter validation
 on:
   pull_request:
-    paths: ['mobile/**', 'tool/check-native-config*', '.github/workflows/flutter.yml']
+    paths: ['mobile/**', 'tool/check-native-config*', 'tool/audit-privacy*', 'tool/privacy-network*', 'tool/offline-fonts*', '.github/workflows/flutter.yml']
   push:
     branches: [main]
-    paths: ['mobile/**', 'tool/check-native-config*', '.github/workflows/flutter.yml']
+    paths: ['mobile/**', 'tool/check-native-config*', 'tool/audit-privacy*', 'tool/privacy-network*', 'tool/offline-fonts*', '.github/workflows/flutter.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,6 +28,17 @@ jobs:
       - run: node ../tool/check-native-config.mjs --root=..
       - run: node --test tool/generate-localization.test.mjs
         working-directory: .
+      - run: node --test tool/audit-privacy.test.mjs tool/privacy-network.test.mjs tool/offline-fonts.test.mjs
+        working-directory: .
+      - run: node tool/audit-privacy.mjs --root=. > privacy-source-report.json
+        working-directory: .
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: privacy-source-${{ github.sha }}
+          path: privacy-source-report.json
+          if-no-files-found: error
+          retention-days: 14
       - run: flutter pub get --enforce-lockfile
       - run: dart format --output=none --set-exit-if-changed lib test tool
       - run: flutter analyze

@@ -1,0 +1,726 @@
+{
+  "browser": "edge",
+  "browserVersion": {
+    "protocolVersion": "1.3",
+    "product": "Edg/159.0.4402.55",
+    "revision": "@981554cd2b984e60274c04ab7a6cbaaa34d644c7",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "jsVersion": "15.9.17.4"
+  },
+  "urlPath": "/fidel/",
+  "productionEntry": {
+    "origin": "http://127.0.0.1:57687/fidel/",
+    "separateFromSmokeOrigin": true,
+    "onboarding": true,
+    "fullReload": true,
+    "navigation": true,
+    "rendererBuilds": [
+      "canvaskit"
+    ],
+    "smokeBridgeAbsent": true
+  },
+  "testEntryRenderer": "html",
+  "fullReload": true,
+  "preferencesPersisted": true,
+  "learnerSwitchPersisted": true,
+  "learnerSwitchRetiresOriginalRound": true,
+  "choiceChipSelectionAriaExposed": true,
+  "completedEnvelopesRetainedExactly": 4,
+  "abandonedEnvelopes": 1,
+  "fourActivitiesPlayed": true,
+  "wrongAndHintAssistance": true,
+  "skillReports": true,
+  "realAudioBundleGate": true,
+  "mediaRequests": [],
+  "privacyNetwork": {
+    "scope": "observed renderer targets",
+    "origins": [
+      "http://127.0.0.1:57687",
+      "http://127.0.0.1:57686"
+    ],
+    "externalRequests": [],
+    "writeRequests": []
+  },
+  "offlineReload": true,
+  "originStoppedDuringOffline": true,
+  "fonts": [
+    {
+      "family": "MaterialIcons",
+      "status": "loaded"
+    },
+    {
+      "family": "Roboto",
+      "status": "loaded"
+    },
+    {
+      "family": "Nunito",
+      "status": "loaded"
+    },
+    {
+      "family": "Nunito",
+      "status": "loaded"
+    },
+    {
+      "family": "Nunito",
+      "status": "loaded"
+    },
+    {
+      "family": "Nunito",
+      "status": "loaded"
+    },
+    {
+      "family": "Nunito",
+      "status": "loaded"
+    },
+    {
+      "family": "NotoSansEthiopic",
+      "status": "loaded"
+    },
+    {
+      "family": "NotoSansEthiopic",
+      "status": "loaded"
+    },
+    {
+      "family": "packages/cupertino_icons/CupertinoIcons",
+      "status": "loaded"
+    },
+    {
+      "family": "packages/cupertino_icons/CupertinoIcons",
+      "status": "loaded"
+    }
+  ],
+  "initialSyntheticData": {
+    "databaseName": "fidel_smoke_0315b3f8_49ed_496b_ae3c_db50997f9739",
+    "audioBundleGate": {
+      "realGeneratedBundle": true,
+      "bundledMascotBytesRead": true,
+      "approvedRecordings": 0,
+      "validatedAudioAssets": 0
+    },
+    "profiles": [
+      {
+        "id": "smoke-a",
+        "ageBand": "preschool"
+      },
+      {
+        "id": "smoke-b",
+        "ageBand": "toddler"
+      }
+    ],
+    "preferences": {
+      "activeProfileId": "smoke-a",
+      "language": "en",
+      "soundEnabled": false,
+      "reduceMotion": true,
+      "setupComplete": true
+    },
+    "learnerPreferences": {
+      "smoke-a": {
+        "profileId": "smoke-a",
+        "companion": "tera"
+      },
+      "smoke-b": {
+        "profileId": "smoke-b",
+        "companion": "anbessa"
+      }
+    },
+    "evidence": {
+      "smoke-a": {
+        "schemaVersion": "3",
+        "profileId": "smoke-a",
+        "adventure": {
+          "schemaVersion": "1",
+          "rulesVersion": "adventure.1",
+          "day": null,
+          "completed": {}
+        },
+        "progress": [],
+        "activities": []
+      },
+      "smoke-b": {
+        "schemaVersion": "3",
+        "profileId": "smoke-b",
+        "adventure": {
+          "schemaVersion": "1",
+          "rulesVersion": "adventure.1",
+          "day": null,
+          "completed": {}
+        },
+        "progress": [],
+        "activities": []
+      }
+    },
+    "attemptsA": 3,
+    "correctA": 3,
+    "streakA": 3,
+    "masteredA": true,
+    "dueA": 1767830400000,
+    "attemptsB": 1,
+    "streakB": 0,
+    "reportAttemptsA": 3,
+    "reportPracticedA": 1
+  },
+  "syntheticData": {
+    "databaseName": "fidel_smoke_0315b3f8_49ed_496b_ae3c_db50997f9739",
+    "audioBundleGate": {
+      "realGeneratedBundle": true,
+      "bundledMascotBytesRead": true,
+      "approvedRecordings": 0,
+      "validatedAudioAssets": 0
+    },
+    "profiles": [
+      {
+        "id": "smoke-a",
+        "ageBand": "preschool"
+      },
+      {
+        "id": "smoke-b",
+        "ageBand": "toddler"
+      }
+    ],
+    "preferences": {
+      "activeProfileId": "smoke-b",
+      "language": "en",
+      "soundEnabled": false,
+      "reduceMotion": true,
+      "setupComplete": true
+    },
+    "learnerPreferences": {
+      "smoke-a": {
+        "profileId": "smoke-a",
+        "companion": "tera"
+      },
+      "smoke-b": {
+        "profileId": "smoke-b",
+        "companion": "anbessa"
+      }
+    },
+    "evidence": {
+      "smoke-a": {
+        "schemaVersion": "3",
+        "profileId": "smoke-a",
+        "adventure": {
+          "schemaVersion": "1",
+          "rulesVersion": "adventure.1",
+          "day": 20805,
+          "completed": {
+            "detective": 1,
+            "personalizedPractice": 1,
+            "familyTrain": 1,
+            "wordBuilder": 1
+          }
+        },
+        "progress": [
+          {
+            "schemaVersion": "1",
+            "rulesVersion": "adaptive.provisional.1",
+            "skill": "visualMatching",
+            "item": {
+              "schemaVersion": "1",
+              "curriculumVersion": "fidel-core-1",
+              "kind": "glyph",
+              "itemId": "fidel.glyph.u132b"
+            },
+            "independentCorrect": 0,
+            "assistedCorrect": 1,
+            "incorrect": 1,
+            "streak": 0,
+            "stage": 0,
+            "support": 1,
+            "observedMs": 1797621465576,
+            "dueMs": 1797622065576,
+            "reviewSession": null,
+            "supportPrompt": "e.0355d3776c073fdefdbf5881f890f18e.1:slot.1"
+          },
+          {
+            "schemaVersion": "1",
+            "rulesVersion": "adaptive.provisional.1",
+            "skill": "visualMatching",
+            "item": {
+              "schemaVersion": "1",
+              "curriculumVersion": "fidel-core-1",
+              "kind": "glyph",
+              "itemId": "fidel.glyph.u1352"
+            },
+            "independentCorrect": 0,
+            "assistedCorrect": 1,
+            "incorrect": 0,
+            "streak": 0,
+            "stage": 0,
+            "support": 1,
+            "observedMs": 1797621467194,
+            "dueMs": 1797622067194,
+            "reviewSession": null,
+            "supportPrompt": "e.0355d3776c073fdefdbf5881f890f18e.1:slot.2"
+          },
+          {
+            "schemaVersion": "1",
+            "rulesVersion": "adaptive.provisional.1",
+            "skill": "visualMatching",
+            "item": {
+              "schemaVersion": "1",
+              "curriculumVersion": "fidel-core-1",
+              "kind": "glyph",
+              "itemId": "fidel.glyph.u12c8"
+            },
+            "independentCorrect": 1,
+            "assistedCorrect": 0,
+            "incorrect": 0,
+            "streak": 1,
+            "stage": 1,
+            "support": 0,
+            "observedMs": 1797621468305,
+            "dueMs": 1797707868305,
+            "reviewSession": "e.0355d3776c073fdefdbf5881f890f18e.1",
+            "supportPrompt": null
+          },
+          {
+            "schemaVersion": "1",
+            "rulesVersion": "adaptive.provisional.1",
+            "skill": "visualMatching",
+            "item": {
+              "schemaVersion": "1",
+              "curriculumVersion": "fidel-core-1",
+              "kind": "glyph",
+              "itemId": "fidel.glyph.u12e8"
+            },
+            "independentCorrect": 1,
+            "assistedCorrect": 0,
+            "incorrect": 0,
+            "streak": 1,
+            "stage": 1,
+            "support": 0,
+            "observedMs": 1797621468890,
+            "dueMs": 1797707868890,
+            "reviewSession": "e.0355d3776c073fdefdbf5881f890f18e.1",
+            "supportPrompt": null
+          },
+          {
+            "schemaVersion": "1",
+            "rulesVersion": "adaptive.provisional.1",
+            "skill": "visualMatching",
+            "item": {
+              "schemaVersion": "1",
+              "curriculumVersion": "fidel-core-1",
+              "kind": "glyph",
+              "itemId": "fidel.glyph.u129b"
+            },
+            "independentCorrect": 1,
+            "assistedCorrect": 0,
+            "incorrect": 0,
+            "streak": 1,
+            "stage": 1,
+            "support": 0,
+            "observedMs": 1797621469797,
+            "dueMs": 1797707869797,
+            "reviewSession": "e.0355d3776c073fdefdbf5881f890f18e.1",
+            "supportPrompt": null
+          },
+          {
+            "schemaVersion": "1",
+            "rulesVersion": "adaptive.provisional.1",
+            "skill": "visualMatching",
+            "item": {
+              "schemaVersion": "1",
+              "curriculumVersion": "fidel-core-1",
+              "kind": "glyph",
+              "itemId": "fidel.glyph.u133e"
+            },
+            "independentCorrect": 0,
+            "assistedCorrect": 1,
+            "incorrect": 1,
+            "streak": 0,
+            "stage": 0,
+            "support": 1,
+            "observedMs": 1797621472597,
+            "dueMs": 1797622072597,
+            "reviewSession": null,
+            "supportPrompt": "e.0355d3776c073fdefdbf5881f890f18e.2:slot.1"
+          },
+          {
+            "schemaVersion": "1",
+            "rulesVersion": "adaptive.provisional.1",
+            "skill": "visualMatching",
+            "item": {
+              "schemaVersion": "1",
+              "curriculumVersion": "fidel-core-1",
+              "kind": "glyph",
+              "itemId": "fidel.glyph.u1264"
+            },
+            "independentCorrect": 0,
+            "assistedCorrect": 1,
+            "incorrect": 0,
+            "streak": 0,
+            "stage": 0,
+            "support": 1,
+            "observedMs": 1797621473926,
+            "dueMs": 1797622073926,
+            "reviewSession": null,
+            "supportPrompt": "e.0355d3776c073fdefdbf5881f890f18e.2:slot.2"
+          },
+          {
+            "schemaVersion": "1",
+            "rulesVersion": "adaptive.provisional.1",
+            "skill": "visualMatching",
+            "item": {
+              "schemaVersion": "1",
+              "curriculumVersion": "fidel-core-1",
+              "kind": "glyph",
+              "itemId": "fidel.glyph.u133c"
+            },
+            "independentCorrect": 1,
+            "assistedCorrect": 0,
+            "incorrect": 0,
+            "streak": 1,
+            "stage": 1,
+            "support": 0,
+            "observedMs": 1797621475035,
+            "dueMs": 1797707875035,
+            "reviewSession": "e.0355d3776c073fdefdbf5881f890f18e.2",
+            "supportPrompt": null
+          },
+          {
+            "schemaVersion": "1",
+            "rulesVersion": "adaptive.provisional.1",
+            "skill": "visualMatching",
+            "item": {
+              "schemaVersion": "1",
+              "curriculumVersion": "fidel-core-1",
+              "kind": "glyph",
+              "itemId": "fidel.glyph.u121d"
+            },
+            "independentCorrect": 1,
+            "assistedCorrect": 0,
+            "incorrect": 0,
+            "streak": 1,
+            "stage": 1,
+            "support": 0,
+            "observedMs": 1797621475998,
+            "dueMs": 1797707875998,
+            "reviewSession": "e.0355d3776c073fdefdbf5881f890f18e.2",
+            "supportPrompt": null
+          },
+          {
+            "schemaVersion": "1",
+            "rulesVersion": "adaptive.provisional.1",
+            "skill": "visualMatching",
+            "item": {
+              "schemaVersion": "1",
+              "curriculumVersion": "fidel-core-1",
+              "kind": "glyph",
+              "itemId": "fidel.glyph.u121a"
+            },
+            "independentCorrect": 1,
+            "assistedCorrect": 0,
+            "incorrect": 0,
+            "streak": 1,
+            "stage": 1,
+            "support": 0,
+            "observedMs": 1797621476851,
+            "dueMs": 1797707876851,
+            "reviewSession": "e.0355d3776c073fdefdbf5881f890f18e.2",
+            "supportPrompt": null
+          },
+          {
+            "schemaVersion": "1",
+            "rulesVersion": "adaptive.provisional.1",
+            "skill": "familyOrderSequencing",
+            "item": {
+              "schemaVersion": "1",
+              "curriculumVersion": "fidel-core-1",
+              "kind": "glyph",
+              "itemId": "fidel.glyph.u1348"
+            },
+            "independentCorrect": 0,
+            "assistedCorrect": 1,
+            "incorrect": 1,
+            "streak": 0,
+            "stage": 0,
+            "support": 1,
+            "observedMs": 1797621480000,
+            "dueMs": 1797622080000,
+            "reviewSession": null,
+            "supportPrompt": "e.0355d3776c073fdefdbf5881f890f18e.3:slot.1"
+          },
+          {
+            "schemaVersion": "1",
+            "rulesVersion": "adaptive.provisional.1",
+            "skill": "familyOrderSequencing",
+            "item": {
+              "schemaVersion": "1",
+              "curriculumVersion": "fidel-core-1",
+              "kind": "glyph",
+              "itemId": "fidel.glyph.u1349"
+            },
+            "independentCorrect": 1,
+            "assistedCorrect": 0,
+            "incorrect": 0,
+            "streak": 1,
+            "stage": 1,
+            "support": 0,
+            "observedMs": 1797621480998,
+            "dueMs": 1797707880998,
+            "reviewSession": "e.0355d3776c073fdefdbf5881f890f18e.3",
+            "supportPrompt": null
+          },
+          {
+            "schemaVersion": "1",
+            "rulesVersion": "adaptive.provisional.1",
+            "skill": "familyOrderSequencing",
+            "item": {
+              "schemaVersion": "1",
+              "curriculumVersion": "fidel-core-1",
+              "kind": "glyph",
+              "itemId": "fidel.glyph.u134a"
+            },
+            "independentCorrect": 1,
+            "assistedCorrect": 0,
+            "incorrect": 0,
+            "streak": 1,
+            "stage": 1,
+            "support": 0,
+            "observedMs": 1797621481750,
+            "dueMs": 1797707881750,
+            "reviewSession": "e.0355d3776c073fdefdbf5881f890f18e.3",
+            "supportPrompt": null
+          },
+          {
+            "schemaVersion": "1",
+            "rulesVersion": "adaptive.provisional.1",
+            "skill": "familyOrderSequencing",
+            "item": {
+              "schemaVersion": "1",
+              "curriculumVersion": "fidel-core-1",
+              "kind": "glyph",
+              "itemId": "fidel.glyph.u134b"
+            },
+            "independentCorrect": 1,
+            "assistedCorrect": 0,
+            "incorrect": 0,
+            "streak": 1,
+            "stage": 1,
+            "support": 0,
+            "observedMs": 1797621482474,
+            "dueMs": 1797707882474,
+            "reviewSession": "e.0355d3776c073fdefdbf5881f890f18e.3",
+            "supportPrompt": null
+          },
+          {
+            "schemaVersion": "1",
+            "rulesVersion": "adaptive.provisional.1",
+            "skill": "familyOrderSequencing",
+            "item": {
+              "schemaVersion": "1",
+              "curriculumVersion": "fidel-core-1",
+              "kind": "glyph",
+              "itemId": "fidel.glyph.u134c"
+            },
+            "independentCorrect": 1,
+            "assistedCorrect": 0,
+            "incorrect": 0,
+            "streak": 1,
+            "stage": 1,
+            "support": 0,
+            "observedMs": 1797621483065,
+            "dueMs": 1797707883065,
+            "reviewSession": "e.0355d3776c073fdefdbf5881f890f18e.3",
+            "supportPrompt": null
+          },
+          {
+            "schemaVersion": "1",
+            "rulesVersion": "adaptive.provisional.1",
+            "skill": "familyOrderSequencing",
+            "item": {
+              "schemaVersion": "1",
+              "curriculumVersion": "fidel-core-1",
+              "kind": "glyph",
+              "itemId": "fidel.glyph.u134d"
+            },
+            "independentCorrect": 1,
+            "assistedCorrect": 0,
+            "incorrect": 0,
+            "streak": 1,
+            "stage": 1,
+            "support": 0,
+            "observedMs": 1797621483864,
+            "dueMs": 1797707883864,
+            "reviewSession": "e.0355d3776c073fdefdbf5881f890f18e.3",
+            "supportPrompt": null
+          },
+          {
+            "schemaVersion": "1",
+            "rulesVersion": "adaptive.provisional.1",
+            "skill": "familyOrderSequencing",
+            "item": {
+              "schemaVersion": "1",
+              "curriculumVersion": "fidel-core-1",
+              "kind": "glyph",
+              "itemId": "fidel.glyph.u134e"
+            },
+            "independentCorrect": 1,
+            "assistedCorrect": 0,
+            "incorrect": 0,
+            "streak": 1,
+            "stage": 1,
+            "support": 0,
+            "observedMs": 1797621484506,
+            "dueMs": 1797707884506,
+            "reviewSession": "e.0355d3776c073fdefdbf5881f890f18e.3",
+            "supportPrompt": null
+          },
+          {
+            "schemaVersion": "1",
+            "rulesVersion": "adaptive.provisional.1",
+            "skill": "wordTileSequencing",
+            "item": {
+              "schemaVersion": "1",
+              "curriculumVersion": "fidel-core-1",
+              "kind": "glyph",
+              "itemId": "fidel.glyph.u121b"
+            },
+            "independentCorrect": 0,
+            "assistedCorrect": 1,
+            "incorrect": 1,
+            "streak": 0,
+            "stage": 0,
+            "support": 1,
+            "observedMs": 1797621489704,
+            "dueMs": 1797622089704,
+            "reviewSession": null,
+            "supportPrompt": "e.0355d3776c073fdefdbf5881f890f18e.4:slot.1"
+          },
+          {
+            "schemaVersion": "1",
+            "rulesVersion": "adaptive.provisional.1",
+            "skill": "wordTileSequencing",
+            "item": {
+              "schemaVersion": "1",
+              "curriculumVersion": "fidel-core-1",
+              "kind": "glyph",
+              "itemId": "fidel.glyph.u122d"
+            },
+            "independentCorrect": 1,
+            "assistedCorrect": 0,
+            "incorrect": 0,
+            "streak": 1,
+            "stage": 1,
+            "support": 0,
+            "observedMs": 1797621491055,
+            "dueMs": 1797707891055,
+            "reviewSession": "e.0355d3776c073fdefdbf5881f890f18e.4",
+            "supportPrompt": null
+          },
+          {
+            "schemaVersion": "1",
+            "rulesVersion": "adaptive.provisional.1",
+            "skill": "visualMatching",
+            "item": {
+              "schemaVersion": "1",
+              "curriculumVersion": "fidel-core-1",
+              "kind": "glyph",
+              "itemId": "fidel.glyph.u121b"
+            },
+            "independentCorrect": 1,
+            "assistedCorrect": 0,
+            "incorrect": 0,
+            "streak": 1,
+            "stage": 1,
+            "support": 0,
+            "observedMs": 1797621501867,
+            "dueMs": 1797707901867,
+            "reviewSession": "e.0355d3776c073fdefdbf5881f890f18e.5",
+            "supportPrompt": null
+          }
+        ],
+        "activities": [
+          {
+            "schemaVersion": "1",
+            "profileId": "smoke-a",
+            "activityId": "fidel.detective",
+            "activity": {
+              "schemaVersion": "1",
+              "id": "fidel.detective",
+              "kind": "detective",
+              "rulesVersion": "1"
+            },
+            "attempts": 7,
+            "incorrect": 1,
+            "independentCorrect": 4,
+            "assistedCorrect": 2,
+            "completedSessions": 1
+          },
+          {
+            "schemaVersion": "1",
+            "profileId": "smoke-a",
+            "activityId": "fidel.personalizedPractice",
+            "activity": {
+              "schemaVersion": "1",
+              "id": "fidel.personalizedPractice",
+              "kind": "personalizedPractice",
+              "rulesVersion": "1"
+            },
+            "attempts": 6,
+            "incorrect": 1,
+            "independentCorrect": 3,
+            "assistedCorrect": 2,
+            "completedSessions": 1
+          },
+          {
+            "schemaVersion": "1",
+            "profileId": "smoke-a",
+            "activityId": "fidel.familyTrain",
+            "activity": {
+              "schemaVersion": "1",
+              "id": "fidel.familyTrain",
+              "kind": "familyTrain",
+              "rulesVersion": "1"
+            },
+            "attempts": 8,
+            "incorrect": 1,
+            "independentCorrect": 6,
+            "assistedCorrect": 1,
+            "completedSessions": 1
+          },
+          {
+            "schemaVersion": "1",
+            "profileId": "smoke-a",
+            "activityId": "fidel.wordBuilder",
+            "activity": {
+              "schemaVersion": "1",
+              "id": "fidel.wordBuilder",
+              "kind": "wordBuilder",
+              "rulesVersion": "1"
+            },
+            "attempts": 3,
+            "incorrect": 1,
+            "independentCorrect": 1,
+            "assistedCorrect": 1,
+            "completedSessions": 1
+          }
+        ]
+      },
+      "smoke-b": {
+        "schemaVersion": "3",
+        "profileId": "smoke-b",
+        "adventure": {
+          "schemaVersion": "1",
+          "rulesVersion": "adventure.1",
+          "day": null,
+          "completed": {}
+        },
+        "progress": [],
+        "activities": []
+      }
+    },
+    "attemptsA": 3,
+    "correctA": 3,
+    "streakA": 3,
+    "masteredA": true,
+    "dueA": 1767830400000,
+    "attemptsB": 1,
+    "streakB": 0,
+    "reportAttemptsA": 9,
+    "reportPracticedA": 6
+  },
+  "uncaughtExceptions": []
+}

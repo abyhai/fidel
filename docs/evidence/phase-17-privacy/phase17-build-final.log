@@ -1,0 +1,7 @@
+
+Compiling lib\main.dart for the Web...                          
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 8016 bytes (99.5% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Font asset "CupertinoIcons.ttf" was tree-shaken, reducing it from 257628 to 1172 bytes (99.5% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Compiling lib\main.dart for the Web...                            101.2s
+√ Built build\web
+{"basePath":"/fidel/","revision":"dbea25a80348d1c1602e28eca458d51774638e264a7683ec4789065264ad5899","assetsCached":41,"workerPath":"J:\\fidel\\fidel\\mobile\\build\\web\\flutter_service_worker.js"}

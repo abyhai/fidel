@@ -1,0 +1,33 @@
+{
+  "node": 90,
+  "productionBuildSeconds": 101.2,
+  "smokeBuildSeconds": 55.6,
+  "osvPubResponses": 63,
+  "translationMessages": 444,
+  "chrome": 377,
+  "osvPubFindings": 0,
+  "reviewedTranslations": 0,
+  "native": 663,
+  "nativeArtifactScope": "PR54 development APK and simulator tar; no signed release/physical device evidence",
+  "offlineAssets": 41,
+  "python": 3,
+  "sourceFindings": 0,
+  "assets": 15,
+  "limitations": [
+    "Professional privacy/rights/translation review missing",
+    "Physical backups/device/accessibility/beta evidence missing",
+    "Native SDK/SQLite patch-line remediation and real store integration remain"
+  ],
+  "nativeArtifactIds": [
+    17255451560,
+    17253989051
+  ],
+  "edge": 377,
+  "sources": 140,
+  "observedExternalRequests": 0,
+  "releaseApproved": false,
+  "hostedPackages": 63,
+  "formatted": 234,
+  "base": "b66403ed7f0fc7fb2b677a60fb72497cc6520d5d",
+  "observedNetworkWrites": 0
+}

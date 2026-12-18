@@ -30,6 +30,11 @@ flutter:
   assets:
     - assets/mascots/
   fonts:
+    # CanvasKit otherwise fetches its implicit Roboto fallback from Google.
+    # Alias that engine family to the existing unmodified, licensed Nunito file.
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Nunito.ttf
     - family: Nunito
       fonts:
         - asset: assets/fonts/Nunito.ttf

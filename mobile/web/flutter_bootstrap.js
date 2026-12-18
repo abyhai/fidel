@@ -14,6 +14,15 @@ function fidelSelectWorkerUrl(canonicalUrl, controllerScriptUrl) {
   return canonicalUrl;
 }
 
+function fidelEngineConfig(baseUri) {
+  return {
+    // Missing glyphs must not contact a third-party font service. Supported
+    // English/Amharic faces are already bundled; no remote fallback is allowed.
+    fontFallbackBaseUrl: new URL('assets/font_fallbacks/', baseUri).href,
+    useColorEmoji: false
+  };
+}
+
 _flutter.loader.load({
   serviceWorkerSettings: {
     serviceWorkerVersion: {{flutter_service_worker_version}},
@@ -30,7 +39,7 @@ _flutter.loader.load({
   },
   onEntrypointLoaded: async function(engineInitializer) {
     try {
-      const appRunner = await engineInitializer.initializeEngine();
+      const appRunner = await engineInitializer.initializeEngine(fidelEngineConfig(document.baseURI));
       await appRunner.runApp();
     } catch (error) {
       window.fidelLoadFailed?.();

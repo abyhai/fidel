@@ -1,10 +1,10 @@
 name: Native build validation
 on:
   pull_request:
-    paths: ['mobile/**', 'tool/check-native-config*', '.github/workflows/native-build.yml']
+    paths: ['mobile/**', 'tool/check-native-config*', 'tool/audit_native_artifacts.py', 'tool/test_audit_native_artifacts.py', 'tool/__init__.py', '.github/workflows/native-build.yml']
   push:
     branches: [main]
-    paths: ['mobile/**', 'tool/check-native-config*', '.github/workflows/native-build.yml']
+    paths: ['mobile/**', 'tool/check-native-config*', 'tool/audit_native_artifacts.py', 'tool/test_audit_native_artifacts.py', 'tool/__init__.py', '.github/workflows/native-build.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -39,6 +39,13 @@ jobs:
           bash android/gradlew --version | tee build/native-validation/android/gradle-version.txt
           git rev-parse HEAD > build/native-validation/android/source-sha.txt
           flutter build apk --debug 2>&1 | tee build/native-validation/android/build.log
+          (cd .. && python3 -m unittest tool.test_audit_native_artifacts)
+          python3 ../tool/audit_native_artifacts.py --android=build/app/outputs/flutter-apk/app-debug.apk > build/native-validation/android/artifact-audit.json
+          aapt="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n 1)"
+          test -n "$aapt"
+          "$aapt" dump badging build/app/outputs/flutter-apk/app-debug.apk > build/native-validation/android/apk-badging.txt
+          "$aapt" dump permissions build/app/outputs/flutter-apk/app-debug.apk > build/native-validation/android/apk-permissions.txt
+          (cd android && bash gradlew :app:dependencies --configuration debugRuntimeClasspath --console=plain) > build/native-validation/android/runtime-dependencies.txt
           git diff -- android pubspec.lock > build/native-validation/android/source-diff.patch
           git diff --exit-code -- android pubspec.lock
       - uses: actions/upload-artifact@v4
@@ -95,6 +102,8 @@ jobs:
           set -euo pipefail
           flutter build ios --simulator --debug --no-codesign 2>&1 | tee build/native-validation/ios/build.log
           tar -czf build/native-validation/ios/simulator-app.tar.gz -C build/ios/iphonesimulator Runner.app
+          (cd .. && python3 -m unittest tool.test_audit_native_artifacts)
+          python3 ../tool/audit_native_artifacts.py --ios=build/native-validation/ios/simulator-app.tar.gz > build/native-validation/ios/artifact-audit.json
       - name: Test native identity and orientations on iOS 18.5 simulator
         timeout-minutes: 15
         shell: bash

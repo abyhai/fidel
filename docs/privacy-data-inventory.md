@@ -1,6 +1,8 @@
-# Preliminary privacy inventory
+# Data inventory and audit scope
 
-Based on implemented mobile foundations, not a completed binary audit.
+Based on implemented behavior, source/dependency/asset checks and inspected
+development APK/simulator artifacts. This is not a final release-binary, physical
+device or legal audit. See the [Phase 17 risk register](privacy-security-review.md).
 Local SQLite: pseudonymous profile ID, age band, order, glyph, attempts, correct count, streak, next review timestamp. Phase 03 schema 3 also stores language, sound, reduced motion, setup completion and nullable selected learner ID, plus a companion per learner. Deletion cascades to mastery and companions and clears a deleted selection; app settings remain. No names, photos or birth dates are required. The arithmetic gate is not authentication. See [journey data/recovery](learning-journey.md).
 Browser development preview: the same fields in IndexedDB database version 2; original learning and new preference records remain record version 1. Storage is separate per browser profile and origin. Service-worker caches hold assets, not learning records. Browser storage can be cleared/evicted; no synchronization or old ignored localStorage import. Use demonstration profiles. See [browser boundaries](browser-preview.md).
 Bundled assets: mascot images; pronunciation recordings pending.
@@ -44,3 +46,10 @@ Phase 15 package storage is separate from learning storage: native `fidel_conten
 Teacher package controls read the clipboard only on explicit Paste, validate before preview/confirmed activation, and export public package JSON through the existing chosen local-document destination. Clipboard text and preview stay in widget memory until the screen is disposed. Lesson practice uses the existing learning evidence fields and retention; no package hashes, reviewer identities or new child data fields are added to learner sessions/backups. Package changes preserve running rounds and stale starts are rejected; see [teacher integration](teacher-content-lessons.md).
 
 The Phase 16 parent lifetime-access preparation stores offer/status/pending state only in application memory. Its default gateway is unavailable and no product IDs, store SDK, receipts, purchase credentials, secure offline cache or verification backend are configured. No child/profile ID is passed to purchase orchestration, and learning backups cannot supply entitlement state. Real store data flows, SDK disclosures, verification/cache and retention require another audit when those adapters are approved/implemented; see [purchase scope](lifetime-purchase-flow.md).
+
+Phase 17 renderer-request checks found the pinned web engine fetching an implicit
+default font from Google despite bundled app fonts. The existing unmodified
+Nunito file now supplies that internal fallback; engine fallback lookup and the
+document connection/font policy are same-origin. The zero-external-request
+assertion remains enforced. This correction does not imply absence of web-host,
+OS/browser diagnostics or future SDK behavior; see the scoped audit evidence.

@@ -10,6 +10,7 @@ import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { setTimeout as pause } from 'node:timers/promises';
 import { createPreviewServer } from './serve-web.mjs';
+import { privacyRequest } from './privacy-network.mjs';
 
 const options = Object.fromEntries(process.argv.slice(2).map((argument) => {
   const position = argument.indexOf('=');
@@ -28,6 +29,12 @@ const executable = options.executable ?? process.env.CHROME_EXECUTABLE ?? candid
 assert.ok(executable && existsSync(executable), `No ${browserName} executable found. Use --executable=path.`);
 assert.ok(existsSync(join(buildDirectory, 'main.dart.js')), 'Build the test-only smoke entry first.');
 assert.ok(existsSync(join(productionDirectory, 'main.dart.js')), 'Build the standard production entry first.');
+for (const directory of [buildDirectory, productionDirectory]) {
+  const manifest = JSON.parse(await readFile(join(directory, 'assets/FontManifest.json'), 'utf8'));
+  const fallback = manifest.filter(family => family.family === 'Roboto');
+  assert.equal(fallback.length, 1, 'The engine default font must be provided locally.');
+  assert.ok(fallback[0].fonts.some(font => font.asset === 'assets/fonts/Nunito.ttf'), 'The fallback must use existing unmodified Nunito.');
+}
 await mkdir(artifactDirectory, { recursive: true });
 for (const filename of ['result.json', 'failure.json', 'failure.png']) {
   await rm(join(artifactDirectory, filename), { force: true });
@@ -43,6 +50,9 @@ const port = server.address().port;
 const productionAddress = `http://127.0.0.1:${productionServer.address().port}/fidel/`;
 const databaseName = `fidel_smoke_${randomUUID().replaceAll('-', '_')}`;
 const address = `http://127.0.0.1:${port}/fidel/?smokeDatabase=${databaseName}`;
+const allowedOrigins = new Set([new URL(address).origin, new URL(productionAddress).origin]);
+const externalRequests = [], writeRequests = [];
+const observedAppOrigins = new Set();
 const temporaryBase = await realpath(tmpdir());
 const profileDirectory = await mkdtemp(join(temporaryBase, 'fidel-browser-smoke-'));
 const browser = spawn(executable, [
@@ -120,6 +130,12 @@ class CdpClient {
         exceptions.push(message.params.exceptionDetails.exception?.description ?? message.params.exceptionDetails.text);
       } else if (message.method === 'Network.requestWillBeSent') {
         const url = message.params.request.url;
+        const observed = privacyRequest(url, message.params.request.method, allowedOrigins);
+        if (observed) {
+          observedAppOrigins.add(observed.origin);
+          if (observed.external) externalRequests.push(observed);
+          if (observed.write) writeRequests.push(observed);
+        }
         if (/\.(mp3|m4a|wav|ogg|aac)(?:[?#]|$)|\/assets\/audio\//i.test(url)) mediaRequests.push(url);
       }
     });
@@ -414,6 +430,14 @@ async function playEvidenceActivities() {
   assert.equal(await storedSessionCount(), 4, 'Exactly four explicit starts produce four retained session envelopes.');
   await clickLabel('Family profiles'); await waitForText('Every little explorer');
   await unlockGrownUp();
+  await revealLowerControl('Local data and privacy'); await clickLabel('Local data and privacy');
+  await waitForText('Detailed sessions and answers expire after 90 days.');
+  await screenshot('local-data');
+  await client.send('Emulation.setDeviceMetricsOverride', { width: 320, height: 740, deviceScaleFactor: 1, mobile: true }, sessionId);
+  await waitForText('Local data and privacy'); await screenshot('local-data-320');
+  assert.deepEqual(await inspect(), played, 'Privacy information cannot collect or change learner history.');
+  await client.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false }, sessionId);
+  await clickLabel('Back'); await waitForText('Every little explorer');
   await revealLowerControl('Lifetime access'); await clickLabel('Lifetime access');
   await waitForText('No purchase offer is available right now.');
   await screenshot('lifetime-access');
@@ -685,7 +709,9 @@ try {
   await waitForText('Let’s play'); await screenshot('home-320');
   assert.deepEqual(exceptions, [], 'Browser must not report uncaught JavaScript/Dart exceptions.');
   assert.deepEqual(mediaRequests, [], 'The empty approved recording catalog must make no media requests.');
-  await writeFile(join(artifactDirectory, 'result.json'), JSON.stringify({ browser: browserName, browserVersion, urlPath: '/fidel/', productionEntry: { origin: productionAddress, separateFromSmokeOrigin: new URL(productionAddress).origin !== new URL(address).origin, onboarding: true, fullReload: true, navigation: true, rendererBuilds: productionRenderers, smokeBridgeAbsent: true }, testEntryRenderer: 'html', fullReload: true, preferencesPersisted: true, learnerSwitchPersisted: true, learnerSwitchRetiresOriginalRound: true, choiceChipSelectionAriaExposed: true, completedEnvelopesRetainedExactly: 4, abandonedEnvelopes: 1, fourActivitiesPlayed: true, wrongAndHintAssistance: true, skillReports: true, realAudioBundleGate: true, mediaRequests, offlineReload: true, originStoppedDuringOffline: true, fonts, initialSyntheticData: seeded, syntheticData: selected, uncaughtExceptions: exceptions }, null, 2));
+  assert.deepEqual(externalRequests, [], 'Observed app targets cannot send requests to unapproved origins.');
+  assert.deepEqual(writeRequests, [], 'The preview has no approved application network writes.');
+  await writeFile(join(artifactDirectory, 'result.json'), JSON.stringify({ browser: browserName, browserVersion, urlPath: '/fidel/', productionEntry: { origin: productionAddress, separateFromSmokeOrigin: new URL(productionAddress).origin !== new URL(address).origin, onboarding: true, fullReload: true, navigation: true, rendererBuilds: productionRenderers, smokeBridgeAbsent: true }, testEntryRenderer: 'html', fullReload: true, preferencesPersisted: true, learnerSwitchPersisted: true, learnerSwitchRetiresOriginalRound: true, choiceChipSelectionAriaExposed: true, completedEnvelopesRetainedExactly: 4, abandonedEnvelopes: 1, fourActivitiesPlayed: true, wrongAndHintAssistance: true, skillReports: true, realAudioBundleGate: true, mediaRequests, privacyNetwork: { scope: 'observed renderer targets', origins: [...observedAppOrigins], externalRequests, writeRequests }, offlineReload: true, originStoppedDuringOffline: true, fonts, initialSyntheticData: seeded, syntheticData: selected, uncaughtExceptions: exceptions }, null, 2));
   console.log(`${browserName} smoke passed: production onboarding, four assessed activities, skill reports, real audio-bundle gate with zero approved recordings/media requests, persistence, origin-stopped offline reload and 320px rendering.`);
 } catch (error) {
   if (client && sessionId) { try { await screenshot('failure'); } catch {} }

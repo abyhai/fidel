@@ -1,0 +1,32 @@
+✔ engine fallback requests remain within each deployment origin and base path (4.9956ms)
+✔ implicit engine fallback is supplied by unmodified existing Nunito (1.1062ms)
+✔ document policy blocks third-party connections and fonts (1.4344ms)
+✔ all build assets support offline navigation and queries at / (44.9023ms)
+✔ all build assets support offline navigation and queries at /fidel/ (19.8477ms)
+✔ unrelated origins, scopes, methods and unknown assets are not intercepted (15.46ms)
+✔ an asset failure rejects installation and removes only the new version cache (30.654ms)
+✔ successful activation cleans only obsolete versions at the exact scope (43.8913ms)
+✔ update messages require a same-origin client inside the registration scope (14.7132ms)
+✔ registration at an unexpected scope rejects installation (12.6519ms)
+✔ output is deterministic across separate build directories (26.7644ms)
+✔ a modified or unsupported generated template is not executed or overwritten (7.8046ms)
+✔ missing, modified and unsafe resources fail before changing the worker (26.1965ms)
+✔ missing builds, already finalized workers and relative base paths fail closed (25.6326ms)
+✔ literal dollar sequences in asset names remain data in emitted JavaScript (16.1056ms)
+✔ Windows cross-drive and sibling paths cannot escape the build boundary (0.151ms)
+✔ shipped classic bootstrap passes a canonical URL and retained version to the pinned loader (1.8488ms)
+✔ the shipped selector preserves canonical and numeric legacy URLs without interpreting tokens (1.0618ms)
+✔ foreign origins, scopes, credentials, fragments and noncanonical URL spellings fall back (0.7115ms)
+✔ only one literal ASCII numeric v parameter is accepted (0.7303ms)
+✔ the existing controller URL wins over the new loader token on every boot (1.124ms)
+✔ missing or denied controller access cannot stop the classic loader (5.7872ms)
+✔ entrypoint initialization errors retain the shipped visible error callback and rejection (1.2269ms)
+✔ loader rejection retains the shipped visible error callback and rejection (0.7512ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 380.5005
