@@ -1,0 +1,72 @@
+[
+  {
+    "licenseHeader": "The MIT License\n\nCopyright (c) 2013-2021 Brendan Duncan.\nAll rights reserved.\n",
+    "licenseFile": "LICENSE",
+    "version": "4.0.9",
+    "licenseSha256": "32f97d332eae7453ec4079858e6f1d74be85beeb6d3881068b47d02a379cccea",
+    "name": "archive"
+  },
+  {
+    "licenseHeader": "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION",
+    "licenseFile": "LICENSE",
+    "version": "2.2.9",
+    "licenseSha256": "cc4d4de0920b0d3912203b5d9aa76728ac4a11087f55da9ea00576db7d1e34e2",
+    "name": "barcode"
+  },
+  {
+    "licenseHeader": "MIT License\n\nCopyright (c) 2020 Mahdi K. Fard\n\nPermission is hereby granted, free of charge, to any person obtaining a copy",
+    "licenseFile": "LICENSE",
+    "version": "2.0.13",
+    "licenseSha256": "55a7db11d87de5d70e7de04e41abec1d25f4f7dc12d67261ed747403a2280d3e",
+    "name": "bidi"
+  },
+  {
+    "licenseHeader": "The MIT License\n\nCopyright (c) 2013-2022 Brendan Duncan.\nAll rights reserved.\n",
+    "licenseFile": "LICENSE",
+    "version": "4.5.4",
+    "licenseSha256": "f3c17da84e0780e1c334325c73098257c32221d62498ed55ef3c1361904925aa",
+    "name": "image"
+  },
+  {
+    "licenseHeader": "Copyright (c) 2018 Dan Field\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights",
+    "licenseFile": "LICENSE",
+    "version": "1.1.0",
+    "licenseSha256": "f4fc0fe1e273823b06540b3b948640ff81f3a5c5dc7088972eef662fe450ad77",
+    "name": "path_parsing"
+  },
+  {
+    "licenseHeader": "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION",
+    "licenseFile": "LICENSE",
+    "version": "3.11.3",
+    "licenseSha256": "cc4d4de0920b0d3912203b5d9aa76728ac4a11087f55da9ea00576db7d1e34e2",
+    "name": "pdf"
+  },
+  {
+    "licenseHeader": "The MIT License\n\nCopyright (c) 2006-2023 Lukas Renggli.\nAll rights reserved.\n",
+    "licenseFile": "LICENSE",
+    "version": "6.0.2",
+    "licenseSha256": "5fcf06da398e047a219dfbe7f4b39e83720003c971cc8e9ee40d057f979bdd6d",
+    "name": "petitparser"
+  },
+  {
+    "licenseHeader": "MIT License\n\nCopyright (c) 2020 Brett Sutton\n\nPermission is hereby granted, free of charge, to any person obtaining a copy",
+    "licenseFile": "LICENSE",
+    "version": "6.5.4",
+    "licenseSha256": "aaf6271abd048deb3125828613f1797b7556472de6c7acd7103bd43e9cb6a84b",
+    "name": "posix"
+  },
+  {
+    "licenseHeader": "Copyright 2014, the Dart QR project authors. All rights reserved.\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:\n",
+    "licenseFile": "LICENSE",
+    "version": "3.0.3",
+    "licenseSha256": "1d6c0bc8208cd835577eeb9195dc646f092728b62803abd60c404d984524abf7",
+    "name": "qr"
+  },
+  {
+    "licenseHeader": "The MIT License\n\nCopyright (c) 2006-2023 Lukas Renggli.\nAll rights reserved.\n",
+    "licenseFile": "LICENSE",
+    "version": "6.5.0",
+    "licenseSha256": "5fcf06da398e047a219dfbe7f4b39e83720003c971cc8e9ee40d057f979bdd6d",
+    "name": "xml"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "browser": "chrome",
+    "actualDownload": true,
+    "pages": 1,
+    "sevenEthiopicGlyphs": true,
+    "embeddedFonts": true,
+    "draftLabel": true,
+    "sha256": "d7c144500a662c5d3734dec486d3b49a537c65fa52c5ad926bf3a98bb520c209"
+  },
+  {
+    "browser": "edge",
+    "actualDownload": true,
+    "pages": 1,
+    "sevenEthiopicGlyphs": true,
+    "embeddedFonts": true,
+    "draftLabel": true,
+    "sha256": "43a78400f99e11e2428d2ab10a563f8b379ce30acfceae02a29ffd55348625d0"
+  }
+]

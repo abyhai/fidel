@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18 — Teacher reference and printable Ethiopic sheets
+
+- Added a gated curriculum browser with actual draft/review status, per-learner provisional visual-matching starting points and an honest empty reviewed-lesson list.
+- Added offline original PDF copy sheets with embedded bundled fonts and draft/version labels, plus explicit browser/Android/iOS document-export ports with cancellation/error handling.
+- Added actual bilingual PDF renders, text/font/bounds verification, narrow-layout regressions and browser download/no-progress checks. See [teacher architecture and limits](docs/phase-13-teacher-tools.md).
+
 ## 2026-12-18 — Family summary backup and retained observations
 
 - Added gated age editing and a varied grown-up interaction, retaining learner progress and stable in-progress challenges.

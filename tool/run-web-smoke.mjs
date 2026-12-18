@@ -91,6 +91,8 @@ let sessionId;
 let bridgeReady = false;
 let productionRenderers = [];
 let browserVersion;
+const documentDownloads = [];
+const documentDownloadProgress = new Map();
 // Flutter's semantics may live in an open shadow root (notably CanvasKit).
 const deepElements = `(function collect(root = document) {
   const elements = [...root.querySelectorAll('*')];
@@ -110,6 +112,10 @@ class CdpClient {
         clearTimeout(pending.timeout); this.pending.delete(message.id);
         if (message.error) pending.reject(new Error(JSON.stringify(message.error)));
         else pending.resolve(message.result);
+      } else if (message.method === 'Browser.downloadWillBegin') {
+        documentDownloads.push(message.params);
+      } else if (message.method === 'Browser.downloadProgress') {
+        documentDownloadProgress.set(message.params.guid, message.params.state);
       } else if (message.method === 'Runtime.exceptionThrown') {
         exceptions.push(message.params.exceptionDetails.exception?.description ?? message.params.exceptionDetails.text);
       } else if (message.method === 'Network.requestWillBeSent') {
@@ -204,6 +210,17 @@ async function clickLabel(label) {
   }, `click target: ${label}`);
   await client.send('Input.dispatchMouseEvent', { type: 'mousePressed', ...rectangle, button: 'left', clickCount: 1 }, sessionId);
   await client.send('Input.dispatchMouseEvent', { type: 'mouseReleased', ...rectangle, button: 'left', clickCount: 1 }, sessionId);
+}
+
+async function revealLowerControl(label) {
+  await waitFor(async () => {
+    const present = await evaluate(`${deepElements}.some(element =>
+      element.matches('[flt-tappable], [role="button"], button') &&
+      [element.getAttribute('aria-label') ?? '', element.innerText ?? ''].some(text => text === ${JSON.stringify(label)} || text.startsWith(${JSON.stringify(label + ' ')})))`);
+    if (present) return true;
+    await client.send('Input.dispatchMouseEvent', {type:'mouseWheel',x:640,y:600,deltaX:0,deltaY:500},sessionId);
+    return false;
+  }, `reveal lower control: ${label}`);
 }
 
 async function screenshot(name) {
@@ -391,6 +408,20 @@ async function playEvidenceActivities() {
   await waitForText('Recorded activities'); await screenshot('learning-report-320');
   await client.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false }, sessionId);
   await clickLabel('Back');
+  await revealLowerControl('Teacher Academy');
+  await clickLabel('Teacher Academy');
+  await waitForText('No educator-approved lessons are bundled yet.');
+  await waitForText('not a reading placement');
+  await revealLowerControl('ሀ'); await clickLabel('ሀ');
+  await clickLabel('Export draft copy sheet');
+  const worksheet = await waitFor(() => documentDownloads.find(item => item.suggestedFilename === 'fidel-family-1200-en.pdf'), 'the actual worksheet download');
+  await waitFor(() => documentDownloadProgress.get(worksheet.guid) === 'completed', 'completed worksheet download');
+  const worksheetBytes = await readFile(join(artifactDirectory, worksheet.guid));
+  assert.equal(worksheetBytes.subarray(0,5).toString('ascii'), '%PDF-');
+  await writeFile(join(artifactDirectory, worksheet.suggestedFilename), worksheetBytes);
+  await screenshot('teacher-academy');
+  assert.deepEqual(await inspect(), played, 'Teacher browsing and PDF export must not fabricate any learning.');
+  await clickLabel('Back'); await waitForText('Every little explorer');
   return played;
 }
 
@@ -402,6 +433,7 @@ try {
   const socket = new WebSocket(`ws://127.0.0.1:${Number(activePort[0])}${activePort[1]}`);
   await once(socket, 'open');
   client = new CdpClient(socket);
+  await client.send('Browser.setDownloadBehavior', { behavior:'allowAndName', downloadPath:artifactDirectory, eventsEnabled:true });
   browserVersion = await client.send('Browser.getVersion');
   const target = await client.send('Target.createTarget', { url: 'about:blank' });
   sessionId = (await client.send('Target.attachToTarget', { targetId: target.targetId, flatten: true })).sessionId;
