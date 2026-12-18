@@ -15,6 +15,13 @@ Detective's original seed vector and legacy due ordering are preserved. A
 polling prototype exposed pending-timer lifecycle regressions and was replaced
 with Home-entry/resume refreshes. No test timers/assertions were disabled.
 
+Hosted browser acceptance exposed a smoke expectation that advanced activity
+totals alone after the fifth round's answer. The harness now also asserts the
+exact target reference, independent result, per-target counters, streak, due
+interval and session cursor, while retaining the full snapshot, other-learner
+and unchanged-envelope assertions. The initial failed browser head is not merge
+evidence; the PR records the corrected exact head separately.
+
 ## Foundation validation (historical)
 
 Integration local validation: baseline 570 native tests; 578 native and 320 each

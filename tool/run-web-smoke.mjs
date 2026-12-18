@@ -468,14 +468,14 @@ try {
     record.payload.session.status === 'completed' && record.payload.completion !== null));
   await clickLabel('Play'); await waitForText('Fidel Detective');
   await clickLabel('Let’s play');
-  await clickLabel(await matchingTarget());
+  const fifthTarget = await matchingTarget();
+  await clickLabel(fifthTarget);
   await waitForAttempts('detective', 7);
   await waitForText('Next');
   const afterAnswer = structuredClone(played);
   const expectedDetective = activitySummary(afterAnswer, 'detective');
   expectedDetective.attempts++;
   expectedDetective.independentCorrect++;
-  assert.deepEqual(await inspect(), afterAnswer, 'The fifth round records one independent A answer without completion or changes to other skills/learners.');
   const liveRecords = await storedSessionRecords();
   assert.equal(liveRecords.length, 5);
   const originalIds = new Set(completedRecords.map(record => record.id));
@@ -483,6 +483,32 @@ try {
   assert.equal(liveRound.profileId, 'smoke-a');
   assert.equal(liveRound.payload.session.status, 'active');
   assert.equal(liveRound.payload.completion, null);
+  const observed = liveRound.payload.attempts;
+  assert.equal(observed.length, 1, 'The fifth round has exactly one committed answer.');
+  const attempt = observed[0];
+  assert.deepEqual(attempt.result, { schemaVersion: '1', correct: true, assistance: 'none' });
+  assert.equal(attempt.skill, 'visualMatching');
+  assert.equal(attempt.item.itemId, `fidel.glyph.u${fifthTarget.codePointAt(0).toString(16).padStart(4, '0')}`);
+  const rows = afterAnswer.evidence['smoke-a'].progress;
+  const index = rows.findIndex(row => row.skill === attempt.skill && row.item.itemId === attempt.item.itemId && row.item.curriculumVersion === attempt.item.curriculumVersion);
+  const previous = index < 0 ? {
+    schemaVersion: '1', rulesVersion: 'adaptive.provisional.1', skill: attempt.skill, item: attempt.item,
+    independentCorrect: 0, assistedCorrect: 0, incorrect: 0, streak: 0, stage: 0, support: 0,
+    observedMs: null, dueMs: null, reviewSession: null, supportPrompt: null,
+  } : rows[index];
+  const expectedProgress = structuredClone(previous);
+  expectedProgress.independentCorrect++;
+  expectedProgress.streak++;
+  expectedProgress.support = 0;
+  expectedProgress.supportPrompt = null;
+  expectedProgress.observedMs = Math.max(previous.observedMs ?? 0, attempt.occurredAtMs);
+  if (previous.reviewSession !== attempt.sessionId && (previous.dueMs === null || previous.dueMs <= expectedProgress.observedMs)) {
+    expectedProgress.stage = Math.min(previous.stage + 1, 5);
+    expectedProgress.reviewSession = attempt.sessionId;
+    expectedProgress.dueMs = expectedProgress.observedMs + [1, 3, 7, 14, 30][expectedProgress.stage - 1] * 86400000;
+  }
+  if (index < 0) rows.push(expectedProgress); else rows[index] = expectedProgress;
+  assert.deepEqual(await inspect(), afterAnswer, 'The fifth round records one independent A answer and its exact target progress, without completion or changes to other skills/learners.');
   await clickLabel('Family profiles'); await waitForText('Explorer 2');
   await clickLabel('Explorer 2');
   await waitForText('Switch explorers? Your saved answers stay. Open rounds will end.');
