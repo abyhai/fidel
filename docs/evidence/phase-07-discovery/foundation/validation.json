@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1",
+  "completedAtUtc": "2026-12-18T00:03:54.8782898Z",
+  "source": {
+    "head": "b2b20e2fc8a7c57c0a8ca862f4190f666bf81f87",
+    "tree": "850844def0206373b3b7109b77fc755194e2274d",
+    "status": [
+      "?? lib/features/games/presentation/",
+      "?? test/game_adventure_grid_test.dart",
+      "?? test/game_presentation_catalog_test.dart"
+    ],
+    "files": [
+      {
+        "path": "mobile/lib/features/games/presentation/game_presentation_catalog.dart",
+        "sha256": "da0fcfc4f6dcb39d4f5ced09bdcdef0d714f95cf822d5efcc828511a93246892"
+      },
+      {
+        "path": "mobile/lib/features/games/presentation/game_presentation_providers.dart",
+        "sha256": "df0ffe13e1974f9df1aa88a9bba981a6217f6b0221ff78f96607ca64ef55bf25"
+      },
+      {
+        "path": "mobile/lib/features/games/presentation/game_adventure_grid.dart",
+        "sha256": "fff0f86d9975ddc93ad60441a8836bb06208a4f5c10689be44b2e9d772e87b98"
+      },
+      {
+        "path": "mobile/test/game_presentation_catalog_test.dart",
+        "sha256": "42a89638dd9a3432158856cddf82347ad50c264f4c5e45d395c03ba156241d61"
+      },
+      {
+        "path": "mobile/test/game_adventure_grid_test.dart",
+        "sha256": "959f95cb2bde50ca7098380eb934bf25026d2d1424551c538fbe5e58b84bf4c8"
+      }
+    ],
+    "scope": "Only five new files; existing screens/App/core/helper/browserentry/dependencies unchanged. Catalog andgrid are not yet live consumers."
+  },
+  "toolchain": {
+    "flutter": "3.27.4",
+    "frameworkRevision": "d8a9f9a52e5af486f80d932e838ee93861ffd863",
+    "engineRevision": "82bd5b7209295a5b7ff8cae0df96e7870171e3a5",
+    "dart": "3.6.2",
+    "pubCache": "J:/fidel/fidel/.tools/pub-cache",
+    "chrome": "158.0.8127.108",
+    "edge": "159.0.4402.55"
+  },
+  "dependencies": [
+    {
+      "path": "mobile/pubspec.yaml",
+      "sha256": "a17a84ca151939db9400fb1e595c2ba87539ed44f58ca5e2911796f37ae97f3e"
+    },
+    {
+      "path": "mobile/pubspec.lock",
+      "sha256": "fdfd4764dbdaa40d78dc229a2dc67299503c7a3e549e293968a9e9fab01e13ed"
+    }
+  ],
+  "checks": [
+    {
+      "command": "flutter pub get --offline --enforce-lockfile",
+      "log": "pub-get.txt",
+      "exitCode": 0
+    },
+    {
+      "command": "flutter test --no-pub test/game_presentation_catalog_test.dart test/game_adventure_grid_test.dart --reporter expanded",
+      "log": "focused-vm-final.txt",
+      "exitCode": 0,
+      "passed": 14
+    },
+    {
+      "command": "flutter test --no-pub --platform chrome --web-renderer html test/game_presentation_catalog_test.dart test/game_adventure_grid_test.dart --reporter expanded",
+      "environment": {
+        "CHROME_EXECUTABLE": "C:/Program Files/Google/Chrome/Application/chrome.exe"
+      },
+      "log": "focused-chrome.txt",
+      "exitCode": 0,
+      "passed": 14
+    },
+    {
+      "command": "flutter test --no-pub --platform chrome --web-renderer html test/game_presentation_catalog_test.dart test/game_adventure_grid_test.dart --reporter expanded",
+      "environment": {
+        "CHROME_EXECUTABLE": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+      },
+      "log": "focused-edge.txt",
+      "exitCode": 0,
+      "passed": 14
+    },
+    {
+      "command": "flutter analyze --no-pub",
+      "log": "analyze.txt",
+      "exitCode": 0,
+      "issues": 0
+    },
+    {
+      "command": "dart format --output=none --set-exit-if-changed lib test tool",
+      "log": "format.txt",
+      "exitCode": 0,
+      "files": 147,
+      "changed": 0
+    }
+  ],
+  "initialDiagnostic": {
+    "log": "focused-vm.txt",
+    "passed": 13,
+    "failed": 1,
+    "cause": "New disabled-semantics test used addTearDown for SemanticsHandle, which runs too late for Flutter end-of-test verification.",
+    "fix": "Unchanged assertions wrapped in try/finally; handle disposed before test exits. No production behavior/API change."
+  },
+  "review": "Independent child source review approved all five files before the narrow test-cleanup correction. Root can review the final cleanup wrapping separately; no other source delta.",
+  "limitations": [
+    "This is an unused presentation foundation. It does not prove live registry-driven screen/start/navigation/storage integration or lifecycle owner guards.",
+    "Grid delegates onOpen; owner remains solely responsible for fresh/current callbacks, pending saves and exact retirement before navigation.",
+    "Factories construct widgets only; tests do not mount a new assessed task, navigate or create a session.",
+    "No full unrelated native suite, release builds or actual app smokes repeated for this unused slice, as explicitly assigned. Combined and live wiring acceptance follow the lifecycle checkpoint.",
+    "Widget tests cover bilingual320px2x layout and disabled semantics; no physical-device, screen-reader or human localization approval claim.",
+    "No new assessedkind/content/media/dependencies/persistedfields introduced; Word remains embeddedRead."
+  ]
+}

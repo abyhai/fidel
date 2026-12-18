@@ -1,0 +1,22 @@
+[
+  {
+    "path": "lib/features/games/presentation/game_presentation_catalog.dart",
+    "sha256": "da0fcfc4f6dcb39d4f5ced09bdcdef0d714f95cf822d5efcc828511a93246892"
+  },
+  {
+    "path": "lib/features/games/presentation/game_presentation_providers.dart",
+    "sha256": "df0ffe13e1974f9df1aa88a9bba981a6217f6b0221ff78f96607ca64ef55bf25"
+  },
+  {
+    "path": "lib/features/games/presentation/game_adventure_grid.dart",
+    "sha256": "fff0f86d9975ddc93ad60441a8836bb06208a4f5c10689be44b2e9d772e87b98"
+  },
+  {
+    "path": "test/game_presentation_catalog_test.dart",
+    "sha256": "42a89638dd9a3432158856cddf82347ad50c264f4c5e45d395c03ba156241d61"
+  },
+  {
+    "path": "test/game_adventure_grid_test.dart",
+    "sha256": "49438839da136006bf4a97965853b855ebecbbedb531c1f4e69f2dcb48109c61"
+  }
+]
