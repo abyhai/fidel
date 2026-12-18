@@ -85,6 +85,8 @@ void main() {
       'syntheticFixturesOnly': true
     };
     debugPrint('FIDEL_NATIVE_SQLITE_VERSION=${sqlite3.version}');
+    expect(sqlite3.version.versionNumber, greaterThanOrEqualTo(3051001),
+        reason: 'The updated native library must be linked, not an older copy');
   });
   registerSqliteSafetyContract(testRegistrar: _nativeCase);
   // Same assertions as VM/browser tests, registered as widget tests so native
