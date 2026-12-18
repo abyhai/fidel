@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-17 — Explicit learner-switch coordination foundation
+
+- Added an ephemeral parent request/owner contract and one-use callback fences for exact pending retry, acknowledged retirement and truthful preference/cleanup results through the existing driver queue.
+- Covered target deletion, expiry, cancellation, coverage, passive hydration, original launch binding, registration reentrancy and completed-intent cleanup without new persistence or automatic lifecycle writes.
+- Validated 42 new in-memory SQLite cases, 93 existing lifecycle cases and 473 native tests, then the combined catalog base: 494 native/277 each browser tests, analysis/154-file formatting, offline lock and a normal release build. [Actual Family and game-owner integration remains separate](docs/learner-switch-coordination.md).
+- Recorded the six accepted controls #37 and catalog #38 checks, including 3/3 iOS tests each.
+
 ## 2026-12-17 — Registry-backed game discovery
 
 - Connected the existing Play menu and Read header to typed bilingual registry mappings, preserving the original hero, custom icons, Train/Practice card order, palette and responsive layout.

@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "1",
+  "completedAtUtc": "2026-12-18T00:31:12.4423940Z",
+  "base": {
+    "head": "ed7dc82f9f6e00df0c81d54aa9c6dc88b40d25ee",
+    "tree": "f7675a728c4b80a858c6355dd73f52b8a337fd82",
+    "status": [
+      " M lib/features/games/game_lifecycle_controls.dart",
+      "?? lib/features/games/learner_switch_coordinator.dart",
+      "?? test/learner_switch_coordinator_test.dart"
+    ]
+  },
+  "finalHead": "ed7dc82f9f6e00df0c81d54aa9c6dc88b40d25ee",
+  "finalTree": "f7675a728c4b80a858c6355dd73f52b8a337fd82",
+  "source": [
+    {
+      "path": "mobile/lib/features/games/learner_switch_coordinator.dart",
+      "sha256": "af41e02250483050ed12fa552ec333340c2cacfc2dc4b91bffe45a579d0aa3d9"
+    },
+    {
+      "path": "mobile/lib/features/games/game_lifecycle_controls.dart",
+      "sha256": "8d9b3729c1176ba689ea501462472e0d8bd0e97b0a540d683fec48b11c414754"
+    },
+    {
+      "path": "mobile/test/learner_switch_coordinator_test.dart",
+      "sha256": "14286638647fb59c29f910037475fa2702cf991de103216f46a7dd49ba3a4e4b"
+    }
+  ],
+  "frozenManifest": "frozen-source.json",
+  "sourceUnchangedAfterFullRun": true,
+  "scope": "Three files only: new ephemeral coordinator/port contract, narrow existing bridge external capability entry, new realSQLite driver/round tests. No App/Profile/Chooser/four-owner registration or live selection wiring.",
+  "toolchain": {
+    "flutter": "3.27.4",
+    "frameworkRevision": "d8a9f9a52e5af486f80d932e838ee93861ffd863",
+    "engineRevision": "82bd5b7209295a5b7ff8cae0df96e7870171e3a5",
+    "dart": "3.6.2",
+    "pubCache": "J:/fidel/fidel/.tools/pub-cache",
+    "nativeSqlitePath": "J:/fidel/fidel/.tools/native"
+  },
+  "dependencies": [
+    {
+      "path": "mobile/pubspec.yaml",
+      "sha256": "a17a84ca151939db9400fb1e595c2ba87539ed44f58ca5e2911796f37ae97f3e"
+    },
+    {
+      "path": "mobile/pubspec.lock",
+      "sha256": "fdfd4764dbdaa40d78dc229a2dc67299503c7a3e549e293968a9e9fab01e13ed"
+    }
+  ],
+  "checks": [
+    {
+      "command": "flutter pub get --offline --enforce-lockfile",
+      "log": "pub-get.txt",
+      "exitCode": 0
+    },
+    {
+      "command": "flutter test --no-pub test/learner_switch_coordinator_test.dart --reporter expanded",
+      "log": "focused-switch-maintenance-gate.txt",
+      "exitCode": 0,
+      "passed": 42
+    },
+    {
+      "command": "flutter test --no-pub test/evidence_game_driver_test.dart test/evidence_game_driver_lifecycle_test.dart test/game_round_test.dart test/matching_lifecycle_controls_test.dart test/sequencing_lifecycle_controls_test.dart --reporter expanded",
+      "log": "existing-lifecycle-regressions.txt",
+      "exitCode": 0,
+      "passed": 93
+    },
+    {
+      "command": "flutter test --no-pub --reporter expanded",
+      "log": "full-native-tests.txt",
+      "exitCode": 0,
+      "passed": 473
+    },
+    {
+      "command": "flutter analyze --no-pub",
+      "log": "analyze-final.txt",
+      "exitCode": 0,
+      "issues": 0
+    },
+    {
+      "command": "dart format --output=none --set-exit-if-changed lib test tool",
+      "log": "format-final.txt",
+      "exitCode": 0,
+      "files": 148,
+      "changed": 0
+    }
+  ],
+  "diagnostics": [
+    {
+      "log": "analyze-initial.txt",
+      "result": "8test-only brace infos; no compile errors",
+      "resolution": "Added braces in new test only; finalanalysisclean."
+    },
+    {
+      "log": "focused-switch-initial.txt",
+      "passed": 41,
+      "failed": 1,
+      "cause": "New deletion test expected immediate confirmation while real unknown-session recovery still ran deferred prune maintenance.",
+      "resolution": "Test now holds actual pruneEntered/pruneBarrier, asserts blocked/no selection/no fresh command/same request, waits concrete write-lock completion, then explicitly retries."
+    },
+    {
+      "log": "focused-switch-final.txt",
+      "passed": 42,
+      "note": "Intermediate pass using microtask drain retained; authoritative final fixture strengthens this with actual maintenance barrier in focused-switch-maintenance-gate.txt."
+    }
+  ],
+  "review": "Root and independent peer reviewed normal bridge fences, explicit private-issued capabilities, generation/reentrancy/target-lifetime protections; prior confirmed issues fixed with regressions. presentationLearnerId refinement approved by root and tested against passiveB/pendingA.",
+  "behavior": [
+    "Exact start/answer/finish/abandon retries stay in the existing EvidenceGameDriver queue; no copied commands, session envelopes or history.",
+    "Private one-use owner/currentdriver/action/request/operation capability; ordinary bridge controls still need active/current route.",
+    "Valid same-round ACK can retire after requester coverage/cancel; no new preference write then.",
+    "Completed intent and cleanup references release before publication; explicit reconciliation cancels deleted waiting/failed targets; getters remain passive.",
+    "Allsafe completed andidle logicalowner ports reset after confirmedselection, no abandon for terminal/deleted/expired states; late selection ACK truthfully exposes selectionCommitted on cleanup failure.",
+    "Passive hydration preservesoriginallearnerbinding; explicitsameIDB request resolvesretainedA orpendinglaunchA ratherthanrelabeling it."
+  ],
+  "limitations": [
+    "Real SQLite foundation tests use abstract mounted-owner ports; they do not prove actual AppShell/Profile/Chooser/4screen registration, navigation, new age defaults or visual reset behavior.",
+    "Stage2 composition must use private exposure-scoped Family/Chooser tokens, revoke/cancel on coverage/tab/appinactive/disposal, and reject stale controls after re-exposure. Momentary foreground predicate alone is insufficient.",
+    "Stable root keys, valid-active tab visibility, synchronous launch-learner capture, full owner presentation cleanup, inline notice and hydration listeners remain stage2 work.",
+    "No new browser-coordinator/build/hosted/physical/accessibility claim for this unused slice; combined acceptance follows catalog merge and wiring.",
+    "No new persistence/schema/content/recordings/dependencies/childhistory/automaticlifecyclewrites."
+  ],
+  "gitStatus": [
+    " M lib/features/games/game_lifecycle_controls.dart",
+    "?? lib/features/games/learner_switch_coordinator.dart",
+    "?? test/learner_switch_coordinator_test.dart"
+  ]
+}

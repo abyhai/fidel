@@ -1,0 +1,14 @@
+[
+  {
+    "path": "mobile/lib/features/games/learner_switch_coordinator.dart",
+    "sha256": "af41e02250483050ed12fa552ec333340c2cacfc2dc4b91bffe45a579d0aa3d9"
+  },
+  {
+    "path": "mobile/lib/features/games/game_lifecycle_controls.dart",
+    "sha256": "8d9b3729c1176ba689ea501462472e0d8bd0e97b0a540d683fec48b11c414754"
+  },
+  {
+    "path": "mobile/test/learner_switch_coordinator_test.dart",
+    "sha256": "14286638647fb59c29f910037475fa2702cf991de103216f46a7dd49ba3a4e4b"
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "recordedAtUtc": "2026-12-18T00:47:47.9600685Z",
+  "normalizations": [
+    {
+      "path": "docs/evidence/phase-07-switch\\foundation\\focused-switch-initial.txt",
+      "change": "Removed terminal trailing spaces only; original bytes preserved in .raw.gz",
+      "rawSha256": "b4269ccc6ef4e1d54f7c8d549d3fe3b84f1c1ac025ed3425a3a382a834286460",
+      "readableSha256": "80d9b3e9823631c002a5eb462d86c26cdb663ac7df5836d5ade2187c055e7ce5"
+    },
+    {
+      "path": "docs/evidence/phase-07-switch\\foundation\\analyze-initial.txt",
+      "change": "Removed terminal trailing spaces only; original bytes preserved in .raw.gz",
+      "rawSha256": "3227ac05728ca4bef1dc2d30200447ef913d5d2e58db0e4f1f2f43bb7f84daf3",
+      "readableSha256": "59cd0a4462e8b9d539bc6e971d9fe645aa43d3d77c2405699df8734b7a3907bb"
+    },
+    {
+      "path": "docs/evidence/phase-07-switch\\foundation\\analyze-final.txt",
+      "change": "Removed terminal trailing spaces only; original bytes preserved in .raw.gz",
+      "rawSha256": "9dd0f2f478d481ceb34c42e8add68da12f969022599ea5ca756df8a9391452d1",
+      "readableSha256": "7f4c7f58357dd5e64a990c701b214c1f3d9bbd8add0e7cabcc9bc9fa7e67ccd0"
+    },
+    {
+      "path": "docs/evidence/phase-07-switch\\combined\\production-build.txt",
+      "change": "Removed terminal trailing spaces only; original bytes preserved in .raw.gz",
+      "rawSha256": "7868d4eab70fe0d2d4c65850e913793affea88b7edb7a8b6ca330145cf5a3ca0",
+      "readableSha256": "4992a7769f97d522b413ab2da41fbc80ce9b067f103b51f64474944ea7c776ce"
+    },
+    {
+      "path": "docs/evidence/phase-07-switch\\combined\\analyze.txt",
+      "change": "Removed terminal trailing spaces only; original bytes preserved in .raw.gz",
+      "rawSha256": "65ded942da94a8edf7868aafdc7e7419bfc1c17adf1dfe9ed8483da4c3e69749",
+      "readableSha256": "caf2af19018ec8d166bf696ebe67b177cadc397744431cb1ea8c9b76ee191a79"
+    }
+  ],
+  "scope": "Original473 and combined494 boundaries remain distinct. Foundation42 coordinator cases use real in-memory SQLite. Source inputs unchanged after documentation reconciliation."
+}

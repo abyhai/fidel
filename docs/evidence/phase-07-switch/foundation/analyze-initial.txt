@@ -1,0 +1,12 @@
+Analyzing mobile...
+
+   info - Statements in an if should be enclosed in a block - test\learner_switch_coordinator_test.dart:57:7 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - test\learner_switch_coordinator_test.dart:60:7 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - test\learner_switch_coordinator_test.dart:79:11 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - test\learner_switch_coordinator_test.dart:217:7 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - test\learner_switch_coordinator_test.dart:219:7 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - test\learner_switch_coordinator_test.dart:329:60 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - test\learner_switch_coordinator_test.dart:1050:9 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - test\learner_switch_coordinator_test.dart:1124:9 - curly_braces_in_flow_control_structures
+
+8 issues found. (ran in 6.4s)

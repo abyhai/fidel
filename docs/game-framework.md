@@ -23,11 +23,12 @@ driver already used by these screens.
 No new game, lesson, linguistic rule, recording, framework dependency, database
 schema, stored seed or child-data field is introduced. [Registry-driven
 presentation](game-presentation-catalog.md) now supplies the existing Play menu and
-Read header, with guarded local destination construction; the candidate passes
-452 native/277 each browser tests, both builds and full app/offline flows.
-Shell coordination remains separate work. [Visible pause/restart/exit
-controls](game-lifecycle-controls.md) also pass local validation on all four consumers
-and await hosted acceptance. This foundation alone does not complete the Phase 07 acceptance
+Read header, with guarded local destination construction; PR #38 is accepted after
+six checks, 452 native/277 each browser tests, both builds/full app flows and 3/3
+iOS tests. [Visible pause/restart/exit controls](game-lifecycle-controls.md) are
+also accepted in PR #37. The [learner-switch API](learner-switch-coordination.md)
+passes 494 native/277 each browser tests on the combined base, but actual
+AppShell/Family/Chooser integration remains. This foundation alone does not complete the Phase 07 acceptance
 criteria or establish release readiness.
 
 ## Modules and contracts
