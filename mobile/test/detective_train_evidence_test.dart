@@ -107,8 +107,11 @@ class _GameFixture {
 }
 
 Future<void> _tap(WidgetTester tester, Finder finder) async {
-  await tester.scrollUntilVisible(finder, 150,
-      scrollable: find.byType(Scrollable).first);
+  if (finder.evaluate().isEmpty) {
+    await tester.scrollUntilVisible(finder, 150,
+        scrollable: find.byType(Scrollable).first);
+  }
+  await tester.ensureVisible(finder);
   await tester.pumpAndSettle();
   await tester.tap(finder);
   await tester.pumpAndSettle();
@@ -119,7 +122,13 @@ String _detectiveTarget(WidgetTester tester) => tester
         of: find.byType(AnimatedSwitcher), matching: find.byType(Text)))
     .data!;
 
-List<String> _trainOrders(WidgetTester tester) {
+Future<List<String>> _trainOrders(WidgetTester tester) async {
+  final heading = find.text('Which letter comes next?');
+  await tester.scrollUntilVisible(heading, 150,
+      scrollable: find.byType(Scrollable).first);
+  await tester.ensureVisible(heading);
+  await tester.pumpAndSettle();
+  expect(find.byType(OutlinedButton), findsNWidgets(7));
   final choices = tester
       .widgetList<Text>(find.descendant(
           of: find.byType(OutlinedButton), matching: find.byType(Text)))
@@ -230,7 +239,7 @@ void main() {
     await fixture.pump(tester, const FamilyTrainScreen(amharic: false));
     expect(fixture.rawSessionCount(), 0);
     await _tap(tester, find.text('Start Family Train'));
-    final orders = _trainOrders(tester);
+    final orders = await _trainOrders(tester);
     for (final glyph in orders.take(6)) {
       await _tap(tester, find.widgetWithText(OutlinedButton, glyph));
     }
@@ -280,7 +289,7 @@ void main() {
     addTearDown(fixture.dispose);
     await fixture.pump(tester, const FamilyTrainScreen(amharic: false));
     await _tap(tester, find.text('Start Family Train'));
-    final orders = _trainOrders(tester);
+    final orders = await _trainOrders(tester);
     final target = orders.first;
     final staleChoice = tester
         .widget<OutlinedButton>(find.widgetWithText(OutlinedButton, target))
@@ -339,10 +348,14 @@ void main() {
     await controller.selectLearner('learnerB');
     await fixture.pump(tester, const FamilyTrainScreen(amharic: false));
     await _tap(tester, find.text('Start Family Train'));
-    final orders = _trainOrders(tester);
+    final orders = await _trainOrders(tester);
     await controller.profiles((profiles) =>
         profiles.where((profile) => profile.id != 'learnerA').toList());
     await controller.selectLearner('learnerC');
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+        find.text('This round belongs to Explorer 1.'), -150,
+        scrollable: find.byType(Scrollable).first);
     await tester.pumpAndSettle();
     expect(find.text('This round belongs to Explorer 1.'), findsOneWidget);
     expect(find.text('This round belongs to Explorer 2.'), findsNothing);
@@ -379,8 +392,10 @@ void main() {
     addTearDown(fixture.dispose);
     await fixture.pump(tester, const FamilyTrainScreen(amharic: false));
     await _tap(tester, find.text('Start Family Train'));
-    await _tap(tester,
-        find.widgetWithText(OutlinedButton, _trainOrders(tester).first));
+    await _tap(
+        tester,
+        find.widgetWithText(
+            OutlinedButton, (await _trainOrders(tester)).first));
     expect(find.text('1 / 7'), findsOneWidget);
     fixture.now = fixture.now.add(const Duration(days: 90));
     await tester.pump(const Duration(minutes: 1));

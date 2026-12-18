@@ -10,10 +10,12 @@ class GameEvidenceStatus extends StatelessWidget {
       {super.key,
       required this.driver,
       required this.amharic,
-      required this.storageBusy});
+      required this.storageBusy,
+      this.onRetry});
   final EvidenceGameDriver driver;
   final bool amharic;
   final bool storageBusy;
+  final VoidCallback? onRetry;
   @override
   Widget build(BuildContext context) {
     if (driver.error == null && !driver.busy) return const SizedBox.shrink();
@@ -46,7 +48,7 @@ class GameEvidenceStatus extends StatelessWidget {
             if (!driver.requiresNewRound && driver.hasPending) ...[
               const SizedBox(height: 10),
               FilledButton(
-                onPressed: storageBusy ? null : driver.retry,
+                onPressed: storageBusy ? null : onRetry ?? driver.retry,
                 child: Text(tr('Retry save', 'እንደገና አስቀምጥ')),
               ),
             ],
