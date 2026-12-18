@@ -4,6 +4,7 @@
 library;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'adaptive_learning_test.dart' as adaptive_learning;
 import 'reading_catalog_test.dart' as reading_catalog;
 import 'story_forest_test.dart' as story_forest;
 
@@ -31,6 +32,7 @@ import 'game_presentation_catalog_test.dart' as game_presentation;
 import 'game_adventure_grid_test.dart' as game_grid;
 
 void main() {
+  group('Adaptive skill mastery and planning', adaptive_learning.main);
   group('Reading package review gates', reading_catalog.main);
   group('Offline story reader', story_forest.main);
   group('Balloon visual plan', balloon_visual.main);
