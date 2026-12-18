@@ -8,6 +8,11 @@
 - Kept browsing out of learning evidence and preserved Word Builder's tile-sequencing reports, exact saves and learner lifecycle. Added review, navigation, narrow bilingual layout and real SQLite regressions plus actual font-loaded captures.
 - Extended the browser smoke to verify online and origin-stopped offline Story Forest browsing preserves learning envelopes. See the [Phase 09 handoff](docs/phase-09-handoff.md) for exact validation and remaining acceptance gates.
 
+## 2026-12-18 — Phase 08 Balloon visual foundation
+
+- Added an immutable validated presentation of existing matching questions with stationary choice identities, without new scoring, sessions, persistence or UI.
+- Added six portable foundation tests covering age defaults/overrides, fixed seed vectors, retry assistance, immutability and invalid inputs. Local focused validation passes 17 tests and analysis; all six hosted checks subsequently passed in merged PR #42. See [scope and next migration boundary](docs/balloon-visual-foundation.md).
+
 ## 2026-12-17 — Explicit learner-switch coordination foundation
 
 - Added an ephemeral parent request/owner contract and one-use callback fences for exact pending retry, acknowledged retirement and truthful preference/cleanup results through the existing driver queue.

@@ -9,6 +9,12 @@ Phase 09 handoff did not exist in fetched history; this file records the first
 actual Phase 09 checkpoint. Phase 08's separate branch/PR #42 is preserved and
 is not a dependency of this slice.
 
+Owner subsequently authorized merging all pending changes. PR #42 merged at
+`2020a6caf5367d66291555330aa91eb611ff8c4f`; PR #43 now reconciles that main commit.
+Both phase rows, changelog sections and all three Balloon/reading browser test
+groups are retained. Combined-head checks are recorded in PR #43 separately from
+the original checkpoints below. This does not complete either phase.
+
 Delivered engineering: versioned immutable reading package with provenance and
 fail-closed review/dependency validation; unchanged eight inherited draft words/art;
 category filtering and larger word text; guarded Story Forest navigation; reviewed
