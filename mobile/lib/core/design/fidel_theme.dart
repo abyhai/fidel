@@ -116,7 +116,9 @@ ThemeData fidelTheme() {
         style: TextButton.styleFrom(
             minimumSize: const Size(48, 48),
             textStyle: const TextStyle(
-                fontFamily: 'Nunito', fontWeight: FontWeight.w800))),
+                fontFamily: 'Nunito',
+                fontFamilyFallback: ['NotoSansEthiopic'],
+                fontWeight: FontWeight.w800))),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: FidelColors.paper,

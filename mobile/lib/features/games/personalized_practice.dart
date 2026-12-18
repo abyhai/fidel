@@ -9,6 +9,7 @@ import '../../core/journey/journey_controller.dart';
 import '../../core/learning/evidence_game_driver.dart';
 import '../../core/learning/evidence_providers.dart';
 import 'game_evidence_status.dart';
+import 'game_lifecycle_controls.dart';
 import 'matching_framework_providers.dart';
 import '../profiles/profile_screen.dart';
 
@@ -21,6 +22,7 @@ class PersonalizedPractice extends ConsumerStatefulWidget {
 }
 
 class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
+  late final GameLifecycleBridge lifecycle;
   GameRound? game;
   GamePrompt? answeredPrompt;
   String? profileId;
@@ -43,6 +45,16 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
   @override
   void initState() {
     super.initState();
+    lifecycle = GameLifecycleBridge(
+        driver: () => evidence,
+        round: () => game,
+        storageBusy: () => controlsBusy,
+        mounted: () => mounted,
+        active: () => gameViewIsActive(context),
+        refresh: () {
+          if (mounted) setState(() {});
+        },
+        reject: _rejectAcknowledgement);
     replaceEvidence();
   }
 
@@ -54,6 +66,7 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
   }
 
   void _clearDetails() {
+    lifecycle.clear();
     game?.invalidate();
     game = null;
     answeredPrompt = null;
@@ -99,6 +112,7 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
 
   @override
   void dispose() {
+    lifecycle.clear();
     game?.invalidate();
     answeredPrompt = null;
     _evidence?.removeListener(evidenceChanged);
@@ -120,7 +134,9 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
   Future<void> start(
       {EvidenceGameDriver? expectedDriver,
       GameRound? expectedGame,
-      bool requireNoGame = false}) async {
+      bool requireNoGame = false,
+      GameViewStamp? expectedView}) async {
+    if (expectedView != null && !lifecycle.accepts(expectedView)) return;
     if ((expectedDriver != null && !identical(expectedDriver, evidence)) ||
         (expectedGame != null && !identical(expectedGame, game)) ||
         (requireNoGame && game != null)) {
@@ -213,11 +229,15 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
   }
 
   Future<void> answer(String choiceId,
-      {GameRound? expectedGame, GamePrompt? expectedQuestion}) async {
+      {GameRound? expectedGame,
+      GamePrompt? expectedQuestion,
+      required GameViewStamp expectedView}) async {
+    if (!lifecycle.accepts(expectedView)) return;
     if (!mounted) return;
     final current = game;
     final prompt = expectedQuestion ?? current?.currentPrompt;
     if (controlsBusy ||
+        lifecycle.blocked ||
         evidence.hasPending ||
         evidence.requiresNewRound ||
         current == null ||
@@ -265,11 +285,15 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
   }
 
   Future<void> hint(
-      {GameRound? expectedGame, GamePrompt? expectedQuestion}) async {
+      {GameRound? expectedGame,
+      GamePrompt? expectedQuestion,
+      required GameViewStamp expectedView}) async {
+    if (!lifecycle.accepts(expectedView)) return;
     if (!mounted) return;
     final current = game;
     final prompt = expectedQuestion ?? current?.currentPrompt;
     if (controlsBusy ||
+        lifecycle.blocked ||
         evidence.hasPending ||
         evidence.requiresNewRound ||
         current == null ||
@@ -307,6 +331,56 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
             _rejectAcknowledgement(current);
           }
         });
+  }
+
+  void _returnToIntroduction() {
+    if (!mounted) return;
+    setState(() {
+      boundLearnerMissing = false;
+      _clearDetails();
+      replaceEvidence();
+      removedLength = null;
+      removedChoices = null;
+      failed = false;
+      storageNeedsReopen = false;
+    });
+  }
+
+  void requestRestart(GameViewStamp stamp) {
+    lifecycle.retire(stamp,
+        onRetired: _returnToIntroduction,
+        confirm: () => confirmGameRetirement(context,
+            amharic: widget.amharic, restarting: true));
+  }
+
+  void requestLeave(GameViewStamp stamp) {
+    final exiting = evidence;
+    lifecycle.retire(stamp,
+        onRetired: () {
+          if (!mounted) return;
+          setState(_clearDetails);
+          popRetiredGameRoute(context, lifecycle, exiting);
+        },
+        confirm: () => confirmGameRetirement(context, amharic: widget.amharic));
+  }
+
+  void requestSelectedExplorer(GameViewStamp stamp) {
+    final selected = ref.read(activeChildProvider);
+    lifecycle.retire(stamp,
+        onRetired: () {
+          _returnToIntroduction();
+          if (mounted &&
+              selected != null &&
+              ModalRoute.of(context)?.isCurrent == true &&
+              ref.read(activeChildProvider) == selected) {
+            start(
+                expectedDriver: evidence,
+                requireNoGame: true,
+                expectedView: lifecycle.stamp());
+          }
+        },
+        confirm: () => confirmGameRetirement(context,
+            amharic: widget.amharic, restarting: true));
   }
 
   @override
@@ -354,317 +428,341 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
         session != null && ref.watch(activeChildProvider) != profileId;
     final childSelected =
         ref.watch(activeChildProvider) != null && !needsProfile;
-    return Scaffold(
-      appBar: AppBar(title: Text(tr('My practice', 'የእኔ ልምምድ')), actions: [
-        IconButton(
-            tooltip: tr('Family profiles', 'የቤተሰብ መለያዎች'),
-            onPressed: controlsBusy ? null : openProfiles,
-            icon: const FidelIcon(FidelIconType.people,
-                color: FidelColors.primary)),
-      ]),
-      body: SafeArea(
-          child: Center(
-              child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 800),
-        child: ListView(
-            padding: const EdgeInsets.fromLTRB(24, 20, 24, 32),
-            children: [
-              if (boundLearnerMissing && removedLength != null) ...[
-                _notice(
-                    tr('This learner was removed. Start a new round to continue.',
-                        'ይህ መለያ ተሰርዟል። ለመቀጠል አዲስ ዙር ጀምር።'),
-                    error: true),
-                const SizedBox(height: 12),
-                _removedShell(),
-                const SizedBox(height: 20),
-              ],
-              if (session == null)
-                GameEvidenceStatus(
-                    driver: evidence,
-                    amharic: widget.amharic,
-                    storageBusy: storageBusy || busy),
-              if (session == null)
-                _introduction(context, childSelected, round)
-              else ...[
-                Text(
-                    tr('This round: Explorer $displayedExplorer',
-                        'ይህ ዙር፦ ተጫዋች $displayedExplorer'),
-                    style: const TextStyle(
-                        fontWeight: FontWeight.w800,
+    final view = lifecycle.stamp();
+    return GameRouteExitGuard(
+        bridge: lifecycle,
+        rootTab: false,
+        onExit: requestLeave,
+        child: Scaffold(
+          appBar: AppBar(
+              leading: BackButton(onPressed: () => requestLeave(view)),
+              title: Text(tr('My practice', 'የእኔ ልምምድ')),
+              actions: [
+                IconButton(
+                    tooltip: tr('Family profiles', 'የቤተሰብ መለያዎች'),
+                    onPressed: controlsBusy
+                        ? null
+                        : () {
+                            if (lifecycle.accepts(view)) openProfiles();
+                          },
+                    icon: const FidelIcon(FidelIconType.people,
                         color: FidelColors.primary)),
-                if (missing || switched) ...[
-                  const SizedBox(height: 10),
-                  _notice(
-                      missing
-                          ? tr(
-                              'This learner was removed. Start a new round to continue.',
-                              'ይህ መለያ ተሰርዟል። ለመቀጠል አዲስ ዙር ጀምር።')
-                          : tr(
-                              'You changed explorers. This round still belongs to the learner who started it.',
-                              'ተጫዋቹ ተቀይሯል። ይህ ዙር አሁንም ለጀመረው ተጫዋች ነው።'),
-                      error: missing),
-                  OutlinedButton(
-                      onPressed: controlsBusy
-                          ? null
-                          : () {
-                              if (!mounted ||
-                                  controlsBusy ||
-                                  !identical(round, evidence)) {
-                                return;
-                              }
-                              _clearDetails();
-                              replaceEvidence();
-                              setState(() {
-                                game = null;
-                                profileId = null;
-                                boundExplorer = null;
-                                boundLearnerMissing = false;
-                                message = '';
-                              });
-                              start();
-                            },
-                      child: Text(tr(
-                          'Start a new round for the selected explorer',
-                          'ለተመረጠው ተጫዋች አዲስ ዙር ጀምር'))),
-                  const SizedBox(height: 14),
-                ],
-                Text(tr('A LITTLE REVIEW, JUST FOR YOU', 'የእኔ ልምምድ'),
-                    style: const TextStyle(
-                        fontSize: 11,
-                        letterSpacing: 1.5,
-                        fontWeight: FontWeight.w800,
-                        color: FidelColors.primary)),
-                const SizedBox(height: 12),
-                Text(tr('One little discovery at a time.', 'በራስህ ፍጥነት ተማር።'),
-                    style: Theme.of(context).textTheme.headlineMedium),
-                const SizedBox(height: 20),
-                Semantics(
-                    label: tr(
-                        '${session.completedItemCount} of ${session.plannedItemCount} matches complete',
-                        '${session.completedItemCount} / ${session.plannedItemCount}'),
-                    child: ClipRRect(
-                        borderRadius: BorderRadius.circular(8),
-                        child: LinearProgressIndicator(
-                            value: session.completedItemCount /
-                                session.plannedItemCount,
-                            color: FidelColors.primary,
-                            backgroundColor: FidelColors.border,
-                            minHeight: 7))),
-                const SizedBox(height: 8),
-                Text(
-                    '${session.completedItemCount} / ${session.plannedItemCount}',
-                    textAlign: TextAlign.right,
-                    style: const TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                        color: FidelColors.muted)),
-                const SizedBox(height: 24),
-                if (session.finished)
-                  _completion(context, session)
-                else if (question != null) ...[
-                  Text(tr('Find this letter', 'ይህን ፊደል ፈልግ'),
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.titleLarge),
-                  const SizedBox(height: 18),
-                  Center(
-                      child: Semantics(
-                          label: tr('Target letter: ${question.targetGlyph}',
-                              'የሚፈለገው ፊደል፦ ${question.targetGlyph}'),
-                          child: ExcludeSemantics(
-                              child: Container(
-                            width: 180,
-                            height: 180,
-                            padding: const EdgeInsets.all(20),
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                                color: FidelColors.sky,
-                                borderRadius: BorderRadius.circular(48),
-                                border: Border.all(color: FidelColors.coral)),
-                            child: AnimatedSwitcher(
-                                duration:
-                                    MediaQuery.disableAnimationsOf(context)
-                                        ? Duration.zero
-                                        : const Duration(milliseconds: 180),
-                                child: FittedBox(
-                                    key: ValueKey(question.id),
-                                    fit: BoxFit.scaleDown,
-                                    child: Text(question.targetGlyph,
-                                        style: const TextStyle(
-                                            fontSize: 92,
-                                            height: 1.4,
-                                            color: FidelColors.primary)))),
-                          )))),
-                  const SizedBox(height: 28),
-                  Wrap(
-                      spacing: 12,
-                      runSpacing: 12,
-                      alignment: WrapAlignment.center,
-                      children: question.choices.map((choice) {
-                        final glyph = choice.glyph;
-                        return SizedBox(
-                            width: 92,
-                            height: 94,
-                            child: OutlinedButton(
-                              onPressed: controlsBusy ||
-                                      pending ||
-                                      missing ||
-                                      session.awaitingAdvance ||
-                                      !choice.enabled
-                                  ? null
-                                  : () => answer(choice.id,
-                                      expectedGame: session,
-                                      expectedQuestion: question),
-                              style: OutlinedButton.styleFrom(
-                                  padding: const EdgeInsets.all(12),
-                                  disabledForegroundColor: FidelColors.primary,
-                                  backgroundColor: picked == glyph
-                                      ? (correct == true
-                                          ? FidelColors.mint
-                                          : FidelColors.peach)
-                                      : FidelColors.lavender,
-                                  side: BorderSide(
-                                      color: picked == glyph
-                                          ? FidelColors.primary
-                                          : FidelColors.border,
-                                      width: picked == glyph ? 2 : 1),
-                                  shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(24))),
-                              child: FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: Text(glyph,
-                                      style: const TextStyle(fontSize: 40))),
-                            ));
-                      }).toList()),
-                  const SizedBox(height: 18),
-                  if (message.isNotEmpty)
-                    _notice(message, error: failed || correct == false),
-                  GameEvidenceStatus(
-                      driver: evidence,
-                      amharic: widget.amharic,
-                      storageBusy: storageBusy || busy),
-                  const SizedBox(height: 12),
-                  if (session.awaitingAdvance)
-                    FilledButton(
-                        onPressed: controlsBusy || pending || missing
-                            ? null
-                            : () {
-                                if (!mounted ||
-                                    controlsBusy ||
-                                    evidence.hasPending ||
-                                    !identical(game, session) ||
-                                    !identical(answeredPrompt, question)) {
-                                  return;
-                                }
-                                setState(() {
-                                  session.advance();
-                                  answeredPrompt = null;
-                                  message = '';
-                                  picked = null;
-                                  correct = null;
-                                  failed = false;
-                                });
-                              },
-                        child: Text(tr('Next', 'ቀጣይ')))
-                  else
-                    Center(
-                        child: TextButton.icon(
-                            icon: const FidelIcon(FidelIconType.spark,
-                                size: 18, color: FidelColors.primary),
-                            onPressed: controlsBusy ||
-                                    pending ||
-                                    missing ||
-                                    (evidence.session?.prompt?.id ==
-                                            question.id &&
-                                        evidence.session?.prompt?.hintUsed ==
-                                            true)
-                                ? null
-                                : () => hint(
-                                    expectedGame: session,
-                                    expectedQuestion: question),
-                            label: Text(tr('Hint', 'ፍንጭ')))),
-                ],
-              ],
-              if (busy)
-                Padding(
-                    padding: const EdgeInsets.only(top: 18),
-                    child: Semantics(
-                        liveRegion: true,
+              ]),
+          body: SafeArea(
+              child: Center(
+                  child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 800),
+            child: ListView(
+                padding: const EdgeInsets.fromLTRB(24, 20, 24, 32),
+                children: [
+                  if (boundLearnerMissing && removedLength != null) ...[
+                    _notice(
+                        tr('This learner was removed. Start a new round to continue.',
+                            'ይህ መለያ ተሰርዟል። ለመቀጠል አዲስ ዙር ጀምር።'),
+                        error: true),
+                    const SizedBox(height: 12),
+                    _removedShell(),
+                    const SizedBox(height: 20),
+                  ],
+                  if (session == null)
+                    GameEvidenceStatus(
+                        driver: evidence,
+                        onRetry: () => lifecycle.retry(view),
+                        amharic: widget.amharic,
+                        storageBusy: storageBusy || busy),
+                  if (session == null)
+                    _introduction(context, childSelected, round)
+                  else ...[
+                    Text(
+                        tr('This round: Explorer $displayedExplorer',
+                            'ይህ ዙር፦ ተጫዋች $displayedExplorer'),
+                        style: const TextStyle(
+                            fontWeight: FontWeight.w800,
+                            color: FidelColors.primary)),
+                    if (missing || switched) ...[
+                      const SizedBox(height: 10),
+                      _notice(
+                          missing
+                              ? tr(
+                                  'This learner was removed. Start a new round to continue.',
+                                  'ይህ መለያ ተሰርዟል። ለመቀጠል አዲስ ዙር ጀምር።')
+                              : tr(
+                                  'You changed explorers. This round still belongs to the learner who started it.',
+                                  'ተጫዋቹ ተቀይሯል። ይህ ዙር አሁንም ለጀመረው ተጫዋች ነው።'),
+                          error: missing),
+                      OutlinedButton(
+                          onPressed: controlsBusy || evidence.hasPending
+                              ? null
+                              : () => requestSelectedExplorer(view),
+                          child: Text(tr(
+                              'Start a new round for the selected explorer',
+                              'ለተመረጠው ተጫዋች አዲስ ዙር ጀምር'))),
+                      const SizedBox(height: 14),
+                    ],
+                    Text(tr('A LITTLE REVIEW, JUST FOR YOU', 'የእኔ ልምምድ'),
+                        style: const TextStyle(
+                            fontSize: 11,
+                            letterSpacing: 1.5,
+                            fontWeight: FontWeight.w800,
+                            color: FidelColors.primary)),
+                    const SizedBox(height: 12),
+                    Text(
+                        tr('One little discovery at a time.', 'በራስህ ፍጥነት ተማር።'),
+                        style: Theme.of(context).textTheme.headlineMedium),
+                    const SizedBox(height: 20),
+                    Semantics(
                         label: tr(
-                            'Getting your practice ready', 'ልምምዱን በማዘጋጀት ላይ'),
-                        child: const Center(
-                            child: SizedBox(
-                                width: 24,
-                                height: 24,
-                                child: CircularProgressIndicator(
-                                    strokeWidth: 2))))),
-            ]),
-      ))),
-    );
+                            '${session.completedItemCount} of ${session.plannedItemCount} matches complete',
+                            '${session.completedItemCount} / ${session.plannedItemCount}'),
+                        child: ClipRRect(
+                            borderRadius: BorderRadius.circular(8),
+                            child: LinearProgressIndicator(
+                                value: session.completedItemCount /
+                                    session.plannedItemCount,
+                                color: FidelColors.primary,
+                                backgroundColor: FidelColors.border,
+                                minHeight: 7))),
+                    const SizedBox(height: 8),
+                    Text(
+                        '${session.completedItemCount} / ${session.plannedItemCount}',
+                        textAlign: TextAlign.right,
+                        style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: FidelColors.muted)),
+                    const SizedBox(height: 24),
+                    if (!session.finished)
+                      GameLifecycleControls(
+                          bridge: lifecycle,
+                          amharic: widget.amharic,
+                          onRestart: requestRestart,
+                          onLeave: requestLeave),
+                    if (session.finished)
+                      _completion(context, session)
+                    else if (question != null && !lifecycle.showPausePanel) ...[
+                      Text(tr('Find this letter', 'ይህን ፊደል ፈልግ'),
+                          textAlign: TextAlign.center,
+                          style: Theme.of(context).textTheme.titleLarge),
+                      const SizedBox(height: 18),
+                      Center(
+                          child: Semantics(
+                              label: tr(
+                                  'Target letter: ${question.targetGlyph}',
+                                  'የሚፈለገው ፊደል፦ ${question.targetGlyph}'),
+                              child: ExcludeSemantics(
+                                  child: Container(
+                                width: 180,
+                                height: 180,
+                                padding: const EdgeInsets.all(20),
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                    color: FidelColors.sky,
+                                    borderRadius: BorderRadius.circular(48),
+                                    border:
+                                        Border.all(color: FidelColors.coral)),
+                                child: AnimatedSwitcher(
+                                    duration:
+                                        MediaQuery.disableAnimationsOf(context)
+                                            ? Duration.zero
+                                            : const Duration(milliseconds: 180),
+                                    child: FittedBox(
+                                        key: ValueKey(question.id),
+                                        fit: BoxFit.scaleDown,
+                                        child: Text(question.targetGlyph,
+                                            style: const TextStyle(
+                                                fontSize: 92,
+                                                height: 1.4,
+                                                color: FidelColors.primary)))),
+                              )))),
+                      const SizedBox(height: 28),
+                      Wrap(
+                          spacing: 12,
+                          runSpacing: 12,
+                          alignment: WrapAlignment.center,
+                          children: question.choices.map((choice) {
+                            final glyph = choice.glyph;
+                            return SizedBox(
+                                width: 92,
+                                height: 94,
+                                child: OutlinedButton(
+                                  onPressed: controlsBusy ||
+                                          pending ||
+                                          missing ||
+                                          session.awaitingAdvance ||
+                                          !choice.enabled
+                                      ? null
+                                      : () => answer(choice.id,
+                                          expectedGame: session,
+                                          expectedQuestion: question,
+                                          expectedView: view),
+                                  style: OutlinedButton.styleFrom(
+                                      padding: const EdgeInsets.all(12),
+                                      disabledForegroundColor:
+                                          FidelColors.primary,
+                                      backgroundColor: picked == glyph
+                                          ? (correct == true
+                                              ? FidelColors.mint
+                                              : FidelColors.peach)
+                                          : FidelColors.lavender,
+                                      side: BorderSide(
+                                          color: picked == glyph
+                                              ? FidelColors.primary
+                                              : FidelColors.border,
+                                          width: picked == glyph ? 2 : 1),
+                                      shape: RoundedRectangleBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(24))),
+                                  child: FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      child: Text(glyph,
+                                          style:
+                                              const TextStyle(fontSize: 40))),
+                                ));
+                          }).toList()),
+                      const SizedBox(height: 18),
+                      if (message.isNotEmpty)
+                        _notice(message, error: failed || correct == false),
+                      GameEvidenceStatus(
+                          driver: evidence,
+                          onRetry: () => lifecycle.retry(view),
+                          amharic: widget.amharic,
+                          storageBusy: storageBusy || busy),
+                      const SizedBox(height: 12),
+                      if (session.awaitingAdvance)
+                        FilledButton(
+                            onPressed: controlsBusy || pending || missing
+                                ? null
+                                : () {
+                                    if (!mounted ||
+                                        !lifecycle.accepts(view) ||
+                                        lifecycle.blocked ||
+                                        controlsBusy ||
+                                        evidence.hasPending ||
+                                        !identical(game, session) ||
+                                        !identical(answeredPrompt, question)) {
+                                      return;
+                                    }
+                                    setState(() {
+                                      session.advance();
+                                      answeredPrompt = null;
+                                      message = '';
+                                      picked = null;
+                                      correct = null;
+                                      failed = false;
+                                    });
+                                  },
+                            child: Text(tr('Next', 'ቀጣይ')))
+                      else
+                        Center(
+                            child: TextButton.icon(
+                                icon: const FidelIcon(FidelIconType.spark,
+                                    size: 18, color: FidelColors.primary),
+                                onPressed: controlsBusy ||
+                                        pending ||
+                                        missing ||
+                                        (evidence.session?.prompt?.id ==
+                                                question.id &&
+                                            evidence.session?.prompt
+                                                    ?.hintUsed ==
+                                                true)
+                                    ? null
+                                    : () => hint(
+                                        expectedGame: session,
+                                        expectedQuestion: question,
+                                        expectedView: view),
+                                label: Text(tr('Hint', 'ፍንጭ')))),
+                    ],
+                  ],
+                  if (busy)
+                    Padding(
+                        padding: const EdgeInsets.only(top: 18),
+                        child: Semantics(
+                            liveRegion: true,
+                            label: tr('Getting your practice ready',
+                                'ልምምዱን በማዘጋጀት ላይ'),
+                            child: const Center(
+                                child: SizedBox(
+                                    width: 24,
+                                    height: 24,
+                                    child: CircularProgressIndicator(
+                                        strokeWidth: 2))))),
+                ]),
+          ))),
+        ));
   }
 
   Widget _introduction(
-          BuildContext context, bool childSelected, EvidenceGameDriver round) =>
-      Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Container(
-              padding: const EdgeInsets.all(26),
-              decoration: BoxDecoration(
-                  color: FidelColors.paper,
-                  border: Border.all(color: FidelColors.border),
-                  borderRadius: BorderRadius.circular(28)),
-              child: Column(children: [
-                Container(
-                    padding: const EdgeInsets.all(24),
-                    decoration: const BoxDecoration(
-                        color: FidelColors.mint, shape: BoxShape.circle),
-                    child: const FidelIcon(FidelIconType.leaf,
-                        size: 48, color: FidelColors.primary)),
-                const SizedBox(height: 24),
-                Text(tr('Small steps. Lasting roots.', 'በራስህ ፍጥነት ተማር።'),
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.headlineMedium),
-                const SizedBox(height: 12),
-                Text(
-                    tr('A calm matching session, shaped around your child’s age and letters ready to revisit.',
-                        'ለልጅዎ ዕድሜ የሚስማማ የፊደል ልምምድ።'),
-                    textAlign: TextAlign.center,
-                    style:
-                        const TextStyle(color: FidelColors.muted, height: 1.6)),
-                const SizedBox(height: 24),
-                _detail(FidelIconType.spark,
-                    tr('A challenge for their age', 'ለዕድሜው የሚስማማ ልምምድ')),
-                const SizedBox(height: 14),
-                _detail(FidelIconType.leaf,
-                    tr('Familiar letters to revisit', 'የፊደል ክለሳ')),
-                const SizedBox(height: 14),
-                _detail(FidelIconType.lock,
-                    tr('Progress saved on this device', 'እድገት በዚህ መሣሪያ ይቀመጣል')),
-              ])),
-          const SizedBox(height: 20),
-          if (!childSelected) ...[
-            _notice(tr('Select a child in Family profiles first.',
-                'መጀመሪያ የልጅ መለያ ምረጥ።')),
-            const SizedBox(height: 12),
-            OutlinedButton.icon(
-                onPressed: controlsBusy ? null : openProfiles,
-                icon: const FidelIcon(FidelIconType.people,
-                    size: 21, color: FidelColors.primary),
-                label: Text(tr('Open Family profiles', 'የልጅ መለያዎች'))),
-            const SizedBox(height: 12),
-          ],
-          if (message.isNotEmpty && !needsProfile) ...[
-            _notice(message, error: failed),
-            const SizedBox(height: 12),
-          ],
-          FilledButton(
-              onPressed: controlsBusy || evidence.hasPending || !childSelected
+      BuildContext context, bool childSelected, EvidenceGameDriver round) {
+    final view = lifecycle.stamp();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Container(
+            padding: const EdgeInsets.all(26),
+            decoration: BoxDecoration(
+                color: FidelColors.paper,
+                border: Border.all(color: FidelColors.border),
+                borderRadius: BorderRadius.circular(28)),
+            child: Column(children: [
+              Container(
+                  padding: const EdgeInsets.all(24),
+                  decoration: const BoxDecoration(
+                      color: FidelColors.mint, shape: BoxShape.circle),
+                  child: const FidelIcon(FidelIconType.leaf,
+                      size: 48, color: FidelColors.primary)),
+              const SizedBox(height: 24),
+              Text(tr('Small steps. Lasting roots.', 'በራስህ ፍጥነት ተማር።'),
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.headlineMedium),
+              const SizedBox(height: 12),
+              Text(
+                  tr('A calm matching session, shaped around your child’s age and letters ready to revisit.',
+                      'ለልጅዎ ዕድሜ የሚስማማ የፊደል ልምምድ።'),
+                  textAlign: TextAlign.center,
+                  style:
+                      const TextStyle(color: FidelColors.muted, height: 1.6)),
+              const SizedBox(height: 24),
+              _detail(FidelIconType.spark,
+                  tr('A challenge for their age', 'ለዕድሜው የሚስማማ ልምምድ')),
+              const SizedBox(height: 14),
+              _detail(FidelIconType.leaf,
+                  tr('Familiar letters to revisit', 'የፊደል ክለሳ')),
+              const SizedBox(height: 14),
+              _detail(FidelIconType.lock,
+                  tr('Progress saved on this device', 'እድገት በዚህ መሣሪያ ይቀመጣል')),
+            ])),
+        const SizedBox(height: 20),
+        if (!childSelected) ...[
+          _notice(tr('Select a child in Family profiles first.',
+              'መጀመሪያ የልጅ መለያ ምረጥ።')),
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+              onPressed: controlsBusy
                   ? null
-                  : () => start(expectedDriver: round, requireNoGame: true),
-              child: Text(tr('Start personalized practice', 'የእኔን ልምምድ ጀምር'),
-                  textAlign: TextAlign.center)),
+                  : () {
+                      if (lifecycle.accepts(view)) openProfiles();
+                    },
+              icon: const FidelIcon(FidelIconType.people,
+                  size: 21, color: FidelColors.primary),
+              label: Text(tr('Open Family profiles', 'የልጅ መለያዎች'))),
+          const SizedBox(height: 12),
         ],
-      );
+        if (message.isNotEmpty && !needsProfile) ...[
+          _notice(message, error: failed),
+          const SizedBox(height: 12),
+        ],
+        FilledButton(
+            onPressed: controlsBusy || evidence.hasPending || !childSelected
+                ? null
+                : () => start(
+                    expectedDriver: round,
+                    requireNoGame: true,
+                    expectedView: view),
+            child: Text(tr('Start personalized practice', 'የእኔን ልምምድ ጀምር'),
+                textAlign: TextAlign.center)),
+      ],
+    );
+  }
 
   Widget _detail(FidelIconType icon, String text) => Row(children: [
         FidelIcon(icon, size: 20, color: FidelColors.primary),
@@ -708,47 +806,51 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
               style: const TextStyle(
                   fontWeight: FontWeight.w700, color: FidelColors.primary))));
 
-  Widget _completion(BuildContext context, GameRound session) => Container(
-        padding: const EdgeInsets.all(28),
-        decoration: BoxDecoration(
-            color: FidelColors.paper,
-            border: Border.all(color: FidelColors.border),
-            borderRadius: BorderRadius.circular(28)),
-        child: Column(children: [
-          Container(
-              padding: const EdgeInsets.all(24),
-              decoration: const BoxDecoration(
-                  color: FidelColors.gold, shape: BoxShape.circle),
-              child: const FidelIcon(FidelIconType.sun,
-                  size: 48, color: FidelColors.primary)),
-          const SizedBox(height: 20),
-          Semantics(
-              liveRegion: true,
-              child: Text(tr('Practice complete!', 'ተጠናቋል!'),
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.headlineMedium)),
-          const SizedBox(height: 10),
-          Text(tr('A little more confident, one letter at a time.', 'በጣም ጥሩ!'),
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: FidelColors.muted)),
-          const SizedBox(height: 20),
-          Text(
-              tr('Independent matches: ${session.independentCorrect}',
-                  'ያለ እገዛ: ${session.independentCorrect}'),
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                  fontWeight: FontWeight.w800, color: FidelColors.primary)),
-          const SizedBox(height: 24),
-          SizedBox(
-              width: double.infinity,
-              child: FilledButton(
-                  onPressed:
-                      controlsBusy ? null : () => start(expectedGame: session),
-                  child: Text(tr('Practice again', 'እንደገና ተለማመድ')))),
-          if (failed && message.isNotEmpty) ...[
-            const SizedBox(height: 14),
-            _notice(message, error: true),
-          ],
-        ]),
-      );
+  Widget _completion(BuildContext context, GameRound session) {
+    final view = lifecycle.stamp();
+    return Container(
+      padding: const EdgeInsets.all(28),
+      decoration: BoxDecoration(
+          color: FidelColors.paper,
+          border: Border.all(color: FidelColors.border),
+          borderRadius: BorderRadius.circular(28)),
+      child: Column(children: [
+        Container(
+            padding: const EdgeInsets.all(24),
+            decoration: const BoxDecoration(
+                color: FidelColors.gold, shape: BoxShape.circle),
+            child: const FidelIcon(FidelIconType.sun,
+                size: 48, color: FidelColors.primary)),
+        const SizedBox(height: 20),
+        Semantics(
+            liveRegion: true,
+            child: Text(tr('Practice complete!', 'ተጠናቋል!'),
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.headlineMedium)),
+        const SizedBox(height: 10),
+        Text(tr('A little more confident, one letter at a time.', 'በጣም ጥሩ!'),
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: FidelColors.muted)),
+        const SizedBox(height: 20),
+        Text(
+            tr('Independent matches: ${session.independentCorrect}',
+                'ያለ እገዛ: ${session.independentCorrect}'),
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+                fontWeight: FontWeight.w800, color: FidelColors.primary)),
+        const SizedBox(height: 24),
+        SizedBox(
+            width: double.infinity,
+            child: FilledButton(
+                onPressed: controlsBusy
+                    ? null
+                    : () => start(expectedGame: session, expectedView: view),
+                child: Text(tr('Practice again', 'እንደገና ተለማመድ')))),
+        if (failed && message.isNotEmpty) ...[
+          const SizedBox(height: 14),
+          _notice(message, error: true),
+        ],
+      ]),
+    );
+  }
 }

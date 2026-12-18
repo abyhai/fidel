@@ -18,13 +18,17 @@ import 'package:path/path.dart' as path;
 import 'package:sqlite3/sqlite3.dart';
 import 'support/journey_app_fixture.dart';
 
-Future<void> tapVisible(WidgetTester tester, Finder finder) async {
+Future<void> reveal(WidgetTester tester, Finder finder) async {
   if (finder.evaluate().isEmpty) {
     await tester.scrollUntilVisible(finder, 180,
         scrollable: find.byType(Scrollable).first);
   }
   await tester.ensureVisible(finder);
   await tester.pumpAndSettle();
+}
+
+Future<void> tapVisible(WidgetTester tester, Finder finder) async {
+  await reveal(tester, finder);
   await tester.tap(finder);
   await tester.pumpAndSettle();
 }
@@ -132,8 +136,7 @@ void main() {
         expect(find.text('Well done!'), findsNothing);
         await tapVisible(tester, find.text('Build this word'));
         final tile = find.widgetWithText(OutlinedButton, 'ማ');
-        await tester.ensureVisible(tile);
-        await tester.pumpAndSettle();
+        await reveal(tester, tile);
         expect(tester.widget<OutlinedButton>(tile).onPressed, isNotNull);
       }
       expect(tester.takeException(), isNull);
@@ -328,6 +331,16 @@ void main() {
         1);
     await tester.pageBack();
     await tester.pumpAndSettle();
+    expect(find.text('Leave this round?'), findsOneWidget);
+    await tapVisible(
+        tester, find.byKey(const ValueKey('round-confirm-retirement')));
+    expect(find.byType(PersonalizedPractice), findsNothing);
+    final recorded = (await repository.evidenceSummary('test-explorer'))
+        .activities
+        .values
+        .single;
+    expect(recorded.attempts, 1);
+    expect(recorded.completedSessions, 0);
     await tapVisible(tester, find.text('Home'));
     final summary =
         find.text('1 saved matching answer · 0 letters due for review');

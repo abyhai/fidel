@@ -12,6 +12,7 @@ import '../../core/journey/journey_controller.dart';
 import '../../core/learning/evidence_game_driver.dart';
 import '../../core/learning/evidence_providers.dart';
 import '../games/game_evidence_status.dart';
+import '../games/game_lifecycle_controls.dart';
 import '../games/matching_framework_providers.dart';
 
 class ReadingScreen extends ConsumerStatefulWidget {
@@ -28,6 +29,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
   // Only the last tile layout is kept for the disabled completion view; no
   // target, learner identity or additional outcome history is copied here.
   List<GameChoice>? completedTiles;
+  late final GameLifecycleBridge lifecycle;
   String? feedback;
   bool? correct;
   EvidenceGameDriver? _evidence;
@@ -38,10 +40,21 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
   @override
   void initState() {
     super.initState();
+    lifecycle = GameLifecycleBridge(
+        driver: () => evidence,
+        round: () => builder,
+        storageBusy: () => ref.read(learningStorageBusyProvider),
+        mounted: () => mounted,
+        active: () => gameViewIsActive(context),
+        refresh: () {
+          if (mounted) setState(() {});
+        },
+        reject: _rejectAcknowledgement);
     replaceEvidence();
   }
 
   void _clearRound() {
+    lifecycle.clear();
     builder?.invalidate();
     builder = null;
     completedTiles = null;
@@ -83,8 +96,12 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
   }
 
   void turnTo(int next,
-      {int? expectedIndex, EvidenceGameDriver? expectedDriver}) {
+      {int? expectedIndex,
+      EvidenceGameDriver? expectedDriver,
+      required GameViewStamp stamp}) {
     if (!mounted ||
+        !lifecycle.accepts(stamp) ||
+        lifecycle.blocked ||
         evidence.busy ||
         evidence.hasPending ||
         ref.read(learningStorageBusyProvider)) {
@@ -94,7 +111,12 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
         (expectedDriver != null && !identical(expectedDriver, evidence))) {
       return;
     }
-    if (next < 0 || next >= vocabulary.length) return;
+    if (next < 0 || next >= vocabulary.length || next == index) return;
+    lifecycle.retire(stamp,
+        onRetired: () => _navigateTo(gameViewIsActive(context) ? next : index));
+  }
+
+  void _navigateTo(int next) {
     _clearRound();
     replaceEvidence();
     setState(() {
@@ -103,9 +125,28 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
     });
   }
 
+  void _returnToIntro() => _navigateTo(index);
+
+  void requestRestart(GameViewStamp stamp) {
+    lifecycle.retire(stamp,
+        onRetired: _returnToIntro,
+        confirm: () => confirmGameRetirement(context,
+            amharic: widget.amharic, restarting: true));
+  }
+
+  void requestLeave(GameViewStamp stamp) {
+    lifecycle.retire(stamp,
+        onRetired: _returnToIntro,
+        confirm: () => confirmGameRetirement(context, amharic: widget.amharic));
+  }
+
   Future<void> startBuilding(
-      {int? expectedIndex, EvidenceGameDriver? expectedDriver}) async {
+      {int? expectedIndex,
+      EvidenceGameDriver? expectedDriver,
+      required GameViewStamp stamp}) async {
     if (!mounted ||
+        !lifecycle.accepts(stamp) ||
+        lifecycle.blocked ||
         (expectedIndex != null && index != expectedIndex) ||
         (expectedDriver != null && !identical(expectedDriver, evidence)) ||
         (builder != null && !builder!.finished)) {
@@ -162,9 +203,12 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
         });
   }
 
-  Future<void> selectTile(
-      GameRound game, GamePrompt prompt, String choiceId) async {
+  Future<void> selectTile(GameRound game, GamePrompt prompt, String choiceId,
+      GameViewStamp stamp) async {
     if (!mounted ||
+        !lifecycle.accepts(stamp) ||
+        lifecycle.showPausePanel ||
+        lifecycle.blocked ||
         !identical(builder, game) ||
         evidence.busy ||
         ref.read(learningStorageBusyProvider) ||
@@ -241,6 +285,8 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
     final tiles = question?.choices ?? completedTiles ?? const <GameChoice>[];
     final storageBusy = ref.watch(learningStorageBusyProvider);
     final blocked = storageBusy ||
+        lifecycle.blocked ||
+        lifecycle.showPausePanel ||
         evidence.busy ||
         evidence.hasPending ||
         evidence.requiresNewRound ||
@@ -251,361 +297,398 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
     final duration = MediaQuery.disableAnimationsOf(context)
         ? Duration.zero
         : const Duration(milliseconds: 220);
-    return Center(
-        child: ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 880),
-      child: ListView(
-          padding: const EdgeInsets.fromLTRB(24, 28, 24, 28),
-          children: [
-            Row(children: [
-              const FidelIcon(FidelIconType.read,
-                  size: 18, color: FidelColors.primary),
-              const SizedBox(width: 8),
-              Expanded(
-                  child: Text(tr('Read with Buna', 'የንባብ ትምህርት'),
+    final stamp = lifecycle.stamp();
+    return GameRouteExitGuard(
+        bridge: lifecycle,
+        rootTab: true,
+        onExit: requestLeave,
+        child: Center(
+            child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 880),
+          child: ListView(
+              padding: const EdgeInsets.fromLTRB(24, 28, 24, 28),
+              children: [
+                Row(children: [
+                  const FidelIcon(FidelIconType.read,
+                      size: 18, color: FidelColors.primary),
+                  const SizedBox(width: 8),
+                  Expanded(
+                      child: Text(tr('Read with Buna', 'የንባብ ትምህርት'),
+                          style: const TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w800,
+                              color: FidelColors.primary))),
+                ]),
+                const SizedBox(height: 12),
+                Text(tr('Reading Academy', 'የንባብ ትምህርት'),
+                    style: theme.headlineMedium),
+                const SizedBox(height: 8),
+                Text(
+                    tr('Pick a picture. Build its word!',
+                        'ፊደሎቹን በቅደም ተከተል ምረጥ'),
+                    style:
+                        const TextStyle(color: FidelColors.muted, height: 1.5)),
+                const SizedBox(height: 24),
+                Row(children: [
+                  Expanded(
+                      child: Text(tr('Pick a word', 'ቃላት'),
+                          style: const TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w800,
+                              color: FidelColors.muted))),
+                  Text('${index + 1} / ${vocabulary.length}',
                       style: const TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w800,
-                          color: FidelColors.primary))),
-            ]),
-            const SizedBox(height: 12),
-            Text(tr('Reading Academy', 'የንባብ ትምህርት'),
-                style: theme.headlineMedium),
-            const SizedBox(height: 8),
-            Text(tr('Pick a picture. Build its word!', 'ፊደሎቹን በቅደም ተከተል ምረጥ'),
-                style: const TextStyle(color: FidelColors.muted, height: 1.5)),
-            const SizedBox(height: 24),
-            Row(children: [
-              Expanded(
-                  child: Text(tr('Pick a word', 'ቃላት'),
-                      style: const TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w800,
-                          color: FidelColors.muted))),
-              Text('${index + 1} / ${vocabulary.length}',
-                  style: const TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w800,
-                      color: FidelColors.primary)),
-            ]),
-            const SizedBox(height: 10),
-            Semantics(
-                label: tr('Choose a word', 'ቃላት'),
-                child: Wrap(
-                  spacing: 6,
-                  runSpacing: 8,
-                  children: [
-                    for (var i = 0; i < vocabulary.length; i++)
-                      Tooltip(
-                        message: tr('Word ${i + 1}: ${vocabulary[i].meaning}',
-                            vocabulary[i].word),
-                        child: Semantics(
-                          selected: index == i,
-                          button: true,
-                          label: tr('Word ${i + 1}: ${vocabulary[i].meaning}',
-                              vocabulary[i].word),
-                          child: Material(
-                            color: index == i
-                                ? FidelColors.primary
-                                : FidelColors.lavender,
-                            borderRadius: BorderRadius.circular(14),
-                            child: InkWell(
-                              borderRadius: BorderRadius.circular(14),
-                              onTap: storageBusy ||
-                                      evidence.hasPending ||
-                                      evidence.busy
-                                  ? null
-                                  : () => turnTo(i,
-                                      expectedIndex: wordIndex,
-                                      expectedDriver: round),
-                              child: SizedBox(
-                                  width: 60,
-                                  height: 72,
-                                  child: ExcludeSemantics(
-                                      child: Column(children: [
-                                    Expanded(
-                                        child: Padding(
-                                      padding:
-                                          const EdgeInsets.fromLTRB(5, 4, 5, 0),
-                                      child: CustomPaint(
-                                          painter: _WordIllustration(i),
-                                          size: const Size(50, 42)),
-                                    )),
-                                    Padding(
-                                        padding:
-                                            const EdgeInsets.only(bottom: 4),
-                                        child: Text('${i + 1}',
-                                            style: TextStyle(
-                                                fontSize: 11,
-                                                fontWeight: FontWeight.w800,
-                                                color: index == i
-                                                    ? FidelColors.paper
-                                                    : FidelColors.primary))),
-                                  ]))),
-                            ),
-                          ),
-                        ),
-                      ),
-                  ],
-                )),
-            const SizedBox(height: 20),
-            AnimatedSwitcher(
-                duration: duration,
-                child: Container(
-                  key: ValueKey(index),
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(24),
-                  decoration: BoxDecoration(
-                      color: FidelColors.paper,
-                      border: Border.all(color: FidelColors.border),
-                      borderRadius: BorderRadius.circular(28)),
-                  child: LayoutBuilder(builder: (context, constraints) {
-                    final illustration = SizedBox(
-                        width: 208,
-                        height: 176,
-                        child: ExcludeSemantics(
-                            child: CustomPaint(
-                                painter: _WordIllustration(index))));
-                    final description = Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: constraints.maxWidth >= 480
-                          ? CrossAxisAlignment.start
-                          : CrossAxisAlignment.center,
-                      children: [
-                        FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text(word.word,
-                                style: const TextStyle(
-                                    fontSize: 52,
-                                    height: 1.4,
-                                    fontWeight: FontWeight.w600,
-                                    color: FidelColors.primary))),
-                        Text(word.meaning,
-                            style: const TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w700,
-                                color: FidelColors.muted)),
-                        const SizedBox(height: 16),
-                        Wrap(
-                            spacing: 6,
-                            runSpacing: 6,
-                            alignment: WrapAlignment.center,
-                            children: [
-                              for (final glyph in word.letters)
-                                Container(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 12, vertical: 5),
-                                    decoration: BoxDecoration(
-                                        color: FidelColors.sky,
-                                        borderRadius:
-                                            BorderRadius.circular(10)),
-                                    child: Text(glyph,
-                                        style: const TextStyle(
-                                            fontSize: 21,
-                                            color: FidelColors.primary))),
-                            ]),
-                      ],
-                    );
-                    if (constraints.maxWidth >= 480) {
-                      return Row(children: [
-                        illustration,
-                        const SizedBox(width: 32),
-                        Expanded(child: description)
-                      ]);
-                    }
-                    return Column(children: [
-                      illustration,
-                      const SizedBox(height: 12),
-                      description
-                    ]);
-                  }),
-                )),
-            const SizedBox(height: 20),
-            if (game == null)
-              GameEvidenceStatus(
-                  driver: evidence,
-                  amharic: widget.amharic,
-                  storageBusy: storageBusy),
-            if (startMessage != null) ...[
-              Text(startMessage!, textAlign: TextAlign.center),
-              const SizedBox(height: 12),
-            ],
-            if (game != null && boundIndex != null && boundIndex >= 0) ...[
-              Text(
-                  tr('This round: Explorer ${boundIndex + 1}',
-                      'ይህ ዙር፦ ተጫዋች ${boundIndex + 1}'),
-                  style: const TextStyle(
-                      color: FidelColors.primary, fontWeight: FontWeight.w800)),
-              const SizedBox(height: 12),
-            ],
-            if (game == null)
-              FilledButton(
-                  onPressed: storageBusy ||
-                          evidence.hasPending ||
-                          (evidence.hasPending && !evidence.requiresNewRound)
-                      ? null
-                      : () => startBuilding(
-                          expectedIndex: wordIndex, expectedDriver: round),
-                  child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 4),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const FidelIcon(FidelIconType.spark,
-                              size: 21, color: FidelColors.paper),
-                          const SizedBox(width: 10),
-                          Flexible(
-                              child: Text(tr('Build this word', 'ቃሉን ሥራ'),
-                                  textAlign: TextAlign.center)),
-                        ],
-                      )))
-            else
-              Container(
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                    color: FidelColors.paper,
-                    border: Border.all(color: FidelColors.border),
-                    borderRadius: BorderRadius.circular(24)),
-                child: Column(children: [
-                  Text(tr('Choose the letters in order', 'ፊደሎቹን በቅደም ተከተል ምረጥ'),
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
+                          fontSize: 12,
                           fontWeight: FontWeight.w800,
                           color: FidelColors.primary)),
-                  const SizedBox(height: 16),
-                  Semantics(
-                    liveRegion: true,
-                    label: tr(
-                        '$position of ${word.letters.length} letters placed. $built',
-                        built),
-                    child: ExcludeSemantics(
-                        child: Wrap(
-                            spacing: 8,
-                            runSpacing: 8,
-                            alignment: WrapAlignment.center,
-                            children: [
-                          for (var i = 0; i < word.letters.length; i++)
-                            AnimatedContainer(
-                              duration: duration,
-                              constraints: const BoxConstraints(
-                                  minWidth: 50, minHeight: 68),
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 12, vertical: 8),
-                              decoration: BoxDecoration(
-                                  color: i < position
-                                      ? FidelColors.mint
-                                      : FidelColors.sky,
-                                  border: Border.all(
-                                      color: i == position
-                                          ? FidelColors.primary
-                                          : FidelColors.border,
-                                      width: i == position ? 2 : 1),
-                                  borderRadius: BorderRadius.circular(14)),
-                              child: Text(i < position ? word.letters[i] : '·',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                      fontSize: 32,
-                                      color: i < position
-                                          ? FidelColors.primary
-                                          : FidelColors.muted)),
-                            ),
-                        ])),
-                  ),
-                  const SizedBox(height: 20),
-                  Wrap(
-                      spacing: 10,
-                      runSpacing: 10,
-                      alignment: WrapAlignment.center,
+                ]),
+                const SizedBox(height: 10),
+                Semantics(
+                    label: tr('Choose a word', 'ቃላት'),
+                    child: Wrap(
+                      spacing: 6,
+                      runSpacing: 8,
                       children: [
-                        for (final choice in tiles)
-                          DecoratedBox(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(16),
-                                boxShadow: game.finished || !choice.enabled
-                                    ? []
-                                    : [
-                                        BoxShadow(
-                                          color: FidelColors.primary
-                                              .withValues(alpha: .18),
-                                          offset: const Offset(0, 5),
-                                        )
-                                      ],
-                              ),
-                              child: OutlinedButton(
-                                  key: ValueKey(
-                                      'word-${choice.id.replaceAll('.', '-')}'),
-                                  onPressed: blocked || !choice.enabled || game.finished
+                        for (var i = 0; i < vocabulary.length; i++)
+                          Tooltip(
+                            message: tr(
+                                'Word ${i + 1}: ${vocabulary[i].meaning}',
+                                vocabulary[i].word),
+                            child: Semantics(
+                              selected: index == i,
+                              button: true,
+                              label: tr(
+                                  'Word ${i + 1}: ${vocabulary[i].meaning}',
+                                  vocabulary[i].word),
+                              child: Material(
+                                color: index == i
+                                    ? FidelColors.primary
+                                    : FidelColors.lavender,
+                                borderRadius: BorderRadius.circular(14),
+                                child: InkWell(
+                                  borderRadius: BorderRadius.circular(14),
+                                  onTap: lifecycle.blocked ||
+                                          storageBusy ||
+                                          evidence.hasPending ||
+                                          evidence.busy
                                       ? null
-                                      : () => selectTile(
-                                          game, question!, choice.id),
-                                  style: OutlinedButton.styleFrom(
-                                      minimumSize: const Size(60, 68),
-                                      backgroundColor: (game.finished || !choice.enabled)
-                                          ? FidelColors.cream
-                                          : FidelColors.lavender,
-                                      foregroundColor: FidelColors.primary,
-                                      disabledForegroundColor: FidelColors.muted
-                                          .withValues(alpha: 0.35),
-                                      shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(16)),
-                                      side: BorderSide(
-                                          color: (game.finished || !choice.enabled)
-                                              ? FidelColors.border
-                                              : FidelColors.primary)),
-                                  child: Text(choice.glyph, style: const TextStyle(fontSize: 30)))),
-                      ]),
+                                      : () => turnTo(i,
+                                          expectedIndex: wordIndex,
+                                          expectedDriver: round,
+                                          stamp: stamp),
+                                  child: SizedBox(
+                                      width: 60,
+                                      height: 72,
+                                      child: ExcludeSemantics(
+                                          child: Column(children: [
+                                        Expanded(
+                                            child: Padding(
+                                          padding: const EdgeInsets.fromLTRB(
+                                              5, 4, 5, 0),
+                                          child: CustomPaint(
+                                              painter: _WordIllustration(i),
+                                              size: const Size(50, 42)),
+                                        )),
+                                        Padding(
+                                            padding: const EdgeInsets.only(
+                                                bottom: 4),
+                                            child: Text('${i + 1}',
+                                                style: TextStyle(
+                                                    fontSize: 11,
+                                                    fontWeight: FontWeight.w800,
+                                                    color: index == i
+                                                        ? FidelColors.paper
+                                                        : FidelColors
+                                                            .primary))),
+                                      ]))),
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    )),
+                const SizedBox(height: 20),
+                AnimatedSwitcher(
+                    duration: duration,
+                    child: Container(
+                      key: ValueKey(index),
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(24),
+                      decoration: BoxDecoration(
+                          color: FidelColors.paper,
+                          border: Border.all(color: FidelColors.border),
+                          borderRadius: BorderRadius.circular(28)),
+                      child: LayoutBuilder(builder: (context, constraints) {
+                        final illustration = SizedBox(
+                            width: 208,
+                            height: 176,
+                            child: ExcludeSemantics(
+                                child: CustomPaint(
+                                    painter: _WordIllustration(index))));
+                        final description = Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: constraints.maxWidth >= 480
+                              ? CrossAxisAlignment.start
+                              : CrossAxisAlignment.center,
+                          children: [
+                            FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(word.word,
+                                    style: const TextStyle(
+                                        fontSize: 52,
+                                        height: 1.4,
+                                        fontWeight: FontWeight.w600,
+                                        color: FidelColors.primary))),
+                            Text(word.meaning,
+                                style: const TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.w700,
+                                    color: FidelColors.muted)),
+                            const SizedBox(height: 16),
+                            Wrap(
+                                spacing: 6,
+                                runSpacing: 6,
+                                alignment: WrapAlignment.center,
+                                children: [
+                                  for (final glyph in word.letters)
+                                    Container(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 12, vertical: 5),
+                                        decoration: BoxDecoration(
+                                            color: FidelColors.sky,
+                                            borderRadius:
+                                                BorderRadius.circular(10)),
+                                        child: Text(glyph,
+                                            style: const TextStyle(
+                                                fontSize: 21,
+                                                color: FidelColors.primary))),
+                                ]),
+                          ],
+                        );
+                        if (constraints.maxWidth >= 480) {
+                          return Row(children: [
+                            illustration,
+                            const SizedBox(width: 32),
+                            Expanded(child: description)
+                          ]);
+                        }
+                        return Column(children: [
+                          illustration,
+                          const SizedBox(height: 12),
+                          description
+                        ]);
+                      }),
+                    )),
+                const SizedBox(height: 20),
+                if (game != null && !game.finished)
+                  GameLifecycleControls(
+                      bridge: lifecycle,
+                      amharic: widget.amharic,
+                      onRestart: requestRestart,
+                      onLeave: requestLeave,
+                      leaveLabel: tr('Leave word', 'ከቃሉ ውጣ')),
+                if (game == null)
                   GameEvidenceStatus(
                       driver: evidence,
                       amharic: widget.amharic,
-                      storageBusy: storageBusy),
-                  if (feedback != null || game.finished) ...[
-                    const SizedBox(height: 18),
-                    if (game.finished)
-                      CelebrationFrame(
-                          child: _feedbackPanel(context, complete: true))
-                    else
-                      _feedbackPanel(context, complete: false),
-                  ],
-                  if (game.finished)
-                    TextButton(
-                        onPressed: storageBusy || evidence.hasPending
-                            ? null
-                            : () => startBuilding(
-                                expectedIndex: wordIndex,
-                                expectedDriver: round),
-                        child: Text(tr('Build it again', 'እንደገና ሞክር'))),
-                ]),
-              ),
-            const SizedBox(height: 20),
-            Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                spacing: 12,
-                runSpacing: 8,
-                children: [
-                  TextButton(
-                      onPressed:
-                          storageBusy || evidence.hasPending || index == 0
+                      storageBusy: storageBusy,
+                      onRetry: () => lifecycle.retry(stamp)),
+                if (startMessage != null) ...[
+                  Text(startMessage!, textAlign: TextAlign.center),
+                  const SizedBox(height: 12),
+                ],
+                if (game != null && boundIndex != null && boundIndex >= 0) ...[
+                  Text(
+                      tr('This round: Explorer ${boundIndex + 1}',
+                          'ይህ ዙር፦ ተጫዋች ${boundIndex + 1}'),
+                      style: const TextStyle(
+                          color: FidelColors.primary,
+                          fontWeight: FontWeight.w800)),
+                  const SizedBox(height: 12),
+                ],
+                if (game == null)
+                  FilledButton(
+                      onPressed: storageBusy ||
+                              evidence.hasPending ||
+                              (evidence.hasPending &&
+                                  !evidence.requiresNewRound)
+                          ? null
+                          : () => startBuilding(
+                              expectedIndex: wordIndex,
+                              expectedDriver: round,
+                              stamp: stamp),
+                      child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 4),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              const FidelIcon(FidelIconType.spark,
+                                  size: 21, color: FidelColors.paper),
+                              const SizedBox(width: 10),
+                              Flexible(
+                                  child: Text(tr('Build this word', 'ቃሉን ሥራ'),
+                                      textAlign: TextAlign.center)),
+                            ],
+                          )))
+                else if (!lifecycle.showPausePanel)
+                  Container(
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                        color: FidelColors.paper,
+                        border: Border.all(color: FidelColors.border),
+                        borderRadius: BorderRadius.circular(24)),
+                    child: Column(children: [
+                      Text(
+                          tr('Choose the letters in order',
+                              'ፊደሎቹን በቅደም ተከተል ምረጥ'),
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                              fontWeight: FontWeight.w800,
+                              color: FidelColors.primary)),
+                      const SizedBox(height: 16),
+                      Semantics(
+                        liveRegion: true,
+                        label: tr(
+                            '$position of ${word.letters.length} letters placed. $built',
+                            built),
+                        child: ExcludeSemantics(
+                            child: Wrap(
+                                spacing: 8,
+                                runSpacing: 8,
+                                alignment: WrapAlignment.center,
+                                children: [
+                              for (var i = 0; i < word.letters.length; i++)
+                                AnimatedContainer(
+                                  duration: duration,
+                                  constraints: const BoxConstraints(
+                                      minWidth: 50, minHeight: 68),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 12, vertical: 8),
+                                  decoration: BoxDecoration(
+                                      color: i < position
+                                          ? FidelColors.mint
+                                          : FidelColors.sky,
+                                      border: Border.all(
+                                          color: i == position
+                                              ? FidelColors.primary
+                                              : FidelColors.border,
+                                          width: i == position ? 2 : 1),
+                                      borderRadius: BorderRadius.circular(14)),
+                                  child: Text(
+                                      i < position ? word.letters[i] : '·',
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                          fontSize: 32,
+                                          color: i < position
+                                              ? FidelColors.primary
+                                              : FidelColors.muted)),
+                                ),
+                            ])),
+                      ),
+                      const SizedBox(height: 20),
+                      Wrap(
+                          spacing: 10,
+                          runSpacing: 10,
+                          alignment: WrapAlignment.center,
+                          children: [
+                            for (final choice in tiles)
+                              DecoratedBox(
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(16),
+                                    boxShadow: game.finished || !choice.enabled
+                                        ? []
+                                        : [
+                                            BoxShadow(
+                                              color: FidelColors.primary
+                                                  .withValues(alpha: .18),
+                                              offset: const Offset(0, 5),
+                                            )
+                                          ],
+                                  ),
+                                  child: OutlinedButton(
+                                      key: ValueKey(
+                                          'word-${choice.id.replaceAll('.', '-')}'),
+                                      onPressed: blocked ||
+                                              !choice.enabled ||
+                                              game.finished
+                                          ? null
+                                          : () => selectTile(game, question!,
+                                              choice.id, stamp),
+                                      style: OutlinedButton.styleFrom(
+                                          minimumSize: const Size(60, 68),
+                                          backgroundColor:
+                                              (game.finished || !choice.enabled)
+                                                  ? FidelColors.cream
+                                                  : FidelColors.lavender,
+                                          foregroundColor: FidelColors.primary,
+                                          disabledForegroundColor: FidelColors
+                                              .muted
+                                              .withValues(alpha: 0.35),
+                                          shape: RoundedRectangleBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(16)),
+                                          side: BorderSide(color: (game.finished || !choice.enabled) ? FidelColors.border : FidelColors.primary)),
+                                      child: Text(choice.glyph, style: const TextStyle(fontSize: 30)))),
+                          ]),
+                      GameEvidenceStatus(
+                          driver: evidence,
+                          amharic: widget.amharic,
+                          storageBusy: storageBusy,
+                          onRetry: () => lifecycle.retry(stamp)),
+                      if (feedback != null || game.finished) ...[
+                        const SizedBox(height: 18),
+                        if (game.finished)
+                          CelebrationFrame(
+                              child: _feedbackPanel(context, complete: true))
+                        else
+                          _feedbackPanel(context, complete: false),
+                      ],
+                      if (game.finished)
+                        TextButton(
+                            onPressed: storageBusy || evidence.hasPending
+                                ? null
+                                : () => startBuilding(
+                                    expectedIndex: wordIndex,
+                                    expectedDriver: round,
+                                    stamp: stamp),
+                            child: Text(tr('Build it again', 'እንደገና ሞክር'))),
+                    ]),
+                  ),
+                const SizedBox(height: 20),
+                Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    spacing: 12,
+                    runSpacing: 8,
+                    children: [
+                      TextButton(
+                          onPressed: lifecycle.blocked ||
+                                  storageBusy ||
+                                  evidence.hasPending ||
+                                  index == 0
                               ? null
                               : () => turnTo(wordIndex - 1,
                                   expectedIndex: wordIndex,
-                                  expectedDriver: round),
-                      child: Text(tr('Previous', 'ቀዳሚ'))),
-                  TextButton(
-                      onPressed: storageBusy ||
-                              evidence.hasPending ||
-                              index == vocabulary.length - 1
-                          ? null
-                          : () => turnTo(wordIndex + 1,
-                              expectedIndex: wordIndex, expectedDriver: round),
-                      child: Row(mainAxisSize: MainAxisSize.min, children: [
-                        Flexible(child: Text(tr('Next word', 'ቀጣይ ቃል'))),
-                        const SizedBox(width: 8),
-                        const FidelIcon(FidelIconType.arrow, size: 18),
-                      ])),
-                ]),
-          ]),
-    ));
+                                  expectedDriver: round,
+                                  stamp: stamp),
+                          child: Text(tr('Previous', 'ቀዳሚ'))),
+                      TextButton(
+                          onPressed: lifecycle.blocked ||
+                                  storageBusy ||
+                                  evidence.hasPending ||
+                                  index == vocabulary.length - 1
+                              ? null
+                              : () => turnTo(wordIndex + 1,
+                                  expectedIndex: wordIndex,
+                                  expectedDriver: round,
+                                  stamp: stamp),
+                          child: Row(mainAxisSize: MainAxisSize.min, children: [
+                            Flexible(child: Text(tr('Next word', 'ቀጣይ ቃል'))),
+                            const SizedBox(width: 8),
+                            const FidelIcon(FidelIconType.arrow, size: 18),
+                          ])),
+                    ]),
+              ]),
+        )));
   }
 
   Widget _feedbackPanel(BuildContext context, {required bool complete}) =>
