@@ -24,8 +24,8 @@ Phases 00–04 are accepted through [PR #30](https://github.com/abyhai/fidel/pul
 - [ ] [Phase 15 — Content management and expansion](prompts/15-content-management.md) — [shared schema/local maintainer CLI](content-packages.md) implemented; [runtime storage/known-good rollback](content-runtime.md) implemented; [gated teacher import/lesson practice](teacher-content-lessons.md) implemented; other content runtime consumers and human/device review remain.
 - [ ] [Phase 16 — Lifetime purchase integration](prompts/16-lifetime-purchase.md) — [parent flow and trusted-result orchestration](lifetime-purchase-flow.md) implemented; real store adapters, price/IDs, trusted cache/verification and sandbox evidence remain blocked.
 - [ ] [Phase 17 — Privacy, security and child safety](prompts/17-privacy-security.md) — [repeatable audit, risk register and draft factual disclosures](privacy-security-review.md) implemented; [connection safeguards](sqlite-connection-safety.md) implemented; professional review, native patch/toolchain remediation and physical-device evidence remain.
-- [ ] [Phase 18 — Comprehensive QA and family beta](prompts/18-quality-assurance.md)
-- [ ] [Phase 19 — Commercial release preparation](prompts/19-commercial-release.md)
+- [ ] [Phase 18 — Comprehensive QA and family beta](prompts/18-quality-assurance.md) — [native integration and manual acceptance matrix](native-integration-qa.md) implemented; actual simulator results, physical-device, educator, accessibility and supervised beta acceptance remain.
+- [ ] [Phase 19 — Commercial release preparation](prompts/19-commercial-release.md) — [current native toolchain and unsigned review builds](release-toolchain.md) prepared; [store materials draft](store-materials-draft.md) and owner release package remain explicitly gated.
 
 ## Reusable prompts
 See [agent workflow prompts](prompts/agent-workflows.md). Update implementation-status.md with exact commits, evidence, blockers and next phase after every milestone.

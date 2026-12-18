@@ -39,6 +39,9 @@ Passing a build does not establish physical-device or store acceptance.
 
 ## Owner release package — still blocked
 
+[Store materials working draft](store-materials-draft.md) separates existing
+assets, proposed English wording and missing native captures/declarations.
+
 The approved identity is `com.fidelkids.app`; `0.3.0+2` remains a development
 version. Free sample plus lifetime unlock is approved. Price, store product IDs,
 the precise free/paid content boundary, release version, signing and regions
