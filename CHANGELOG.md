@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-17 — Registry-backed game discovery
+
+- Connected the existing Play menu and Read header to typed bilingual registry mappings, preserving the original hero, custom icons, Train/Practice card order, palette and responsive layout.
+- Kept widget construction/navigation behind current-view, pending-save, retirement and catalog checks; captured the running activity's presentation so later mapping changes cannot relabel it.
+- Validated 21 focused cases, 452 full native tests, 277 each browser tests, clean analysis/152-file formatting, both release builds and unchanged full Chrome/Edge offline flows, plus four real-font menu captures. Hosted acceptance and [learner-switch coordination](docs/game-framework-acceptance.md) remain.
+
 ## 2026-12-17 — Explicit game lifecycle controls
 
 - Added acknowledged bilingual Pause/Resume, Restart and Leave behavior to all four existing games, preserving exact pending retries and requiring retirement before unfinished navigation.

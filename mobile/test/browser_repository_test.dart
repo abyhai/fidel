@@ -24,6 +24,8 @@ import 'offline_audio_service_test.dart' as audio_service;
 import 'just_audio_transport_test.dart' as audio_transport;
 import 'audio_widget_test.dart' as audio_widgets;
 import 'pronunciation_catalog_test.dart' as pronunciation;
+import 'game_presentation_catalog_test.dart' as game_presentation;
+import 'game_adventure_grid_test.dart' as game_grid;
 
 void main() {
   group('IndexedDB backend', indexeddb.main);
@@ -45,4 +47,6 @@ void main() {
   group('Audio transport ordering', audio_transport.main);
   group('Audio widget owner and context gates', audio_widgets.main);
   group('Compiled pronunciation availability', pronunciation.main);
+  group('Game presentation catalog', game_presentation.main);
+  group('Accessible game adventure grid', game_grid.main);
 }

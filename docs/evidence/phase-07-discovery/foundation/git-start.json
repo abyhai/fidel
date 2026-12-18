@@ -1,0 +1,9 @@
+{
+  "head": "b2b20e2fc8a7c57c0a8ca862f4190f666bf81f87",
+  "tree": "850844def0206373b3b7109b77fc755194e2274d",
+  "status": [
+    "?? lib/features/games/presentation/",
+    "?? test/game_adventure_grid_test.dart",
+    "?? test/game_presentation_catalog_test.dart"
+  ]
+}

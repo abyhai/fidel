@@ -1,0 +1,16 @@
+00:00 +0: loading J:/fidel/fidel/.tools/worktrees/phase07-discovery/mobile/test/game_presentation_catalog_test.dart
+00:00 +0: J:/fidel/fidel/.tools/worktrees/phase07-discovery/mobile/test/game_presentation_catalog_test.dart: current mappings retain exact IDs, order and surface placement
+00:00 +1: J:/fidel/fidel/.tools/worktrees/phase07-discovery/mobile/test/game_presentation_catalog_test.dart: existing bilingual copy, original icons and palette stay intact
+00:00 +2: J:/fidel/fidel/.tools/worktrees/phase07-discovery/mobile/test/game_presentation_catalog_test.dart: catalog copies its input and every exposed collection is immutable
+00:00 +3: J:/fidel/fidel/.tools/worktrees/phase07-discovery/mobile/test/game_presentation_catalog_test.dart: duplicate, unknown and missing registry mappings reject
+00:00 +4: J:/fidel/fidel/.tools/worktrees/phase07-discovery/mobile/test/game_presentation_catalog_test.dart: every placement rejects a mismatched destination
+00:00 +5: J:/fidel/fidel/.tools/worktrees/phase07-discovery/mobile/test/game_presentation_catalog_test.dart: zero or multiple featured slots reject without inventing another surface
+00:00 +6: J:/fidel/fidel/.tools/worktrees/phase07-discovery/mobile/test/game_presentation_catalog_test.dart: both languages require nonblank presentation copy
+00:00 +7: J:/fidel/fidel/.tools/worktrees/phase07-discovery/mobile/test/game_presentation_catalog_test.dart: adventure destinations construct only the existing localized widgets
+00:00 +8: J:/fidel/fidel/.tools/worktrees/phase07-discovery/mobile/test/game_presentation_catalog_test.dart: provider follows the existing registry override and extensions fail closed
+00:01 +9: J:/fidel/fidel/.tools/worktrees/phase07-discovery/mobile/test/game_adventure_grid_test.dart: wide grid keeps Train then Practice, two columns and original card styling
+00:02 +10: J:/fidel/fidel/.tools/worktrees/phase07-discovery/mobile/test/game_adventure_grid_test.dart: 320px2xtext preserves both localized cards, Amharic false
+00:02 +11: J:/fidel/fidel/.tools/worktrees/phase07-discovery/mobile/test/game_adventure_grid_test.dart: 320px2xtext preserves both localized cards, Amharic true
+00:02 +12: J:/fidel/fidel/.tools/worktrees/phase07-discovery/mobile/test/game_adventure_grid_test.dart: disabled owner callback exposes disabled buttons and opens nothing
+00:02 +13: J:/fidel/fidel/.tools/worktrees/phase07-discovery/mobile/test/game_adventure_grid_test.dart: registered existing-task variant renders without consumer edits or factory side effects
+00:02 +14: All tests passed!

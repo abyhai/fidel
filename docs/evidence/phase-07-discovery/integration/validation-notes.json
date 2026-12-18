@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "1",
+  "runtimeFailures": [],
+  "mechanicalFormatting": "Pinned Dart formatter changed wrapping only in the two approved screens. Four targeted files checked; two changed. Whole152-file nonwriting format then passed.",
+  "captureHarnessPreRunCorrection": "Before its first run, source review found WidgetTester.ensureVisible has no alignment argument in pinned Flutter3.27.4. Only the ignored helper was corrected to Scrollable.ensureVisible(tester.element(heading), alignment:0). All four executed capture cases passed on first run.",
+  "sourceMutations": "No production or tracked test behavior edits by validation owner. Root authored wiring; child authored integration tests; validation owner mechanically formatted authorized screens only.",
+  "executedOutcome": "All executed full native/browser tests, captures, builds/finalizers and complete app smokes passed on first run."
+}

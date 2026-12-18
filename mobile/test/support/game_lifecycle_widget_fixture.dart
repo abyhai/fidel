@@ -41,10 +41,12 @@ class LifecycleFaultRepository extends FaultLearningRepository {
 }
 
 class LifecycleWidgetFixture {
-  LifecycleWidgetFixture._(this.directory, this.temporaryRoot, this.amharic)
+  LifecycleWidgetFixture._(this.directory, this.temporaryRoot, this.amharic,
+      {GameRegistry? registry, List<Override> extraOverrides = const []})
       : path = p.join(directory.path, 'lifecycle.sqlite') {
-    final registry = GameRegistry([
-      for (final definition in GameRegistry.current.definitions.values)
+    final capturedRegistry = GameRegistry([
+      for (final definition
+          in (registry ?? GameRegistry.current).definitions.values)
         GameDefinition(
             id: definition.id,
             activity: definition.activity,
@@ -63,9 +65,10 @@ class LifecycleWidgetFixture {
         return connection;
       }),
       journeyClockProvider.overrideWithValue(() => now),
-      gameRegistryProvider.overrideWithValue(registry),
+      gameRegistryProvider.overrideWithValue(capturedRegistry),
       matchingRandomFactoryProvider
           .overrideWithValue(() => SeededGameRandom(42)),
+      ...extraOverrides,
     ]);
   }
   final Directory directory;
@@ -80,12 +83,17 @@ class LifecycleWidgetFixture {
   GameRound get round => rounds.last;
 
   static Future<LifecycleWidgetFixture> create(
-      {AgeBand age = AgeBand.preschool, bool amharic = false}) async {
+      {AgeBand age = AgeBand.preschool,
+      bool amharic = false,
+      GameRegistry? registry,
+      List<Override> extraOverrides = const []}) async {
     final temporaryRoot = Directory.systemTemp.resolveSymbolicLinksSync();
     final fixture = LifecycleWidgetFixture._(
         Directory.systemTemp.createTempSync('fidel_lifecycle_widget_'),
         temporaryRoot,
-        amharic);
+        amharic,
+        registry: registry,
+        extraOverrides: extraOverrides);
     final seed = SqliteProfileRepository(sqlite3.open(fixture.path),
         clock: () => fixture.now);
     try {
