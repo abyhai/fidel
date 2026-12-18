@@ -1,6 +1,6 @@
 # Phase 07 acceptance trace
 
-This trace distinguishes accepted framework work, current consumer candidates and the remaining explicit learner-switch requirement. It does not approve new educational content or recordings.
+Phase 07 engineering is accepted through PR #40. This trace retains the earlier slice boundaries for audit. It does not approve new educational content or recordings.
 
 | Requirement | Implementation and evidence | Current boundary |
 | --- | --- | --- |
@@ -15,4 +15,8 @@ This trace distinguishes accepted framework work, current consumer candidates an
 | Original learner, pending save and deletion/expiry integrity | Existing generation/nonce/deadline/receipt fences; root/route callbacks remain tied to the original round. | An explicit learner switch can still dispose a failed root retry through profile-dependent keys. The separate coordinator must resolve that before Phase 07 is complete. |
 | Developer guide | [Framework contracts](game-framework.md), [lifecycle API](game-lifecycle-api.md), [controls](game-lifecycle-controls.md), [presentation extension](game-presentation-catalog.md) and [learner switching](learner-switch-coordination.md). | Update this trace with accepted source/check links after each remaining slice. |
 
-No new framework dependency is needed for these turn-based tasks. Reviewed structural rules, audio, curriculum progression and new games remain in their own phases; the owner's instruction is to continue engineering while keeping unreviewed features gated. Full Phase 07 remains partial until the remaining switch API and actual learner-switch integration have passed their documented acceptance.
+No new framework dependency is needed for these turn-based tasks. Reviewed structural rules, audio, curriculum progression and new games remain in their own phases; the owner's instruction is to continue engineering while keeping unreviewed features gated. Accepted in [PR #40](https://github.com/abyhai/fidel/pull/40), merged as `2ffc20609d4aedca48ec45df28446c55cc36661b`, after all six exact-head checks: 531 native tests, 277 each in Chrome/Edge with full activity/switch/offline walkthroughs, Android build and 3/3 iOS tests. Premium UI and existing local data are preserved. HTML ChoiceChip selected-state ARIA and physical-device/human accessibility QA remain documented limitations.
+
+## Final learner-switch acceptance
+
+Accepted in [PR #40](https://github.com/abyhai/fidel/pull/40), merged as `2ffc20609d4aedca48ec45df28446c55cc36661b`, after all six exact-head checks: 531 native tests, 277 each in Chrome/Edge with full activity/switch/offline walkthroughs, Android build and 3/3 iOS tests. Premium UI and existing local data are preserved. HTML ChoiceChip selected-state ARIA and physical-device/human accessibility QA remain documented limitations. Both selection entry points and all four stable game owners are integrated. Exact pending saves retire through their original driver, and successful selection resets safe views without automatically starting a session. Deleted launches and stale callbacks are fenced. Earlier remaining-switch statements in the slice table describe pre-PR40 boundaries, now satisfied.

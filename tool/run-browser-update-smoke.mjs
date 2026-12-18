@@ -33,7 +33,7 @@ const temporaryBase = await realpath(tmpdir());
 const temporaryRoot = await mkdtemp(join(temporaryBase, 'fidel-update-fixture-'));
 const profile = join(temporaryRoot, 'profile');
 await mkdir(profile);
-const builds = Object.fromEntries(['A', 'B', 'failed'].map((version) => [version, createBrowserUpdateFixture(join(temporaryRoot, version), version)]));
+const builds = Object.fromEntries(['A', 'B', 'failed'].map((version) => [version, createBrowserUpdateFixture(join(temporaryRoot, version), version, { legacyUrl: options.legacy === 'true' })]));
 const previewServers = Object.fromEntries(await Promise.all(Object.entries(builds).map(async ([version, build]) => [version, await createPreviewServer(build.directory)])));
 let serving = 'A';
 const serverRequests = [];
@@ -220,6 +220,14 @@ try {
   assert.equal(adopted.version, 'B'); assert.equal(adopted.schema, 2);
   assert.deepEqual(adopted.saved, { id: 'synthetic_learner', attempts: 5, preferences: { sound: false, language: 'en' } });
   assert.equal(await evaluate(next, '!!document.getElementById("fidel-update-advisory")'), false);
+  // New bootstrap tokens must not produce a duplicate waiting B.
+  await pause(1500);
+  await evaluate(next, '(async()=>{const reg=await window.fixtureRegistration;await reg.update();})()');
+  await pause(1500);
+  assert.equal(await evaluate(next, '(async()=>!!(await window.fixtureRegistration).waiting)()'), false);
+  await cdp.send('Page.reload', {}, next.session); await fixtureReady(next);
+  await pause(1500);
+  assert.equal(await evaluate(next, '(async()=>!!(await window.fixtureRegistration).waiting)()'), false);
   await stopOrigin();
   const oldBoot = adopted.boot;
   await cdp.send('Page.reload', {}, next.session); await fixtureReady(next);

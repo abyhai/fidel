@@ -21,14 +21,19 @@ export function observeFixtureResponse(response, onSettled) {
   response.once('close', closed);
 }
 
-export function createBrowserUpdateFixture(directory, version) {
+export function createBrowserUpdateFixture(directory, version, { legacyUrl = false } = {}) {
   if (!['A', 'B', 'failed'].includes(version)) throw new Error('Unknown fixture version');
   const reference = readFileSync(new URL('./flutter-service-worker-3.27.template.txt', import.meta.url), 'utf8').replaceAll('\r\n', '\n');
   const template = reference.slice(reference.indexOf('// END_REFERENCE_HEADER\n') + '// END_REFERENCE_HEADER\n'.length).trimEnd();
+  const shippedBootstrap = readFileSync(new URL('../mobile/web/flutter_bootstrap.js', import.meta.url), 'utf8');
+  const registration = legacyUrl && version === 'A' ? "'flutter_service_worker.js?v=1001'"
+    : legacyUrl ? 'settings.serviceWorkerSettings.serviceWorkerUrl' : "'flutter_service_worker.js'";
+  const loaderStub = `const _flutter={loader:{load:settings=>{window.fixtureInstallStates=[];window.fixtureRegistration=navigator.serviceWorker.register(${registration}).then(reg=>{reg.addEventListener('updatefound',()=>{const worker=reg.installing;worker?.addEventListener('statechange',()=>window.fixtureInstallStates.push(worker.state));});return reg;});return window.fixtureRegistration;}}};`;
+  const fixtureBootstrap = shippedBootstrap.replace('{{flutter_js}}', loaderStub).replace('{{flutter_build_config}}', '').replace('{{flutter_service_worker_version}}', JSON.stringify(version === 'A' ? '1001' : '2002'));
   const files = new Map(Object.entries({
     'index.html': `<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="/fidel/"><title>Update fixture ${version}</title><link rel="stylesheet" href="update_advisory.css"></head><body><h1>Isolated update fixture ${version}</h1><p>Active fixture round</p><script src="flutter_bootstrap.js"></script><script src="main.dart.js"></script><script type="module" src="update_advisory.mjs"></script></body></html>`,
     'flutter.js': '// No Flutter engine is used by this isolated lifecycle fixture.',
-    'flutter_bootstrap.js': `window.fixtureInstallStates=[];window.fixtureRegistration=navigator.serviceWorker.register('flutter_service_worker.js').then(reg=>{reg.addEventListener('updatefound',()=>{const worker=reg.installing;worker?.addEventListener('statechange',()=>window.fixtureInstallStates.push(worker.state));});return reg;});`,
+    'flutter_bootstrap.js': fixtureBootstrap,
     'main.dart.js': fixtureApplication(version),
     'assets/AssetManifest.bin.json': '{}',
     'assets/FontManifest.json': '[]',
