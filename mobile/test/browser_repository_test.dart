@@ -4,6 +4,8 @@
 library;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'reading_catalog_test.dart' as reading_catalog;
+import 'story_forest_test.dart' as story_forest;
 
 import 'browser/indexeddb_learning_repository_test.dart' as indexeddb;
 import 'browser/learning_repository_contract_test.dart' as contract;
@@ -28,6 +30,8 @@ import 'game_presentation_catalog_test.dart' as game_presentation;
 import 'game_adventure_grid_test.dart' as game_grid;
 
 void main() {
+  group('Reading package review gates', reading_catalog.main);
+  group('Offline story reader', story_forest.main);
   group('IndexedDB backend', indexeddb.main);
   group('Shared browser repository contract', contract.main);
   group('Curriculum reference wire contract', curriculum_reference.main);

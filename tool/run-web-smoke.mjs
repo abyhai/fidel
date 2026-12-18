@@ -446,6 +446,12 @@ try {
   await screenshot('learn');
   await clickLabel('Play'); await waitForText('Fidel Detective'); await screenshot('play');
   await clickLabel('Read'); await waitForText('Reading Academy'); await screenshot('read');
+  const beforeStoryBrowsing = await storedSessionRecords();
+  await clickLabel('Story Forest'); await waitForText('Stories are growing');
+  await screenshot('story-forest');
+  await clickLabel('Back to words'); await waitForText('Reading Academy');
+  assert.deepEqual(await storedSessionRecords(), beforeStoryBrowsing,
+    'Story Forest browsing must not manufacture a learning session or answer.');
   const fonts = await evaluate(`(async () => {await document.fonts.ready; return [...document.fonts].map(font => ({family:font.family.replace(/['"]/g,''),status:font.status}));})()`);
   assert.ok(fonts.some((font) => font.family === 'Nunito' && font.status === 'loaded'), 'Bundled Nunito must load.');
   assert.ok(fonts.some((font) => font.family === 'NotoSansEthiopic' && font.status === 'loaded'), 'Bundled Ethiopic font must load.');
@@ -536,6 +542,11 @@ try {
   await clickLabel('Learn'); await waitForText('Hello, letters!');
   await clickLabel('Play'); await waitForText('Fidel Detective');
   await clickLabel('Read'); await waitForText('Reading Academy');
+  await clickLabel('Story Forest'); await waitForText('Stories are growing');
+  await screenshot('offline-story-forest');
+  await clickLabel('Back to words'); await waitForText('Reading Academy');
+  assert.deepEqual(await storedSessionRecords(), switchedRecords,
+    'Origin-stopped offline Story Forest browsing must preserve every learning envelope.');
   await clickLabel('Family profiles'); await waitForText('Ages 2–3 · Playing now');
   server.listen(port, '127.0.0.1');
   await once(server, 'listening');

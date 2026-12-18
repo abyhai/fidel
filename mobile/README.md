@@ -8,3 +8,8 @@ The redesign includes original scenes/icons, bundled Nunito/Ethiopic fonts, reta
 On Windows, SQLite unit/widget tests need a SQLite DLL on the process PATH. The local validation used a test-only copy of `C:/Windows/System32/winsqlite3.dll` named `sqlite3.dll` in the ignored repository `.tools/native/` directory. Add that directory to PATH for the test process. This does not replace native app plugin linkage or device validation.
 
 To regenerate the design gallery screenshots, run `flutter test tool/capture_design_test.dart` from this directory. The helper loads the bundled fonts and captures the implemented UI into `design/previews/`.
+
+Phase 09's [reading catalog and offline reader](../docs/reading-academy.md) preserve
+the eight draft words and gate passages on text/art review. Regenerate its real-font
+captures with `flutter test tool/capture_reading_test.dart`; no draft stories are
+exposed and browsing is not assessed reading evidence.

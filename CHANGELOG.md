@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-18 — Phase 09 Reading Academy and Story Forest foundation
+
+- Added a versioned offline reading catalog with stable content/art IDs, inherited draft provenance and strict text/art review gates; the original eight words and illustrations remain unchanged.
+- Added word categories, text-size controls and guarded Story Forest navigation. The offline reader supports reviewed pages and rereading; the bundled story library remains empty pending educational review.
+- Kept browsing out of learning evidence and preserved Word Builder's tile-sequencing reports, exact saves and learner lifecycle. Added review, navigation, narrow bilingual layout and real SQLite regressions plus actual font-loaded captures.
+- Extended the browser smoke to verify online and origin-stopped offline Story Forest browsing preserves learning envelopes. See the [Phase 09 handoff](docs/phase-09-handoff.md) for exact validation and remaining acceptance gates.
+
 ## 2026-12-17 — Explicit learner-switch coordination foundation
 
 - Added an ephemeral parent request/owner contract and one-use callback fences for exact pending retry, acknowledged retirement and truthful preference/cleanup results through the existing driver queue.
