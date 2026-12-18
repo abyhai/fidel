@@ -1,0 +1,50 @@
+{
+  "recordedAtUtc": "2026-12-18T00:12:26.505Z",
+  "pullRequest": "https://github.com/abyhai/fidel/pull/36",
+  "acceptedHead": "e2fb35de78afd25a1e267cb4667ee97006065d31",
+  "mergeCommit": "0076916c65b5d963bdb8dd2441be4b6e44aa6299",
+  "nativeTests": 401,
+  "browserTestsEach": 263,
+  "iosTests": {
+    "passed": 3,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "browser (edge)",
+      "head": "e2fb35de78afd25a1e267cb4667ee97006065d31",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50187905586/job/154777360075"
+    },
+    {
+      "name": "planning-docs",
+      "head": "e2fb35de78afd25a1e267cb4667ee97006065d31",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50187905640/job/154777359863"
+    },
+    {
+      "name": "android",
+      "head": "e2fb35de78afd25a1e267cb4667ee97006065d31",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50187905609/job/154777359833"
+    },
+    {
+      "name": "browser (chrome)",
+      "head": "e2fb35de78afd25a1e267cb4667ee97006065d31",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50187905586/job/154777359640"
+    },
+    {
+      "name": "ios",
+      "head": "e2fb35de78afd25a1e267cb4667ee97006065d31",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50187905609/job/154777359558"
+    },
+    {
+      "name": "test",
+      "head": "e2fb35de78afd25a1e267cb4667ee97006065d31",
+      "conclusion": "success",
+      "url": "https://github.com/abyhai/fidel/actions/runs/50187905583/job/154777359250"
+    }
+  ]
+}

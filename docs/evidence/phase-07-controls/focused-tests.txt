@@ -1,0 +1,30 @@
+00:00 +0: loading J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart
+00:00 +0: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: matching pause/resume keeps support and fences old callbacks: false
+00:01 +1: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: covered captured Retry cannot write; fresh visible Retry preserves exact intent
+00:02 +2: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: covered captured Retry cannot write; fresh visible Retry preserves exact intent
+00:02 +3: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: covered captured Retry cannot write; fresh visible Retry preserves exact intent
+00:03 +4: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: Practice system Back retries abandonment before popping: lost=false
+00:03 +5: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: Detective restart waits for exact abandon ACK: lost=true
+00:03 +6: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: covered Word retirement still acknowledges but does not change word
+00:03 +7: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: Practice system Back retries abandonment before popping: lost=true
+00:03 +8: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: Train pause hides cars and keeps hint, retry and used controls
+00:04 +9: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: Train pause hides cars and keeps hint, retry and used controls
+00:04 +10: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: Practice keeps original learner and never auto-starts a changed destination
+00:04 +11: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: Practice keeps original learner and never auto-starts a changed destination
+00:05 +12: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: Word navigation waits for exact abandon ACK, lost false
+00:05 +13: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: invalidating a pending Practice leave clears navigation intent: expiry=false
+00:05 +14: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: Train restart ends old round before returning to intro, lost false
+00:05 +15: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: invalidating a pending Practice leave clears navigation intent: expiry=true
+00:05 +16: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: Word navigation waits for exact abandon ACK, lost true
+00:06 +17: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: matching controls and confirmation fit320px2xtext: AM=false
+00:06 +18: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: matching controls and confirmation fit320px2xtext: AM=false
+00:06 +19: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: Train system Back remains on route until the lost abandon reply retries
+00:06 +20: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: matching controls and confirmation fit320px2xtext: AM=true
+00:07 +21: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: Word pending finish cannot be replaced by captured navigation or restart
+00:07 +22: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: hidden retained root game never retires for another pop handler
+00:07 +23: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: a global preference write prevents old Word pause and navigation callbacks
+00:07 +24: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: Train lifecycle controls support320px and2x text, Amharic false
+00:07 +25: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: Train lifecycle controls support320px and2x text, Amharic true
+00:07 +26: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: Word pending retirement clears on deletion or expiry, deleted false
+00:07 +27: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: Word pending retirement clears on deletion or expiry, deleted true
+00:07 +28: All tests passed!

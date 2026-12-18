@@ -316,6 +316,7 @@ void main() {
       expect(fixture.round.plannedItemCount, 7);
       expect(fixture.round.session!.plannedItemCount, 7);
       expect(fixture.round.currentPrompt!.targetGlyph, 'ሀ');
+      await _reveal(tester, find.text('Which letter comes next?'));
       expect(find.byType(OutlinedButton), findsNWidgets(7));
       expect(fixture.sessionCount, 1);
       expect(fixture.repository.legacyWriteCount, 0);
@@ -332,6 +333,7 @@ void main() {
       await fixture.pump(tester, const FamilyTrainScreen(amharic: false));
       await _tap(tester, find.text('Start Family Train'));
       final original = fixture.round.currentPrompt!;
+      await _reveal(tester, find.text('Which letter comes next?'));
       final staleCorrect = tester
           .widget<OutlinedButton>(
               find.widgetWithText(OutlinedButton, original.targetGlyph))

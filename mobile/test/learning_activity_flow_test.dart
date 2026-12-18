@@ -103,9 +103,13 @@ void main() {
         expect(tester.takeException(), isNull);
         String target;
         if (screen is FamilyTrainScreen) {
-          await tester.scrollUntilVisible(
-              find.byType(OutlinedButton).first, 180,
+          final heading =
+              find.text(amharic ? 'ቀጣዩን ፊደል ምረጥ' : 'Which letter comes next?');
+          await tester.scrollUntilVisible(heading, 180,
               scrollable: find.byType(Scrollable).first);
+          await tester.ensureVisible(heading);
+          await tester.pumpAndSettle();
+          expect(find.byType(OutlinedButton), findsNWidgets(7));
           final visibleGlyphs = tester
               .widgetList<Text>(find.descendant(
                   of: find.byType(OutlinedButton), matching: find.byType(Text)))

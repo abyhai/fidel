@@ -305,6 +305,7 @@ void main() {
     expect(fixture.store.mastery['learnerA']!['ሀ']!.streak, 0);
     expect(fixture.store.mastery['learnerB'], isNull);
     expect(fixture.first.legacyWriteCount + fixture.fresh.legacyWriteCount, 0);
+    await _reveal(tester, find.text('1 / 3'), scroll: -180);
     expect(find.text('1 / 3'), findsOneWidget);
     await _reveal(tester, find.text('Next'));
     expect(find.text('Well done!'), findsOneWidget);
@@ -353,6 +354,7 @@ void main() {
         isTrue);
     expect(fixture.store.savedAttempts, hasLength(1));
     expect(fixture.store.savedAttempts.single.correct, isFalse);
+    await _reveal(tester, find.text('0 / 3'), scroll: -180);
     expect(find.text('0 / 3'), findsOneWidget);
     expect(find.text('Next'), findsNothing);
     // The exact wrong observation is retained; a new child answer is a separate
@@ -373,6 +375,7 @@ void main() {
     expect(mastery.mastered, isFalse);
     expect(fixture.store.mastery['learnerB'], isNull);
     expect(fixture.first.legacyWriteCount + fixture.fresh.legacyWriteCount, 0);
+    await _reveal(tester, find.text('1 / 3'), scroll: -180);
     expect(find.text('1 / 3'), findsOneWidget);
     await _reveal(tester, find.text('Next'));
     expect(find.text('Well done!'), findsOneWidget);
@@ -423,6 +426,7 @@ void main() {
     expect(mastery.mastered, isFalse);
     expect(fixture.store.mastery['learnerB'], isNull);
     expect(fixture.first.legacyWriteCount + fixture.fresh.legacyWriteCount, 0);
+    await _reveal(tester, find.text('1 / 3'), scroll: -180);
     expect(find.text('1 / 3'), findsOneWidget);
     await _reveal(tester, find.text('Next'));
     expect(find.text('Well done!'), findsOneWidget);
@@ -471,6 +475,7 @@ void main() {
         summary.activities[LearningActivityKind.personalizedPractice]!.attempts,
         1);
     expect(fixture.first.legacyWriteCount + fixture.fresh.legacyWriteCount, 0);
+    await _reveal(tester, find.text('1 / 3'), scroll: -180);
     expect(find.text('1 / 3'), findsOneWidget);
     await _reveal(tester, find.text('Next'));
     expect(find.text('Next'), findsOneWidget);

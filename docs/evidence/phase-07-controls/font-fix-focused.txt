@@ -1,0 +1,16 @@
+00:00 +0: loading J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart
+00:00 +0: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:01 +1: matching pause/resume keeps support and fences old callbacks: false
+00:01 +2: matching pause/resume keeps support and fences old callbacks: true
+00:02 +3: Detective restart waits for exact abandon ACK: lost=false
+00:02 +4: Practice system Back retries abandonment before popping: lost=false
+00:02 +5: Detective restart waits for exact abandon ACK: lost=true
+00:03 +6: Practice system Back retries abandonment before popping: lost=true
+00:03 +7: pending final finish cannot be replaced by Pause, Restart or Back
+00:03 +8: Practice keeps original learner and never auto-starts a changed destination
+00:04 +9: invalidating a pending Practice leave clears navigation intent: expiry=false
+00:04 +10: invalidating a pending Practice leave clears navigation intent: expiry=true
+00:04 +11: matching controls and confirmation fit320px2xtext: AM=false
+00:05 +12: matching controls and confirmation fit320px2xtext: AM=true
+00:05 +13: hidden retained root game never retires for another pop handler
+00:05 +14: All tests passed!

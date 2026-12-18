@@ -1,0 +1,73 @@
+{
+  "baselineHead": "278ab7b61c22fd813d218906bca07934dea75878",
+  "baselineTree": "850844def0206373b3b7109b77fc755194e2274d",
+  "recordedAtUtc": "2026-12-18T00:06:13.8643132Z",
+  "status": " M mobile/lib/core/design/fidel_theme.dart\n M mobile/lib/features/games/family_train_screen.dart\n M mobile/lib/features/games/game_evidence_status.dart\n M mobile/lib/features/games/game_screen.dart\n M mobile/lib/features/games/personalized_practice.dart\n M mobile/lib/features/reading/reading_screen.dart\n M mobile/test/detective_train_evidence_test.dart\n M mobile/test/journey_controller_recovery_test.dart\n M mobile/test/journey_flow_test.dart\n M mobile/test/learning_activity_flow_test.dart\n M mobile/test/sequencing_framework_integration_test.dart\n M mobile/test/storage_recovery_test.dart\n?? mobile/lib/features/games/game_lifecycle_controls.dart\n?? mobile/test/matching_lifecycle_controls_test.dart\n?? mobile/test/sequencing_lifecycle_controls_test.dart\n?? mobile/test/support/game_lifecycle_widget_fixture.dart",
+  "scope": "Uncommitted 7 production UI/design and 9 test/support files",
+  "files": [
+    {
+      "path": "mobile/lib/core/design/fidel_theme.dart",
+      "sha256": "6eefa0172d757bf0b34e1a4fc551c2d42a666ed127e4f4d20b546446592ab491"
+    },
+    {
+      "path": "mobile/lib/features/games/family_train_screen.dart",
+      "sha256": "83537e64915037077c419b3ac7946ac81aa5ab0fc86ce082d50ba5217a72592f"
+    },
+    {
+      "path": "mobile/lib/features/games/game_evidence_status.dart",
+      "sha256": "d56e40f0138d4fc58c6c1c9a7c8616766380406bbbf6ba8774db61c0c8f5f8db"
+    },
+    {
+      "path": "mobile/lib/features/games/game_lifecycle_controls.dart",
+      "sha256": "84161cc71c86e1e9b890d26d73f83df996d8903d6ea72f3f4b600fca6419997a"
+    },
+    {
+      "path": "mobile/lib/features/games/game_screen.dart",
+      "sha256": "a88710c447f01f01ae492ea353a0aaacf214ea8861353737e1eff3f964d837c2"
+    },
+    {
+      "path": "mobile/lib/features/games/personalized_practice.dart",
+      "sha256": "fb70414abc1ab0e176d36ed0f1df41ea441ce6fe53aa523206beac677af19e46"
+    },
+    {
+      "path": "mobile/lib/features/reading/reading_screen.dart",
+      "sha256": "d3cd687d9f017652ca42a13e33fc628b7e67476c2b3f972b15aa44508183d752"
+    },
+    {
+      "path": "mobile/test/detective_train_evidence_test.dart",
+      "sha256": "3afdaa50e518e976f49c051ed8185b64f782aaa305a319634bb5ec0b1e30f2ca"
+    },
+    {
+      "path": "mobile/test/journey_controller_recovery_test.dart",
+      "sha256": "2f0d5a79c9ea30f74f67cfd6552d10dc68ed004636cefd84ae728ada0d0bd9c6"
+    },
+    {
+      "path": "mobile/test/journey_flow_test.dart",
+      "sha256": "28a2ed4375c65a56ea3c74a93c0b69acc958a9a26c73c0f1c050242b9b13fe8b"
+    },
+    {
+      "path": "mobile/test/learning_activity_flow_test.dart",
+      "sha256": "d238945bf6ae40e18525c6b9986e2e632d8c29cdf7577b8a73d99feb4dd835d1"
+    },
+    {
+      "path": "mobile/test/matching_lifecycle_controls_test.dart",
+      "sha256": "b25eb4faeb57ecfde32a9d75e364ace9d06ca0d67ce701300c11d8769ad9053f"
+    },
+    {
+      "path": "mobile/test/sequencing_framework_integration_test.dart",
+      "sha256": "a3bce3aa0e7f0758eb7f1272d4b25453acdd024611cecb9d2c90cf2df23df509"
+    },
+    {
+      "path": "mobile/test/sequencing_lifecycle_controls_test.dart",
+      "sha256": "14be19a1f30eaf6f875dcde8b78b2695185378f8e686a44fc75e922fabf7bca9"
+    },
+    {
+      "path": "mobile/test/storage_recovery_test.dart",
+      "sha256": "8f4a4f25d80a63b7d6d37b537819970634b140f4b0a1a1af1eef408e496e62a0"
+    },
+    {
+      "path": "mobile/test/support/game_lifecycle_widget_fixture.dart",
+      "sha256": "839b8b2bdd029fc699fdac9b17279576bf52e5d90b7949a65745b422ee46e5d7"
+    }
+  ]
+}

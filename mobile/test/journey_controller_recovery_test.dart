@@ -340,6 +340,7 @@ void main() {
     connection.commandBarrier = Completer<void>();
     connection.commandEntered = Completer<void>();
     await tester.ensureVisible(answer);
+    await tester.pumpAndSettle();
     await tester.tap(answer);
     await tester.pump();
     expect(connection.commandEntered!.isCompleted, isTrue);
@@ -489,6 +490,9 @@ void main() {
     expect(rows.fold<int>(0, (sum, row) => sum + (row['attempts'] as int)), 2);
     expect(rows.fold<int>(0, (sum, row) => sum + (row['correct'] as int)), 2);
     expect(rows.where((row) => row['streak'] == 1), hasLength(1));
+    await tester.scrollUntilVisible(find.text('1 / 3'), -180,
+        scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
     expect(find.text('1 / 3'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Next'), 180,
         scrollable: find.byType(Scrollable).first);
