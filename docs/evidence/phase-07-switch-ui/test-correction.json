@@ -1,0 +1,17 @@
+{
+  "base": "be203123b179b450e180a796152f1e30a90b71cc",
+  "applicationInputsUnchanged": true,
+  "reason": "Pinned HTML renderer does not expose ChoiceChip.selected as ARIA; actual DOM and screenshot verified. Native post-switch case proves2 selected/3and4 unselected; browser keeps enabled controls, toddler length and all data/offline checks.",
+  "nativeTargetedPassed": 1,
+  "nodeSyntaxPassed": true,
+  "files": [
+    {
+      "path": "tool/run-web-smoke.mjs",
+      "sha256": "c764498f1d29a25612a9138d69c72f8445a9ec369732bb3f1e4ddbf49ea46491"
+    },
+    {
+      "path": "mobile/test/learner_switch_ui_test.dart",
+      "sha256": "6190f09cb913665736a0954e19e021945a68c5d0ebed37c3335ed4f50ebf2f00"
+    }
+  ]
+}

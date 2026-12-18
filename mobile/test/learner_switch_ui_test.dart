@@ -222,6 +222,51 @@ void main() {
     }
   });
 
+  testWidgets(
+      'post-switch toddler menu clears the previous manual choice count',
+      (tester) async {
+    final fixture = await LifecycleWidgetFixture.create();
+    try {
+      expect(
+          await fixture.container.read(journeyProvider.notifier).profiles(
+              (profiles) => [
+                    profiles.first,
+                    ChildProfile(id: 'learnerB', ageBand: AgeBand.toddler)
+                  ]),
+          isTrue);
+      await _app(tester, fixture);
+      await _tap(tester, find.text('Play'));
+      await _tap(tester, find.widgetWithText(ChoiceChip, '4 choices'));
+      await _tap(tester, find.text('Let’s play'));
+      expect(fixture.round.currentPrompt!.choices, hasLength(4));
+      final id = fixture.round.session!.id;
+      await _family(tester);
+      await _choose(tester, 2);
+      expect(_active(fixture), 'learnerA');
+      expect(fixture.sessionCount, 1);
+      await _tap(tester, _key('learner-switch-confirm'));
+      expect(_active(fixture), 'learnerB');
+      _checkRetired(await fixture.repository.loadEvidenceSession(id));
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      for (final count in [2, 3, 4]) {
+        final choice = find.widgetWithText(ChoiceChip, '$count choices');
+        await _reveal(tester, choice);
+        expect(tester.widget<ChoiceChip>(choice).selected, count == 2,
+            reason:
+                'The actual menu must clear A\'s manual4 override for toddlerB.');
+      }
+      await _reveal(tester, find.text('3 matches · take your time'));
+      expect(find.text('3 matches · take your time'), findsOneWidget);
+      expect(fixture.sessionCount, 1,
+          reason: 'A reset introduction must not reserve a B round.');
+      expect((await fixture.repository.evidenceSummary('learnerB')).activities,
+          isEmpty);
+    } finally {
+      await fixture.close(tester);
+    }
+  });
+
   for (final lostReply in [false, true]) {
     testWidgets('Family keeps the pending Start ticket: lost=$lostReply',
         (tester) async {
