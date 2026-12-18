@@ -1,0 +1,95 @@
+00:00 +0: loading J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart
+00:00 +0: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: constructing/browsing never prepares and concurrent starts reserve once
+00:00 +1: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: failed wrong answer blocks alternatives and retries the exact command
+00:00 +2: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_lifecycle_test.dart: lost DurableEvidenceCommandKind.pause reply reconciles and replays the exact pending command
+00:00 +3: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_lifecycle_test.dart: lost DurableEvidenceCommandKind.pause reply reconciles and replays the exact pending command
+00:00 +4: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_lifecycle_test.dart: lost DurableEvidenceCommandKind.pause reply reconciles and replays the exact pending command
+00:00 +5: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_lifecycle_test.dart: lost DurableEvidenceCommandKind.pause reply reconciles and replays the exact pending command
+00:00 +6: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: reconciled terminal state checks the frozen finish receipt: false
+00:00 +7: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_lifecycle_test.dart: lost DurableEvidenceCommandKind.interrupt reply reconciles and replays the exact pending command
+00:00 +8: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_lifecycle_test.dart: lost DurableEvidenceCommandKind.interrupt reply reconciles and replays the exact pending command
+00:00 +9: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_lifecycle_test.dart: lost DurableEvidenceCommandKind.interrupt reply reconciles and replays the exact pending command
+00:00 +10: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: late prepare reply cannot activate after its local deadline
+00:00 +11: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_lifecycle_test.dart: lost DurableEvidenceCommandKind.resume reply reconciles and replays the exact pending command
+00:00 +12: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_lifecycle_test.dart: lost DurableEvidenceCommandKind.resume reply reconciles and replays the exact pending command
+00:00 +13: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: replaying an old command retains newer snapshot without rewinding UI
+00:00 +14: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_lifecycle_test.dart: lost DurableEvidenceCommandKind.abandon reply reconciles and replays the exact pending command
+00:00 +15: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: unsupported repository capability rejects without a memory fallback
+00:00 +16: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_round_test.dart: matching adapter retains existing generator and next-question behavior
+00:00 +17: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_round_test.dart: matching adapter retains existing generator and next-question behavior
+00:00 +18: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_round_test.dart: matching adapter retains existing generator and next-question behavior
+00:00 +19: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_round_test.dart: matching adapter retains existing generator and next-question behavior
+00:00 +20: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +21: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +22: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +23: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +24: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +25: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +26: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +27: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +28: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +29: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +30: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +31: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +32: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +33: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +34: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +35: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +36: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +37: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +38: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +39: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +40: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +41: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +42: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +43: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +44: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +45: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +46: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +47: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +48: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +49: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +50: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +51: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +52: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +53: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +54: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +55: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +56: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +57: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +58: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +59: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +60: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +61: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:00 +62: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:02 +63: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:03 +64: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: matching pause/resume keeps support and fences old callbacks: false
+00:03 +65: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: completed Train keeps its board identity and every progress label
+00:04 +66: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: completed Train keeps its board identity and every progress label
+00:04 +67: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: completed Train keeps its board identity and every progress label
+00:05 +68: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: completed Train keeps its board identity and every progress label
+00:05 +69: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: Detective restart waits for exact abandon ACK: lost=true
+00:05 +70: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: covered captured Retry cannot write; fresh visible Retry preserves exact intent
+00:05 +71: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: Practice system Back retries abandonment before popping: lost=true
+00:05 +72: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: covered Word retirement still acknowledges but does not change word
+00:06 +73: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: pending final finish cannot be replaced by Pause, Restart or Back
+00:06 +74: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: Train pause hides cars and keeps hint, retry and used controls
+00:06 +75: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: Practice keeps original learner and never auto-starts a changed destination
+00:06 +76: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: Word resume keeps used tile IDs and fences a captured word navigation
+00:07 +77: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: invalidating a pending Practice leave clears navigation intent: expiry=false
+00:07 +78: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: Word navigation waits for exact abandon ACK, lost false
+00:07 +79: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: invalidating a pending Practice leave clears navigation intent: expiry=true
+00:07 +80: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: Train restart ends old round before returning to intro, lost false
+00:07 +81: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: matching controls and confirmation fit320px2xtext: AM=false
+00:08 +82: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: Word navigation waits for exact abandon ACK, lost true
+00:08 +83: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: matching controls and confirmation fit320px2xtext: AM=true
+00:08 +84: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: matching controls and confirmation fit320px2xtext: AM=true
+00:08 +85: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: Train system Back remains on route until the lost abandon reply retries
+00:08 +86: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: Train system Back remains on route until the lost abandon reply retries
+00:08 +87: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: Word pending finish cannot be replaced by captured navigation or restart
+00:08 +88: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: a global preference write prevents old Word pause and navigation callbacks
+00:09 +89: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: Train lifecycle controls support320px and2x text, Amharic false
+00:09 +90: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: Train lifecycle controls support320px and2x text, Amharic true
+00:09 +91: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: Word pending retirement clears on deletion or expiry, deleted false
+00:09 +92: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: Word pending retirement clears on deletion or expiry, deleted true
+00:09 +93: All tests passed!

@@ -1,0 +1,44 @@
+00:00 +0: loading J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/learner_switch_coordinator_test.dart
+00:00 +0: only a composition-registered foreground Family token can request writes
+00:00 +1: same learner selection leaves its pending action and view intact
+00:00 +2: idle publication cancellation never dereferences or runs a cancelled request
+00:00 +3: idle publication replacement never lets the old call run the new token
+00:00 +4: live hidden round requires explicit confirmation then ACK before selection
+00:00 +5: all four completed owner views and idle views clear without terminal abandon
+00:00 +6: pending wrong remains that exact wrong outcome before switching: lost false
+00:00 +7: pending start has no round yet, resolves same issue before retirement: lost false
+00:00 +8: hint+wrong pending correct retains assistance and exact retry: lost false
+00:00 +9: pending final finish resolves once and never becomes abandon: lost false
+00:00 +10: failed abandon keeps exact queue and active learner until receipt: lost false
+00:00 +11: pending wrong remains that exact wrong outcome before switching: lost true
+00:00 +12: pending start has no round yet, resolves same issue before retirement: lost true
+00:00 +13: hint+wrong pending correct retains assistance and exact retry: lost true
+00:00 +14: pending final finish resolves once and never becomes abandon: lost true
+00:00 +15: failed abandon keeps exact queue and active learner until receipt: lost true
+00:00 +16: covered or cancelled request cannot claim a new abandon: cancel false
+00:00 +17: valid abandon ACK retires original after coverage/cancel without selection: cancel false
+00:00 +18: covered or cancelled request cannot claim a new abandon: cancel true
+00:00 +19: valid abandon ACK retires original after coverage/cancel without selection: cancel true
+00:00 +20: no opt-in, wrong requester and stale request cannot bypass ordinary bridge guards
+00:00 +21: selection failure retains completed view; retry clears without lifecycle writes
+00:00 +22: passive selection hydration retains original assessed binding and emits no lifecycle
+00:00 +23: explicit current B still retires retained A after passive preference hydration
+00:00 +24: passive B cannot relabel pending pre-issue A; explicit B resolves same start: lost false
+00:00 +25: passive B cannot relabel pending pre-issue A; explicit B resolves same start: lost true
+00:00 +26: unknown non-idle presentation cannot turn a pending save into same-ID no-op
+00:00 +27: duplicate owners or aliased drivers fail before a command or selection
+00:00 +28: an old unregister callback cannot remove a later same-owner registration
+00:00 +29: capability for a replaced driver cannot issue a fresh abandon
+00:00 +30: target deletion cancels without abandonment or automatic sibling selection
+00:00 +31: bound learner deletion clears without resurrection or an abandon command
+00:00 +32: expired pending action is pruned, never replayed, while summaries stay
+00:00 +33: in-flight pending start blocks selection until explicit retry and confirmation
+00:00 +34: late selection ACK cleans original safe views but never clears a newer driver
+00:00 +35: coverage before selection publication issues no preference write
+00:00 +36: a newly registered live owner during selecting prevents any preference write
+00:00 +37: cleanup registration reentrancy never reports all owner views cleared
+00:00 +38: completed request is released before publication and old cancellation cannot revive it
+00:00 +39: completion publication registration fails closed with committed selection truthful
+00:00 +40: cancelled in-flight selection ACK still clears original safe view without new writes
+00:00 +41: explicit read-only reconciliation clears removed waiting and failed targets
+00:00 +42: All tests passed!

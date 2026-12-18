@@ -1,0 +1,11 @@
+{
+  "source": "Executable VersionInfo (not CDP)",
+  "chrome": {
+    "executable": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "productVersion": "158.0.8127.108"
+  },
+  "edge": {
+    "executable": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+    "productVersion": "159.0.4402.55"
+  }
+}

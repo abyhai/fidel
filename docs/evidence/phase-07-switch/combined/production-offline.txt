@@ -1,0 +1,1 @@
+{"basePath":"/fidel/","revision":"26eb723a443cafbd58c64b68e71da6f8ae05065762aeba5824742ecc00e54561","assetsCached":41,"workerPath":"J:\\fidel\\fidel\\.tools\\worktrees\\phase07-learner-switch\\mobile\\build\\web\\flutter_service_worker.js"}
