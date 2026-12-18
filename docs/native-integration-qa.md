@@ -42,6 +42,12 @@ The exact proposed lock SHA-256 is
 The [captured diff](evidence/phase18-native/actual-sdk-lock.patch) is retained.
 The first strict iOS run failed at deployment resolution as expected before
 this lock was committed. New hosted integration results remain pending.
+The first locked run passed the simulator build and all three native metadata
+tests, then failed before Dart execution because Xcode used a cloned simulator
+while Flutter required the selected original device to be booted. CI now
+explicitly checks its state, boots it, waits for readiness and confirms Flutter
+can see that exact device before running the suite. No test was skipped or
+assertion weakened to address this infrastructure failure.
 There is no Android emulator execution claim yet. Existing debug builds and
 browser walkthroughs do not establish physical-device or release acceptance.
 
