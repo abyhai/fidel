@@ -2,6 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../profiles/child_profile.dart';
 import '../profiles/learning_repository.dart';
 import '../progress/learning_report.dart';
+import '../progress/adaptive_plan.dart';
+import '../progress/matching_recommendations.dart';
+import '../learning/learning_evidence_repository.dart';
 import '../storage/profile_providers.dart';
 import '../learning/evidence_write_lock.dart';
 import 'journey_preferences.dart';
@@ -121,9 +124,10 @@ class JourneyController extends StateNotifier<JourneyState> {
 }
 
 class HomeRecommendation {
-  const HomeRecommendation(this.report, this.dueCount);
+  const HomeRecommendation(this.report, this.dueCount, {this.plan});
   final LearningReport report;
   final int dueCount;
+  final AdaptivePlan? plan;
 }
 
 /// Only the existing matching aggregates inform this card. Browsing, reading,
@@ -136,6 +140,15 @@ final homeRecommendationProvider =
   final repository = await ref.watch(profileRepositoryProvider.future);
   final now = ref.read(journeyClockProvider)();
   final report = await repository.learningReport(id, now);
-  final due = await repository.dueGlyphs(id, now);
-  return HomeRecommendation(report, due.length);
+  if (repository is! LearningEvidenceRepository) {
+    throw StateError('Adaptive progress is unavailable');
+  }
+  final summary =
+      await (repository as LearningEvidenceRepository).evidenceSummary(id);
+  final profiles = await repository.load();
+  final child = profiles.where((p) => p.id == id).firstOrNull;
+  if (child == null) return null;
+  final plan = matchingRecommendations(summary, child.ageBand, now);
+  final legacyDue = await repository.dueGlyphs(id, now);
+  return HomeRecommendation(report, legacyDue.length, plan: plan);
 });

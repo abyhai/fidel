@@ -5,6 +5,10 @@ import '../../core/design/fidel_theme.dart';
 import '../../core/games/framework/game_configuration.dart';
 import '../../core/games/framework/game_round.dart';
 import '../../core/storage/profile_providers.dart';
+import '../../core/progress/adaptive_plan.dart';
+import '../../core/progress/adaptive_policy.dart';
+import '../../core/progress/matching_recommendations.dart';
+import '../../core/learning/learning_evidence_repository.dart';
 import '../../core/journey/journey_controller.dart';
 import '../../core/learning/evidence_game_driver.dart';
 import '../../core/learning/evidence_providers.dart';
@@ -41,6 +45,7 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
   int? boundExplorer;
   int? removedLength, removedChoices;
   int launchChoices = 0;
+  Set<String> suggestedHints = {};
   bool? correct;
   EvidenceGameDriver? _evidence;
   EvidenceGameDriver get evidence => _evidence!;
@@ -90,6 +95,7 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
     profileId = null;
     boundExplorer = null;
     launchChoices = 0;
+    suggestedHints = {};
     message = '';
     if (!boundLearnerMissing) {
       removedLength = null;
@@ -202,7 +208,14 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
         });
         return;
       }
-      final due =
+      if (repo is! LearningEvidenceRepository) {
+        throw StateError('Adaptive progress is unavailable');
+      }
+      final summary =
+          await (repo as LearningEvidenceRepository).evidenceSummary(child.id);
+      final plan = matchingRecommendations(
+          summary, child.ageBand, ref.read(journeyClockProvider)());
+      final legacyDue =
           await repo.dueGlyphs(child.id, ref.read(journeyClockProvider)());
       if (!mounted ||
           !identical(evidence, preparing) ||
@@ -210,7 +223,17 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
         return;
       }
       final configuration = MatchingConfiguration(
-          ageBand: child.ageBand, reviewTargets: due.map(gameGlyphReference));
+          ageBand: child.ageBand,
+          confusionChoices: bundledAdaptivePolicy.activeConfusions,
+          length:
+              plan.recommendations.isEmpty ? null : plan.recommendations.length,
+          reviewTargets: summary.progress.isEmpty && legacyDue.isNotEmpty
+              ? legacyDue.map(gameGlyphReference)
+              : plan.recommendations.map((r) => r.target.item));
+      suggestedHints = plan.recommendations
+          .where((r) => r.support == AdaptiveSupport.offerHint)
+          .map((r) => resolveGameGlyph(r.target.item).glyph)
+          .toSet();
       final candidate = ref.read(matchingRoundFactoryProvider)(
           'personalized-practice', configuration);
       final writing = evidence;
@@ -590,6 +613,12 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
                           textAlign: TextAlign.center,
                           style: Theme.of(context).textTheme.titleLarge),
                       const SizedBox(height: 18),
+                      if (suggestedHints.contains(question.targetGlyph) &&
+                          !session.awaitingAdvance)
+                        Text(
+                            tr('You can use a hint whenever you like.',
+                                'በፈለግህ ጊዜ ፍንጭ መጠቀም ትችላለህ።'),
+                            textAlign: TextAlign.center),
                       Center(
                           child: Semantics(
                               label: tr(

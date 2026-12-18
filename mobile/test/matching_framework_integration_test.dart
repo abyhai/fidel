@@ -204,7 +204,10 @@ void main() {
         ]);
         expect(find.byType(OutlinedButton), findsNWidgets(choices));
         expect(find.text('0 / $length'), findsOneWidget);
-        expect(_target(tester), 'ሁ');
+        // Daily adaptive targets replace random new targets; the injected day
+        // selects this fixed glyph on all three age bands. Detective's original
+        // seeded vector above remains unchanged.
+        expect(_target(tester), 'ሑ');
         expect(
             fixture.connections
                 .every((connection) => connection.legacyWriteCount == 0),

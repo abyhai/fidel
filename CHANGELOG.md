@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18 — Durable adaptive practice and daily recommendations
+
+- Folded skill-specific progress into version-2 summaries atomically with committed answers on SQLite and IndexedDB, preserving legacy totals, receipt replay, deletion and detail retention.
+- Connected daily Home/practice targets and optional hint offers; retained legacy due ordering without inventing history. Added review-gated prerequisite/confusion-pair configuration and comparison choices.
+- Added cross-backend restart/expiry/recovery coverage and actual bilingual UI captures. Educational policy/threshold review remains gated; see [Phase 10 architecture](docs/adaptive-learning.md).
+
 ## 2026-12-18 — Phase 10 adaptive domain foundation
 
 - Added immutable skill/version-specific evidence projections and injected-clock/random planning, retaining legacy aggregates and current game/report behavior.

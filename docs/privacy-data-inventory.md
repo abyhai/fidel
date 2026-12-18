@@ -13,4 +13,13 @@ Phase 04's [durable adapter slice](durable-learning-evidence.md) adds SQLite sch
 Native OS-managed backups are approved under parent/device settings. Android explicitly allows backup; iOS Application Support retains normal eligibility. OS snapshots have their own retention and cannot be retroactively erased by app pruning/deletion. Reapply local expiry before exposing restored details. See [approved decisions](privacy-decisions.md).
 Network: no application-operated learning sync endpoint is introduced; OS-managed backups may copy app data under the device/account settings. Verify dependencies and binaries before claiming no network collection.
 Pending: final game/browser acceptance, physical backup/restore, device sharing, crash diagnostics, dependency audit, privacy policy, store disclosures and child-directed compliance review.
+Phase 10 summary payload 2 adds one constant-size record per observed skill and
+versioned glyph target: independent/assisted/incorrect counts, independent streak,
+review stage, support count, latest observed/due UTC times, latest qualifying
+review-session and struggling-prompt cursors. These summaries remain until parent
+deletion and survive 90-day detail expiry; there is no dated session list or
+selected-answer payload. Initial legacy summaries migrate with empty target
+records rather than invented history. Home/practice plans are ephemeral and
+use UTC day plus injected randomness, with no daily child activity log. Reviewed
+confusion-pair configuration is compiled content, not collected answers.
 Do not collect production child data or enable analytics without approved privacy design.

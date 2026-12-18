@@ -30,9 +30,12 @@ final class MatchingConfiguration extends GameConfiguration {
     int? choices,
     int? length,
     Iterable<CurriculumItemReference> reviewTargets = const [],
+    Map<String, Iterable<String>> confusionChoices = const {},
   })  : choices = choices ?? MatchingDefaults(ageBand).choices,
         length = length ?? MatchingDefaults(ageBand).length,
-        reviewTargets = List.unmodifiable(reviewTargets.toSet()) {
+        reviewTargets = List.unmodifiable(reviewTargets.toSet()),
+        confusionChoices = Map.unmodifiable(confusionChoices
+            .map((k, v) => MapEntry(k, List<String>.unmodifiable(v)))) {
     if (this.choices < 2 || this.choices > 4) {
       throw ArgumentError.value(this.choices, 'choices');
     }
@@ -42,10 +45,20 @@ final class MatchingConfiguration extends GameConfiguration {
     for (final reference in this.reviewTargets) {
       resolveGameGlyph(reference);
     }
+    for (final entry in this.confusionChoices.entries) {
+      gameGlyphReference(entry.key);
+      for (final glyph in entry.value) {
+        gameGlyphReference(glyph);
+        if (glyph == entry.key) {
+          throw const FormatException('Confusion choice equals target');
+        }
+      }
+    }
   }
   final AgeBand ageBand;
   final int choices, length;
   final List<CurriculumItemReference> reviewTargets;
+  final Map<String, List<String>> confusionChoices;
 }
 
 /// Train remains one complete seven-order family at every age.

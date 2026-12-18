@@ -8,7 +8,9 @@ class MatchingQuestion {
   final List<String> choices;
 
   factory MatchingQuestion.generate(Random random,
-      {int choiceCount = 3, String? reviewTarget}) {
+      {int choiceCount = 3,
+      String? reviewTarget,
+      Map<String, List<String>> confusionChoices = const {}}) {
     if (choiceCount < 2 || choiceCount > 4) {
       throw ArgumentError.value(choiceCount);
     }
@@ -19,7 +21,9 @@ class MatchingQuestion {
     final target = reviewTarget ?? family.orders[random.nextInt(7)];
     final distractors = family.orders.where((glyph) => glyph != target).toList()
       ..shuffle(random);
-    final choices = [target, ...distractors.take(choiceCount - 1)]
+    final comparisons = {...?confusionChoices[target], ...distractors}
+        .where((g) => g != target);
+    final choices = [target, ...comparisons.take(choiceCount - 1)]
       ..shuffle(random);
     return MatchingQuestion(target, choices);
   }
@@ -30,7 +34,8 @@ class MatchingSession {
       {required this.random,
       this.length = 5,
       this.choiceCount = 3,
-      Iterable<String> reviewTargets = const []})
+      Iterable<String> reviewTargets = const [],
+      this.confusionChoices = const {}})
       : _review = reviewTargets.toSet().toList() {
     if (length < 1) throw ArgumentError.value(length);
     question = _generate();
@@ -38,10 +43,12 @@ class MatchingSession {
   final List<String> _review;
   MatchingQuestion _generate() => MatchingQuestion.generate(random,
       choiceCount: choiceCount,
+      confusionChoices: confusionChoices,
       reviewTarget: _review.isEmpty ? null : _review.removeAt(0));
   final Random random;
   final int length;
   final int choiceCount;
+  final Map<String, List<String>> confusionChoices;
   late MatchingQuestion question;
   int completed = 0;
   int independentCorrect = 0;

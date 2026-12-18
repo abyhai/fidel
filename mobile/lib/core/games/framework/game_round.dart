@@ -257,6 +257,7 @@ final class MatchingGameRound extends GameRound {
           random: random,
           length: configuration.length,
           choiceCount: configuration.choices,
+          confusionChoices: configuration.confusionChoices,
           reviewTargets: configuration.reviewTargets
               .map((ref) => resolveGameGlyph(ref).glyph),
         ),

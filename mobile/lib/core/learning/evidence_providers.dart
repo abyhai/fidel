@@ -59,7 +59,8 @@ final evidenceGameDriverFactoryProvider =
                 if (mutations.mounted) mutations.state--;
               };
             },
-            onPracticeCommit: () {
+            onPracticeCommit: () {},
+            onEvidenceCommit: () {
               if (summary.mounted) summary.state++;
             },
             availability: ref.read(_storageAvailabilityProvider),
