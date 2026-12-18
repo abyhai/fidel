@@ -13,6 +13,7 @@ import '../journey/companion_picker.dart';
 import '../games/learner_switch_notice.dart';
 import '../games/learner_switch_providers.dart';
 import 'learning_report_screen.dart';
+import 'backup_screen.dart';
 
 export '../../core/journey/journey_controller.dart' show activeChildProvider;
 
@@ -152,6 +153,25 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         (profiles) => profiles.where((p) => p.id != profile.id).toList());
   }
 
+  Future<void> editAge(ChildProfile profile) async {
+    if (!unlocked || saving) return;
+    final age = await showDialog<AgeBand>(
+        context: context,
+        builder: (context) => SimpleDialog(
+                title: Text(tr('Choose age group', 'የዕድሜ ቡድን ይምረጡ')),
+                children: [
+                  for (final band in AgeBand.values)
+                    SimpleDialogOption(
+                        onPressed: () => Navigator.pop(context, band),
+                        child: Text(ageLabel(band)))
+                ]));
+    if (!mounted || age == null) return;
+    await save((profiles) => [
+          for (final p in profiles)
+            p.id == profile.id ? ChildProfile(id: p.id, ageBand: age) : p
+        ]);
+  }
+
   static String ageLabel(AgeBand band) => switch (band) {
         AgeBand.toddler => 'Ages 2–3',
         AgeBand.preschool => 'Ages 4–5',
@@ -274,6 +294,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                               }))
                     else ...[
                       _preferences(journey),
+                      OutlinedButton(
+                          onPressed: saving
+                              ? null
+                              : () => Navigator.of(context).push(
+                                  MaterialPageRoute<void>(
+                                      builder: (_) => const BackupScreen())),
+                          child: Text(tr(
+                              'Local backup and restore', 'የአካባቢ ቅጂና መመለስ'))),
                       const SizedBox(height: 4),
                       FilledButton.icon(
                           onPressed: saving || items.length >= 8 ? null : add,
@@ -417,6 +445,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                           size: 22, color: FidelColors.primary)
                       : null,
             ),
+            if (unlocked)
+              TextButton(
+                  onPressed: saving ? null : () => editAge(profile),
+                  child: Text(tr('Edit age group: Explorer ${index + 1}',
+                      'የዕድሜ ቡድን ቀይር፦ ተጫዋች ${index + 1}'))),
             if (unlocked)
               Padding(
                   padding: const EdgeInsets.fromLTRB(14, 4, 14, 12),

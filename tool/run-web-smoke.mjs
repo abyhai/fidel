@@ -160,6 +160,15 @@ async function waitForText(text) {
   await waitFor(() => evaluate(`(document.body.innerText + '\\n' + ${deepElements}.map(element => element.getAttribute('aria-label') ?? '').join('\\n')).includes(${JSON.stringify(text)})`), `visible text: ${text}`);
 }
 
+async function unlockGrownUp() {
+  const operands = await waitFor(() => evaluate(`(() => {
+    const match = (document.body.innerText + '\\n' + ${deepElements}.map(e => e.getAttribute('aria-label') ?? '').join('\\n'))
+      .match(/(?:Grown-ups: what is |ወላጆች፦ )(\\d+) \\+ (\\d+)/u);
+    return match ? [Number(match[1]),Number(match[2])] : null;
+  })()`), 'a varied grown-up challenge');
+  await clickLabel(String(operands[0]+operands[1]));
+}
+
 async function clickLabel(label) {
   const rectangle = await waitFor(async () => {
     const found = await evaluate(`(async () => {
@@ -375,7 +384,7 @@ async function playEvidenceActivities() {
   assert.equal(played.attemptsB, 1, 'The sibling legacy aggregate is preserved.');
   assert.equal(await storedSessionCount(), 4, 'Exactly four explicit starts produce four retained session envelopes.');
   await clickLabel('Family profiles'); await waitForText('Every little explorer');
-  await clickLabel('12'); await clickLabel('Learning report: Explorer 1');
+  await unlockGrownUp(); await clickLabel('Learning report: Explorer 1');
   await waitForText('Recorded activities'); await waitForText('Copying visible word tiles');
   await screenshot('learning-report');
   await client.send('Emulation.setDeviceMetricsOverride', { width: 320, height: 740, deviceScaleFactor: 1, mobile: true }, sessionId);
@@ -412,8 +421,8 @@ try {
   await clickLabel('English');
   await screenshot('onboarding-language');
   await clickLabel('Continue');
-  await waitForText('Grown-ups: what is 7 + 5?');
-  await clickLabel('12');
+  await waitForText('Grown-ups: what is ');
+  await unlockGrownUp();
   await waitForText('No name or photo needed.');
   await screenshot('onboarding-grown-up');
   await clickLabel('Continue');

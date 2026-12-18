@@ -12,6 +12,7 @@ import '../learning/learning_evidence.dart';
 import '../learning/learning_evidence_repository.dart';
 import '../profiles/child_profile.dart';
 import '../profiles/learning_repository.dart';
+import '../profiles/learning_archive.dart';
 import '../progress/learning_report.dart';
 import '../progress/mastery.dart';
 
@@ -21,7 +22,10 @@ import '../progress/mastery.dart';
 /// Unknown schemas and invalid records fail visibly, without clearing data or
 /// falling back to an ephemeral repository.
 final class IndexedDbLearningRepository
-    implements LearningRepository, LearningEvidenceRepository {
+    implements
+        LearningRepository,
+        LearningEvidenceRepository,
+        LearningArchiveRepository {
   IndexedDbLearningRepository._(this._database, this._clock) {
     _database.onversionchange = ((web.Event _) {
       _invalidate(
@@ -997,6 +1001,92 @@ final class IndexedDbLearningRepository
 
   @override
   Future<int> pruneEvidence() => _maintainEvidence();
+
+  @override
+  Future<List<DurableEvidenceSession>> retainedSessions(String learnerId) =>
+      _transaction('readonly', (t) async {
+        await _requireEvidenceLearner(t, learnerId);
+        final metadata = await _readEvidenceMetadata(t);
+        final result = <DurableEvidenceSession>[];
+        for (final raw
+            in await _rows(t.objectStore(_learningSessions).getAll())) {
+          final row = _StoredEvidence.fromRecord(raw);
+          if (row.profileId == learnerId && row.session != null) {
+            _validateEvidenceBinding(
+                row, metadata, await _requireEvidenceLearner(t, learnerId));
+            result.add(row.session!);
+          }
+        }
+        return List.unmodifiable(result);
+      });
+
+  @override
+  Future<LearningArchive> exportArchive() =>
+      _transaction('readonly', (t) async {
+        final snapshot = await _snapshot(t);
+        final journey = await _journeySnapshot(t, learning: snapshot);
+        final mastery = <String, Map<String, Mastery>>{};
+        for (final record in snapshot.mastery) {
+          mastery.putIfAbsent(record.profileId, () => {})[record.glyph] =
+              record.mastery;
+        }
+        final summaries = <String, LearnerEvidenceSummary>{};
+        for (final p in journey.profiles) {
+          summaries[p.id] = await _readEvidenceSummary(t, p.id);
+        }
+        return LearningArchive.create(journey, mastery, summaries);
+      });
+
+  @override
+  Future<void> restoreArchive(LearningArchive archive) async {
+    final backup = LearningArchive.decode(archive.encode());
+    await _transaction<void>('readwrite', (t) async {
+      await _journeySnapshot(t);
+      // Keep the destination metadata high-water counters, but regenerate every
+      // learner generation so old same-ID tickets cannot submit after restore.
+      for (final store in [
+        _profiles,
+        _mastery,
+        _learnerPreferences,
+        _learnerIncarnations,
+        _learningSessions,
+        _learningSummaries
+      ]) {
+        await _request(t.objectStore(store).clear());
+      }
+      for (var i = 0; i < backup.journey.profiles.length; i++) {
+        final p = backup.journey.profiles[i];
+        await _request(t.objectStore(_profiles).put({
+              'schemaVersion': _learningRecordVersion,
+              'id': p.id,
+              'ageBand': p.ageBand.name,
+              'position': i,
+            }.jsify()));
+        await _writeLearnerPreferences(
+            t, backup.journey.learnerPreferences[p.id]!);
+        for (final entry in backup.mastery[p.id]!.entries) {
+          final m = entry.value;
+          await _request(t.objectStore(_mastery).put({
+                'schemaVersion': _learningRecordVersion,
+                'profileId': p.id,
+                'glyph': entry.key,
+                'attempts': m.attempts,
+                'correct': m.correct,
+                'streak': m.streak,
+                'dueMs': m.dueAt!.millisecondsSinceEpoch,
+              }.jsify()));
+        }
+        await _writeEvidenceSummary(
+            t,
+            backup.summaries[p.id]!
+                .expireDaily((await _readEvidenceMetadata(t)).observedNow));
+      }
+      await _writeAppPreferences(t, backup.journey.preferences);
+      await _synchronizeEvidenceLearners(t, backup.journey.profiles);
+      await _journeySnapshot(t);
+    });
+    _lastProfiles = backup.journey.profiles;
+  }
 
   Future<void> _requireProfile(
       web.IDBTransaction transaction, String id) async {

@@ -153,7 +153,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(opens, 2);
     expect(find.text('Retry loading profiles'), findsNothing);
-    expect(find.text('Grown-ups: what is 7 + 5?'), findsOneWidget);
+    expect(find.textContaining('Grown-ups: what is '), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

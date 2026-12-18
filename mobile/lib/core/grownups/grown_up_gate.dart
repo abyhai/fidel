@@ -1,20 +1,27 @@
 import 'package:flutter/material.dart';
+import 'dart:math';
+import 'grown_up_challenge.dart';
 import '../design/fidel_icon.dart';
 import '../design/fidel_theme.dart';
 
-/// A shared grown-up interaction, not identity authentication. Phase 13 owns
-/// future challenge variation; retain the existing reviewed interaction here.
+/// A varied grown-up interaction, not identity authentication.
 class GrownUpGate extends StatefulWidget {
   const GrownUpGate(
-      {super.key, required this.onUnlocked, this.amharic = false});
+      {super.key,
+      required this.onUnlocked,
+      this.amharic = false,
+      this.createChallenge});
   final VoidCallback onUnlocked;
   final bool amharic;
+  final GrownUpChallenge Function()? createChallenge;
   @override
   State<GrownUpGate> createState() => _GrownUpGateState();
 }
 
 class _GrownUpGateState extends State<GrownUpGate> {
   bool incorrect = false;
+  late final challenge = widget.createChallenge?.call() ??
+      GrownUpChallenge.generate(Random.secure());
   String tr(String en, String am) => widget.amharic ? am : en;
   @override
   Widget build(BuildContext context) => Container(
@@ -33,16 +40,17 @@ class _GrownUpGateState extends State<GrownUpGate> {
                       color: FidelColors.primary))),
         ]),
         const SizedBox(height: 12),
-        Text(tr('Grown-ups: what is 7 + 5?', 'ወላጆች፦ 7 + 5 ስንት ነው?')),
+        Text(tr('Grown-ups: what is ${challenge.left} + ${challenge.right}?',
+            'ወላጆች፦ ${challenge.left} + ${challenge.right} ስንት ነው?')),
         const SizedBox(height: 14),
         Wrap(spacing: 10, runSpacing: 10, children: [
-          for (final answer in [10, 12, 14])
+          for (final answer in challenge.answers)
             OutlinedButton(
                 style: OutlinedButton.styleFrom(
                     minimumSize: const Size(64, 52),
                     backgroundColor: FidelColors.paper),
                 onPressed: () {
-                  if (answer == 12) {
+                  if (answer == challenge.solution) {
                     widget.onUnlocked();
                   } else {
                     setState(() => incorrect = true);

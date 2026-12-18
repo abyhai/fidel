@@ -1,3 +1,4 @@
+import 'support/unlock_grown_up.dart';
 import 'dart:io';
 import 'package:fidel_kids/app.dart';
 import 'package:fidel_kids/core/audio/audio_preference_scope.dart';
@@ -73,13 +74,13 @@ void main() {
       if (amharic) await tapVisible(tester, find.text('አማርኛ'));
       final proceed = amharic ? 'ቀጥል' : 'Continue';
       await tapVisible(tester, find.text(proceed));
-      await tapVisible(tester, find.text('10'));
+      await unlockGrownUp(tester, correct: false);
       expect(find.text(amharic ? 'እንደገና ይሞክሩ።' : 'Please try again.'),
           findsOneWidget);
       final before = SqliteProfileRepository(sqlite3.open(file));
       expect(await before.load(), isEmpty);
       before.close();
-      await tapVisible(tester, find.text('12'));
+      await unlockGrownUp(tester);
       await tapVisible(tester, find.text(amharic ? 'ድምፅ' : 'Sound'));
       await tapVisible(
           tester, find.text(amharic ? 'እንቅስቃሴ ይቀንስ' : 'Gentler motion'));
@@ -512,7 +513,7 @@ void main() {
         container: container, child: const FidelKidsApp()));
     await tester.pumpAndSettle();
     await tapVisible(tester, find.text('Continue'));
-    await tapVisible(tester, find.text('12'));
+    await unlockGrownUp(tester);
     await tapVisible(tester, find.text('Continue'));
     await tapVisible(tester, find.text('Ages 4–5'));
     await tapVisible(tester, find.text('Continue'));

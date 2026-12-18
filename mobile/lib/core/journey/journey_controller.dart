@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../profiles/child_profile.dart';
 import '../profiles/learning_repository.dart';
+import '../profiles/learning_archive.dart';
 import '../progress/learning_report.dart';
 import '../progress/adaptive_plan.dart';
 import '../progress/matching_recommendations.dart';
@@ -34,6 +35,7 @@ final journeyClockProvider =
 
 /// A display-cache revision only, never persisted as attempts or history.
 final matchingSummaryRevisionProvider = StateProvider<int>((ref) => 0);
+final restoredJourneyRevisionProvider = StateProvider<int>((ref) => 0);
 
 class JourneyController extends StateNotifier<JourneyState> {
   JourneyController(this.ref) : super(const JourneyState(busy: true)) {
@@ -96,6 +98,21 @@ class JourneyController extends StateNotifier<JourneyState> {
 
   Future<bool> setup(InitialJourneySetup setup) =>
       _save((repository) => repository.completeSetup(setup));
+
+  Future<bool> restore(LearningArchive archive) async {
+    final saved = await _save((repository) async {
+      if (repository is! LearningArchiveRepository) {
+        throw StateError('Backup unavailable');
+      }
+      await (repository as LearningArchiveRepository).restoreArchive(archive);
+      return repository.loadJourney();
+    });
+    if (saved) {
+      ref.read(matchingSummaryRevisionProvider.notifier).state++;
+      ref.read(restoredJourneyRevisionProvider.notifier).state++;
+    }
+    return saved;
+  }
 
   Future<bool> selectLearner(String? id) => _save((repository) async {
         await repository.selectActiveProfile(id);

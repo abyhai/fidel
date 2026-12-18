@@ -1,4 +1,6 @@
 import 'package:sqlite3/sqlite3.dart';
+import 'dart:convert';
+import '../profiles/learning_archive.dart';
 import '../profiles/child_profile.dart';
 import '../curriculum/fidel_catalog.dart';
 import '../progress/mastery.dart';
@@ -12,7 +14,10 @@ import 'sqlite_learning_evidence.dart';
 
 /// SQLite adapter. Owns its connection; callers must close it.
 final class SqliteProfileRepository
-    implements LearningRepository, LearningEvidenceRepository {
+    implements
+        LearningRepository,
+        LearningEvidenceRepository,
+        LearningArchiveRepository {
   SqliteProfileRepository(this._db, {DateTime Function()? clock})
       : _clock = clock ?? (() => DateTime.now().toUtc()) {
     _db.execute('PRAGMA foreign_keys = ON');
@@ -69,6 +74,81 @@ final class SqliteProfileRepository
   final DateTime Function() _clock;
   SqliteLearningEvidence? _evidence;
   bool _closed = false;
+
+  @override
+  Future<LearningArchive> exportArchive() async => _transaction(() {
+        final journey = _readJourney();
+        final mastery = <String, Map<String, Mastery>>{};
+        for (final row in _db.select('SELECT * FROM mastery')) {
+          mastery.putIfAbsent(row['profile_id'] as String,
+              () => {})[row['glyph'] as String] = _decode(row);
+        }
+        return LearningArchive.create(journey, mastery, {
+          for (final p in journey.profiles) p.id: _evidence!.summary(p.id),
+        });
+      });
+
+  @override
+  Future<List<DurableEvidenceSession>> retainedSessions(
+          String learnerId) async =>
+      _transaction(() {
+        _evidence!.summary(
+            learnerId); // Validate a live learner, including empty history.
+        return List.unmodifiable(_db.select(
+            "SELECT id FROM learning_sessions WHERE profile_id=? AND record_type='session'",
+            [learnerId]).map((row) => _evidence!.load(row['id'] as String)));
+      });
+
+  @override
+  Future<void> restoreArchive(LearningArchive archive) async {
+    // Revalidate the complete payload before opening the write transaction.
+    final backup = LearningArchive.decode(archive.encode());
+    _transaction(() {
+      _readJourney();
+      // FK cascades retire all old sessions and learner generations, even when
+      // the imported profile uses the same ID. Metadata counters never rewind.
+      _db.execute('DELETE FROM profiles');
+      for (var i = 0; i < backup.journey.profiles.length; i++) {
+        final p = backup.journey.profiles[i];
+        _db.execute(
+            'INSERT INTO profiles VALUES (?, ?, ?)', [p.id, p.ageBand.name, i]);
+        _db.execute('INSERT INTO learner_preferences VALUES (?, 1, ?)',
+            [p.id, backup.journey.learnerPreferences[p.id]!.companion.name]);
+        for (final entry in backup.mastery[p.id]!.entries) {
+          final m = entry.value;
+          _db.execute(
+              'INSERT INTO mastery (profile_id,glyph,attempts,correct,streak,due_ms) VALUES (?,?,?,?,?,?)',
+              [
+                p.id,
+                entry.key,
+                m.attempts,
+                m.correct,
+                m.streak,
+                m.dueAt!.millisecondsSinceEpoch
+              ]);
+        }
+        _db.execute('INSERT INTO learning_summaries VALUES (?,?)', [
+          p.id,
+          jsonEncode(
+              backup.summaries[p.id]!.expireDaily(_clock().toUtc()).toJson())
+        ]);
+      }
+      final p = backup.journey.preferences;
+      _db.execute(
+          "UPDATE app_preferences SET active_profile_id=?,language=?,sound_enabled=?,reduce_motion=?,setup_complete=? WHERE id='app'",
+          [
+            p.activeProfileId,
+            p.language.name,
+            p.soundEnabled ? 1 : 0,
+            p.reduceMotion ? 1 : 0,
+            p.setupComplete ? 1 : 0
+          ]);
+      _evidence!.ensureLearners();
+      _evidence!.validateRecords();
+      _evidence!.maintain();
+      _readJourney();
+    });
+  }
 
   T _transaction<T>(T Function() action, {bool maintenance = true}) {
     if (_closed) throw StateError('Learning storage connection is closed');

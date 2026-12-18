@@ -10,6 +10,8 @@ import '../../core/learning/evidence_providers.dart';
 import '../../core/learning/learning_evidence.dart';
 import '../../core/progress/learning_report.dart';
 import '../../core/storage/profile_providers.dart';
+import '../../core/profiles/learning_archive.dart';
+import '../../core/progress/weekly_learning.dart';
 
 class LearningReportScreen extends ConsumerStatefulWidget {
   const LearningReportScreen({super.key, required this.profileId});
@@ -20,9 +22,10 @@ class LearningReportScreen extends ConsumerStatefulWidget {
 }
 
 class _ReportData {
-  const _ReportData(this.matching, this.activities);
+  const _ReportData(this.matching, this.activities, this.weekly);
   final LearningReport matching;
   final LearnerEvidenceSummary activities;
+  final WeeklyLearning? weekly;
 }
 
 class _LearningReportScreenState extends ConsumerState<LearningReportScreen> {
@@ -31,9 +34,18 @@ class _LearningReportScreenState extends ConsumerState<LearningReportScreen> {
   Future<_ReportData> load() async {
     final profileId = widget.profileId;
     final repository = await ref.read(profileRepositoryProvider.future);
-    final matching = await repository.learningReport(profileId, DateTime.now());
+    final now = ref.read(journeyClockProvider)();
+    final matching = await repository.learningReport(profileId, now);
     final evidence = await ref.read(learningEvidenceRepositoryProvider.future);
-    return _ReportData(matching, await evidence.evidenceSummary(profileId));
+    final weekly = repository is LearningArchiveRepository
+        ? WeeklyLearning(
+            await (repository as LearningArchiveRepository)
+                .retainedSessions(profileId),
+            profileId,
+            now)
+        : null;
+    return _ReportData(
+        matching, await evidence.evidenceSummary(profileId), weekly);
   }
 
   @override
@@ -145,6 +157,40 @@ class _LearningReportScreenState extends ConsumerState<LearningReportScreen> {
                               fontSize: 13,
                               height: 1.6)),
                       const SizedBox(height: 26),
+                      Text(
+                          tr('Last seven days · retained observations',
+                              'ያለፉት ሰባት ቀናት · የተቀመጡ ምልከታዎች'),
+                          style: Theme.of(context).textTheme.titleLarge),
+                      Text(data.weekly == null
+                          ? tr('Detailed history is unavailable.',
+                              'ዝርዝር ታሪክ አይገኝም።')
+                          : tr(
+                              '${data.weekly!.attempts} answers · ${data.weekly!.independentCorrect} independent correct · ${data.weekly!.assistedCorrect} assisted correct · ${data.weekly!.incorrect} incorrect · ${data.weekly!.completed} completed activities',
+                              '${data.weekly!.attempts} መልሶች · ${data.weekly!.independentCorrect} ያለ እገዛ ትክክል · ${data.weekly!.assistedCorrect} በእገዛ ትክክል · ${data.weekly!.incorrect} የተሳሳቱ · ${data.weekly!.completed} የተጠናቀቁ ተግባራት')),
+                      Text(tr(
+                          'Detailed sessions expire after 90 days and are excluded from summary backups. No dated history is inferred from older totals. Specific confusion pairs are not measured; selected wrong answers are not collected.',
+                          'ዝርዝር ታሪክ ከ90 ቀናት በኋላ ይወገዳል፤ በድምር ቅጂ ውስጥ አይካተትም። የተመረጡ የተሳሳቱ ፊደሎች አይሰበሰቡም።')),
+                      const SizedBox(height: 20),
+                      Text(tr('Observed skill targets', 'የታዩ የክህሎት ግቦች'),
+                          style: Theme.of(context).textTheme.titleLarge),
+                      if (data.activities.progress.isEmpty)
+                        Text(tr(
+                            'No target evidence yet.', 'እስካሁን የግብ ማስረጃ የለም።')),
+                      for (final row in data.activities.progress.values)
+                        Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 8),
+                            child: Text(
+                                '${String.fromCharCode(int.parse(row.target.item.itemId.split('.u').last, radix: 16))} · ${switch (row.target.skill) {
+                              LearningSkill.visualMatching =>
+                                tr('Visual matching', 'በእይታ ማዛመድ'),
+                              LearningSkill.familyOrderSequencing => tr(
+                                  'Family-order sequencing',
+                                  'የፊደል ቤተሰብ ቅደም ተከተል'),
+                              LearningSkill.wordTileSequencing => tr(
+                                  'Copying shown word tiles',
+                                  'የታዩ የቃል ፊደሎችን መቅዳት'),
+                            }}\n${tr('${row.state.independentCorrect} independent correct · ${row.state.assistedCorrect} assisted correct · ${row.state.incorrect} incorrect · review stage ${row.state.reviewStage} (provisional)', '${row.state.independentCorrect} ያለ እገዛ ትክክል · ${row.state.assistedCorrect} በእገዛ ትክክል · ${row.state.incorrect} የተሳሳቱ · የክለሳ ደረጃ ${row.state.reviewStage} (ጊዜያዊ)')}')),
+                      const SizedBox(height: 26),
                       Container(
                         key: const ValueKey('report-matching-totals'),
                         child: Column(
@@ -196,10 +242,10 @@ class _LearningReportScreenState extends ConsumerState<LearningReportScreen> {
                                               icon: FidelIconType.spark,
                                               value: '${matching.mastered}',
                                               label: tr(
-                                                  'Mastery threshold reached: ${matching.mastered} / 231',
-                                                  'የልምምድ መስፈርቱን ያሟሉ፦ ${matching.mastered} / 231'),
+                                                  'Provisional matching milestone: ${matching.mastered} / 231',
+                                                  'ጊዜያዊ የማዛመድ ደረጃ፦ ${matching.mastered} / 231'),
                                               description: tr(
-                                                  'Three consecutive independent matches',
+                                                  'Three consecutive independent matches; not confirmed mastery',
                                                   'ሦስት ተከታታይ ያለ እገዛ ትክክለኛ ማዛመዶች'),
                                               progress: matching.mastered / 231,
                                               color: FidelColors.peach)),

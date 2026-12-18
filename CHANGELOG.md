@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18 — Family summary backup and retained observations
+
+- Added gated age editing and a varied grown-up interaction, retaining learner progress and stable in-progress challenges.
+- Added bounded/versioned summary copy/paste backup with transactional SQLite/IndexedDB restore, fresh learner generations, invalid-input rejection and rollback coverage. Restores reset unfinished activities; purchases and detailed sessions are excluded.
+- Added actual seven-day/target evidence to reports and made the legacy matching milestone explicitly provisional. Teacher tools remain a separate Phase 13 slice; see [architecture and limits](docs/phase-13-family-tools.md).
+
 ## 2026-12-18 — Accessible UI refinement
 
 - Added checked radio semantics and visible checkmarks to Play difficulty choices, preserving Material keyboard and pointer behavior.

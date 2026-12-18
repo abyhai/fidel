@@ -1,3 +1,4 @@
+import 'support/unlock_grown_up.dart';
 import 'package:fidel_kids/core/storage/profile_database.dart';
 import 'package:fidel_kids/core/storage/profile_providers.dart';
 import 'package:fidel_kids/features/profiles/profile_screen.dart';
@@ -16,10 +17,10 @@ void main() {
     ));
     await tester.pumpAndSettle();
     expect(find.text('Add child profile'), findsNothing);
-    await tester.tap(find.text('10'));
+    await unlockGrownUp(tester, correct: false);
     await tester.pumpAndSettle();
     expect(find.text('Please try again.'), findsOneWidget);
-    await tester.tap(find.text('12'));
+    await unlockGrownUp(tester);
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Add child profile'));
     await tester.pumpAndSettle();

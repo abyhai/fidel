@@ -35,7 +35,7 @@ class _FidelKidsAppState extends ConsumerState<FidelKidsApp>
       AppLanguage.am;
   int selected = 0;
   final visited = <int>{0};
-  final journeyKey = GlobalKey(debugLabel: 'learning-journey');
+  var journeyKey = GlobalKey(debugLabel: 'learning-journey');
 
   @override
   void initState() {
@@ -79,6 +79,20 @@ class _FidelKidsAppState extends ConsumerState<FidelKidsApp>
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(restoredJourneyRevisionProvider, (previous, next) {
+      if (previous == next) return;
+      audioContext.contextChanged();
+      switchRequesters.exposureChanged();
+      setState(() {
+        selected = 0;
+        visited
+          ..clear()
+          ..add(0);
+        journeyKey = GlobalKey(debugLabel: 'restored-learning-journey');
+      });
+      ref.invalidate(homeRecommendationProvider);
+      ref.invalidate(adventureViewProvider);
+    });
     ref.listen(
         journeyProvider.select((state) => state.snapshot?.activeProfile?.id),
         (previous, next) {

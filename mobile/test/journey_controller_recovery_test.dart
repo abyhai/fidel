@@ -1,6 +1,8 @@
 @TestOn('vm')
 library;
 
+import 'support/unlock_grown_up.dart';
+
 import 'dart:async';
 import 'dart:io';
 
@@ -428,7 +430,7 @@ void main() {
     expect(find.text('0 / 3'), findsOneWidget);
     expect(fixture.rows('SELECT attempts FROM mastery').single['attempts'], 1);
     await _tapVisible(tester, find.byTooltip('Family profiles'));
-    await _tapVisible(tester, find.text('12'));
+    await unlockGrownUp(tester);
     // Practice's failed write is independent of JourneyState. This explicit
     // reload models the grown-up reopening the saved Family choices.
     expect(await fixture.controller.retry(reopen: true), isTrue);
@@ -539,7 +541,7 @@ void main() {
             'We could not confirm the switch. Saved answers stay. Try again.'),
         findsNothing);
 
-    await _tapVisible(tester, find.text('12'));
+    await unlockGrownUp(tester);
     final companion = find.descendant(
         of: find.byType(CompanionPicker).last, matching: find.text('Anbessa'));
     expect(fixture.state.snapshot!.learnerPreferences['learnerB']!.companion,

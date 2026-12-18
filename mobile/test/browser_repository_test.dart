@@ -8,6 +8,8 @@ import 'adaptive_learning_test.dart' as adaptive_learning;
 import 'retained_progress_test.dart' as retained_progress;
 import 'adventure_progress_test.dart' as adventure_progress;
 import 'ui_refinement_test.dart' as ui_refinement;
+import 'weekly_learning_test.dart' as weekly;
+import 'grown_up_challenge_test.dart' as grownups;
 import 'reading_catalog_test.dart' as reading_catalog;
 import 'story_forest_test.dart' as story_forest;
 
@@ -39,6 +41,8 @@ void main() {
   group('Retained adaptive progress and review policy', retained_progress.main);
   group('Completion-based adventure rewards', adventure_progress.main);
   group('Accessible status and selection controls', ui_refinement.main);
+  group('Weekly retained observations', weekly.main);
+  group('Varied grown-up controls', grownups.main);
   group('Reading package review gates', reading_catalog.main);
   group('Offline story reader', story_forest.main);
   group('Balloon visual plan', balloon_visual.main);

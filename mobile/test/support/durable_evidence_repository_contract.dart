@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'package:fidel_kids/core/journey/journey_preferences.dart';
+import 'package:fidel_kids/core/profiles/learning_archive.dart';
 import 'package:fidel_kids/core/curriculum/curriculum_reference.dart';
 import 'package:fidel_kids/core/learning/durable_evidence.dart';
 import 'package:fidel_kids/core/learning/evidence_commit_contract.dart';
@@ -71,6 +74,108 @@ void registerDurableEvidenceRepositoryContract({
       await fixture.repository.replaceAll([a, b]);
     });
     tearDown(() async => fixture.dispose());
+
+    test(
+        'summary restore is isolated, restart-safe and rejects old same-ID tickets',
+        () async {
+      var session = await prompt(await start());
+      await evidence().applyEvidenceCommand(answer(session, true));
+      expect(
+          (await (fixture.repository as LearningArchiveRepository)
+                  .retainedSessions(a.id))
+              .single
+              .attempts
+              .length,
+          1);
+      expect(
+          await (fixture.repository as LearningArchiveRepository)
+              .retainedSessions(b.id),
+          isEmpty);
+      final ticket = await evidence().prepareEvidenceSession(a.id);
+      final store = fixture.repository as LearningArchiveRepository;
+      final archive = await store.exportArchive();
+      final before = archive.encode();
+      expect(before, isNot(contains('learning_sessions')));
+      expect(before, isNot(contains('entitlement')));
+      await fixture.repository.recordAttempt(b.id, 'ሀ',
+          correctAnswer: false, assisted: false, now: clock.now);
+      await store.restoreArchive(archive);
+      expect(await store.retainedSessions(a.id), isEmpty);
+      expect((await fixture.repository.loadMastery(b.id, 'ሀ')).attempts, 0);
+      expect((await fixture.repository.loadMastery(a.id, 'ሀ')).correct, 1);
+      await expectLater(evidence().loadEvidenceSession(session.session.id),
+          throwsA(isA<EvidenceExpired>()));
+      await expectLater(
+          evidence().issueEvidenceSession(SessionIssueCommand(
+              ticket: ticket,
+              activity: practice,
+              curriculumVersion: 'fidel-core-1',
+              plannedItemCount: 1)),
+          throwsA(isA<EvidenceConflict>()));
+      await fixture.reopen();
+      expect(
+          (await (fixture.repository as LearningArchiveRepository)
+                  .exportArchive())
+              .encode(),
+          before);
+      final fresh = await evidence().prepareEvidenceSession(a.id);
+      expect(fresh.learnerGeneration, greaterThan(ticket.learnerGeneration));
+    });
+
+    test(
+        'invalid backup version, references, unknown fields and oversized input cannot alter storage',
+        () async {
+      await fixture.repository.recordAttempt(a.id, 'ሀ',
+          correctAnswer: true, assisted: false, now: clock.now);
+      final store = fixture.repository as LearningArchiveRepository;
+      final before = (await store.exportArchive()).encode();
+      final raw = jsonDecode(before) as Map<String, dynamic>;
+      for (final invalid in [
+        {...raw, 'version': '99'},
+        {...raw, 'entitlement': true},
+        {
+          ...raw,
+          'profiles': [
+            ...(raw['profiles'] as List),
+            (raw['profiles'] as List).first
+          ]
+        },
+        {
+          ...raw,
+          'preferences': {
+            ...(raw['preferences'] as Map),
+            'activeProfileId': 'missing'
+          }
+        },
+      ]) {
+        expect(() => LearningArchive.decode(jsonEncode(invalid)),
+            throwsFormatException);
+      }
+      expect(
+          () =>
+              LearningArchive.decode(' ' * (LearningArchive.maximumBytes + 1)),
+          throwsFormatException);
+      expect((await store.exportArchive()).encode(), before);
+    });
+
+    test(
+        'empty backup restores safely and does not retain removed learner evidence',
+        () async {
+      final archive = LearningArchive.create(
+          JourneySnapshot(
+              profiles: [],
+              preferences: const AppPreferences(),
+              learnerPreferences: {}),
+          {},
+          {});
+      await (fixture.repository as LearningArchiveRepository)
+          .restoreArchive(archive);
+      expect(await fixture.repository.load(), isEmpty);
+      expect((await fixture.repository.loadJourney()).preferences.setupComplete,
+          isFalse);
+      await expectLater(evidence().evidenceSummary(a.id),
+          throwsA(isA<EvidenceLearnerMissing>()));
+    });
 
     test(
         'adventure rewards survive lost replies, restart, expiry and profile deletion',

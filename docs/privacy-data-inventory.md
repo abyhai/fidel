@@ -30,3 +30,7 @@ deterministic views of existing real `completedSessions` totals; there is no
 second reward ledger or child financial data. All summaries cascade on learner
 deletion. Map views/companion reactions never create evidence or transmission.
 Do not collect production child data or enable analytics without approved privacy design.
+
+## Parent-triggered summary backup
+
+The Phase 13 Family slice explicitly copies an unencrypted, versioned JSON summary to the OS clipboard after the grown-up interaction. It contains pseudonymous learner IDs/age bands, settings/companions, legacy matching and cumulative skill/activity/achievement summaries. It excludes detailed session/answer/receipt logs and all purchase state. Import is limited to 2 MiB/eight learners and requires replace confirmation; each adapter restores atomically and generates fresh learner incarnations. Restored summary data is user-supplied, not verified educational evidence or entitlement. App deletion cannot erase clipboard history, OS synchronization or copies saved elsewhere by the parent. There is no automatic clipboard reading or application network transfer. Physical-device clipboard/backup and disclosure review remain outstanding. See [architecture](phase-13-family-tools.md).
