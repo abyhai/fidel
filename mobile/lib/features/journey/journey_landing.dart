@@ -10,6 +10,9 @@ import '../../core/journey/journey_controller.dart';
 import '../../core/journey/journey_preferences.dart';
 import '../../core/profiles/child_profile.dart';
 import '../profiles/profile_screen.dart';
+import '../games/learner_switch_notice.dart';
+import '../games/learner_switch_providers.dart';
+import '../../core/learning/evidence_providers.dart';
 import 'companion_picker.dart';
 
 class JourneyLanding extends ConsumerStatefulWidget {
@@ -430,11 +433,64 @@ class _JourneySetupScreenState extends ConsumerState<JourneySetupScreen> {
   }
 }
 
-class LearnerChooser extends ConsumerWidget {
+class LearnerChooser extends ConsumerStatefulWidget {
   const LearnerChooser({super.key});
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<LearnerChooser> createState() => _LearnerChooserState();
+}
+
+class _LearnerChooserState extends ConsumerState<LearnerChooser> {
+  FamilySwitchRequesterLease? requester;
+  final switchNoticeKey = GlobalKey();
+  final scroll = ScrollController();
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    requester ??= ref
+        .read(familySwitchRequesterRegistryProvider)
+        .register(context, FamilySwitchRequesterRole.chooser);
+  }
+
+  @override
+  void dispose() {
+    requester?.close();
+    scroll.dispose();
+    super.dispose();
+  }
+
+  Future<void> selectLearner(String id, Object token) async {
+    final registry = ref.read(familySwitchRequesterRegistryProvider);
+    if (!registry.isCurrent(token)) return;
+    final coordinator = ref.read(learnerSwitchCoordinatorProvider);
+    await coordinator.request(id, requester: token);
+    final request = coordinator.state.request;
+    if (!mounted ||
+        request == null ||
+        !coordinator.isRequestFor(request, token) ||
+        !registry.isCurrent(token)) {
+      return;
+    }
+    // Build the top notice if a late learner tile was outside its lazy region.
+    if (scroll.hasClients) scroll.jumpTo(0);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted ||
+          !registry.isCurrent(token) ||
+          !identical(coordinator.state.request, request)) {
+        return;
+      }
+      final notice = switchNoticeKey.currentContext;
+      if (notice != null) Scrollable.ensureVisible(notice, alignment: 0);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final state = ref.watch(journeyProvider);
+    ref.watch(familySwitchRequesterRegistryProvider);
+    final switching = ref.watch(learnerSwitchStateProvider).request != null;
+    final blocked =
+        state.busy || ref.watch(learningStorageBusyProvider) || switching;
+    final token = requester?.token;
     final snapshot = state.snapshot!;
     final am = snapshot.preferences.language == AppLanguage.am;
     String tr(String en, String amharic) => am ? amharic : en;
@@ -443,67 +499,95 @@ class LearnerChooser extends ConsumerWidget {
             child: Center(
                 child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 760),
-                    child:
-                        ListView(padding: const EdgeInsets.all(24), children: [
-                      const Align(
-                          alignment: Alignment.centerLeft, child: FidelBrand()),
-                      const SizedBox(height: 24),
-                      const Center(
-                          child:
-                              MascotImage(mascot: FidelMascot.buna, size: 150)),
-                      Text(tr('Who’s coming to play?', 'ማን ይጫወታል?'),
-                          textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.headlineLarge),
-                      const SizedBox(height: 12),
-                      Text(
-                          tr('Choose an explorer to open their saved journey.',
-                              'የተቀመጠውን ጉዞ ለመክፈት ተጫዋች ምረጥ።'),
-                          textAlign: TextAlign.center),
-                      const SizedBox(height: 24),
-                      for (var index = 0; index < snapshot.profiles.length; index++)
-                        Padding(
-                            padding: const EdgeInsets.only(bottom: 14),
-                            child: Material(
-                                color: [
-                                  FidelColors.mint,
-                                  FidelColors.peach,
-                                  FidelColors.lavender
-                                ][index % 3],
-                                borderRadius: BorderRadius.circular(24),
-                                clipBehavior: Clip.antiAlias,
-                                child: ListTile(
-                                    contentPadding: const EdgeInsets.all(14),
-                                    leading: ClipOval(
-                                        child: MascotImage(
-                                            size: 62,
-                                            mascot: mascotFor(snapshot
-                                                .learnerPreferences[snapshot
-                                                    .profiles[index].id]!
-                                                .companion),
-                                            fit: BoxFit.cover,
-                                            alignment: Alignment.topCenter)),
-                                    title: Text(tr('Explorer ${index + 1}', 'ተጫዋች ${index + 1}'),
-                                        style: const TextStyle(
-                                            fontSize: 21,
-                                            fontWeight: FontWeight.w800)),
-                                    trailing: const FidelIcon(FidelIconType.arrow, color: FidelColors.primary),
-                                    onTap: state.busy ? null : () => ref.read(journeyProvider.notifier).selectLearner(snapshot.profiles[index].id)))),
-                      if (state.failure != null)
-                        Semantics(
-                            liveRegion: true,
-                            child: Text(tr(
-                                'We couldn’t open that journey. Try again. Saved learning has not been reset.',
-                                'ጉዞውን መክፈት አልተቻለም። እንደገና ሞክር።'))),
-                      if (state.busy) const LinearProgressIndicator(),
-                      const SizedBox(height: 20),
-                      OutlinedButton.icon(
-                          onPressed: state.busy
-                              ? null
-                              : () => Navigator.of(context).push(
-                                  MaterialPageRoute<void>(
-                                      builder: (_) => const ProfileScreen())),
-                          icon: const FidelIcon(FidelIconType.lock),
-                          label: Text(tr('For grown-ups', 'ለወላጆች'))),
-                    ])))));
+                    child: ListView(
+                        controller: scroll,
+                        padding: const EdgeInsets.all(24),
+                        children: [
+                          const Align(
+                              alignment: Alignment.centerLeft,
+                              child: FidelBrand()),
+                          const SizedBox(height: 24),
+                          const Center(
+                              child: MascotImage(
+                                  mascot: FidelMascot.buna, size: 150)),
+                          Text(tr('Who’s coming to play?', 'ማን ይጫወታል?'),
+                              textAlign: TextAlign.center,
+                              style: Theme.of(context).textTheme.headlineLarge),
+                          const SizedBox(height: 12),
+                          Text(
+                              tr('Choose an explorer to open their saved journey.',
+                                  'የተቀመጠውን ጉዞ ለመክፈት ተጫዋች ምረጥ።'),
+                              textAlign: TextAlign.center),
+                          const SizedBox(height: 24),
+                          LearnerSwitchNotice(
+                              key: switchNoticeKey,
+                              requester: token,
+                              amharic: am),
+                          for (var index = 0;
+                              index < snapshot.profiles.length;
+                              index++)
+                            Padding(
+                                padding: const EdgeInsets.only(bottom: 14),
+                                child: Material(
+                                    color: [
+                                      FidelColors.mint,
+                                      FidelColors.peach,
+                                      FidelColors.lavender
+                                    ][index % 3],
+                                    borderRadius: BorderRadius.circular(24),
+                                    clipBehavior: Clip.antiAlias,
+                                    child: ListTile(
+                                        contentPadding:
+                                            const EdgeInsets.all(14),
+                                        leading: ClipOval(
+                                            child: MascotImage(
+                                                size: 62,
+                                                mascot: mascotFor(snapshot
+                                                    .learnerPreferences[snapshot
+                                                        .profiles[index].id]!
+                                                    .companion),
+                                                fit: BoxFit.cover,
+                                                alignment:
+                                                    Alignment.topCenter)),
+                                        title:
+                                            Text(tr('Explorer ${index + 1}', 'ተጫዋች ${index + 1}'),
+                                                style: const TextStyle(
+                                                    fontSize: 21,
+                                                    fontWeight:
+                                                        FontWeight.w800)),
+                                        trailing: const FidelIcon(
+                                            FidelIconType.arrow,
+                                            color: FidelColors.primary),
+                                        onTap: blocked || token == null
+                                            ? null
+                                            : () {
+                                                if (!ref
+                                                    .read(
+                                                        familySwitchRequesterRegistryProvider)
+                                                    .isCurrent(token)) {
+                                                  return;
+                                                }
+                                                selectLearner(
+                                                    snapshot.profiles[index].id,
+                                                    token);
+                                              }))),
+                          if (state.failure != null)
+                            Semantics(
+                                liveRegion: true,
+                                child: Text(tr(
+                                    'We couldn’t open that journey. Try again. Saved learning has not been reset.',
+                                    'ጉዞውን መክፈት አልተቻለም። እንደገና ሞክር።'))),
+                          if (state.busy) const LinearProgressIndicator(),
+                          const SizedBox(height: 20),
+                          OutlinedButton.icon(
+                              onPressed: blocked
+                                  ? null
+                                  : () => Navigator.of(context).push(
+                                      MaterialPageRoute<void>(
+                                          builder: (_) =>
+                                              const ProfileScreen())),
+                              icon: const FidelIcon(FidelIconType.lock),
+                              label: Text(tr('For grown-ups', 'ለወላጆች'))),
+                        ])))));
   }
 }

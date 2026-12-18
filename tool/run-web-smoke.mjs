@@ -232,6 +232,29 @@ async function storedSessionCount() {
   })()`);
 }
 
+async function storedSessionRecords() {
+  // Read-only records from this run's explicitly owned synthetic database.
+  // Comparing the original envelopes proves a switch neither rewrites completed
+  // rounds nor assigns their evidence to the destination learner.
+  return evaluate(`(async () => {
+    const name = window.fidelSmoke.databaseName;
+    if (!/^fidel_smoke_[a-z0-9_]+$/.test(name)) throw new Error('Not an owned synthetic database');
+    return new Promise((resolveRecords, reject) => {
+      const request = indexedDB.open(name);
+      request.onupgradeneeded = () => { request.transaction.abort(); reject(new Error('Synthetic database must already exist')); };
+      request.onerror = () => reject(request.error);
+      request.onsuccess = () => {
+        const database = request.result;
+        if (!database.objectStoreNames.contains('learning_sessions')) { database.close(); reject(new Error('Missing evidence store')); return; }
+        const transaction = database.transaction('learning_sessions', 'readonly');
+        const records = transaction.objectStore('learning_sessions').getAll();
+        transaction.oncomplete = () => { database.close(); resolveRecords(records.result.sort((a,b) => a.id.localeCompare(b.id))); };
+        transaction.onabort = transaction.onerror = () => { database.close(); reject(transaction.error); };
+      };
+    });
+  })()`);
+}
+
 function activitySummary(data, kind, learner = 'smoke-a') {
   return data.evidence[learner].activities.find(entry => entry.activity.kind === kind);
 }
@@ -433,13 +456,67 @@ try {
   await client.send('Page.reload', {}, sessionId); boot = await ready(boot);
   assert.deepEqual(await inspect(), played, 'Profiles, preferences, aggregates and all four activity summaries must survive a complete browser page reload.');
   await waitForText('Let’s play');
+  const completedRecords = await storedSessionRecords();
+  assert.equal(completedRecords.length, 4);
+  assert.ok(completedRecords.every(record => record.recordType === 'session' &&
+    record.payload.session.status === 'completed' && record.payload.completion !== null));
+  await clickLabel('Play'); await waitForText('Fidel Detective');
+  await clickLabel('Let’s play');
+  await clickLabel(await matchingTarget());
+  await waitForAttempts('detective', 7);
+  await waitForText('Next');
+  const afterAnswer = structuredClone(played);
+  const expectedDetective = activitySummary(afterAnswer, 'detective');
+  expectedDetective.attempts++;
+  expectedDetective.independentCorrect++;
+  assert.deepEqual(await inspect(), afterAnswer, 'The fifth round records one independent A answer without completion or changes to other skills/learners.');
+  const liveRecords = await storedSessionRecords();
+  assert.equal(liveRecords.length, 5);
+  const originalIds = new Set(completedRecords.map(record => record.id));
+  const liveRound = liveRecords.find(record => !originalIds.has(record.id));
+  assert.equal(liveRound.profileId, 'smoke-a');
+  assert.equal(liveRound.payload.session.status, 'active');
+  assert.equal(liveRound.payload.completion, null);
   await clickLabel('Family profiles'); await waitForText('Explorer 2');
   await clickLabel('Explorer 2');
+  await waitForText('Switch explorers? Your saved answers stay. Open rounds will end.');
+  assert.deepEqual(await inspect(), afterAnswer, 'Tapping a sibling cannot select it or retire the original round before inline confirmation.');
+  assert.deepEqual(await storedSessionRecords(), liveRecords, 'Waiting for parent confirmation performs no evidence write.');
+  await screenshot('family-switch-confirmation');
+  await clickLabel('End rounds and switch');
   await waitFor(async () => (await inspect()).preferences.activeProfileId === 'smoke-b', 'the second learner selection to commit');
   await waitForText('Ages 2–3 · Playing now');
-  const selected = { ...played, preferences: { ...played.preferences, activeProfileId: 'smoke-b' } };
+  const selected = { ...afterAnswer, preferences: { ...afterAnswer.preferences, activeProfileId: 'smoke-b' } };
   assert.deepEqual(await inspect(), selected, 'Selecting a sibling must preserve both learners’ preferences and isolated aggregates.');
+  const switchedRecords = await storedSessionRecords();
+  assert.equal(switchedRecords.length, 5);
+  for (const original of completedRecords) {
+    assert.deepEqual(switchedRecords.find(record => record.id === original.id), original, 'Switching must retain each original completed envelope exactly.');
+  }
+  const retiredRound = switchedRecords.find(record => record.id === liveRound.id);
+  assert.equal(retiredRound.profileId, 'smoke-a');
+  assert.equal(retiredRound.payload.session.learnerId, 'smoke-a');
+  assert.equal(retiredRound.payload.session.status, 'abandoned');
+  assert.equal(retiredRound.payload.completion, null);
+  assert.deepEqual(retiredRound.payload.attempts, liveRound.payload.attempts, 'Retirement preserves the original answer exactly.');
+  assert.equal(retiredRound.payload.session.revision, liveRound.payload.session.revision + 1, 'Explicit switch retirement uses one abandon receipt.');
   await screenshot('family-selected');
+  await clickLabel('Back'); await waitForText('Fidel Detective');
+  await waitForText('3 matches · take your time');
+  // Flutter 3.27 HTML exposes these as buttons without selected-state ARIA.
+  // The real-SQL native switch regression checks 2 selected and 3/4 unselected;
+  // here retain actual control, toddler-length, no-auto-start and data checks.
+  assert.deepEqual(await evaluate(`${deepElements}.filter(element =>
+    element.matches('[flt-tappable], [role="button"], button') &&
+    element.getAttribute('aria-disabled') !== 'true' &&
+    element.getBoundingClientRect().width > 0 && element.getBoundingClientRect().height > 0)
+    .map(element => (element.textContent ?? '').trim()).filter(text => /^[234] choices$/.test(text)).sort()`),
+  ['2 choices', '3 choices', '4 choices'], 'The reset toddler menu retains all three enabled choice controls.');
+  await screenshot('switched-play-intro');
+  await clickLabel('Read'); await waitForText('Reading Academy');
+  await waitForText('Word 1: Honey');
+  await waitForText('Build this word');
+  assert.equal(await storedSessionCount(), 5, 'Resetting the sibling Play/Read introductions must not issue an automatic session.');
   await client.send('Page.reload', {}, sessionId); boot = await ready(boot);
   assert.deepEqual(await inspect(), selected, 'The selected sibling must remain selected after a complete reload.');
   await waitForText('Let’s play');
@@ -453,7 +530,8 @@ try {
   });
   await client.send('Page.reload', {}, sessionId); boot = await ready(boot);
   assert.deepEqual(await inspect(), selected, 'The selected learner, all preferences and isolated aggregates must survive an offline full reload.');
-  assert.equal(await storedSessionCount(), 4, 'All four committed detail envelopes survive the origin-stopped offline reload.');
+  assert.equal(await storedSessionCount(), 5, 'Four completed and one explicitly abandoned envelope survive the origin-stopped offline reload.');
+  assert.deepEqual(await storedSessionRecords(), switchedRecords, 'Full and offline reloads retain every original envelope and the one explicitly retired A round.');
   await waitForText('Let’s play'); await screenshot('offline-home');
   await clickLabel('Learn'); await waitForText('Hello, letters!');
   await clickLabel('Play'); await waitForText('Fidel Detective');
@@ -469,7 +547,7 @@ try {
   await waitForText('Let’s play'); await screenshot('home-320');
   assert.deepEqual(exceptions, [], 'Browser must not report uncaught JavaScript/Dart exceptions.');
   assert.deepEqual(mediaRequests, [], 'The empty approved recording catalog must make no media requests.');
-  await writeFile(join(artifactDirectory, 'result.json'), JSON.stringify({ browser: browserName, browserVersion, urlPath: '/fidel/', productionEntry: { origin: productionAddress, separateFromSmokeOrigin: new URL(productionAddress).origin !== new URL(address).origin, onboarding: true, fullReload: true, navigation: true, rendererBuilds: productionRenderers, smokeBridgeAbsent: true }, testEntryRenderer: 'html', fullReload: true, preferencesPersisted: true, learnerSwitchPersisted: true, fourActivitiesPlayed: true, wrongAndHintAssistance: true, skillReports: true, realAudioBundleGate: true, mediaRequests, offlineReload: true, originStoppedDuringOffline: true, fonts, initialSyntheticData: seeded, syntheticData: selected, uncaughtExceptions: exceptions }, null, 2));
+  await writeFile(join(artifactDirectory, 'result.json'), JSON.stringify({ browser: browserName, browserVersion, urlPath: '/fidel/', productionEntry: { origin: productionAddress, separateFromSmokeOrigin: new URL(productionAddress).origin !== new URL(address).origin, onboarding: true, fullReload: true, navigation: true, rendererBuilds: productionRenderers, smokeBridgeAbsent: true }, testEntryRenderer: 'html', fullReload: true, preferencesPersisted: true, learnerSwitchPersisted: true, learnerSwitchRetiresOriginalRound: true, choiceChipSelectionAriaExposed: false, completedEnvelopesRetainedExactly: 4, abandonedEnvelopes: 1, fourActivitiesPlayed: true, wrongAndHintAssistance: true, skillReports: true, realAudioBundleGate: true, mediaRequests, offlineReload: true, originStoppedDuringOffline: true, fonts, initialSyntheticData: seeded, syntheticData: selected, uncaughtExceptions: exceptions }, null, 2));
   console.log(`${browserName} smoke passed: production onboarding, four assessed activities, skill reports, real audio-bundle gate with zero approved recordings/media requests, persistence, origin-stopped offline reload and 320px rendering.`);
 } catch (error) {
   if (client && sessionId) { try { await screenshot('failure'); } catch {} }

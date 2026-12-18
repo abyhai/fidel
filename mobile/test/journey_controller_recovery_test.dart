@@ -525,14 +525,19 @@ void main() {
 
     await _tapVisible(tester, find.text('Explorer 2'));
     expect(fixture.container.read(activeChildProvider), 'learnerA');
-    expect(find.text('Unable to open this learner. Please retry.'),
+    expect(
+        find.text(
+            'We could not confirm the switch. Saved answers stay. Try again.'),
         findsOneWidget);
     expect(fixture.opens, 1);
-    await _tapVisible(tester, find.text('Explorer 2'));
+    await _tapVisible(
+        tester, find.byKey(const ValueKey('learner-switch-retry')));
     expect(fixture.opens, 2);
     expect(fixture.container.read(activeChildProvider), 'learnerB');
     expect(
-        find.text('Unable to open this learner. Please retry.'), findsNothing);
+        find.text(
+            'We could not confirm the switch. Saved answers stay. Try again.'),
+        findsNothing);
 
     await _tapVisible(tester, find.text('12'));
     final companion = find.descendant(

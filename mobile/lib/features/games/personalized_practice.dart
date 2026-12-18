@@ -10,6 +10,7 @@ import '../../core/learning/evidence_game_driver.dart';
 import '../../core/learning/evidence_providers.dart';
 import 'game_evidence_status.dart';
 import 'game_lifecycle_controls.dart';
+import 'learner_switch_providers.dart';
 import 'matching_framework_providers.dart';
 import '../profiles/profile_screen.dart';
 
@@ -23,6 +24,9 @@ class PersonalizedPractice extends ConsumerStatefulWidget {
 
 class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
   late final GameLifecycleBridge lifecycle;
+  final Object switchOwner = Object();
+  void Function()? unregisterSwitch;
+  String? launchLearnerId;
   GameRound? game;
   GamePrompt? answeredPrompt;
   String? profileId;
@@ -54,8 +58,18 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
         refresh: () {
           if (mounted) setState(() {});
         },
-        reject: _rejectAcknowledgement);
+        reject: _rejectAcknowledgement,
+        switchOwnerIdentity: switchOwner);
     replaceEvidence();
+    unregisterSwitch = ref.read(learnerSwitchCoordinatorProvider).register(
+        GameLearnerSwitchParticipant(
+            ownerIdentity: switchOwner,
+            driver: () => evidence,
+            round: () => game,
+            launchLearnerId: () => launchLearnerId,
+            busy: () => controlsBusy,
+            bridge: lifecycle,
+            reset: resetAfterLearnerSwitch));
   }
 
   void replaceEvidence() {
@@ -67,6 +81,7 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
 
   void _clearDetails() {
     lifecycle.clear();
+    launchLearnerId = null;
     game?.invalidate();
     game = null;
     answeredPrompt = null;
@@ -112,7 +127,9 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
 
   @override
   void dispose() {
+    unregisterSwitch?.call();
     lifecycle.clear();
+    launchLearnerId = null;
     game?.invalidate();
     answeredPrompt = null;
     _evidence?.removeListener(evidenceChanged);
@@ -165,12 +182,18 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
       correct = null;
       picked = null;
     });
+    final preparing = evidence;
     try {
       final id = ref.read(activeChildProvider);
+      launchLearnerId = id;
       final repo = await ref.read(profileRepositoryProvider.future);
       final profiles = await repo.load();
       final child = profiles.where((profile) => profile.id == id).firstOrNull;
-      if (!mounted) return;
+      if (!mounted ||
+          !identical(evidence, preparing) ||
+          launchLearnerId != id) {
+        return;
+      }
       if (child == null) {
         setState(() {
           needsProfile = true;
@@ -181,7 +204,11 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
       }
       final due =
           await repo.dueGlyphs(child.id, ref.read(journeyClockProvider)());
-      if (!mounted) return;
+      if (!mounted ||
+          !identical(evidence, preparing) ||
+          launchLearnerId != id) {
+        return;
+      }
       final configuration = MatchingConfiguration(
           ageBand: child.ageBand, reviewTargets: due.map(gameGlyphReference));
       final candidate = ref.read(matchingRoundFactoryProvider)(
@@ -215,7 +242,7 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
             }
           });
     } catch (_) {
-      if (mounted) {
+      if (mounted && identical(evidence, preparing)) {
         setState(() {
           failed = true;
           storageNeedsReopen = true;
@@ -343,7 +370,20 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
       removedChoices = null;
       failed = false;
       storageNeedsReopen = false;
+      needsProfile = false;
     });
+  }
+
+  bool resetAfterLearnerSwitch(Object expectedDriver) {
+    if (!mounted ||
+        !identical(evidence, expectedDriver) ||
+        controlsBusy ||
+        evidence.busy ||
+        evidence.hasPending) {
+      return false;
+    }
+    _returnToIntroduction();
+    return true;
   }
 
   void requestRestart(GameViewStamp stamp) {
@@ -387,11 +427,17 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
   Widget build(BuildContext context) {
     ref.listen(journeyProvider.select((state) => state.snapshot),
         (_, snapshot) {
-      if (profileId != null &&
+      final id = profileId ?? launchLearnerId;
+      if (id != null &&
           snapshot != null &&
-          !snapshot.profiles.any((profile) => profile.id == profileId)) {
-        _removeBoundView();
-        evidence.reconcile();
+          !snapshot.profiles.any((profile) => profile.id == id)) {
+        if (evidence.learnerId == null) {
+          _clearDetails();
+          replaceEvidence();
+        } else {
+          _removeBoundView();
+          evidence.reconcile();
+        }
       }
     });
     final snapshot = ref.watch(journeyProvider).snapshot;

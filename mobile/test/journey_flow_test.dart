@@ -396,7 +396,11 @@ void main() {
         .data!;
     await tapVisible(tester, find.widgetWithText(OutlinedButton, target));
     expect(find.text('1 / 5'), findsOneWidget);
-    await container.read(journeyProvider.notifier).selectLearner('second');
+    await tapVisible(tester, find.byTooltip('Family profiles'));
+    await tapVisible(tester, find.text('Explorer 2'));
+    await tapVisible(
+        tester, find.byKey(const ValueKey('learner-switch-confirm')));
+    await tester.pageBack();
     await tester.pumpAndSettle();
     expect(find.text('1 / 5'), findsNothing);
     expect(find.text('Let’s play'), findsOneWidget);
@@ -407,9 +411,11 @@ void main() {
     await tester.ensureVisible(firstTile);
     await tester.pumpAndSettle();
     expect(tester.widget<OutlinedButton>(firstTile).onPressed, isNotNull);
-    await container
-        .read(journeyProvider.notifier)
-        .selectLearner('test-explorer');
+    await tapVisible(tester, find.byTooltip('Family profiles'));
+    await tapVisible(tester, find.text('Explorer 1'));
+    await tapVisible(
+        tester, find.byKey(const ValueKey('learner-switch-confirm')));
+    await tester.pageBack();
     await tester.pumpAndSettle();
     expect(find.text('Well done!'), findsNothing);
     await tester.drag(find.byType(ListView).first, const Offset(0, 1000));

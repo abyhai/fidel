@@ -12,6 +12,7 @@ import '../../core/learning/evidence_game_driver.dart';
 import '../../core/learning/evidence_providers.dart';
 import 'game_evidence_status.dart';
 import 'game_lifecycle_controls.dart';
+import 'learner_switch_providers.dart';
 import 'matching_framework_providers.dart';
 
 class FamilyTrainScreen extends ConsumerStatefulWidget {
@@ -29,6 +30,9 @@ class _FamilyTrainScreenState extends ConsumerState<FamilyTrainScreen> {
   String? feedback, picked, notice;
   bool? correct;
   late final GameLifecycleBridge lifecycle;
+  final Object switchOwner = Object();
+  void Function()? unregisterSwitch;
+  String? launchLearnerId;
   String tr(String en, String am) => widget.amharic ? am : en;
 
   @override
@@ -43,8 +47,18 @@ class _FamilyTrainScreenState extends ConsumerState<FamilyTrainScreen> {
         refresh: () {
           if (mounted) setState(() {});
         },
-        reject: _rejectAcknowledgement);
+        reject: _rejectAcknowledgement,
+        switchOwnerIdentity: switchOwner);
     _newDriver();
+    unregisterSwitch = ref.read(learnerSwitchCoordinatorProvider).register(
+        GameLearnerSwitchParticipant(
+            ownerIdentity: switchOwner,
+            driver: () => driver,
+            round: () => round,
+            launchLearnerId: () => launchLearnerId,
+            busy: () => storageBusy,
+            bridge: lifecycle,
+            reset: resetAfterLearnerSwitch));
   }
 
   void _newDriver() {
@@ -54,6 +68,7 @@ class _FamilyTrainScreenState extends ConsumerState<FamilyTrainScreen> {
 
   void _clearRound() {
     lifecycle.clear();
+    launchLearnerId = null;
     round?.invalidate();
     round = null;
     trainFamily = null;
@@ -141,6 +156,7 @@ class _FamilyTrainScreenState extends ConsumerState<FamilyTrainScreen> {
     final candidate = ref.read(gameRoundFactoryProvider)(
         'family-train', const FamilyTrainConfiguration());
     final writing = driver;
+    launchLearnerId = child.id;
     await writing.start(
         learnerId: child.id,
         activity: candidate.activity,
@@ -263,6 +279,17 @@ class _FamilyTrainScreenState extends ConsumerState<FamilyTrainScreen> {
     if (mounted) setState(() => notice = null);
   }
 
+  bool resetAfterLearnerSwitch(Object expectedDriver) {
+    if (!mounted ||
+        !identical(driver, expectedDriver) ||
+        driver.busy ||
+        driver.hasPending) {
+      return false;
+    }
+    _returnToIntro();
+    return true;
+  }
+
   void requestRestart(GameViewStamp stamp) {
     lifecycle.retire(stamp,
         onRetired: _returnToIntro,
@@ -285,6 +312,7 @@ class _FamilyTrainScreenState extends ConsumerState<FamilyTrainScreen> {
 
   @override
   void dispose() {
+    unregisterSwitch?.call();
     _clearRound();
     driver.removeListener(_changed);
     driver.dispose();
@@ -296,12 +324,19 @@ class _FamilyTrainScreenState extends ConsumerState<FamilyTrainScreen> {
     ref.watch(journeyProvider.select((state) => state.snapshot));
     ref.listen(journeyProvider.select((state) => state.snapshot),
         (_, snapshot) {
-      final id = driver.learnerId;
+      final id = driver.learnerId ?? launchLearnerId;
       if (id != null &&
           snapshot != null &&
           !snapshot.profiles.any((profile) => profile.id == id)) {
+        final unbound = driver.learnerId == null;
         _clearRound();
-        driver.reconcile();
+        if (unbound) {
+          driver.removeListener(_changed);
+          driver.dispose();
+          _newDriver();
+        } else {
+          driver.reconcile();
+        }
       }
     });
     final busy = ref.watch(learningStorageBusyProvider);

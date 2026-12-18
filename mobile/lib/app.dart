@@ -11,6 +11,7 @@ import 'core/design/fidel_brand.dart';
 import 'core/design/fidel_theme.dart';
 import 'core/localization/fidel_strings.dart';
 import 'features/games/game_screen.dart';
+import 'features/games/learner_switch_providers.dart';
 import 'features/home/adventure_home.dart';
 import 'features/library/fidel_library.dart';
 import 'features/profiles/profile_screen.dart';
@@ -26,6 +27,7 @@ class FidelKidsApp extends ConsumerStatefulWidget {
 
 class _FidelKidsAppState extends ConsumerState<FidelKidsApp> {
   late final AudioContextController audioContext;
+  late final FamilySwitchRequesterRegistry switchRequesters;
   bool get amharic =>
       ref.read(journeyProvider).snapshot?.preferences.language ==
       AppLanguage.am;
@@ -37,6 +39,7 @@ class _FidelKidsAppState extends ConsumerState<FidelKidsApp> {
   void initState() {
     super.initState();
     audioContext = ref.read(audioContextControllerProvider);
+    switchRequesters = ref.read(familySwitchRequesterRegistryProvider);
     audioContext.setSoundEnabled(
         ref.read(journeyProvider).snapshot?.preferences.soundEnabled ?? true);
   }
@@ -44,12 +47,14 @@ class _FidelKidsAppState extends ConsumerState<FidelKidsApp> {
   @override
   void dispose() {
     audioContext.contextChanged();
+    switchRequesters.exposureChanged();
     super.dispose();
   }
 
   void select(int index) {
     if (!mounted || selected == index) return;
     audioContext.contextChanged();
+    switchRequesters.exposureChanged();
     setState(() {
       selected = index;
       visited.add(index);
@@ -70,6 +75,7 @@ class _FidelKidsAppState extends ConsumerState<FidelKidsApp> {
     final journey = ref.watch(journeyProvider);
     final storageBusy = ref.watch(learningStorageBusyProvider);
     final preferences = journey.snapshot?.preferences ?? const AppPreferences();
+    final activeJourney = journey.snapshot?.activeProfile != null;
     final strings = FidelStrings(amharic);
     final labels = [strings.home, strings.learn, strings.play, strings.read];
     const icons = [
@@ -85,7 +91,10 @@ class _FidelKidsAppState extends ConsumerState<FidelKidsApp> {
       supportedLocales: const [Locale('en'), Locale('am')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       theme: fidelTheme(),
-      navigatorObservers: [audioContext.navigatorObserver],
+      navigatorObservers: [
+        audioContext.navigatorObserver,
+        switchRequesters.navigatorObserver
+      ],
       builder: (context, child) => MediaQuery(
           data: MediaQuery.of(context).copyWith(
               disableAnimations: preferences.effectiveReduceMotion(
@@ -97,7 +106,7 @@ class _FidelKidsAppState extends ConsumerState<FidelKidsApp> {
         final wide = constraints.maxWidth >= 900;
         final stack = IndexedStack(key: journeyKey, index: selected, children: [
           AudioVisibilityScope(
-              visible: selected == 0,
+              visible: activeJourney && selected == 0,
               child: AdventureHome(
                   strings: strings,
                   onSelect: select,
@@ -127,23 +136,22 @@ class _FidelKidsAppState extends ConsumerState<FidelKidsApp> {
                         })),
           if (visited.contains(1))
             AudioVisibilityScope(
-                visible: selected == 1, child: FidelLibrary(strings: strings))
+                visible: activeJourney && selected == 1,
+                child: FidelLibrary(strings: strings))
           else
             const SizedBox.shrink(),
           if (visited.contains(2))
             AudioVisibilityScope(
-                visible: selected == 2,
+                visible: activeJourney && selected == 2,
                 child: GameScreen(
-                    key: ValueKey('games-${preferences.activeProfileId}'),
-                    amharic: amharic))
+                    key: const ValueKey('games-surface'), amharic: amharic))
           else
             const SizedBox.shrink(),
           if (visited.contains(3))
             AudioVisibilityScope(
-                visible: selected == 3,
+                visible: activeJourney && selected == 3,
                 child: ReadingScreen(
-                    key: ValueKey('reading-${preferences.activeProfileId}'),
-                    amharic: amharic))
+                    key: const ValueKey('reading-surface'), amharic: amharic))
           else
             const SizedBox.shrink(),
         ]);
