@@ -1,5 +1,10 @@
 # Approved local-data and backup decisions
 
+On **2026-12-18**, the owner supplied **Kids Technology Inc.** as the legal
+operator for draft privacy/store materials. Support/privacy contact details and
+launch countries were not supplied. Materials remain unpublished and subject
+to professional review; the name is not a compliance or release approval.
+
 The owner explicitly confirmed these decisions on **2026-12-17**. They are implementation requirements; do not ask for the same approvals again.
 
 | Decision | Approved behavior |

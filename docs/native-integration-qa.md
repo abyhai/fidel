@@ -41,14 +41,14 @@ The exact proposed lock SHA-256 is
 `c21ea44cc14ceead91c570252efb559569d76749e32c9f8323424dc945a76ada`.
 The [captured diff](evidence/phase18-native/actual-sdk-lock.patch) is retained.
 The first strict iOS run failed at deployment resolution as expected before
-this lock was committed. New hosted integration results remain pending.
+this lock was committed. All 43 integration cases and three native metadata tests pass on iOS18.5 at exact source `123c38669624dc2651f609601e0495509c640bdb`; [actual results](phases-12-19-handoff.md).
 The first locked run passed the simulator build and all three native metadata
 tests, then failed before Dart execution because Xcode used a cloned simulator
 while Flutter required the selected original device to be booted. CI now
 explicitly checks its state, boots it, waits for readiness and confirms Flutter
 can see that exact device before running the suite. No test was skipped or
 assertion weakened to address this infrastructure failure.
-There is no Android emulator execution claim yet. Existing debug builds and
+All 43 cases also pass on Android API35 x86_64 at `4be23e19c99d09323625b25a81c52108f6859851`, including real file reopen/isolation/backup and assessed UI. Actual runtime SQLite is 3.49.0 on Android and 3.49.2 on iOS. Existing debug builds and
 browser walkthroughs do not establish physical-device or release acceptance.
 
 ## Required manual/device matrix
@@ -56,7 +56,7 @@ browser walkthroughs do not establish physical-device or release acceptance.
 A separate `native-integration.yml` workflow prepares an Android API 35 x86_64
 emulator run of the same 43 integration cases. It uses a pinned emulator action,
 records the exact device/source/SDK and runtime SQLite version, and preserves
-strict source/lock checks. Actual hosted Android execution remains pending.
+strict source/lock checks. All 43 hosted Android cases passed; [actual logs](evidence/phases12-19/android-43-cases.txt).
 The temporary local VM probe passes all 43 registrations and the assessed UI
 case, but has no native integration plugin and is not simulator/device evidence.
 

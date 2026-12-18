@@ -1,0 +1,92 @@
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:33:36.7662500Z [2026-12-18 20:33:36 +0000] Status=2, isTerminal=NO, Elapsed=00:11.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:33:40.1935930Z [2026-12-18 20:33:40 +0000] Status=2, isTerminal=NO, Elapsed=00:15.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:33:41.0969380Z [2026-12-18 20:33:41 +0000] Status=2, isTerminal=NO, Elapsed=00:16.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:33:42.4888360Z [2026-12-18 20:33:42 +0000] Status=2, isTerminal=NO, Elapsed=00:17.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:33:42.8120800Z [2026-12-18 20:33:42 +0000] Status=2, isTerminal=NO, Elapsed=00:17.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:33:43.2223720Z [2026-12-18 20:33:43 +0000] Status=2, isTerminal=NO, Elapsed=00:18.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:33:44.4665880Z [2026-12-18 20:33:44 +0000] Status=2, isTerminal=NO, Elapsed=00:19.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:33:45.3736300Z [2026-12-18 20:33:45 +0000] Status=2, isTerminal=NO, Elapsed=00:20.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:33:46.1112640Z [2026-12-18 20:33:46 +0000] Status=2, isTerminal=NO, Elapsed=00:21.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:33:47.0901840Z [2026-12-18 20:33:47 +0000] Status=2, isTerminal=NO, Elapsed=00:22.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:33:48.0774880Z [2026-12-18 20:33:47 +0000] Status=2, isTerminal=NO, Elapsed=00:23.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:33:49.2335730Z [2026-12-18 20:33:49 +0000] Status=2, isTerminal=NO, Elapsed=00:24.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:33:50.0509120Z [2026-12-18 20:33:49 +0000] Status=2, isTerminal=NO, Elapsed=00:25.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:33:51.1083610Z [2026-12-18 20:33:51 +0000] Status=2, isTerminal=NO, Elapsed=00:26.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:33:52.0821810Z [2026-12-18 20:33:51 +0000] Status=2, isTerminal=NO, Elapsed=00:27.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:33:53.0424480Z [2026-12-18 20:33:52 +0000] Status=2, isTerminal=NO, Elapsed=00:28.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:33:54.0804660Z [2026-12-18 20:33:53 +0000] Status=2, isTerminal=NO, Elapsed=00:29.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:33:54.9609890Z [2026-12-18 20:33:54 +0000] Status=2, isTerminal=NO, Elapsed=00:30.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:33:56.0736340Z [2026-12-18 20:33:56 +0000] Status=2, isTerminal=NO, Elapsed=00:31.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:33:57.0544080Z [2026-12-18 20:33:56 +0000] Status=2, isTerminal=NO, Elapsed=00:32.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:33:58.2170170Z [2026-12-18 20:33:58 +0000] Status=2, isTerminal=NO, Elapsed=00:33.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:33:59.2111080Z [2026-12-18 20:33:59 +0000] Status=2, isTerminal=NO, Elapsed=00:34.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:34:00.0388450Z [2026-12-18 20:33:59 +0000] Status=2, isTerminal=NO, Elapsed=00:35.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:34:01.0526390Z [2026-12-18 20:34:01 +0000] Status=2, isTerminal=NO, Elapsed=00:36.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:34:01.9923140Z [2026-12-18 20:34:01 +0000] Status=2, isTerminal=NO, Elapsed=00:37.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:34:03.0036700Z [2026-12-18 20:34:02 +0000] Status=2, isTerminal=NO, Elapsed=00:38.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:34:04.0584650Z [2026-12-18 20:34:04 +0000] Status=2, isTerminal=NO, Elapsed=00:39.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:34:05.0586280Z [2026-12-18 20:34:05 +0000] Status=2, isTerminal=NO, Elapsed=00:40.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:34:05.9784800Z [2026-12-18 20:34:05 +0000] Status=2, isTerminal=NO, Elapsed=00:41.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:34:07.0316550Z [2026-12-18 20:34:07 +0000] Status=2, isTerminal=NO, Elapsed=00:42.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:34:07.9971790Z [2026-12-18 20:34:07 +0000] Status=2, isTerminal=NO, Elapsed=00:43.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:34:08.9688560Z [2026-12-18 20:34:08 +0000] Status=2, isTerminal=NO, Elapsed=00:44.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:34:09.9580010Z [2026-12-18 20:34:09 +0000] Status=2, isTerminal=NO, Elapsed=00:45.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:34:10.9628030Z [2026-12-18 20:34:10 +0000] Status=2, isTerminal=NO, Elapsed=00:46.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:34:14.9173240Z [2026-12-18 20:34:14 +0000] Status=2, isTerminal=NO, Elapsed=00:50.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:34:15.8176840Z [2026-12-18 20:34:15 +0000] Status=2, isTerminal=NO, Elapsed=00:51.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:34:16.1447080Z [2026-12-18 20:34:15 +0000] Status=2, isTerminal=NO, Elapsed=00:51.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:34:16.5526650Z [2026-12-18 20:34:16 +0000] Status=2, isTerminal=NO, Elapsed=00:51.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:34:17.0802050Z [2026-12-18 20:34:17 +0000] Status=2, isTerminal=NO, Elapsed=00:52.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:34:17.9518490Z [2026-12-18 20:34:17 +0000] Status=2, isTerminal=NO, Elapsed=00:53.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:34:21.2341500Z [2026-12-18 20:34:21 +0000] Status=2, isTerminal=NO, Elapsed=00:56.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:34:21.5637870Z [2026-12-18 20:34:21 +0000] Status=4, isTerminal=NO, Elapsed=00:56.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:34:23.3674260Z [2026-12-18 20:34:23 +0000] Status=4, isTerminal=NO, Elapsed=00:58.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:34:26.3683330Z [2026-12-18 20:34:26 +0000] Status=4294967295, isTerminal=YES, Elapsed=01:01.
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:36:41.2070120Z 00:00 +0: loading /Users/runner/work/fidel/fidel/mobile/integration_test/native_learning_test.dart
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:04.5365600Z 00:00 +0: (setUpAll)
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:04.5726860Z FIDEL_NATIVE_SQLITE_VERSION=Version(libVersion: 3.49.2, sourceId: 2025-05-07 10:39:52 17144570b0d96ae63cd6f3edca39e27ebd74925252bbaf6723bcb2f6b4861fb1, number: 3049002)
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:04.5825710Z 00:00 +0: Learning SQLite safety extension loading and accidental string-literal identifiers are disabled
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:05.1675590Z 00:00 +1: Learning SQLite safety defensive mode blocks direct schema corruption and preserves existing values
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:05.2829100Z 00:00 +2: Learning SQLite safety untrusted schema cannot invoke an application-defined function
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:05.4066230Z 00:00 +3: Content SQLite safety extension loading and accidental string-literal identifiers are disabled
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:05.4133040Z 00:00 +4: Content SQLite safety defensive mode blocks direct schema corruption and preserves existing values
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:05.4729020Z 00:00 +5: Content SQLite safety untrusted schema cannot invoke an application-defined function
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:05.5636940Z 00:00 +6: Native file SQLite learning repository contract new learners have no fabricated matching evidence
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:05.6314620Z 00:01 +7: Native file SQLite learning repository contract profiles and saved evidence remain isolated
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:05.6421030Z 00:01 +8: Native file SQLite learning repository contract reordering and changing age preserve retained evidence
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:05.6878320Z 00:01 +9: Native file SQLite learning repository contract deletion cascades and a reused id starts without old progress
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:05.7454010Z 00:01 +10: Native file SQLite learning repository contract wrong and assisted retries remain evidence without independent streak
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:05.8011340Z 00:01 +11: Native file SQLite learning repository contract due review uses the boundary and sorts by due time then glyph
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:05.8512830Z 00:01 +12: Native file SQLite learning repository contract invalid replacement collections preserve profiles and progress
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:05.9068030Z 00:01 +13: Native file SQLite learning repository contract invalid targets fail without creating learners or progress
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:05.9599350Z 00:01 +14: Native file SQLite learning repository contract concurrent distinct attempts atomically update aggregates
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:06.0171670Z 00:01 +15: Native file SQLite learning repository contract closing and reopening preserves profile order and aggregate values
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:06.0883310Z 00:01 +16: Native file SQLite durable evidence summary restore is isolated, restart-safe and rejects old same-ID tickets
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:06.1793900Z 00:01 +17: Native file SQLite durable evidence invalid backup version, references, unknown fields and oversized input cannot alter storage
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:06.2459980Z 00:01 +18: Native file SQLite durable evidence empty backup restores safely and does not retain removed learner evidence
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:06.2988430Z 00:01 +19: Native file SQLite durable evidence adventure rewards survive lost replies, restart, expiry and profile deletion
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:06.3671300Z 00:01 +20: Native file SQLite durable evidence a genuinely replayed activity earns a new star; a new day resets only daily goals
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:06.4371140Z 00:01 +21: Native file SQLite durable evidence retained target progress commits once, isolates learners and survives pruning
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:06.5260170Z 00:01 +22: Native file SQLite durable evidence retained spacing requires due different sessions and preserves recovery history
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:06.6659530Z 00:02 +23: Native file SQLite durable evidence retained hints and sequencing cannot inflate matching confidence
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:06.6786500Z 00:02 +24: Native file SQLite durable evidence migration does not manufacture sessions or summary outcomes
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:06.7266250Z 00:02 +25: Native file SQLite durable evidence reservation, activation and exact issuance replay survive reopen
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:06.7656730Z 00:02 +26: Native file SQLite durable evidence wrong and assisted retry commit once with matching projection parity
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:06.8312850Z 00:02 +27: Native file SQLite durable evidence hints are sticky and stale alternate commands cannot erase support
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:06.8956170Z 00:02 +28: Native file SQLite durable evidence conflicting replay and stale revision preserve committed evidence
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:07.0141470Z 00:02 +29: Native file SQLite durable evidence other observed skills never alter the existing practice projection
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:07.0719320Z 00:02 +30: Native file SQLite durable evidence pause, interruption and active learner switch never rebind a session
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:07.1460580Z 00:02 +31: Native file SQLite durable evidence completion counts are derived and exact terminal replay is idempotent
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:07.2135790Z 00:02 +32: Native file SQLite durable evidence deletion cascades evidence and summaries and readd changes incarnation
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:07.2241530Z 00:02 +33: Native file SQLite durable evidence expiry is absolute at ninety days and retains cumulative summaries only
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:07.2932110Z 00:02 +34: Native file SQLite durable evidence expired unactivated reservation and forged unknown tickets cannot issue
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:07.3342380Z 00:02 +35: Native file SQLite durable evidence legacy aggregates survive new outcomes and detail pruning without double count
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:07.3950790Z 00:02 +36: Native file content packages empty is safe; activation is idempotent and explicit rollback retains history
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:07.6695440Z 00:03 +37: Native file content packages same version different digest rejected; invalid import preserves active
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:07.7444530Z 00:03 +38: Native file content packages storage failure rolls back the whole mutation
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:07.8067880Z 00:03 +39: Native file content packages corrupt active recovers previous offline and preserves damaged storage
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:07.9958900Z 00:03 +40: Native file content packages no valid package falls back to bundled content without clearing evidence
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:08.0649040Z 00:03 +41: Native file content packages unknown storage schema fails visibly and cannot be overwritten
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:08.1139640Z 00:03 +42: actual assessed UI preserves assistance, isolation and file restart
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:17.6331550Z 00:13 +43: (tearDownAll)
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T20:39:26.3931360Z 00:21 +43: All tests passed!

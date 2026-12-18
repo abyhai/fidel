@@ -1,6 +1,7 @@
 # Draft privacy materials — not published or approved
 
-Operator legal name, privacy/support contact and launch countries: **owner input
+Operator legal name: **Kids Technology Inc.**, supplied by the owner on
+2026-12-18. Privacy/support contact and launch countries remain **owner input
 pending**. No placeholder contact/address is presented as real. This document
 must receive professional privacy/store and native-speaker review before use as
 a public policy or store declaration.

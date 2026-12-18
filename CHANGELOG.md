@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18 — Native QA evidence and owner operator record
+
+- Recorded 43 passing real SQLite/assessed-UI integration cases on each Android API35 and iOS18.5, alongside exact-SHA review-stack checks and explicit physical-device/beta limitations.
+- Recorded Kids Technology Inc. as the owner-supplied legal operator in draft materials; contact details, countries, professional review and publication remain pending.
+- Linked current unsigned release-bundle evidence and remaining engineering/release gates in the [phase handoff](docs/phases-12-19-handoff.md).
+
 ## 2026-12-18 — Current native release toolchain preparation
 
 - Prepared explicit Android API 36 and compatible pinned Gradle/AGP/Kotlin versions, retaining the minimum supported Android API and existing SQLite data.

@@ -125,7 +125,8 @@ require accurate target-audience/content and data disclosures, appropriate SDK
 practices and applicable-law review. No Teacher Approved badge or platform
 compliance certification is claimed.
 
-The owner must supply legal operator/contact and launch countries before the
+The owner supplied **Kids Technology Inc.** as the legal operator on 2026-12-18.
+Support/privacy contact details and launch countries remain required before the
 [draft privacy materials](privacy-policy-draft.md) can be finalized. Other launch
 jurisdictions, host/OS diagnostic practices, export destinations, actual binary
 dependencies and future store/verification data need professional review.

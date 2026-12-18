@@ -1,5 +1,9 @@
 # Data inventory and audit scope
 
+The owner supplied **Kids Technology Inc.** as the legal operator on 2026-12-18.
+Support/privacy contact details, launch countries and professional review remain
+pending; this inventory and the draft policy are not published legal approval.
+
 Based on implemented behavior, source/dependency/asset checks and inspected
 development APK/simulator artifacts. This is not a final release-binary, physical
 device or legal audit. See the [Phase 17 risk register](privacy-security-review.md).

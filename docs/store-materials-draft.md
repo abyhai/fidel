@@ -4,6 +4,9 @@ Not submitted, published or approved. Use only after the release gates pass and
 the wording matches the exact release candidate. No reviewed pronunciation,
 complete reading curriculum or production purchase capability is claimed here.
 
+Legal operator: **Kids Technology Inc.** (owner supplied, 2026-12-18).
+Support/privacy contact details and launch countries remain pending.
+
 ## Draft English listing
 
 Name: **Fidel Kids**
@@ -39,7 +42,7 @@ with future operating systems.
 | Phone/tablet screenshots | Actual browser development captures in `design/previews` | Actual release-candidate native phone/tablet captures; do not relabel browser images as native evidence |
 | Feature/promotional graphics | Original scenery/mascot design references | Required store dimensions, commercial rights clearance and owner approval |
 | Age rating | Product is intended for ages 2–7 | Complete current store questionnaires from actual content/features; no rating guessed |
-| Privacy/data safety | Inventory, draft policy and observed request/artifact reports | Legal operator/contact/regions, professional review, actual release-binary and store disclosure verification, approved hosted policy |
+| Privacy/data safety | Kids Technology Inc. supplied as operator; inventory, draft policy and observed request/artifact reports | Contact/regions, professional review, actual release-binary and store disclosure verification, approved hosted policy |
 | Purchases | Free sample plus lifetime unlock approved | Price/IDs, sample boundary, official adapters, verified cache, real sandbox cases and accurate store terms |
 | Release notes | Engineering changelog | User-facing notes for approved release version and delivered features |
 | Support | Local history retention/export/deletion behavior documented | Owner support contact, response/defect process and public support page |
