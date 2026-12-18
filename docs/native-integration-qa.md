@@ -62,6 +62,12 @@ browser walkthroughs do not establish physical-device or release acceptance.
 
 ## Required manual/device matrix
 
+The [purchase recovery follow-up](purchase-restart-recovery.md) expands the
+suite to 44 cases on exact source `825eb60b745ee0f2bd109e2e6b106aad44b7e6bc`.
+All 44 pass on each Android API35 and iOS26.2, including a real native pending
+marker roundtrip/controller recreation with a synthetic store. Both report
+SQLite3.51.1. It does not execute a real payment, process kill or OS-backup restore.
+
 A separate `native-integration.yml` workflow prepares an Android API 35 x86_64
 emulator run of the same 43 integration cases. It uses a pinned emulator action,
 records the exact device/source/SDK and runtime SQLite version, and preserves

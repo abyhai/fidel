@@ -4,6 +4,7 @@
 
 - Verified published SQLite/Drift SDK constraints and documented the coordinated migration scope, data-preservation checks and remaining exact-binary/security review.
 - Kept the maintained SDK migration and physical-device/professional acceptance open; no dependency or minimum-OS change is made by the assessment.
+- Recorded all seven passing purchase-recovery source checks: 678 VM tests, 377 each browser, 44 native integration cases each Android/iOS and unsigned review builds. Store/device/human acceptance remains open.
 
 ## 2026-12-18 — Interrupted purchase restart guard
 

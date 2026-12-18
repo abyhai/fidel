@@ -49,7 +49,9 @@ No SDK, OS-support, storage or security-approval change is implied.
 
 Billing follow-up: [pending purchase restart recovery](purchase-restart-recovery.md)
 persists a backup-excluded, data-minimal native duplicate-purchase guard and
-blocks new requests on storage errors. Official store verification, secure
+blocks new requests on storage errors. Exact source `825eb60` passes all seven
+checks: 678 VM, 377 each browser and 44 integration cases each Android/iOS,
+plus native/unsigned release builds. Official store verification, secure
 offline entitlement, sandbox and physical-device acceptance remain blocked.
 
 Release follow-up: [candidate gate record](release-gate-record.md) adds a

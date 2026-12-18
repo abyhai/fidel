@@ -50,6 +50,17 @@ validation). Native configuration and the source privacy tripwires pass. Hosted
 Android/iOS execution remains pending at PR creation. Existing UI copy/layout
 and curriculum remain unchanged; no new screenshots are claimed.
 
+Final source `825eb60b745ee0f2bd109e2e6b106aad44b7e6bc` passes all seven
+required [hosted checks](evidence/purchase-restart/checks.json): 678 VM tests,
+377 each in Chrome/Edge with complete offline walkthroughs, 44 native integration
+cases on each Android API35/iOS26.2 and native debug/unsigned release builds.
+Both native runtimes report SQLite3.51.1. The new marker case executes on both
+platforms; [Android test lines](evidence/purchase-restart/android-integration.txt),
+[iOS test lines](evidence/purchase-restart/ios-integration.txt) and
+[results/boundaries](evidence/purchase-restart/results.json) retain the observations.
+The skipped manual lock-artifact producer is not a test and does not run on PR
+events. These engineering passes do not satisfy physical or store acceptance.
+
 The [store trust requirements](lifetime-purchase-flow.md) still apply. Official
 adapters, owner product IDs/price, trusted receipt/transaction verification,
 device-bound secure offline entitlement cache, acknowledgment/completion,
