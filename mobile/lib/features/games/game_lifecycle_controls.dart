@@ -7,6 +7,7 @@ import '../../core/learning/durable_evidence.dart';
 import '../../core/learning/evidence_game_driver.dart';
 import '../../core/learning/learning_evidence.dart';
 import 'game_evidence_status.dart';
+import 'learner_switch_coordinator.dart';
 
 /// Visibility fences user actions, never storage acknowledgement of a round
 /// that temporarily sits under another route or a retained tab.
@@ -37,12 +38,14 @@ final class GameLifecycleBridge {
     required this.active,
     required this.refresh,
     required this.reject,
+    this.switchOwnerIdentity,
   });
   final EvidenceGameDriver Function() driver;
   final GameRound? Function() round;
   final bool Function() storageBusy, mounted, active;
   final VoidCallback refresh;
   final void Function(GameRound) reject;
+  final Object? switchOwnerIdentity;
   Object _generation = Object();
   Object? _confirmation;
   _LifecycleIntent? _intent;
@@ -112,10 +115,50 @@ final class GameLifecycleBridge {
     return driver().retry();
   }
 
+  /// Only a registered explicit foreground Family request can resolve a hidden
+  /// owner's exact pending save. Normal Retry still requires the active route.
+  Future<bool> retryForLearnerSwitch(LearnerSwitchCapability capability) {
+    final owner = switchOwnerIdentity;
+    final writing = driver();
+    if (owner == null ||
+        !mounted() ||
+        storageBusy() ||
+        writing.busy ||
+        !writing.hasPending ||
+        writing.requiresNewRound ||
+        !capability.claim(
+            owner: owner, driver: writing, action: LearnerSwitchAction.retry)) {
+      return Future.value(false);
+    }
+    return writing.retry();
+  }
+
+  /// The same driver and round acknowledgement guard remain authoritative.
+  /// This never clears/replaces the owner; successful selection does that later.
+  Future<bool> retireForLearnerSwitch(LearnerSwitchCapability capability) =>
+      _transition(stamp(), DurableEvidenceCommandKind.abandon,
+          externalCapability: capability);
+
   Future<bool> _transition(GameViewStamp stamp, DurableEvidenceCommandKind kind,
-      {VoidCallback? onRetired}) async {
-    if (!accepts(stamp) ||
-        blocked ||
+      {VoidCallback? onRetired,
+      LearnerSwitchCapability? externalCapability}) async {
+    final owner = switchOwnerIdentity;
+    final authorized = externalCapability == null
+        ? accepts(stamp) && !blocked
+        : owner != null &&
+            kind == DurableEvidenceCommandKind.abandon &&
+            _sameView(stamp) &&
+            stamp.driverRevision == driver().session?.session.revision &&
+            !storageBusy() &&
+            !driver().busy &&
+            !driver().hasPending &&
+            _intent == null &&
+            _confirmation == null &&
+            externalCapability.claim(
+                owner: owner,
+                driver: stamp.driver,
+                action: LearnerSwitchAction.retire);
+    if (!authorized ||
         stamp.round == null ||
         stamp.round!.invalidated ||
         driver().requiresNewRound) {
