@@ -53,6 +53,13 @@ browser walkthroughs do not establish physical-device or release acceptance.
 
 ## Required manual/device matrix
 
+A separate `native-integration.yml` workflow prepares an Android API 35 x86_64
+emulator run of the same 43 integration cases. It uses a pinned emulator action,
+records the exact device/source/SDK and runtime SQLite version, and preserves
+strict source/lock checks. Actual hosted Android execution remains pending.
+The temporary local VM probe passes all 43 registrations and the assessed UI
+case, but has no native integration plugin and is not simulator/device evidence.
+
 Record exact candidate SHA, device/OS, settings, steps, observed result and
 defect reference for each executed case. Leave unexecuted entries pending.
 
