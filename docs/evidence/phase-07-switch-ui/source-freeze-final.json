@@ -1,0 +1,64 @@
+{
+  "recordedAt": "2026-12-18T01:02:19.3788027Z",
+  "checkpoint": "67bfaec76070125d781b0115ea2627aa05e27d56",
+  "status": "Final source frozen; pre-catch full native529PASS; final affected suites45PASS incl36new+9recovery; analyze clean;157format0; Node54PASS; browser/build pending",
+  "files": [
+    {
+      "path": "mobile/lib/app.dart",
+      "sha256": "6ce9c9221db99a0d6158f8c9924b6801f3cdd805d041997d1cae4e170c4a1704"
+    },
+    {
+      "path": "mobile/lib/features/games/family_train_screen.dart",
+      "sha256": "932536df060635a4c1a8d05f7947bb5e236faf67c85d8301db1f24e4b266c702"
+    },
+    {
+      "path": "mobile/lib/features/games/game_screen.dart",
+      "sha256": "8851e92731d8e348aa73f5598aa9d6c5c9af7b1c724d0092e60a5bf55743787d"
+    },
+    {
+      "path": "mobile/lib/features/games/learner_switch_notice.dart",
+      "sha256": "3a3512c66086ddf826e7efe815a93e3f8a851fc04cc3fe97455dc2c21e6f496a"
+    },
+    {
+      "path": "mobile/lib/features/games/learner_switch_providers.dart",
+      "sha256": "03a887c84063c10a9de3e6f99e97b4f10bd3fe6f0b66e9f895215ffed7de16c6"
+    },
+    {
+      "path": "mobile/lib/features/games/personalized_practice.dart",
+      "sha256": "bde6014c764c0b480e1092a1fd55fd14267434f3ba89d5b5ee34a2bdd4a71cf5"
+    },
+    {
+      "path": "mobile/lib/features/journey/journey_landing.dart",
+      "sha256": "7a2043d474c1ca296311c7c4aa8cb150027a6c12d08a73b15b0c93118d26438e"
+    },
+    {
+      "path": "mobile/lib/features/profiles/profile_screen.dart",
+      "sha256": "2d7712e7c3982c5763d601c36e00915ec18dc03133813f9c7c13f79a47ac8db4"
+    },
+    {
+      "path": "mobile/lib/features/reading/reading_screen.dart",
+      "sha256": "91320bb7463a1e68aca25154d72a844ad6a02c8eefeb00d7aeb7265e59b47279"
+    },
+    {
+      "path": "mobile/test/journey_controller_recovery_test.dart",
+      "sha256": "5e5b95e12837955080ecd83e3d15302c8dfe94fec9f9fa7c2b5603548a4c8e24"
+    },
+    {
+      "path": "mobile/test/journey_flow_test.dart",
+      "sha256": "05b2e2df5687788d40ec17ec443a38e0c46c8e20109426ff1d956baed227a046"
+    },
+    {
+      "path": "mobile/test/learner_switch_ui_test.dart",
+      "sha256": "84f44041ed1806a1fe9c32a97bf1a1c52c347804c45a6baef90112d4aaf1fc6c"
+    },
+    {
+      "path": "mobile/test/support/game_lifecycle_widget_fixture.dart",
+      "sha256": "65c7b437b1789700d272b58523a1475cb314e72c93ca81b3d032d18f8331dea5"
+    },
+    {
+      "path": "tool/run-web-smoke.mjs",
+      "sha256": "80f35375390e064cc375b09d74f307fb7f38b3edef27eae6b9780a22254c5c14"
+    }
+  ],
+  "lockSha256": "fdfd4764dbdaa40d78dc229a2dc67299503c7a3e549e293968a9e9fab01e13ed"
+}
