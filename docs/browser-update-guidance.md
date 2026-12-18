@@ -37,8 +37,8 @@ one-click activation or cooperative multi-tab barrier is claimed.
 
 ## Validation
 
-All **52 Node tests** pass, including 13 new advisory cases, existing worker and
-planning/native guards, and the real-server MIME assertions. Controlled
+All **54 Node tests** pass, including 13 advisory cases, two real HTTP response
+regressions, existing worker/planning/native guards and server MIME checks. Controlled
 registrations and DOM cover existing/later waiting workers, first installation,
 failed/redundant workers, exact scope, denied getters, dismissal, teardown and
 the absence of forced activation/navigation/storage operations.
@@ -50,6 +50,14 @@ round. Closing one tab keeps B waiting; closing the last permits natural B
 activation. A synthetic IndexedDB upgrade preserves the exact sentinel record,
 and B then reloads with the origin stopped. Narrow/reduced-motion notice
 geometry, dismissal size, focus and owned process/profile cleanup pass.
+
+A later combined run exposed test-server accounting that waited forever when
+failed installation cancelled a sibling response before `finish`. The fixture
+now settles once on either `finish` or `close`, recording aborted responses.
+Real HTTP regressions cover both paths. The 250-millisecond quiet gate, original
+timeouts and all app/worker/data assertions remain. Both actual browser fixtures
+pass after this test-only repair; [repair evidence](evidence/browser-update/response-accounting/validation.json)
+preserves that boundary separately from the unchanged Flutter builds/flows.
 
 Those fixtures are minimal pages and synthetic data. They establish worker and
 advisory behavior, not Flutter migration or physical-device acceptance. The

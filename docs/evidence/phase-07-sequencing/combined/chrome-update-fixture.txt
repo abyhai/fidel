@@ -1,0 +1,5 @@
+chrome: opening isolated fixture A
+chrome: testing failed installation
+Error: Timed out: failed deployment responses settled
+    at waitFor (file:///J:/fidel/fidel/.tools/worktrees/phase07-sequencing/tool/run-browser-update-smoke.mjs:121:9)
+    at async file:///J:/fidel/fidel/.tools/worktrees/phase07-sequencing/tool/run-browser-update-smoke.mjs:179:3

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1",
+  "recordedAtUtc": "2026-12-17T23:03:15.496Z",
+  "baseCommit": "bbc04e55f220c6a7cfa1741c4a26f14acbb30636",
+  "baseTree": "11addceabd47f58340cd913cf1cb0f60a4615eed",
+  "headAtValidation": "bbc04e55f220c6a7cfa1741c4a26f14acbb30636",
+  "workingTreeStatus": "M lib/features/games/family_train_screen.dart\n M lib/features/games/matching_framework_providers.dart\n M lib/features/reading/reading_screen.dart\n?? test/sequencing_framework_integration_test.dart",
+  "scope": "Train and Word registry/GameRound consumers; generic composition preserves matching override API. No framework, driver, schema, content, dependency or broad lifecycle changes.",
+  "toolchain": {
+    "flutter": "3.27.4",
+    "dart": "3.6.2",
+    "frameworkRevision": "d8a9f9a52e5af486f80d932e838ee93861ffd863",
+    "engineRevision": "82bd5b7209295a5b7ff8cae0df96e7870171e3a5"
+  },
+  "results": {
+    "offlineEnforcedPubGet": true,
+    "newRealSqlIntegration": 12,
+    "fullNative": 311,
+    "fullAnalysis": "No issues found",
+    "formattedFiles": 126,
+    "formatChanges": 0
+  },
+  "commands": [
+    "flutter pub get --offline --enforce-lockfile",
+    "flutter test --no-pub test/sequencing_framework_integration_test.dart",
+    "flutter analyze --no-pub",
+    "dart format --output=none --set-exit-if-changed lib test tool",
+    "flutter test --no-pub"
+  ],
+  "logs": {
+    "pubGet": "pub-get.txt",
+    "integration": "new-integration-tests.txt",
+    "fullNative": "full-native-tests.txt",
+    "analysis": "full-analysis.txt",
+    "format": "format-check.txt"
+  },
+  "diagnostics": [
+    "Initial analysis found two redundant nullable checks; removed them before final validation and explicitly gated Train completion on finished.",
+    "Initial focused runs exposed only lazy ListView finders in the new lost-finish test; corrected directional reveal helpers, retained all assertions and added a retained-round assertion. Final new12 and full311 pass.",
+    "Diagnostic logs are preserved as analyze-diagnostic.txt, new-integration-diagnostic.txt and focused-regressions.txt; the latter is not claimed as a passing run."
+  ],
+  "review": {
+    "independentReviewer": "/root/phase00_test_baseline/repository_contract_tests",
+    "sourceOnly": true,
+    "reportedOutcome": "No confirmed blocker; final minor nullability and test reveal refinements described above"
+  },
+  "pending": [
+    "Reconcile parallel audio/matching changes before combined validation",
+    "Actual production/browser activity flow and screenshot acceptance on combined tree",
+    "Applicable CI/native build evidence; no physical device or screen-reader validation claimed"
+  ],
+  "sha256": {
+    "lib/features/games/family_train_screen.dart": "0251d5e62456e507206ed1828684ec44e0dc6b5c2d75b9cc7c2fd46b262b503d",
+    "lib/features/games/matching_framework_providers.dart": "25908c4ba4bbcc02f84e5a07f14af558333c3dad63163c2fb05990f2dedcc1b3",
+    "lib/features/reading/reading_screen.dart": "3213f2f02cbf600e149d5ef17bba12695159c444c51b8174bb27f3d9556b1f26",
+    "test/sequencing_framework_integration_test.dart": "e61706230ae0010723c4deef36edfd64b30c297403ea44ad85b714bbfe4cde5b",
+    "pubspec.yaml": "a17a84ca151939db9400fb1e595c2ba87539ed44f58ca5e2911796f37ae97f3e",
+    "pubspec.lock": "fdfd4764dbdaa40d78dc229a2dc67299503c7a3e549e293968a9e9fab01e13ed"
+  }
+}

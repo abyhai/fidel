@@ -1,0 +1,6 @@
+edge: opening isolated fixture A
+edge: testing failed installation
+edge: testing waiting B with two active A tabs
+edge: waiting for natural activation after both Fidel tabs close
+edge: adopted B; verifying migration and offline reload
+edge: failed install preserves A; B waits for both scoped tabs, then naturally activates, preserves synthetic data and reloads offline.
