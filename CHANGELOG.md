@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-18 — Native maintenance assessment
+
+- Verified published SQLite/Drift SDK constraints and documented the coordinated migration scope, data-preservation checks and remaining exact-binary/security review.
+- Kept the maintained SDK migration and physical-device/professional acceptance open; no dependency or minimum-OS change is made by the assessment.
+
 ## 2026-12-18 — Interrupted purchase restart guard
 
 - Persist a minimal pending marker before a purchase request and recover it before allowing another purchase. Storage errors block retries; authoritative revocation still removes access.

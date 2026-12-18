@@ -43,6 +43,10 @@ Phases 00–04 are accepted through PRs #23/#24/#25/#26/#28/#29/[#30](https://gi
 
 ## Next milestone and decisions
 
+The [native maintenance assessment](native-maintenance-plan.md) records the
+current SDK/binding constraints, scoped threat exposure and migration plan.
+No SDK, OS-support, storage or security-approval change is implied.
+
 Billing follow-up: [pending purchase restart recovery](purchase-restart-recovery.md)
 persists a backup-excluded, data-minimal native duplicate-purchase guard and
 blocks new requests on storage errors. Official store verification, secure

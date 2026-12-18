@@ -134,6 +134,10 @@ dependencies and future store/verification data need professional review.
 
 ## Open risks and gates
 
+The [native maintenance assessment](native-maintenance-plan.md) now records
+published SDK/binding constraints, scoped application exposure and a coordinated
+migration acceptance plan. It does not adopt a new SDK or clear the native risk.
+
 | Risk/gate | Evidence and required next step |
 | --- | --- |
 | Store SDK/toolchain | [PR58 validation](release-toolchain.md) now passes explicit API36 and Xcode26.3/SDK26.2 builds, native integration and unsigned release artifacts. Signing/store validation and older-device support remain unaccepted; the older Flutter SDK maintenance path still requires review. |
