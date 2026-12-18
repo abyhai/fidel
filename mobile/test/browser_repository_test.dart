@@ -14,6 +14,7 @@ import 'learning_lifecycle_test.dart' as learning_lifecycle;
 import 'evidence_commit_contract_test.dart' as evidence_commit;
 import 'browser/durable_evidence_repository_test.dart' as durable_evidence;
 import 'durable_evidence_test.dart' as durable_models;
+import 'balloon_visual_plan_test.dart' as balloon_visual;
 import 'game_configuration_test.dart' as game_configuration;
 import 'seeded_game_random_test.dart' as game_random;
 import 'game_registry_test.dart' as game_registry;
@@ -28,6 +29,7 @@ import 'game_presentation_catalog_test.dart' as game_presentation;
 import 'game_adventure_grid_test.dart' as game_grid;
 
 void main() {
+  group('Balloon visual plan', balloon_visual.main);
   group('IndexedDB backend', indexeddb.main);
   group('Shared browser repository contract', contract.main);
   group('Curriculum reference wire contract', curriculum_reference.main);
