@@ -242,7 +242,7 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
             }
           });
     } catch (_) {
-      if (mounted) {
+      if (mounted && identical(evidence, preparing)) {
         setState(() {
           failed = true;
           storageNeedsReopen = true;

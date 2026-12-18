@@ -32,6 +32,20 @@ class LifecycleFaultRepository extends FaultLearningRepository {
   Completer<void>? issueReplyEntered, issueReplyBarrier;
   Completer<void>? selectEntered, selectBarrier;
   final selections = <String?>[];
+  Completer<void>? profileLoadEntered, profileLoadBarrier;
+  bool failProfileLoad = false;
+
+  @override
+  Future<List<ChildProfile>> load() async {
+    if (profileLoadEntered?.isCompleted == false) {
+      profileLoadEntered!.complete();
+    }
+    if (profileLoadBarrier != null) await profileLoadBarrier!.future;
+    if (failProfileLoad) {
+      throw StateError('Synthetic delayed profile-load failure');
+    }
+    return super.load();
+  }
 
   @override
   Future<AppPreferences> selectActiveProfile(String? profileId) async {
@@ -200,6 +214,10 @@ class LifecycleWidgetFixture {
       if (issue != null && !issue.isCompleted) issue.complete();
       final reply = connection.issueReplyBarrier;
       if (reply != null && !reply.isCompleted) reply.complete();
+      final profileLoad = connection.profileLoadBarrier;
+      if (profileLoad != null && !profileLoad.isCompleted) {
+        profileLoad.complete();
+      }
       final select = connection.selectBarrier;
       if (select != null && !select.isCompleted) select.complete();
     }

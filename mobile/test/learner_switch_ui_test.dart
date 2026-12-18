@@ -708,6 +708,52 @@ void main() {
     }
   }
 
+  testWidgets(
+      'deleted Practice preparation cannot publish an old delayed error',
+      (tester) async {
+    final fixture = await LifecycleWidgetFixture.create(extraOverrides: [
+      journeyProvider.overrideWith((ref) => _HydratingJourneyController(ref)),
+    ]);
+    final barrier = Completer<void>();
+    try {
+      await _app(tester, fixture);
+      await _ownerIntro(tester, 'practice');
+      final port = fixture.repository;
+      port.profileLoadEntered = Completer<void>();
+      port.profileLoadBarrier = barrier;
+      port.failProfileLoad = true;
+      await _reveal(tester, find.text('Start personalized practice'));
+      await tester.tap(find.text('Start personalized practice'));
+      await tester.pump();
+      await port.profileLoadEntered!.future;
+      final b = ChildProfile(id: 'learnerB', ageBand: AgeBand.earlyReader);
+      await port.delegate.replaceAll([b]);
+      final controller = fixture.container.read(journeyProvider.notifier)
+          as _HydratingJourneyController;
+      controller.publishCommitted(await port.delegate.loadJourney());
+      await tester.pump();
+      await port.delegate.replaceAll(
+          [b, ChildProfile(id: 'learnerA', ageBand: AgeBand.toddler)]);
+      await port.delegate.selectActiveProfile('learnerA');
+      controller.publishCommitted(await port.delegate.loadJourney());
+      barrier.complete();
+      await tester.pumpAndSettle();
+      expect(find.text('Unable to load practice. Please retry.'), findsNothing);
+      expect(fixture.sessionCount, 0);
+      expect(fixture.connections, hasLength(1));
+      port.failProfileLoad = false;
+      await _tap(tester, find.text('Start personalized practice'));
+      expect(fixture.connections, hasLength(1),
+          reason: 'A stale load error must not request a repository reopen.');
+      expect(fixture.round.session!.learnerId, 'learnerA');
+      expect(fixture.round.plannedItemCount, 3);
+      expect(fixture.sessionCount, 1);
+    } finally {
+      if (!barrier.isCompleted) barrier.complete();
+      await fixture.close(tester);
+    }
+  });
+
   for (final lifecycle in [false, true]) {
     testWidgets(
         'old Family confirmation never revives after ${lifecycle ? 'inactive/resume' : 'cover/pop'}',
