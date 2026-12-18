@@ -1,6 +1,9 @@
 import struct
 import unittest
-from tool.audit_native_artifacts import elf_alignments
+import tempfile
+import zipfile
+from pathlib import Path
+from tool.audit_native_artifacts import android_inventory, elf_alignments
 
 
 def fixture(bits=64, alignment=16384, endian="<"):
@@ -14,6 +17,30 @@ def fixture(bits=64, alignment=16384, endian="<"):
 
 
 class ElfAuditTest(unittest.TestCase):
+    def test_bundle_inspects_all_modules_and_reports_signature_entries(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'sample.aab'
+            with zipfile.ZipFile(path, 'w') as archive:
+                archive.writestr('BundleConfig.pb', b'fixture')
+                archive.writestr('base/manifest/AndroidManifest.xml', b'fixture')
+                archive.writestr('base/lib/arm64-v8a/libapp.so', fixture())
+                archive.writestr('feature/lib/x86_64/libother.so', fixture(alignment=4096))
+                archive.writestr('META-INF/FIXTURE.RSA', b'not a real signature')
+            report = android_inventory(path, bundle=True)
+            self.assertEqual(len(report['libraries']), 2)
+            self.assertFalse(report['allObserved64BitLoadSegmentsAligned16KiB'])
+            self.assertEqual(report['jarSignatureEntries'], ['META-INF/FIXTURE.RSA'])
+            with self.assertRaisesRegex(ValueError, 'Missing Android archive metadata'):
+                android_inventory(path)
+
+    def test_empty_native_inventory_cannot_report_success(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'empty.apk'
+            with zipfile.ZipFile(path, 'w') as archive:
+                archive.writestr('AndroidManifest.xml', b'fixture')
+            with self.assertRaisesRegex(ValueError, 'No native libraries'):
+                android_inventory(path)
+
     def test_alignment_and_byte_order(self):
         for endian in ["<", ">"]:
             self.assertTrue(elf_alignments(fixture(endian=endian))["loadSegmentsAligned16KiB"])

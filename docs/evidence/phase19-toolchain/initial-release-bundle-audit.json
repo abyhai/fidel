@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "1",
+  "android": null,
+  "androidBundle": {
+    "artifact": "app-release.aab",
+    "archiveKind": "AAB",
+    "sha256": "662ad26e1219f0fcbc9030be45f70799e973553ad6266e64a89382ecf79b889d",
+    "libraries": [
+      {
+        "path": "base/lib/arm64-v8a/libapp.so",
+        "bits": 64,
+        "loadAlignments": [
+          65536,
+          65536,
+          65536
+        ],
+        "loadSegmentsAligned16KiB": true
+      },
+      {
+        "path": "base/lib/arm64-v8a/libflutter.so",
+        "bits": 64,
+        "loadAlignments": [
+          65536,
+          65536,
+          65536,
+          65536
+        ],
+        "loadSegmentsAligned16KiB": true
+      },
+      {
+        "path": "base/lib/arm64-v8a/libsqlite3.so",
+        "bits": 64,
+        "loadAlignments": [
+          16384,
+          16384,
+          16384
+        ],
+        "loadSegmentsAligned16KiB": true
+      },
+      {
+        "path": "base/lib/armeabi-v7a/libapp.so",
+        "bits": 32,
+        "loadAlignments": [
+          16384,
+          16384,
+          16384
+        ],
+        "loadSegmentsAligned16KiB": null
+      },
+      {
+        "path": "base/lib/armeabi-v7a/libflutter.so",
+        "bits": 32,
+        "loadAlignments": [
+          65536,
+          65536,
+          65536,
+          65536
+        ],
+        "loadSegmentsAligned16KiB": null
+      },
+      {
+        "path": "base/lib/armeabi-v7a/libsqlite3.so",
+        "bits": 32,
+        "loadAlignments": [
+          4096,
+          4096,
+          4096
+        ],
+        "loadSegmentsAligned16KiB": null
+      },
+      {
+        "path": "base/lib/x86/libsqlite3.so",
+        "bits": 32,
+        "loadAlignments": [
+          4096,
+          4096,
+          4096
+        ],
+        "loadSegmentsAligned16KiB": null
+      },
+      {
+        "path": "base/lib/x86_64/libapp.so",
+        "bits": 64,
+        "loadAlignments": [
+          65536,
+          65536,
+          65536
+        ],
+        "loadSegmentsAligned16KiB": true
+      },
+      {
+        "path": "base/lib/x86_64/libflutter.so",
+        "bits": 64,
+        "loadAlignments": [
+          65536,
+          65536,
+          65536,
+          65536
+        ],
+        "loadSegmentsAligned16KiB": true
+      },
+      {
+        "path": "base/lib/x86_64/libsqlite3.so",
+        "bits": 64,
+        "loadAlignments": [
+          16384,
+          16384,
+          16384
+        ],
+        "loadSegmentsAligned16KiB": true
+      }
+    ],
+    "jarSignatureEntries": [],
+    "allObserved64BitLoadSegmentsAligned16KiB": true,
+    "manifestPermissions": "not decoded by this tool; inspect merged manifest/aapt separately",
+    "limit": "Observed ELF segment alignment only; no generated APK ZIP alignment, signature verification, store or physical-device validation"
+  },
+  "ios": null,
+  "iosDevice": null,
+  "releaseApproved": false
+}

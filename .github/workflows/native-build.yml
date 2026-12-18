@@ -86,6 +86,8 @@ jobs:
           set -euo pipefail
           flutter build appbundle --release 2>&1 | tee build/native-validation/android/release-bundle.log
           sha256sum build/app/outputs/bundle/release/app-release.aab > build/native-validation/android/release-bundle.sha256.txt
+          python3 ../tool/audit_native_artifacts.py --android-bundle=build/app/outputs/bundle/release/app-release.aab > build/native-validation/android/release-artifact-audit.json
+          python3 -c 'import json; report=json.load(open("build/native-validation/android/release-artifact-audit.json"))["androidBundle"]; assert report["allObserved64BitLoadSegmentsAligned16KiB"] is True; assert not report["jarSignatureEntries"]'
           git diff --exit-code -- android pubspec.lock
       - uses: actions/upload-artifact@v4
         if: always()
@@ -168,6 +170,8 @@ jobs:
           flutter build ios --release --no-codesign 2>&1 | tee build/native-validation/ios/release-device.log
           tar -czf build/native-validation/ios/unsigned-device-app.tar.gz -C build/ios/iphoneos Runner.app
           shasum -a 256 build/native-validation/ios/unsigned-device-app.tar.gz > build/native-validation/ios/release-device.sha256.txt
+          python3 ../tool/audit_native_artifacts.py --ios-device=build/native-validation/ios/unsigned-device-app.tar.gz > build/native-validation/ios/release-artifact-audit.json
+          python3 -c 'import json; report=json.load(open("build/native-validation/ios/release-artifact-audit.json"))["iosDevice"]; assert report["bundle"]["CFBundleIdentifier"] == "com.fidelkids.app"; assert report["bundle"]["DTSDKName"].startswith("iphoneos26.")'
       - name: Record structured native test results
         if: always()
         shell: bash

@@ -15,7 +15,28 @@ CI also attempts an unsigned Android release AAB and an unsigned iOS release
 device app after debug validation. These are review artifacts, not signed store
 deliverables or an archive accepted by App Store Connect. No signing identity,
 provisioning profile, store credential, upload or production billing is added.
-Actual new-toolchain build and runtime results remain pending until executed.
+The read-only artifact parser inventories AAB native libraries in every module,
+rejects an empty native inventory and reports JAR signature-entry names without
+claiming cryptographic signature verification. CI requires observed 64-bit ELF
+load segments to be 16 KiB aligned and no JAR signature entries in its unsigned
+bundle. Device-app metadata is labeled separately from simulator metadata.
+Generated APK ZIP alignment, a signed archive and physical-device acceptance
+still require separate evidence.
+
+## Actual preliminary results
+
+On code candidate `5c43dfa`, [native run 50379787418](https://github.com/abyhai/fidel/actions/runs/50379787418)
+built Android debug and unsigned release AAB successfully. The archived checkout
+is `c349c10bead2d51fc8829133a34d5f4307f789bb`, artifact ID `17264116398`.
+Actual aapt metadata reports compile/target API 36, minimum API 21 and the
+unchanged `com.fidelkids.app` / `0.3.0+2` identity/version. The release bundle
+hash is `662ad26e1219f0fcbc9030be45f70799e973553ad6266e64a89382ecf79b889d`.
+Its [actual inventory](evidence/phase19-toolchain/initial-release-bundle-audit.json)
+contains ten native libraries, all observed 64-bit load segments aligned to
+16 KiB, with no JAR signature entries. This is not a signed/store validation.
+The Xcode 26 simulator build passed; native runtime/device-release results and
+the final updated candidate remain pending. Local tooling passes 91 Node and
+five Python tests; static native guards and planning checks pass.
 
 ## Why these versions
 

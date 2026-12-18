@@ -1,6 +1,6 @@
 """Read-only development-artifact inventory; does not certify release/privacy.
 
-Reads APK ELF headers and an iOS simulator tar without extracting or executing
+Reads APK/AAB ELF headers and iOS app tars without extracting or executing
 untrusted files. No learner data, signing credentials or app runtime is opened.
 """
 import argparse
@@ -41,25 +41,34 @@ def elf_alignments(data):
             "loadSegmentsAligned16KiB": all(a >= 16384 and a % 16384 == 0 for a in alignments) if bits == 64 else None}
 
 
-def android_inventory(path):
+def android_inventory(path, *, bundle=False):
     libraries = []
     with zipfile.ZipFile(path) as archive:
         names = archive.namelist()
         if len(names) != len(set(names)):
-            raise ValueError("Duplicate APK entries")
+            raise ValueError("Duplicate Android archive entries")
+        required = ["BundleConfig.pb", "base/manifest/AndroidManifest.xml"] if bundle else ["AndroidManifest.xml"]
+        if any(name not in names for name in required):
+            raise ValueError("Missing Android archive metadata")
         for name in names:
-            if name.startswith("lib/") and name.endswith(".so"):
+            parts = name.split("/")
+            native = (len(parts) == 4 and parts[1] == "lib") if bundle else (len(parts) == 3 and parts[0] == "lib")
+            if native and name.endswith(".so"):
                 with archive.open(name) as stream:
                     header = stream.read(1024 * 1024)
                 libraries.append({"path": name, **elf_alignments(header)})
+        signatures = [name for name in names if name.startswith("META-INF/") and name.upper().endswith((".SF", ".RSA", ".DSA", ".EC"))]
+    if not libraries:
+        raise ValueError("No native libraries found; cannot assess a Flutter artifact")
     checked = [lib for lib in libraries if lib["bits"] == 64]
-    return {"artifact": path.name, "sha256": sha256(path), "libraries": libraries,
+    return {"artifact": path.name, "archiveKind": "AAB" if bundle else "APK", "sha256": sha256(path), "libraries": libraries,
+            "jarSignatureEntries": signatures,
             "allObserved64BitLoadSegmentsAligned16KiB": all(lib["loadSegmentsAligned16KiB"] for lib in checked) if checked else None,
             "manifestPermissions": "not decoded by this tool; inspect merged manifest/aapt separately",
-            "limit": "Development APK ELF segment alignment only; no release AAB/ZIP alignment or physical-device validation"}
+            "limit": "Observed ELF segment alignment only; no generated APK ZIP alignment, signature verification, store or physical-device validation"}
 
 
-def ios_inventory(path):
+def ios_inventory(path, *, device=False):
     bundle = None
     privacy = []
     with tarfile.open(path, "r:gz") as archive:
@@ -88,18 +97,23 @@ def ios_inventory(path):
         raise ValueError("Runner Info.plist was not found")
     return {"artifact": path.name, "sha256": sha256(path), "bundle": bundle,
             "privacyManifests": privacy,
-            "limit": "Simulator metadata only; no signed device archive, runtime traffic or professional privacy approval"}
+            "limit": ("Unsigned device-app metadata only" if device else "Simulator metadata only") + "; no signed device archive, runtime traffic or professional privacy approval"}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--android", type=Path)
+    parser.add_argument("--android-bundle", type=Path)
     parser.add_argument("--ios", type=Path)
+    parser.add_argument("--ios-device", type=Path)
     args = parser.parse_args()
-    if not args.android and not args.ios:
-        parser.error("Provide --android=APK and/or --ios=SIMULATOR_TAR")
+    if not any([args.android, args.android_bundle, args.ios, args.ios_device]):
+        parser.error("Provide --android=APK, --android-bundle=AAB, --ios=SIMULATOR_TAR or --ios-device=UNSIGNED_APP_TAR")
     print(json.dumps({"schemaVersion": "1", "android": android_inventory(args.android) if args.android else None,
-                      "ios": ios_inventory(args.ios) if args.ios else None, "releaseApproved": False}, indent=2))
+                      "androidBundle": android_inventory(args.android_bundle, bundle=True) if args.android_bundle else None,
+                      "ios": ios_inventory(args.ios) if args.ios else None,
+                      "iosDevice": ios_inventory(args.ios_device, device=True) if args.ios_device else None,
+                      "releaseApproved": False}, indent=2))
 
 
 if __name__ == "__main__":
