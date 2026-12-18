@@ -4,6 +4,7 @@ import UIKit
 @main
 @objc class AppDelegate: FlutterAppDelegate {
   private var documentChannel: FlutterMethodChannel?
+  private var purchaseJournalChannel: FlutterMethodChannel?
   private var exportingDocument = false
   override func application(
     _ application: UIApplication,
@@ -12,6 +13,14 @@ import UIKit
     GeneratedPluginRegistrant.register(with: self)
     let started = super.application(application, didFinishLaunchingWithOptions: launchOptions)
     if let controller = window?.rootViewController as? FlutterViewController {
+      let journal = FlutterMethodChannel(name: "fidelkids/purchase_journal", binaryMessenger: controller.binaryMessenger)
+      purchaseJournalChannel = journal
+      journal.setMethodCallHandler { [weak self] call, result in
+        guard let self = self else {
+          result(FlutterError(code: "unavailable", message: "Purchase recovery is unavailable", details: nil)); return
+        }
+        self.purchaseJournal(call, result: result)
+      }
       let channel = FlutterMethodChannel(name: "fidelkids/local_documents", binaryMessenger: controller.binaryMessenger)
       documentChannel = channel
       channel.setMethodCallHandler { [weak self] call, result in
@@ -20,6 +29,39 @@ import UIKit
       }
     }
     return started
+  }
+
+  private func purchaseJournal(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+    guard ["read", "mark", "clear"].contains(call.method) else {
+      result(FlutterMethodNotImplemented); return
+    }
+    guard call.arguments == nil else {
+      result(FlutterError(code: "unavailable", message: "Purchase recovery is unavailable", details: nil)); return
+    }
+    do {
+      let manager = FileManager.default
+      let support = try manager.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
+      var directory = support.appendingPathComponent("fidel-purchase-recovery-v1", isDirectory: true)
+      try manager.createDirectory(at: directory, withIntermediateDirectories: true,
+        attributes: [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication])
+      var values = URLResourceValues(); values.isExcludedFromBackup = true
+      try directory.setResourceValues(values)
+      let marker = directory.appendingPathComponent("pending")
+      switch call.method {
+      case "read":
+        // Any existing marker, including malformed content, blocks new purchases.
+        result(manager.fileExists(atPath: marker.path))
+      case "mark":
+        try Data([1]).write(to: marker, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+        result(true)
+      case "clear":
+        if manager.fileExists(atPath: marker.path) { try manager.removeItem(at: marker) }
+        result(true)
+      default: result(FlutterMethodNotImplemented)
+      }
+    } catch {
+      result(FlutterError(code: "unavailable", message: "Purchase recovery is unavailable", details: nil))
+    }
   }
 
   private func exportDocument(_ arguments: Any?, result: @escaping FlutterResult) {

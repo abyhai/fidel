@@ -15,7 +15,7 @@
     {
       "id": "trusted-billing",
       "status": "blocked",
-      "reason": "Official adapters, trusted verification, secure offline cache and sandbox evidence pending."
+      "reason": "Pending-only restart guard implemented; official adapters, trusted verification, secure offline entitlement cache and sandbox evidence remain pending."
     },
     {
       "id": "content-language-audio",

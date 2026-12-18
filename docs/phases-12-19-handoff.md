@@ -71,6 +71,10 @@ preserved. Unreviewed educational policies/content remain provisional/gated.
 
 Acceptance remains incomplete. Required follow-up includes:
 
+The [purchase restart follow-up](purchase-restart-recovery.md) adds a native
+pending-only duplicate guard. It does not implement the secure offline
+entitlement cache or clear the trusted billing acceptance below.
+
 - Reviewed educational content, pronunciation, translations, threshold/prerequisite/confusion policies and commercial asset/license clearance. Earlier Phases05/06/08/09 remain partial as documented.
 - Official store adapters, trusted verification, device-bound secure offline entitlement/restart recovery and actual purchase/restore/refund/account-change sandbox evidence. No backend is approved; callbacks or imported learning backups cannot grant access.
 - Native SQLite patch/maintenance remediation. Connection safeguards and passing regressions do not clear the outdated native dependency risk.

@@ -43,6 +43,11 @@ Phases 00–04 are accepted through PRs #23/#24/#25/#26/#28/#29/[#30](https://gi
 
 ## Next milestone and decisions
 
+Billing follow-up: [pending purchase restart recovery](purchase-restart-recovery.md)
+persists a backup-excluded, data-minimal native duplicate-purchase guard and
+blocks new requests on storage errors. Official store verification, secure
+offline entitlement, sandbox and physical-device acceptance remain blocked.
+
 Release follow-up: [candidate gate record](release-gate-record.md) adds a
 machine-checked inventory of eleven blocked release gates. Final-package mode
 requires matching source and reviewer/time/evidence metadata for every gate.

@@ -49,7 +49,17 @@ Phase 15 package storage is separate from learning storage: native `fidel_conten
 
 Teacher package controls read the clipboard only on explicit Paste, validate before preview/confirmed activation, and export public package JSON through the existing chosen local-document destination. Clipboard text and preview stay in widget memory until the screen is disposed. Lesson practice uses the existing learning evidence fields and retention; no package hashes, reviewer identities or new child data fields are added to learner sessions/backups. Package changes preserve running rounds and stale starts are rejected; see [teacher integration](teacher-content-lessons.md).
 
-The Phase 16 parent lifetime-access preparation stores offer/status/pending state only in application memory. Its default gateway is unavailable and no product IDs, store SDK, receipts, purchase credentials, secure offline cache or verification backend are configured. No child/profile ID is passed to purchase orchestration, and learning backups cannot supply entitlement state. Real store data flows, SDK disclosures, verification/cache and retention require another audit when those adapters are approved/implemented; see [purchase scope](lifetime-purchase-flow.md).
+The Phase 16 parent lifetime-access preparation keeps offers/entitlement in memory.
+The [restart guard](purchase-restart-recovery.md) adds one native backup-excluded
+pending-only marker, written before a store request and retained until definite
+resolution. It contains no learner/product/account ID, receipt or timestamp and
+cannot grant access; it is absent from learner backups. The unavailable default
+gateway and missing product configuration perform no marker/store IO. No store
+SDK, receipts, purchase credentials, secure offline entitlement cache or
+verification backend are configured. No child/profile ID is passed to purchase
+orchestration. Real store data flows, SDK disclosures, verification/cache and
+retention require another audit when those adapters are approved/implemented;
+see [purchase scope](lifetime-purchase-flow.md).
 
 Phase18 adds the SDK integration-test dev dependency and synthetic temporary
 test databases. Flutter3.27 also bundles its native integration-test framework

@@ -12,6 +12,10 @@ import 'package:fidel_kids/app.dart';
 import 'package:fidel_kids/core/content/content_providers.dart';
 import 'package:fidel_kids/core/content/content_storage_native.dart';
 import 'package:fidel_kids/core/journey/journey_controller.dart';
+import 'package:fidel_kids/core/entitlements/lifetime_entitlement.dart';
+import 'package:fidel_kids/core/entitlements/lifetime_purchase_controller.dart';
+import 'package:fidel_kids/core/entitlements/purchase_gateway.dart';
+import 'package:fidel_kids/core/entitlements/purchase_journal.dart';
 import 'package:fidel_kids/core/journey/journey_preferences.dart';
 import 'package:fidel_kids/core/learning/learning_evidence.dart';
 import 'package:fidel_kids/core/profiles/child_profile.dart';
@@ -22,6 +26,23 @@ import '../test/support/learning_repository_contract.dart';
 import '../test/support/durable_evidence_repository_contract.dart';
 import '../test/support/content_repository_contract.dart';
 import '../test/support/sqlite_safety_contract.dart';
+
+// Synthetic store only; native tests exercise real marker IO, never store billing.
+final class _RecoveryStore implements PurchaseGateway {
+  int purchases = 0;
+  VerificationResult verified = VerificationResult.unavailable;
+  @override
+  Future<LifetimeOffer?> loadOffer() async => const LifetimeOffer(
+      productId: 'test.recovery', localizedPrice: 'SYNTHETIC TEST');
+  @override
+  Future<PurchaseOutcome> purchase(LifetimeOffer offer) async {
+    purchases++;
+    return PurchaseOutcome.pending;
+  }
+
+  @override
+  Future<VerificationResult> restoreAndVerify() async => verified;
+}
 
 const _prefix = 'fidel-native-integration-';
 
@@ -89,6 +110,35 @@ void main() {
         reason: 'The updated native library must be linked, not an older copy');
   });
   registerSqliteSafetyContract(testRegistrar: _nativeCase);
+  testWidgets(
+      'native purchase marker persists across controller recreation without granting access',
+      (_) async {
+    const journal = NativePurchaseJournal();
+    // Run only on dedicated test installs. Never clear a pre-existing marker.
+    expect(await journal.hasPendingPurchase(), isFalse);
+    addTearDown(journal.clearPending);
+    final store = _RecoveryStore();
+    LifetimePurchaseController open() => LifetimePurchaseController(store,
+        productId: 'test.recovery', journal: const NativePurchaseJournal());
+    final first = open();
+    await first.loadOffer();
+    await first.purchase();
+    expect(store.purchases, 1);
+    expect(await journal.hasPendingPurchase(), isTrue);
+    first.dispose();
+    final restarted = open();
+    addTearDown(restarted.dispose);
+    await restarted.loadOffer();
+    await restarted.purchase();
+    expect(store.purchases, 1);
+    expect(restarted.state.entitlement.status, EntitlementStatus.unknown);
+    await restarted.restore();
+    expect(await journal.hasPendingPurchase(), isTrue);
+    store.verified = VerificationResult.verifiedNoPurchase;
+    await restarted.restore();
+    expect(await journal.hasPendingPurchase(), isFalse);
+    expect(restarted.state.canPurchase, isTrue);
+  });
   // Same assertions as VM/browser tests, registered as widget tests so native
   // integration reporting observes failures. No assertion or reopen case skips.
   registerLearningRepositoryContract(

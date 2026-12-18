@@ -22,7 +22,9 @@ revocation/account reconciliation can remove it.
 Pending/unknown interrupted purchase responses prevent duplicate purchase
 requests until authoritative reconciliation. Cancel/definite failure allows a
 retry without changing access. Late asynchronous replies cannot publish after
-controller disposal. No raw boolean/JSON/learning-backup hydration path is added.
+controller disposal. A [native pending-only journal](purchase-restart-recovery.md)
+now retains the duplicate-purchase guard across controller/app restarts; it
+cannot grant entitlement. No raw boolean/JSON/learning-backup hydration path is added.
 The flow contains no learner identifier, payment credential, receipt storage,
 analytics or application network transmission.
 
@@ -43,7 +45,8 @@ invent a commercial sample/content cutline or start charging.
 | Price/localized store offers/product IDs | Not supplied; no placeholder SKU/price |
 | Official Android/iOS store adapters | Not implemented/enabled in this slice |
 | Trusted verification/acknowledge/complete | Contract documented; no actual store transaction verified or acknowledged |
-| Device-bound secure offline cache/interrupted restart journal | Not implemented; controller state is in memory, restart starts unknown |
+| Interrupted restart journal | Native pending-only marker implemented; native execution/physical process-kill and backup acceptance remain required |
+| Device-bound secure offline entitlement cache | Not implemented; entitlement remains in memory, restart starts unknown |
 | Refund/revocation/account-change reconciliation | Domain simulations only; no real store evidence |
 | Sandbox accounts/config/purchase/restore/refund tests | Unavailable/not run |
 | Production billing/store submission | Not authorized or performed |

@@ -17,6 +17,7 @@ import 'package:fidel_kids/features/profiles/profile_screen.dart';
 import 'lifetime_purchase_test.dart';
 import 'support/journey_app_fixture.dart';
 import 'support/unlock_grown_up.dart';
+import 'support/memory_purchase_journal.dart';
 
 Future<void> tapPurchaseControl(WidgetTester tester, String label) async {
   final target = find.text(label);
@@ -78,6 +79,7 @@ void main() {
         learningRepositoryOpenerProvider
             .overrideWithValue(() async => repository),
         purchaseGatewayProvider.overrideWithValue(store),
+        purchaseJournalProvider.overrideWithValue(MemoryPurchaseJournal()),
         lifetimeProductIdProvider.overrideWithValue('test.lifetime'),
       ]);
       addTearDown(container.dispose);

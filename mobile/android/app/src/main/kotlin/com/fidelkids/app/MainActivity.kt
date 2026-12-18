@@ -5,6 +5,8 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 import android.app.Activity
 import android.content.Intent
+import android.util.AtomicFile
+import java.io.File
 
 class MainActivity : FlutterActivity() {
     private var exportResult: MethodChannel.Result? = null
@@ -13,6 +15,48 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "fidelkids/purchase_journal")
+            .setMethodCallHandler { call, result ->
+                if (call.method !in listOf("read", "mark", "clear")) {
+                    result.notImplemented(); return@setMethodCallHandler
+                }
+                if (call.arguments != null) {
+                    result.error("unavailable", "Purchase recovery is unavailable", null)
+                    return@setMethodCallHandler
+                }
+                try {
+                    // Android excludes noBackupFilesDir from cloud backup/device transfer.
+                    // Presence only blocks duplicate purchases; it is never entitlement.
+                    val directory = noBackupFilesDir
+                    check(directory.isDirectory)
+                    val file = File(directory, "fidel-purchase-pending-v1")
+                    val backup = File(file.path + ".bak")
+                    val atomic = AtomicFile(file)
+                    when (call.method) {
+                        "read" -> result.success(file.exists() || backup.exists())
+                        "mark" -> {
+                            val stream = atomic.startWrite()
+                            try {
+                                stream.write(byteArrayOf(1))
+                                stream.fd.sync()
+                                atomic.finishWrite(stream)
+                            } catch (error: Exception) {
+                                atomic.failWrite(stream)
+                                throw error
+                            }
+                            check(file.exists())
+                            result.success(true)
+                        }
+                        "clear" -> {
+                            atomic.delete()
+                            check(!file.exists() && !backup.exists())
+                            result.success(true)
+                        }
+                    }
+                } catch (_: Exception) {
+                    result.error("unavailable", "Purchase recovery is unavailable", null)
+                }
+            }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "fidelkids/local_documents")
             .setMethodCallHandler { call, result ->
                 if (call.method != "export") { result.notImplemented(); return@setMethodCallHandler }

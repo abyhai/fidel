@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'support/memory_purchase_journal.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fidel_kids/core/entitlements/lifetime_entitlement.dart';
 import 'package:fidel_kids/core/entitlements/purchase_gateway.dart';
@@ -38,7 +39,8 @@ void main() {
       () async {
     for (final id in <String?>[null, '', 'bad sku']) {
       final store = FakeStore()..verified = VerificationResult.verifiedLifetime;
-      final controller = LifetimePurchaseController(store, productId: id);
+      final controller = LifetimePurchaseController(store,
+          journal: MemoryPurchaseJournal(), productId: id);
       await controller.loadOffer();
       await controller.restore();
       await controller.purchase();
@@ -51,8 +53,8 @@ void main() {
       'price comes only from the matching store SKU and stale offer is cleared',
       () async {
     final store = FakeStore();
-    final controller =
-        LifetimePurchaseController(store, productId: 'test.lifetime');
+    final controller = LifetimePurchaseController(store,
+        journal: MemoryPurchaseJournal(), productId: 'test.lifetime');
     await controller.loadOffer();
     expect(controller.state.offer!.localizedPrice, 'TEST PRICE');
     for (final invalid in [
@@ -75,8 +77,8 @@ void main() {
   ]) {
     test('$outcome never grants access', () async {
       final store = FakeStore()..outcome = outcome;
-      final controller =
-          LifetimePurchaseController(store, productId: 'test.lifetime');
+      final controller = LifetimePurchaseController(store,
+          journal: MemoryPurchaseJournal(), productId: 'test.lifetime');
       await controller.loadOffer();
       await controller.purchase();
       expect(controller.state.entitlement.status, EntitlementStatus.unknown);
@@ -90,8 +92,8 @@ void main() {
       'callback requires trusted verification; unavailable differs from no purchase',
       () async {
     final store = FakeStore();
-    final controller =
-        LifetimePurchaseController(store, productId: 'test.lifetime');
+    final controller = LifetimePurchaseController(store,
+        journal: MemoryPurchaseJournal(), productId: 'test.lifetime');
     await controller.loadOffer();
     await controller.purchase();
     expect(controller.state.entitlement.status, EntitlementStatus.unknown);
@@ -118,8 +120,8 @@ void main() {
       final store = FakeStore()
         ..outcome = PurchaseOutcome.pending
         ..throwPurchase = interrupted;
-      final controller =
-          LifetimePurchaseController(store, productId: 'test.lifetime');
+      final controller = LifetimePurchaseController(store,
+          journal: MemoryPurchaseJournal(), productId: 'test.lifetime');
       await controller.loadOffer();
       await controller.purchase();
       await controller.loadOffer();
@@ -138,8 +140,8 @@ void main() {
       'concurrent clicks serialize and disposal cannot publish a late callback',
       () async {
     final store = FakeStore()..delayed = Completer<PurchaseOutcome>();
-    final controller =
-        LifetimePurchaseController(store, productId: 'test.lifetime');
+    final controller = LifetimePurchaseController(store,
+        journal: MemoryPurchaseJournal(), productId: 'test.lifetime');
     await controller.loadOffer();
     final first = controller.purchase();
     await controller.purchase();
@@ -156,6 +158,7 @@ void main() {
       () async {
     final store = FakeStore()..throwVerify = true;
     final controller = LifetimePurchaseController(store,
+        journal: MemoryPurchaseJournal(),
         productId: 'test.lifetime',
         trustedInitial: const LifetimeEntitlement(EntitlementStatus.lifetime));
     await controller.restore();

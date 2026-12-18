@@ -30,8 +30,9 @@ only after confirmation and never imports purchases or invents dated sessions.
 The user chooses document-export destinations, which can include other apps or
 cloud providers. Public curriculum/reviewer metadata is separate from learners.
 
-Purchase UI/controller state is currently memory-only and the production gateway
-is unavailable. No real store receipt, credential, secure entitlement cache or
+Purchase offers/entitlement remain memory-only; a [pending-only native restart
+guard](purchase-restart-recovery.md) is stored outside backups and cannot grant
+access. The production gateway is unavailable. No real store receipt, credential, secure entitlement cache or
 verification service exists. Future adapters/backend/cache require another
 data-flow audit; the current tests simulate logical store outcomes only.
 

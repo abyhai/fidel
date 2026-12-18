@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-18 — Interrupted purchase restart guard
+
+- Persist a minimal pending marker before a purchase request and recover it before allowing another purchase. Storage errors block retries; authoritative revocation still removes access.
+- Added backup-excluded Android/iOS storage, channel/controller regressions and a real-native integration case. No receipt, learner data or entitlement is stored; trusted billing and device/store acceptance remain incomplete.
+
 ## 2026-12-18 — Candidate release gate tracking
 
 - Added an explicit record of eleven blocked release gates and tested source-bound review metadata validation.
