@@ -14,8 +14,8 @@ Phases 00–04 are accepted through [PR #30](https://github.com/abyhai/fidel/pul
 - [ ] [Phase 05 — Curriculum and Fidel intelligence](prompts/05-fidel-intelligence.md) — [reference/validation foundation](curriculum-foundation.md) merged in PR #27; educational content, approvals and remaining intelligence features still required.
 - [ ] [Phase 06 — Native Amharic pronunciation](prompts/06-audio-engine.md) — [shared service/manifest foundation](offline-audio-service.md) accepted in #32 after 316 native/211 each browser tests and six checks. Approved recordings and actual device playback remain gated.
 - [x] [Phase 07 — Extensible educational game framework](prompts/07-game-framework.md) — Accepted in [PR #40](https://github.com/abyhai/fidel/pull/40), merged as `2ffc20609d4aedca48ec45df28446c55cc36661b`, after all six exact-head checks: 531 native tests, 277 each in Chrome/Edge with full activity/switch/offline walkthroughs, Android build and 3/3 iOS tests. Premium UI and existing local data are preserved. HTML ChoiceChip selected-state ARIA and physical-device/human accessibility QA remain documented limitations.
-- [ ] [Phase 08 — Complete educational game collection](prompts/08-educational-games.md) — started; [focused handoff](phase-08-handoff.md), Balloon visual foundation in progress; playable integration and remaining games pending.
-- [ ] [Phase 09 — Reading Academy and Story Forest](prompts/09-reading-academy.md)
+- [ ] [Phase 08 — Complete educational game collection](prompts/08-educational-games.md) — started; [focused handoff](phase-08-handoff.md), Balloon visual foundation merged in PR #42; playable integration and remaining games pending.
+- [ ] [Phase 09 — Reading Academy and Story Forest](prompts/09-reading-academy.md) — [catalog/reader slice](reading-academy.md) in progress; [focused handoff](phase-09-handoff.md). Reviewed content, audio and comprehension remain gated.
 - [ ] [Phase 10 — Adaptive learning and mastery](prompts/10-adaptive-learning.md)
 - [ ] [Phase 11 — Adventure quests and motivation](prompts/11-adventure-quests.md)
 - [ ] [Phase 12 — Premium UI/UX refinement](prompts/12-premium-ui-ux.md)

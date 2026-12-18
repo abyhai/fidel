@@ -1,0 +1,42 @@
+{
+  "headSha": "fa4b22f60a9fcf20dd819e1e69f47fdfec5060be",
+  "scope": "Foundation checkpoint before reduced-motion follow-up",
+  "checks": [
+    {
+      "bucket": "pass",
+      "link": "https://github.com/abyhai/fidel/actions/runs/50302490403/job/155159763404",
+      "name": "planning-docs",
+      "state": "SUCCESS"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/abyhai/fidel/actions/runs/50302490386/job/155159763793",
+      "name": "test",
+      "state": "SUCCESS"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/abyhai/fidel/actions/runs/50302490517/job/155159763806",
+      "name": "ios",
+      "state": "SUCCESS"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/abyhai/fidel/actions/runs/50302490363/job/155159765190",
+      "name": "browser (chrome)",
+      "state": "SUCCESS"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/abyhai/fidel/actions/runs/50302490517/job/155159764367",
+      "name": "android",
+      "state": "SUCCESS"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/abyhai/fidel/actions/runs/50302490363/job/155159764642",
+      "name": "browser (edge)",
+      "state": "SUCCESS"
+    }
+  ]
+}

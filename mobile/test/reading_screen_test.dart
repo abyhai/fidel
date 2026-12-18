@@ -97,6 +97,13 @@ void main() {
           home: const Scaffold(body: ReadingScreen(amharic: false)),
         )));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('Explore words'));
+    await tester.pump();
+    expect(
+        find.widgetWithText(ChoiceChip, 'Food').hitTestable(), findsOneWidget);
+    await tester.tap(find.text('Explore words'));
+    await tester.pump();
+    expect(find.widgetWithText(ChoiceChip, 'Food').hitTestable(), findsNothing);
     await tapVisible(tester, find.text('Build this word'));
     await tapVisible(tester, find.widgetWithText(OutlinedButton, 'ማ'));
     await tapVisible(tester, find.widgetWithText(OutlinedButton, 'ር'));

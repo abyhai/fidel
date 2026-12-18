@@ -133,6 +133,9 @@ void main() {
       'stale navigation cannot discard saving work or target the next word',
       (tester) async {
     await mount(tester);
+    await tester.scrollUntilVisible(find.text('Build this word'), 150);
+    await tester.ensureVisible(find.text('Build this word'));
+    await tester.pumpAndSettle();
     final staleStart = tester
         .widget<FilledButton>(
             find.widgetWithText(FilledButton, 'Build this word'))
@@ -162,6 +165,119 @@ void main() {
     expect(port.attemptedCommands, hasLength(1));
     expect(database.select('SELECT * FROM learning_sessions'), hasLength(1));
     expect(find.text('Build this word'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets(
+      'category browsing, display and Story Forest create no learning evidence',
+      (tester) async {
+    await mount(tester);
+    await tap(tester, find.text('Explore words'));
+    await tap(tester, find.widgetWithText(ChoiceChip, 'Nature'));
+    expect(find.text('Water'), findsOneWidget);
+    await tap(tester, find.text('Next word'));
+    expect(find.text('Sun'), findsOneWidget);
+    expect(
+        tester
+            .widget<TextButton>(find.widgetWithText(TextButton, 'Next word'))
+            .onPressed,
+        isNull);
+    await tap(tester, find.text('Previous'));
+    expect(find.text('Water'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Large'), -150);
+    await tap(tester, find.text('Large'));
+    await tester.scrollUntilVisible(find.text('ውሃ'), 150);
+    expect(tester.widget<Text>(find.text('ውሃ')).style!.fontSize, 64);
+    await tester.scrollUntilVisible(find.text('Story Forest'), -150);
+    await tap(tester, find.text('Story Forest'));
+    expect(find.text('Stories are growing'), findsOneWidget);
+    await tap(tester, find.text('Back to words'));
+    expect(find.text('Water'), findsOneWidget);
+    expect(database.select('SELECT * FROM learning_sessions'), isEmpty);
+    expect(port.commands, isEmpty);
+    expect((await repository.evidenceSummary('a')).activities, isEmpty);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('category retirement preserves a saved answer without completion',
+      (tester) async {
+    await mount(tester);
+    await tap(tester, find.text('Build this word'));
+    await tap(tester, tile('ማ'));
+    await tester.scrollUntilVisible(find.text('Explore words'), -150);
+    await tap(tester, find.text('Explore words'));
+    await tap(tester, find.widgetWithText(ChoiceChip, 'Family'));
+    expect(find.text('Mother'), findsOneWidget);
+    final summary = (await repository.evidenceSummary('a'))
+        .activities[LearningActivityKind.wordBuilder]!;
+    expect(summary.attempts, 1);
+    expect(summary.independentCorrect, 1);
+    expect(summary.completedSessions, 0);
+    await tap(tester, find.text('Build this word'));
+    expect(database.select('SELECT * FROM learning_sessions'), hasLength(2));
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets(
+      'captured category and forest callbacks cannot discard a pending answer',
+      (tester) async {
+    await mount(tester);
+    await tap(tester, find.text('Build this word'));
+    await tester.scrollUntilVisible(find.text('Explore words'), -150);
+    await tap(tester, find.text('Explore words'));
+    final filter = tester
+        .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Family'))
+        .onSelected!;
+    final forest = tester
+        .widget<TextButton>(find.widgetWithText(TextButton, 'Story Forest'))
+        .onPressed!;
+    await tester.scrollUntilVisible(tile('ማ'), 150);
+    final answer = tester.widget<OutlinedButton>(tile('ማ')).onPressed!;
+    port.commandEntered = Completer<void>();
+    port.commandBarrier = Completer<void>();
+    answer();
+    await tester.pump();
+    await port.commandEntered!.future;
+    filter(true);
+    forest();
+    await tester.pump();
+    expect(find.text('Stories are growing'), findsNothing);
+    expect(port.closedWhileEvidenceInFlight, isFalse);
+    port.commandBarrier!.complete();
+    await tester.pumpAndSettle();
+    filter(true);
+    forest();
+    await tester.pumpAndSettle();
+    expect(port.attemptedCommands, hasLength(1));
+    expect(database.select('SELECT * FROM learning_sessions'), hasLength(1));
+    expect(find.text('Stories are growing'), findsNothing);
+    await tester.scrollUntilVisible(find.text('Family'), -150);
+    expect(
+        tester
+            .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Family'))
+            .selected,
+        isFalse);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets(
+      'Story Forest requires confirmed retirement of an unfinished word',
+      (tester) async {
+    await mount(tester);
+    await tap(tester, find.text('Build this word'));
+    await tester.scrollUntilVisible(find.text('Story Forest'), -150);
+    await tap(tester, find.text('Story Forest'));
+    await tap(tester, find.text('Keep playing'));
+    expect(find.text('Stories are growing'), findsNothing);
+    await tap(tester, find.text('Story Forest'));
+    await tap(tester, find.byKey(const ValueKey('round-confirm-retirement')));
+    expect(find.text('Stories are growing'), findsOneWidget);
+    expect(
+        (await repository.evidenceSummary('a'))
+                .activities[LearningActivityKind.wordBuilder]
+                ?.completedSessions ??
+            0,
+        0);
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
