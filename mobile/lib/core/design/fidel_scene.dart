@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'fidel_theme.dart';
 
-enum FidelWorld { mountain, market, forest }
+enum FidelWorld { mountain, market, forest, island }
 
 /// Original cut-paper landscapes inspired by the Ethiopian highlands.
 /// Pure vector artwork stays crisp and works without a network connection.
@@ -88,7 +88,8 @@ class _ScenePainter extends CustomPainter {
           ..color = switch (world) {
             FidelWorld.mountain => FidelColors.sky,
             FidelWorld.market => FidelColors.peach,
-            FidelWorld.forest => FidelColors.lavender
+            FidelWorld.forest => FidelColors.lavender,
+            FidelWorld.island => FidelColors.sky
           });
     oval(const Rect.fromLTWH(300, 24, 75, 75), FidelColors.gold);
     // Soft clouds, each built from a single organic silhouette.
@@ -159,6 +160,41 @@ class _ScenePainter extends CustomPainter {
           ..close(),
         FidelColors.sunbeam);
     switch (world) {
+      case FidelWorld.island:
+        // Original imagined island: mint water, a sunshine shore and a small
+        // open keepsake chest. No purchasable or randomly awarded contents.
+        shape(
+            Path()
+              ..moveTo(0, 170)
+              ..quadraticBezierTo(110, 147, 220, 176)
+              ..quadraticBezierTo(330, 196, 440, 163)
+              ..lineTo(440, 290)
+              ..lineTo(0, 290)
+              ..close(),
+            FidelColors.sky);
+        oval(const Rect.fromLTWH(70, 180, 300, 90), FidelColors.sunbeam);
+        oval(const Rect.fromLTWH(95, 180, 250, 55), FidelColors.mint);
+        tree(115, 216, .75);
+        canvas.drawRRect(
+            RRect.fromRectAndRadius(const Rect.fromLTWH(204, 174, 96, 64),
+                const Radius.circular(12)),
+            paint..color = FidelColors.gold);
+        canvas.drawRRect(
+            RRect.fromRectAndRadius(const Rect.fromLTWH(198, 143, 108, 38),
+                const Radius.circular(12)),
+            paint..color = FidelColors.coral);
+        canvas.drawRRect(
+            RRect.fromRectAndRadius(const Rect.fromLTWH(244, 173, 16, 28),
+                const Radius.circular(5)),
+            paint..color = FidelColors.primary);
+        line(const Offset(180, 222), const Offset(191, 222), FidelColors.paper,
+            4);
+        line(const Offset(321, 239), const Offset(352, 239), FidelColors.paper,
+            4);
+        line(
+            const Offset(241, 121), const Offset(241, 98), FidelColors.gold, 5);
+        line(const Offset(229, 110), const Offset(253, 110), FidelColors.gold,
+            5);
       case FidelWorld.mountain:
         tree(365, 219, 1.0);
         tree(29, 237, .55);

@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'learning_repository_contract.dart';
 import 'package:fidel_kids/core/progress/skill_mastery.dart';
+import 'package:fidel_kids/core/progress/adventure_progress.dart';
 
 final class EvidenceTestClock {
   DateTime now = DateTime.utc(2026, 1, 1, 12);
@@ -70,6 +71,65 @@ void registerDurableEvidenceRepositoryContract({
       await fixture.repository.replaceAll([a, b]);
     });
     tearDown(() async => fixture.dispose());
+
+    test(
+        'adventure rewards survive lost replies, restart, expiry and profile deletion',
+        () async {
+      var session = await prompt(await start());
+      session =
+          (await evidence().applyEvidenceCommand(answer(session, true))).next;
+      expect((await evidence().evidenceSummary(a.id)).adventure.completed,
+          isEmpty);
+      final finish = DurableEvidenceCommand.finish(
+          sessionId: session.session.id,
+          expectedRevision: session.session.revision,
+          completedAt: clock.now);
+      await evidence().applyEvidenceCommand(finish);
+      await fixture.reopen();
+      await evidence().applyEvidenceCommand(finish);
+      var summary = await evidence().evidenceSummary(a.id);
+      expect(summary.activities[practice.kind]!.completedSessions, 1);
+      expect(summary.adventure.count(practice.kind, clock.now), 1);
+      expect((await evidence().evidenceSummary(b.id)).adventure.completed,
+          isEmpty);
+      clock.now = clock.now.add(const Duration(days: 91));
+      await fixture.reopen();
+      await expectLater(evidence().applyEvidenceCommand(finish),
+          throwsA(isA<EvidenceExpired>()));
+      summary = await evidence().evidenceSummary(a.id);
+      expect(summary.activities[practice.kind]!.completedSessions, 1);
+      expect(summary.adventure.count(practice.kind, clock.now), 0);
+      expect(summary.adventure.completed, isEmpty);
+      expect(
+          AdventureRewards({
+            practice.kind: summary.activities[practice.kind]!.completedSessions
+          }).collectibles,
+          ['highland-leaf']);
+      await fixture.repository.replaceAll([b]);
+      await fixture.repository.replaceAll([a, b]);
+      summary = await evidence().evidenceSummary(a.id);
+      expect(summary.activities, isEmpty);
+      expect(summary.adventure.completed, isEmpty);
+    });
+
+    test(
+        'a genuinely replayed activity earns a new star; a new day resets only daily goals',
+        () async {
+      for (var i = 0; i < 3; i++) {
+        if (i == 2) clock.now = clock.now.add(const Duration(days: 1));
+        var session = await prompt(await start());
+        session =
+            (await evidence().applyEvidenceCommand(answer(session, true))).next;
+        await evidence().applyEvidenceCommand(DurableEvidenceCommand.finish(
+            sessionId: session.session.id,
+            expectedRevision: session.session.revision,
+            completedAt: clock.now));
+      }
+      final summary = await evidence().evidenceSummary(a.id);
+      expect(summary.activities[practice.kind]!.completedSessions, 3);
+      expect(summary.adventure.count(practice.kind, clock.now), 1);
+      expect(AdventureRewards({practice.kind: 3}).collectibles.length, 2);
+    });
 
     test(
         'retained target progress commits once, isolates learners and survives pruning',

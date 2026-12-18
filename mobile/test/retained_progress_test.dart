@@ -20,10 +20,10 @@ void main() {
     };
     final summary = LearnerEvidenceSummary.fromJson(legacy);
     expect(summary.progress, isEmpty);
-    expect(summary.toJson()['schemaVersion'], '2');
+    expect(summary.toJson()['schemaVersion'], '3');
     expect(
         () => LearnerEvidenceSummary.fromJson(
-            {...summary.toJson(), 'schemaVersion': '3'}),
+            {...summary.toJson(), 'schemaVersion': '4'}),
         throwsFormatException);
     expect(() => LearnerEvidenceSummary.fromJson({...legacy, 'progress': []}),
         throwsFormatException);

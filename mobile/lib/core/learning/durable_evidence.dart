@@ -4,6 +4,7 @@ import 'evidence_commit_contract.dart';
 import 'learning_evidence.dart';
 import '../progress/retained_skill_progress.dart';
 import '../progress/skill_mastery.dart';
+import '../progress/adventure_progress.dart';
 
 const evidenceDetailRetention = Duration(days: 90);
 const _schema = '1';
@@ -790,10 +791,17 @@ final class LearnerEvidenceSummary {
   LearnerEvidenceSummary(
       {required this.learnerId,
       Iterable<EvidenceActivitySummary> activities = const [],
-      Iterable<RetainedSkillProgress> progress = const []})
+      Iterable<RetainedSkillProgress> progress = const [],
+      AdventureDayProgress? adventure})
       : activities = _summaryMap(learnerId, activities),
-        progress = _progressMap(progress) {
+        progress = _progressMap(progress),
+        adventure = adventure ?? AdventureDayProgress() {
     _learner(learnerId);
+    for (final entry in this.adventure.completed.entries) {
+      if (entry.value > (this.activities[entry.key]?.completedSessions ?? 0)) {
+        throw const FormatException('Daily rewards exceed real completions');
+      }
+    }
     for (final skill in LearningSkill.values) {
       final retained =
           this.progress.values.where((row) => row.target.skill == skill);
@@ -817,6 +825,18 @@ final class LearnerEvidenceSummary {
   final String learnerId;
   final Map<LearningActivityKind, EvidenceActivitySummary> activities;
   final Map<SkillTarget, RetainedSkillProgress> progress;
+  final AdventureDayProgress adventure;
+  LearnerEvidenceSummary expireDaily(DateTime now) {
+    if (adventure.day == null ||
+        adventure.day == AdventureDayProgress.utcDay(now)) {
+      return this;
+    }
+    return LearnerEvidenceSummary(
+        learnerId: learnerId,
+        activities: activities.values,
+        progress: progress.values);
+  }
+
   LearnerEvidenceSummary record(EvidenceReduction result) {
     if (result.next.session.learnerId != learnerId) {
       throw EvidenceConflict('Summary belongs to another learner');
@@ -838,6 +858,9 @@ final class LearnerEvidenceSummary {
     }
     return LearnerEvidenceSummary(
         learnerId: learnerId,
+        adventure: result.completion == null
+            ? adventure
+            : adventure.record(result.completion!, activity),
         progress: nextProgress.values,
         activities: [
           ...activities.values
@@ -847,8 +870,9 @@ final class LearnerEvidenceSummary {
   }
 
   Map<String, Object> toJson() => {
-        'schemaVersion': '2',
+        'schemaVersion': '3',
         'profileId': learnerId,
+        'adventure': adventure.toJson(),
         'progress': progress.values.map((p) => p.toJson()).toList(),
         'activities': [
           for (final kind in LearningActivityKind.values)
@@ -856,20 +880,25 @@ final class LearnerEvidenceSummary {
         ],
       };
   factory LearnerEvidenceSummary.fromJson(Map<String, Object?> json) {
-    final legacy = json['schemaVersion'] == '1';
+    final version = json['schemaVersion'];
+    final legacy = version == '1';
     final keys = {
       'schemaVersion',
       'profileId',
       'activities',
-      if (!legacy) 'progress'
+      if (!legacy) 'progress',
+      if (version == '3') 'adventure'
     };
-    if (json['schemaVersion'] != (legacy ? '1' : '2') ||
+    if (!{'1', '2', '3'}.contains(version) ||
         json.length != keys.length ||
         !json.keys.every(keys.contains)) {
       throw const FormatException('Unsupported learner summary');
     }
     return LearnerEvidenceSummary(
         learnerId: _string(json['profileId']),
+        adventure: version == '3'
+            ? AdventureDayProgress.fromJson(_object(json['adventure']))
+            : null,
         progress: legacy
             ? const []
             : _list(json['progress'])

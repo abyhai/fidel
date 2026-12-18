@@ -146,6 +146,16 @@ final class SqliteLearningEvidence {
       }
     }
     _writeMetadata(metadata);
+    for (final row
+        in database.select('SELECT profile_id FROM learning_summaries')) {
+      final current = summary(row['profile_id'] as String);
+      final pruned = current.expireDaily(metadata.observedNow);
+      if (!identical(current, pruned)) {
+        database.execute(
+            'UPDATE learning_summaries SET payload = ? WHERE profile_id = ?',
+            [jsonEncode(pruned.toJson()), pruned.learnerId]);
+      }
+    }
     for (final row in expired) {
       database
           .execute('DELETE FROM learning_sessions WHERE id = ?', [row['id']]);
@@ -379,7 +389,9 @@ final class SqliteLearningEvidence {
     }
     _writeSession(result.next);
     if (result.attempt != null || result.completion != null) {
-      final total = summary(current.session.learnerId).record(result);
+      final total = summary(current.session.learnerId)
+          .record(result)
+          .expireDaily(_metadata().observedNow);
       database.execute(
           'INSERT INTO learning_summaries VALUES (?, ?) ON CONFLICT(profile_id) DO UPDATE SET payload = excluded.payload',
           [total.learnerId, jsonEncode(total.toJson())]);

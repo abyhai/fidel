@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-18",
+  "phase": 11,
+  "baseHead": "808fa7da325290e5b2026cc6bcaf5be3617093e2",
+  "flutter": "3.27.4",
+  "dart": "3.6.2",
+  "nativeTests": 592,
+  "chromeTests": 329,
+  "edgeTests": 329,
+  "nodeTests": 62,
+  "planningDocuments": 25,
+  "analysis": "No issues found",
+  "formattedFilesUnchanged": 181,
+  "offlineDependencies": "Enforced lock passes, unchanged",
+  "productionWebBuildSeconds": 53.8,
+  "isolatedHtmlBuildSeconds": 48.2,
+  "offlineAssetsEachBuild": 41,
+  "fontLoadedCaptures": 5,
+  "fullChromeWalkthrough": "PASS",
+  "fullEdgeWalkthrough": "PASS",
+  "rewardChecks": [
+    "No awards from map browsing",
+    "Four real completions earn four stars",
+    "Complete snapshots survive restart",
+    "Offline sibling has zero inherited rewards",
+    "Exact per-target progress and unchanged envelopes preserved"
+  ],
+  "sourceInputs": [
+    {
+      "path": "mobile/lib/core/progress/adventure_progress.dart",
+      "sha256": "2403dbbc5647e1cdd43f4db22b5d9dc2a699094d99f95b87ff75a62a79ee0a35"
+    },
+    {
+      "path": "mobile/lib/core/learning/durable_evidence.dart",
+      "sha256": "9fb032cb152dd009d772465af5a677cde608887ed1413b920fac14f2ee31c884"
+    },
+    {
+      "path": "mobile/lib/core/storage/sqlite_learning_evidence.dart",
+      "sha256": "2a17e4c2ee3faa4b2f050b66fa3f79826605fcc6dfb24bb6a970975afe0025fa"
+    },
+    {
+      "path": "mobile/lib/core/storage/indexeddb_learning_repository.dart",
+      "sha256": "fb5ebbae4ba6abb16e0d6e8cc11911bbee845674fcd177467a836f99758d48f1"
+    },
+    {
+      "path": "mobile/lib/features/adventure/adventure_screen.dart",
+      "sha256": "53abb910671625f65466d38816e2f71c36406e7a44c47c72c2c3756939403779"
+    },
+    {
+      "path": "mobile/lib/features/adventure/adventure_providers.dart",
+      "sha256": "fe993a67ef2c92e396dacbac8bd6900ed582613dd4ffb627e4c0516d6b481569"
+    },
+    {
+      "path": "mobile/lib/core/design/fidel_scene.dart",
+      "sha256": "92c7e99c64ca3e67800890b01dd4d4cb97bcc4713feadf4b6224788c386dfe5f"
+    },
+    {
+      "path": "mobile/test/adventure_progress_test.dart",
+      "sha256": "0900a9939be2167c8354ed8044e03588aa7dd97bf58924797a8994451d970d98"
+    },
+    {
+      "path": "mobile/test/adventure_screen_test.dart",
+      "sha256": "d67d82c76b8fb07d92ad8a82c94a5916d760468c31c8b6ebf19ba78340f70476"
+    },
+    {
+      "path": "mobile/test/support/durable_evidence_repository_contract.dart",
+      "sha256": "a2eadf735858620cb25e9aef7a0b68a6c9d8c4682bead38de31d92b6cb4313fa"
+    },
+    {
+      "path": "tool/run-web-smoke.mjs",
+      "sha256": "56ec3e522216f4c2a32ee41ae8de12fcba37868a3be0a1a4179dfb911ec1cc07"
+    }
+  ],
+  "limitations": [
+    "Physical devices and human accessibility/translation QA remain",
+    "Phase 10 educational thresholds and prerequisite/confusion content unreviewed",
+    "No reading ability or release approval claimed"
+  ]
+}

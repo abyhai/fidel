@@ -1,5 +1,12 @@
 # Phase 10 — focused handoff
 
+Owner-authorized integration PR [#45](https://github.com/abyhai/fidel/pull/45)
+merged as `808fa7da325290e5b2026cc6bcaf5be3617093e2`, after all six checks
+passed on corrected head `c0510ccd0bf9f653699004abd5595532b6353c51`, including
+both full browser/offline flows, Android and iOS. Phase 10 engineering is merged;
+educational review gates below remain unfulfilled. Do not claim approval from
+the engineering merge.
+
 Current follow-up: `feature/phase-10-durable-adaptation`, based on authorized
 foundation merge `aff59d2a572e7ae485576144b585d12fb0c551f1` (PR #44; all six
 checks passed). Completes the remaining engineering for retained per-target

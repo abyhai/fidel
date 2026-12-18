@@ -13,6 +13,7 @@ import 'core/localization/fidel_strings.dart';
 import 'features/games/game_screen.dart';
 import 'features/games/learner_switch_providers.dart';
 import 'features/home/adventure_home.dart';
+import 'features/adventure/adventure_providers.dart';
 import 'features/library/fidel_library.dart';
 import 'features/profiles/profile_screen.dart';
 import 'features/reading/reading_screen.dart';
@@ -56,7 +57,10 @@ class _FidelKidsAppState extends ConsumerState<FidelKidsApp>
 
   void select(int index) {
     if (!mounted || selected == index) return;
-    if (index == 0) ref.invalidate(homeRecommendationProvider);
+    if (index == 0) {
+      ref.invalidate(homeRecommendationProvider);
+      ref.invalidate(adventureViewProvider);
+    }
     audioContext.contextChanged();
     switchRequesters.exposureChanged();
     setState(() {
@@ -69,6 +73,7 @@ class _FidelKidsAppState extends ConsumerState<FidelKidsApp>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed && mounted) {
       ref.invalidate(homeRecommendationProvider);
+      ref.invalidate(adventureViewProvider);
     }
   }
 
