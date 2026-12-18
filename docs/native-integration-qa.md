@@ -1,10 +1,19 @@
 # Native integration and remaining acceptance
 
 Phase 18 adds `mobile/integration_test/native_learning_test.dart`, using the
-Flutter SDK's development-only integration test plugin. The existing learning,
+Flutter SDK's integration test dev dependency. The existing learning,
 durable-evidence, content and SQLite safety contracts accept an optional test
 registrar; their assertions and default VM/browser execution are preserved.
 Integration registration uses `testWidgets` so failures reach the SDK runner.
+
+The actual Flutter3.27 release device artifact also contains the native
+`integration_test.framework`; a dev dependency does not guarantee native binary
+exclusion on this SDK. Production `lib` does not import the Dart test binding.
+Inspection of the pinned SDK plugin shows local method-channel test-result and
+explicit screenshot handlers, with no network API or automatic capture. This
+is a component-inventory observation, not a claim of native runtime privacy
+certification. Its packaging/licensing remains in professional release review;
+do not describe the framework as absent from release artifacts.
 
 Learning/content fixtures use actual SQLite connections in uniquely named
 temporary directories. Reopen cases close and reopen files. Cleanup verifies

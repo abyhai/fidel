@@ -2,7 +2,7 @@
 
 Accepted main remains `a87b85e10beb5e491395b6397dcba88513657130`. The following
 work is in reviewable, stacked PRs and has not been merged. Review in the order
-shown; PR59 precedes PR58. Exact check snapshots are in
+shown; PR59 precedes PR58, followed by the compatible-library PR61. Exact check snapshots are in
 [engineering evidence](evidence/phases12-19/engineering-pr-checks.json).
 
 | Phase / PR | Source SHA | Delivered engineering |
@@ -20,11 +20,12 @@ shown; PR59 precedes PR58. Exact check snapshots are in
 | 18 / [57](https://github.com/abyhai/fidel/pull/57) | `123c38669624dc2651f609601e0495509c640bdb` | Real native SQLite contracts and assessed UI/isolation/restart integration on iOS |
 | 18 / [59](https://github.com/abyhai/fidel/pull/59) | `4be23e19c99d09323625b25a81c52108f6859851` | Same integration suite on Android emulator, with source/device/runtime reports |
 | 19 / [58](https://github.com/abyhai/fidel/pull/58) | `4715b2d0ad92dfb299e22b0482b085e4832a2287` | API 36 / Xcode 26 validation, unsigned release artifacts, artifact audits and draft store/support package |
+| 17 follow-up / [61](https://github.com/abyhai/fidel/pull/61) | `30c62ee8f5db372d6e1d56534dc881610a4ce9ba` | Compatible SQLite3.51.1 package/actual lock, runtime-floor verification and passing native/release checks |
 
 ## Actual QA results
 
-PRs47–57 and PR59 passed all their required exact-head checks. The snapshot
-records PR58's current state separately; no pending check is counted as passed.
+All fourteen engineering PRs listed above passed their required checks on the
+recorded source SHAs. The snapshot preserves the actual check URLs/results.
 The conditional manual CocoaPods lock artifact job is not a test and does not
 run on PR events. Actual test assertions remain enabled.
 
@@ -38,8 +39,16 @@ not native device evidence. [Actual logs](evidence/phases12-19/ios-43-cases.txt)
 [Android logs](evidence/phases12-19/android-43-cases.txt),
 [local probe](evidence/phases12-19/local-vm-probe.txt).
 
+The final compatible-library follow-up passes all 43 cases on Android API35
+and iOS26.2 with observed SQLite3.51.1 on both, plus 669 VM/377 each browser
+regressions and all seven required checks. [Android evidence](evidence/phases12-19/sqlite351-android-43-cases.txt),
+[iOS evidence](evidence/phases12-19/sqlite351-ios-43-cases.txt) and the
+[library update record](native-sqlite-library-update.md) include actual release
+hashes, ABI version markers, manifest and metadata results. Later SQLite fixes
+and the maintained SDK/binding migration still require review.
+
 Phase19 local tooling passes 91 Node tests and five Python artifact tests.
-Actual preliminary API36 debug/release builds and AAB metadata/hashes are in
+Actual API36/Xcode26 debug/release builds and artifact metadata/hashes are in
 [release toolchain evidence](release-toolchain.md). The observed 64-bit ELF
 segments are 16 KiB aligned; generated APK ZIP alignment and signed-store
 validation remain separate. Existing actual UI captures, PDFs and per-phase

@@ -51,6 +51,14 @@ Teacher package controls read the clipboard only on explicit Paste, validate bef
 
 The Phase 16 parent lifetime-access preparation stores offer/status/pending state only in application memory. Its default gateway is unavailable and no product IDs, store SDK, receipts, purchase credentials, secure offline cache or verification backend are configured. No child/profile ID is passed to purchase orchestration, and learning backups cannot supply entitlement state. Real store data flows, SDK disclosures, verification/cache and retention require another audit when those adapters are approved/implemented; see [purchase scope](lifetime-purchase-flow.md).
 
+Phase18 adds the SDK integration-test dev dependency and synthetic temporary
+test databases. Flutter3.27 also bundles its native integration-test framework
+in the observed release device app. Production Dart `lib` does not import the
+test binding; inspection of the pinned plugin found local test-result/explicit
+screenshot channel handlers and no network API or automatic capture. This SDK
+component is not counted among hosted pub packages and remains part of native
+component/license/professional review. See [actual scope](native-integration-qa.md).
+
 Phase 17 renderer-request checks found the pinned web engine fetching an implicit
 default font from Google despite bundled app fonts. The existing unmodified
 Nunito file now supplies that internal fallback; engine fallback lookup and the

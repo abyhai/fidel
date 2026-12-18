@@ -1,0 +1,32 @@
+{
+  "auditTime": "2026-12-18T20:59:07.689Z",
+  "pubLockSha256": "d656eac33d8e3c3e781ed48e95d6db3573cd536d6c5e8d02be0a48effbafcb21",
+  "applicationSources": 141,
+  "publicHostedPackages": 67,
+  "tripwireFindings": [],
+  "selectedPackages": [
+    {
+      "name": "sqlite3",
+      "version": "2.7.4",
+      "archiveSha256": "32b632dda27d664f85520093ed6f735ae5c49b5b75345afb8b19411bc59bb53d",
+      "licenseSha256": "67e5d73a3a0c6e41f33d688a672b1161bf7f16e04da9ae48a7a14f1ba7436a4d",
+      "licenseHeader": "MIT License\n\nCopyright (c) 2020 Simon Binder\n\nPermission is hereby granted, free of charge, to any person obtaining a copy",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "sqlite3_flutter_libs",
+      "version": "0.5.41",
+      "archiveSha256": "1e800ebe7f85a80a66adacaa6febe4d5f4d8b75f244e9838a27cb2ffc7aec08d",
+      "licenseSha256": "67e5d73a3a0c6e41f33d688a672b1161bf7f16e04da9ae48a7a14f1ba7436a4d",
+      "licenseHeader": "MIT License\n\nCopyright (c) 2020 Simon Binder\n\nPermission is hereby granted, free of charge, to any person obtaining a copy",
+      "review": "manual-review-required"
+    }
+  ],
+  "limits": [
+    "Tripwires do not prove absence of all network behavior or embedded secrets",
+    "Dart/native tripwires and web source hashes; loader policy and runtime requests have separate checks",
+    "Native/Flutter/OS dependencies and actual release binaries require separate review",
+    "License headers/hashes are inventory, not license approval",
+    "No legal compliance or store-readiness determination"
+  ]
+}

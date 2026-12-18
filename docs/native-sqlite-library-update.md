@@ -47,8 +47,25 @@ the Podfile checksum. Exact lock SHA256:
 The [actual diff](evidence/native-sqlite-library-update/actual-lock.patch) is
 retained. Native integration now also requires runtime SQLite >=3.51.1 so an
 accidentally linked older system/plugin copy cannot pass unnoticed.
-Native runtime/artifact results remain pending; prior 43-case native passes on
-3.49.x establish the baseline, not this dependency update's result.
+At PR creation, new native results were pending; the 3.49.x passes were the
+baseline. Final results follow.
+
+On exact source `30c62ee8f5db372d6e1d56534dc881610a4ce9ba`, all seven required
+checks pass, including all 43 integration cases on Android API35 and iOS26.2,
+with observed runtime SQLite3.51.1 on both platforms. The updated
+unsigned AAB passes bundletool validation and the native alignment audit; its
+hash is `0634ba7cd4da7270ee159c77cb69622bc4b5235d2d9121031a0f4fbe7e77dfa8`.
+[Actual ABI markers](evidence/phases12-19/sqlite351-release-library-markers.json)
+show the expected version/source ID in all three supported native ABIs; the
+[decoded release manifest](evidence/phases12-19/sqlite351-android-release-manifest-report.json)
+retains minimum21/target36, backup enabled, no debug flag and no internet
+permission. The unsigned iOS device-app tar also passed build/metadata/source
+checks; its hash is `229dad72d48ff43e1677d02e03b689f583c7b23e1991169a0f4810c6ccd03e86`.
+[Actual iOS metadata](evidence/phases12-19/sqlite351-ios-release-audit.json),
+[Android cases](evidence/phases12-19/sqlite351-android-43-cases.txt) and
+[iOS cases](evidence/phases12-19/sqlite351-ios-43-cases.txt) retain the evidence.
+The app/framework declarations remain iOS12; physical older-OS validation is
+pending. These are unsigned review artifacts, not store or security approval.
 Local analysis and all 669 VM regressions pass. The first review-artifact
 resolution correctly refused to retain the incompatible old 3.49.2 lock. The
 manual artifact-only producer now uses targeted `pod update sqlite3

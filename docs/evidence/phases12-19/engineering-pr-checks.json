@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-18T20:50:16.290896+00:00",
+  "capturedAt": "2026-12-18T21:27:31.602501+00:00",
   "acceptedMain": "a87b85e10beb5e491395b6397dcba88513657130",
   "mainChanged": false,
   "manualLockArtifactJob": "Not run on PR events; this is not a skipped test",
@@ -590,7 +590,7 @@
     {
       "baseRefName": "feature/phase-18-android-integration",
       "headRefOid": "4715b2d0ad92dfb299e22b0482b085e4832a2287",
-      "isDraft": true,
+      "isDraft": false,
       "number": 58,
       "title": "Phase 19: current store SDKs and unsigned release review builds",
       "url": "https://github.com/abyhai/fidel/pull/58",
@@ -633,19 +633,19 @@
         {
           "id": 155437359986,
           "name": "ios",
-          "status": "in_progress",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "details_url": "https://github.com/abyhai/fidel/actions/runs/50382095150/job/155437359986"
         },
         {
-          "id": 155448639153,
+          "id": 155451237592,
           "name": "android-integration",
-          "status": "in_progress",
-          "conclusion": null,
-          "details_url": "https://github.com/abyhai/fidel/actions/runs/50382095207/job/155448639153"
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50382095207/job/155451237592"
         }
       ],
-      "allRequiredChecksPassed": false
+      "allRequiredChecksPassed": true
     },
     {
       "baseRefName": "feature/phase-18-native-integration",
@@ -703,6 +703,66 @@
           "status": "completed",
           "conclusion": "success",
           "details_url": "https://github.com/abyhai/fidel/actions/runs/50382043944/job/155437180494"
+        }
+      ],
+      "allRequiredChecksPassed": true
+    },
+    {
+      "baseRefName": "feature/phase-19-release-toolchain",
+      "headRefOid": "30c62ee8f5db372d6e1d56534dc881610a4ce9ba",
+      "isDraft": false,
+      "number": 61,
+      "title": "Update compatible native SQLite libraries with actual runtime verification",
+      "url": "https://github.com/abyhai/fidel/pull/61",
+      "requiredChecks": [
+        {
+          "id": 155457517971,
+          "name": "planning-docs",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50387834340/job/155457517971"
+        },
+        {
+          "id": 155457516655,
+          "name": "test",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50387834183/job/155457516655"
+        },
+        {
+          "id": 155457517644,
+          "name": "browser (chrome)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50387834273/job/155457517644"
+        },
+        {
+          "id": 155457517012,
+          "name": "browser (edge)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50387834273/job/155457517012"
+        },
+        {
+          "id": 155457517590,
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50387834175/job/155457517590"
+        },
+        {
+          "id": 155457517053,
+          "name": "ios",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50387834175/job/155457517053"
+        },
+        {
+          "id": 155457518894,
+          "name": "android-integration",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50387834544/job/155457518894"
         }
       ],
       "allRequiredChecksPassed": true

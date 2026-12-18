@@ -1,0 +1,57 @@
+{
+  "sourceSha": "30c62ee8f5db372d6e1d56534dc881610a4ce9ba",
+  "artifactId": 17268217982,
+  "declaredBundleMinimums": [
+    {
+      "path": "Runner.app/Info.plist",
+      "minimumOsVersion": "12.0",
+      "sdk": "iphoneos26.2"
+    },
+    {
+      "path": "Runner.app/Frameworks/audio_session.framework/Info.plist",
+      "minimumOsVersion": "12.0",
+      "sdk": "iphoneos26.2"
+    },
+    {
+      "path": "Runner.app/Frameworks/path_provider_foundation.framework/Info.plist",
+      "minimumOsVersion": "12.0",
+      "sdk": "iphoneos26.2"
+    },
+    {
+      "path": "Runner.app/Frameworks/path_provider_foundation.framework/path_provider_foundation_privacy.bundle/Info.plist",
+      "minimumOsVersion": "12.0",
+      "sdk": "iphoneos26.2"
+    },
+    {
+      "path": "Runner.app/Frameworks/App.framework/Info.plist",
+      "minimumOsVersion": "12.0",
+      "sdk": null
+    },
+    {
+      "path": "Runner.app/Frameworks/Flutter.framework/Info.plist",
+      "minimumOsVersion": "12.0",
+      "sdk": null
+    },
+    {
+      "path": "Runner.app/Frameworks/just_audio.framework/Info.plist",
+      "minimumOsVersion": "12.0",
+      "sdk": "iphoneos26.2"
+    },
+    {
+      "path": "Runner.app/Frameworks/sqlite3.framework/Info.plist",
+      "minimumOsVersion": "12.0",
+      "sdk": "iphoneos26.2"
+    },
+    {
+      "path": "Runner.app/Frameworks/integration_test.framework/Info.plist",
+      "minimumOsVersion": "12.0",
+      "sdk": "iphoneos26.2"
+    },
+    {
+      "path": "Runner.app/Frameworks/sqlite3_flutter_libs.framework/Info.plist",
+      "minimumOsVersion": "12.0",
+      "sdk": "iphoneos26.2"
+    }
+  ],
+  "physicalOlderOsTested": false
+}

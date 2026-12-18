@@ -23,7 +23,28 @@ bundle. Device-app metadata is labeled separately from simulator metadata.
 Generated APK ZIP alignment, a signed archive and physical-device acceptance
 still require separate evidence.
 
-## Actual preliminary results
+## Final toolchain results and preliminary history
+
+Final source `4715b2d0ad92dfb299e22b0482b085e4832a2287` passed all seven
+required checks, including 43 cases on Android and iOS26.2, 669 VM/377 each
+browser regressions and both unsigned release builds. The final AAB hash is
+`5cf3f2b36da12aaab808938a04600be5bee2cb918201e426e7a015a7244b5876`;
+the unsigned device-app tar hash is
+`299b4557f12275a077093769875ab27c3c07aa5ce08a2243c1a07b56c10e53de`.
+The [final AAB inventory](evidence/phases12-19/final-android-release-audit.json)
+and [device metadata](evidence/phases12-19/final-ios-release-audit.json) retain
+the observations. The decoded [release manifest](evidence/phases12-19/android-release-manifest-report.json)
+reports minimum21/target36, backup enabled, no debug flag and no internet
+permission. Official bundletool1.18.3, verified against its published SHA256,
+validated the bundle. [Declared device/framework minimums](evidence/phases12-19/ios-release-minimums.json)
+remain iOS12; physical older-OS support is not established by metadata.
+The SDK's native integration-test framework is also bundled by Flutter3.27;
+[its actual scope](native-integration-qa.md) is recorded rather than claiming
+that a dev dependency is automatically absent from release.
+
+The compatible [SQLite follow-up](native-sqlite-library-update.md) is separate
+from this frozen toolchain candidate. Signed/store/device/human acceptance and
+later native maintenance remain open.
 
 On code candidate `5c43dfa`, [native run 50379787418](https://github.com/abyhai/fidel/actions/runs/50379787418)
 built Android debug and unsigned release AAB successfully. The archived checkout
@@ -34,9 +55,9 @@ hash is `662ad26e1219f0fcbc9030be45f70799e973553ad6266e64a89382ecf79b889d`.
 Its [actual inventory](evidence/phase19-toolchain/initial-release-bundle-audit.json)
 contains ten native libraries, all observed 64-bit load segments aligned to
 16 KiB, with no JAR signature entries. This is not a signed/store validation.
-The Xcode 26 simulator build passed; native runtime/device-release results and
-the final updated candidate remain pending. Local tooling passes 91 Node and
-five Python tests; static native guards and planning checks pass.
+The preliminary Xcode26 simulator build passed. The final candidate results
+above supersede its then-pending runtime/device-release status. Local tooling
+passes 91 Node and five Python tests; native guards and planning checks pass.
 
 ## Why these versions
 
