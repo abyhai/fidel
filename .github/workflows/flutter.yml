@@ -40,6 +40,6 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - run: flutter pub get --enforce-lockfile
-      - run: dart format --output=none --set-exit-if-changed lib test tool
+      - run: dart format --output=none --set-exit-if-changed lib test tool integration_test
       - run: flutter analyze
       - run: flutter test

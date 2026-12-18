@@ -2,8 +2,12 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fidel_kids/core/content/content_repository.dart';
 import 'content_fixture.dart';
+import 'learning_repository_contract.dart' show ContractTestRegistrar;
 
-void contentRepositoryContract(Future<ContentStorage> Function() open) {
+void contentRepositoryContract(Future<ContentStorage> Function() open,
+    {ContractTestRegistrar? testRegistrar}) {
+  final ContractTestRegistrar testCase = testRegistrar ??
+      (description, body, {skip}) => test(description, body, skip: skip);
   late ContentStorage storage;
   late ContentRepository repository;
   setUp(() async {
@@ -11,7 +15,7 @@ void contentRepositoryContract(Future<ContentStorage> Function() open) {
     repository = ContentRepository(storage);
   });
   tearDown(() => repository.close());
-  test(
+  testCase(
       'empty is safe; activation is idempotent and explicit rollback retains history',
       () async {
     expect((await repository.load()).active, isNull);
@@ -31,7 +35,7 @@ void contentRepositoryContract(Future<ContentStorage> Function() open) {
     await repository.rollback();
     expect((await repository.load()).active!.version, 2);
   });
-  test(
+  testCase(
       'same version different digest rejected; invalid import preserves active',
       () async {
     await repository.activate(reviewedContentFixture().encode());
@@ -44,7 +48,7 @@ void contentRepositoryContract(Future<ContentStorage> Function() open) {
         repository.activate('{"schemaVersion":0}'), throwsFormatException);
     expect(await storage.read(), before);
   });
-  test('storage failure rolls back the whole mutation', () async {
+  testCase('storage failure rolls back the whole mutation', () async {
     await repository.activate(reviewedContentFixture().encode());
     final before = await storage.read();
     await expectLater(
@@ -52,7 +56,8 @@ void contentRepositoryContract(Future<ContentStorage> Function() open) {
         throwsFormatException);
     expect(await storage.read(), before);
   });
-  test('corrupt active recovers previous offline and preserves damaged storage',
+  testCase(
+      'corrupt active recovers previous offline and preserves damaged storage',
       () async {
     await repository.activate(reviewedContentFixture().encode());
     await repository.activate(reviewedContentFixture(version: 2).encode());
@@ -70,7 +75,7 @@ void contentRepositoryContract(Future<ContentStorage> Function() open) {
     await repository.rollback();
     expect((await repository.load()).active!.version, 1);
   });
-  test(
+  testCase(
       'no valid package falls back to bundled content without clearing evidence',
       () async {
     await repository.activate(reviewedContentFixture().encode());
@@ -84,7 +89,7 @@ void contentRepositoryContract(Future<ContentStorage> Function() open) {
     expect(await storage.read(), isNotNull);
     await expectLater(repository.rollback(), throwsFormatException);
   });
-  test('unknown storage schema fails visibly and cannot be overwritten',
+  testCase('unknown storage schema fails visibly and cannot be overwritten',
       () async {
     await storage.update((_) =>
         '{"schemaVersion":"2","active":null,"previous":null,"identities":{},"versions":{}}');

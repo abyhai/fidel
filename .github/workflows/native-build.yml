@@ -9,6 +9,37 @@ on:
 permissions:
   contents: read
 jobs:
+  ios-lock-preview:
+    # Review artifact only: normal validation still requires --deployment.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: macos-15
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+      COCOAPODS_DISABLE_STATS: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.27.4'
+          channel: stable
+      - name: Generate a reviewable SDK integration lock
+        working-directory: mobile
+        shell: bash
+        run: |
+          set -euo pipefail
+          flutter pub get --enforce-lockfile
+          (cd ios && pod install)
+          mkdir -p build/lock-preview
+          cp ios/Podfile.lock build/lock-preview/Podfile.lock
+          git diff -- ios/Podfile.lock > build/lock-preview/review.patch
+          git rev-parse HEAD > build/lock-preview/source-sha.txt
+          shasum -a 256 ios/Podfile.lock > build/lock-preview/sha256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reviewed-sdk-lock-${{ github.sha }}
+          path: mobile/build/lock-preview/
+          if-no-files-found: error
+          retention-days: 7
   android:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -112,6 +143,13 @@ jobs:
           device_id="$(node -e 'const fs=require("node:fs");const data=JSON.parse(fs.readFileSync("build/native-validation/ios/simulators.json","utf8"));const device=(data.devices["com.apple.CoreSimulator.SimRuntime.iOS-18-5"]??[]).find(device=>device.isAvailable&&device.name.startsWith("iPhone"));if(!device)throw new Error("Reviewed iOS 18.5 iPhone simulator unavailable");process.stdout.write(device.udid);')"
           printf '%s\n' "$device_id" > build/native-validation/ios/test-device.txt
           xcodebuild test -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -destination "platform=iOS Simulator,id=$device_id" -resultBundlePath build/native-validation/ios/RunnerTests.xcresult CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/native-validation/ios/native-tests.log
+      - name: Test real SQLite contracts and assessed UI on the simulator
+        timeout-minutes: 15
+        shell: bash
+        run: |
+          set -euo pipefail
+          device_id="$(cat build/native-validation/ios/test-device.txt)"
+          flutter test integration_test/native_learning_test.dart --device-id="$device_id" --no-pub --reporter expanded 2>&1 | tee build/native-validation/ios/learning-integration.log
       - name: Record structured native test results
         if: always()
         shell: bash

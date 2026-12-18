@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-18 — Native integration QA preparation
+
+- Reused persistence/security regression contracts in SDK integration tests with isolated native SQLite files and an actual assisted/independent UI restart case.
+- Added simulator execution, a review-only CocoaPods lock artifact job and an explicit physical-device/accessibility/family-beta matrix. Native execution remains pending until actual results are recorded.
+
 ## 2026-12-18 — Native SQLite connection safety
 
 - Enabled defensive/untrusted-schema safeguards, disabled extension loading and double-quoted string literals on learning/content connections before schema access.
