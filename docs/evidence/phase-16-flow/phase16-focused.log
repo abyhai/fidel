@@ -1,0 +1,15 @@
+00:00 +0: loading J:/fidel/fidel/mobile/test/lifetime_purchase_test.dart
+00:00 +0: J:/fidel/fidel/mobile/test/lifetime_purchase_test.dart: missing or invalid owner SKU cannot query, restore or purchase
+00:00 +1: J:/fidel/fidel/mobile/test/lifetime_purchase_test.dart: price comes only from the matching store SKU and stale offer is cleared
+00:00 +2: J:/fidel/fidel/mobile/test/lifetime_purchase_test.dart: PurchaseOutcome.cancelled never grants access
+00:00 +3: J:/fidel/fidel/mobile/test/lifetime_purchase_test.dart: PurchaseOutcome.pending never grants access
+00:00 +4: J:/fidel/fidel/mobile/test/lifetime_purchase_test.dart: PurchaseOutcome.failed never grants access
+00:00 +5: J:/fidel/fidel/mobile/test/lifetime_purchase_test.dart: callback requires trusted verification; unavailable differs from no purchase
+00:00 +6: J:/fidel/fidel/mobile/test/lifetime_purchase_test.dart: pending and interrupted transactions cannot issue a second purchase
+00:00 +7: J:/fidel/fidel/mobile/test/lifetime_purchase_test.dart: concurrent clicks serialize and disposal cannot publish a late callback
+00:00 +8: J:/fidel/fidel/mobile/test/lifetime_purchase_test.dart: verification outage retains verified access and never alters sample access
+00:00 +9: J:/fidel/fidel/mobile/test/lifetime_purchase_test.dart: production default is explicitly unavailable, never a success mock
+00:01 +10: J:/fidel/fidel/mobile/test/lifetime_access_screen_test.dart: Family purchase controls require grown-up interaction and default preview cannot grant access
+00:03 +11: J:/fidel/fidel/mobile/test/lifetime_access_screen_test.dart: store price/pending/restore/revocation stays adult-only and preserves history at 320px/200%, am false
+00:03 +12: J:/fidel/fidel/mobile/test/lifetime_access_screen_test.dart: store price/pending/restore/revocation stays adult-only and preserves history at 320px/200%, am true
+00:03 +13: All tests passed!

@@ -13,6 +13,7 @@ import 'grown_up_challenge_test.dart' as grownups;
 import 'localization_test.dart' as localization;
 import 'content_package_test.dart' as content_package;
 import 'lesson_matching_test.dart' as lesson_matching;
+import 'lifetime_purchase_test.dart' as lifetime_purchase;
 import 'browser/content_repository_test.dart' as content_repository;
 import 'reading_catalog_test.dart' as reading_catalog;
 import 'story_forest_test.dart' as story_forest;
@@ -50,6 +51,7 @@ void main() {
   group('Bilingual catalog and plural messages', localization.main);
   group('Data-only content authoring and review', content_package.main);
   group('Reviewed lesson matching configuration', lesson_matching.main);
+  group('Trusted lifetime purchase orchestration', lifetime_purchase.main);
   group('Offline content installation', content_repository.main);
   group('Reading package review gates', reading_catalog.main);
   group('Offline story reader', story_forest.main);

@@ -148,6 +148,71 @@ const fidelMessages = <String, (String, String, int)>{
   "nav.play": ("Play", "ጨዋታ", 0),
   "nav.read": ("Read", "ንባብ", 0),
   "pending": ("Coming soon", "በቅርቡ", 0),
+  "purchase.boundary": (
+    "For grown-ups. No ads or subscriptions. A purchase uses your device’s store account. Restore with the same store account; purchases on different platforms are not automatically linked. Purchases do not move or erase learner history. You can keep using the sample while a purchase is pending or cannot be checked.",
+    "ለአዋቂዎች። ማስታወቂያ ወይም ምዝገባ የለም። ግዢ የመሣሪያዎን የመደብር መለያ ይጠቀማል። በዚያው የመደብር መለያ መልሰው ያግኙ፤ በተለያዩ መድረኮች ያሉ ግዢዎች በራስ ሰር አይገናኙም። ግዢዎች የተማሪ ታሪክን አያንቀሳቅሱም ወይም አያጠፉም። ግዢ በመጠባበቅ ላይ ሲሆን ወይም ማረጋገጥ ሳይቻል ናሙናውን መጠቀም ይችላሉ።",
+    0
+  ),
+  "purchase.buy": ("Unlock once for {p0}", "ለአንድ ጊዜ በ{p0} ክፈት", 1),
+  "purchase.cancelled": (
+    "Purchase cancelled. Your learning history is unchanged.",
+    "ግዢው ተሰርዟል። የትምህርት ታሪክዎ አልተቀየረም።",
+    0
+  ),
+  "purchase.checking": ("Checking the store", "መደብሩን በማረጋገጥ ላይ", 0),
+  "purchase.failed": (
+    "The purchase did not complete. Check the store and try again.",
+    "ግዢው አልተጠናቀቀም። መደብሩን አረጋግጠው እንደገና ይሞክሩ።",
+    0
+  ),
+  "purchase.model": (
+    "Free sample, one-time lifetime unlock",
+    "ነፃ ናሙና፣ አንድ ጊዜ የሚገዛ የዕድሜ ልክ አገልግሎት",
+    0
+  ),
+  "purchase.no_purchase": (
+    "The store confirmed no current lifetime purchase for this account.",
+    "መደብሩ ለዚህ መለያ የአሁኑ የዕድሜ ልክ ግዢ እንደሌለ አረጋግጧል።",
+    0
+  ),
+  "purchase.offer_unavailable": (
+    "No purchase offer is available right now. You can keep learning.",
+    "አሁን የግዢ አማራጭ የለም። መማርዎን መቀጠል ይችላሉ።",
+    0
+  ),
+  "purchase.pending": (
+    "Waiting for the store to confirm the purchase. You can return later and restore to check again.",
+    "መደብሩ ግዢውን እስኪያረጋግጥ እየተጠበቀ ነው። ቆይተው በመመለስ እንደገና ለማረጋገጥ መልሰው ማግኘት ይችላሉ።",
+    0
+  ),
+  "purchase.refresh": ("Check available offer", "ያለውን የግዢ አማራጭ አረጋግጥ", 0),
+  "purchase.restore": ("Restore lifetime purchase", "የዕድሜ ልክ ግዢን መልሰህ አግኝ", 0),
+  "purchase.status_free": (
+    "Sample access is available.",
+    "የናሙና አገልግሎት ይገኛል።",
+    0
+  ),
+  "purchase.status_lifetime": (
+    "Lifetime access is available.",
+    "የዕድሜ ልክ አገልግሎት ይገኛል።",
+    0
+  ),
+  "purchase.status_unknown": (
+    "Lifetime access has not been verified.",
+    "የዕድሜ ልክ አገልግሎት ገና አልተረጋገጠም።",
+    0
+  ),
+  "purchase.title": ("Lifetime access", "የዕድሜ ልክ አገልግሎት", 0),
+  "purchase.verification_unavailable": (
+    "Purchase access could not be verified. This does not mean that no purchase exists. This check does not change previously verified access. Try restoring again later.",
+    "የግዢ አገልግሎትን ማረጋገጥ አልተቻለም። ይህ ግዢ የለም ማለት አይደለም። ይህ ማረጋገጫ ቀድሞ የተረጋገጠውን አገልግሎት አይቀይርም። ቆይተው እንደገና መልሰው ለማግኘት ይሞክሩ።",
+    0
+  ),
+  "purchase.verified": (
+    "Lifetime access verified.",
+    "የዕድሜ ልክ አገልግሎት ተረጋግጧል።",
+    0
+  ),
   "s_004dd4982bca": ("Fewer animated movements.", "የምስሎች እንቅስቃሴ ይቀንሳል።", 0),
   "s_006e1d345c87": ("One family. Seven stops.", "ሰባቱን ፊደሎች እንማር።", 0),
   "s_01efb466d429": (

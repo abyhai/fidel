@@ -16,6 +16,7 @@ import '../games/learner_switch_providers.dart';
 import 'learning_report_screen.dart';
 import 'backup_screen.dart';
 import '../teacher/teacher_screen.dart';
+import 'lifetime_access_screen.dart';
 
 export '../../core/journey/journey_controller.dart' show activeChildProvider;
 
@@ -286,6 +287,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                               }))
                     else ...[
                       _preferences(journey),
+                      OutlinedButton(
+                          onPressed: saving
+                              ? null
+                              : () => Navigator.of(context).push(
+                                  MaterialPageRoute<void>(
+                                      builder: (_) =>
+                                          const LifetimeAccessScreen())),
+                          child: Text(tr('purchase.title'))),
                       OutlinedButton(
                           onPressed: saving
                               ? null

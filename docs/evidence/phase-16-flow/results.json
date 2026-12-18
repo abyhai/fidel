@@ -1,0 +1,67 @@
+{
+  "productionBilling": "not enabled",
+  "edge": 377,
+  "smokeBuildSeconds": 64.1,
+  "offlineAssets": 41,
+  "base": "906659a0e885583cc83df1dd207fd4f752bf64f6",
+  "formatted": 232,
+  "reviewedTranslations": 0,
+  "secureCache": "not implemented",
+  "native": 661,
+  "translationMessages": 436,
+  "focused": 13,
+  "node": 78,
+  "storeSandbox": "not run - no IDs/config/adapter",
+  "sources": [
+    {
+      "sha256": "ed48f01d6721370c1ba70fc02553984555c7f03efaf29fae50c6497fa9158ed2",
+      "path": "mobile/lib/core/entitlements/lifetime_entitlement.dart"
+    },
+    {
+      "sha256": "58e366191fe18c7d645d4642c78988a78647416ceb7da4ff460650bab15f2889",
+      "path": "mobile/lib/core/entitlements/lifetime_purchase_controller.dart"
+    },
+    {
+      "sha256": "a3445a4bcf95f1549d79e8f5aef4ec27766bb6017be7bdde3c20c3deada41a2e",
+      "path": "mobile/lib/core/entitlements/purchase_gateway.dart"
+    },
+    {
+      "sha256": "21a523828f18c2ca405dbfc6d815e6582a949e36bd12894ce047973596d89eb1",
+      "path": "mobile/lib/core/entitlements/purchase_providers.dart"
+    },
+    {
+      "sha256": "106b6b2dd3451cb307345b490be1c1ae02fb7cf452eba58d692ccc00abe5f11a",
+      "path": "mobile/lib/features/profiles/lifetime_access_screen.dart"
+    },
+    {
+      "sha256": "ce8032f4784f5149910ed427d3734ca5710ac9c47fb34beac3b83d2668199192",
+      "path": "mobile/lib/features/profiles/profile_screen.dart"
+    },
+    {
+      "sha256": "f3e9a85826434655a7e993b6008835e896985be29a8b9391b798f2d006e61bff",
+      "path": "mobile/lib/core/localization/messages.json"
+    },
+    {
+      "sha256": "8d2667f7db972d7df90866c4d95c44d2406e955cf05217a0efa85ce278338cdb",
+      "path": "mobile/lib/core/localization/messages.g.dart"
+    },
+    {
+      "sha256": "69162d4f679afb32cc51bdedb32670a36f53af5b8beb89122fa167e7d32be557",
+      "path": "mobile/test/lifetime_purchase_test.dart"
+    },
+    {
+      "sha256": "8b644c956d301edd94880fcc18c6273730edb7f7e383835549b98230c9b1bda7",
+      "path": "mobile/test/lifetime_access_screen_test.dart"
+    },
+    {
+      "sha256": "4e62ec37579bb6d12b7522312b55ce8d7bed286b93ade8628f19ad2725413bf3",
+      "path": "mobile/test/browser_repository_test.dart"
+    },
+    {
+      "sha256": "3a530f5b502a465c1a4f34e54994bebeae98b7e6bb0948e5f9f14ee3c0f813e4",
+      "path": "tool/run-web-smoke.mjs"
+    }
+  ],
+  "productionBuildSeconds": 76.1,
+  "chrome": 377
+}

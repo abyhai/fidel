@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18 — Parent lifetime-access flow preparation
+
+- Added grown-up-gated, bilingual store-offer/restore UI and serialized purchase orchestration that cannot grant access from a callback, pending payment or unavailable verification.
+- Added matching SKU/store-price checks, cancellation/interruption handling, duplicate prevention and authoritative entitlement reconciliation tests with unchanged learner history.
+- Production gateway stays explicitly unavailable. Official adapters, secure cache, pricing/IDs and real sandbox verification remain blocked; see [scope and store requirements](docs/lifetime-purchase-flow.md).
+
 ## 2026-12-18 — Gated package controls and reviewed lesson practice
 
 - Added explicit package paste/preview, source/reviewer evidence, confirmed activation/rollback and local export under Teacher controls, with draft bilingual copy.
