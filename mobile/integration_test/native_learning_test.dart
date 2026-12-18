@@ -201,6 +201,8 @@ void main() {
     await tester.pumpWidget(UncontrolledProviderScope(
         container: container, child: const FidelKidsApp()));
     await tester.pumpAndSettle();
+    // A new app instance starts on Home; reopen the lazily constructed Play tab.
+    await _tap(tester, find.text('Play'));
     expect(find.text('Let’s play'), findsWidgets);
     expect((await repository.exportArchive()).encode(), archive);
     expect(tester.takeException(), isNull);
