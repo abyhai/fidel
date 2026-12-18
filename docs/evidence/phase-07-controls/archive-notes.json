@@ -1,0 +1,46 @@
+{
+  "recordedAtUtc": "2026-12-18T00:15:15.7611745Z",
+  "normalizations": [
+    {
+      "path": "analyze.txt",
+      "change": "Removed terminal trailing spaces only; original bytes preserved in .raw.gz",
+      "rawSha256": "f79e100f6d5fcfe100b6f46f6e903e2b6d40423c76744c7bd343e684173a7df9",
+      "readableSha256": "5d88fe8eec1d058afbc6c8ee3ffde9681796b5f95494700c17b1bac51a41966c"
+    },
+    {
+      "path": "focused-tests-initial.txt",
+      "change": "Removed terminal trailing spaces only; original bytes preserved in .raw.gz",
+      "rawSha256": "d618a3610cd79f28c2807947efdcdcbb3385ed6dcc4b9ff4d84fb8e419b92ff3",
+      "readableSha256": "635dfc6a8bf606b908a17de401744326d12bac64778e532f5c441ec1d9facbd5"
+    },
+    {
+      "path": "native-tests-initial-diagnostic.txt",
+      "change": "Removed terminal trailing spaces only; original bytes preserved in .raw.gz",
+      "rawSha256": "cc26805c48bdbb9d6b9d7a9d61bb33254f13205f710d8cf07e40c550433ea44e",
+      "readableSha256": "963245328c2411470285b95b0f43411bdd3c01f528ae244fecf4179910ddd26f"
+    },
+    {
+      "path": "production-build.txt",
+      "change": "Removed terminal trailing spaces only; original bytes preserved in .raw.gz",
+      "rawSha256": "41d894e5614269b5934475709a90762aaf8a98c47be362376d0c1e77b4a40a22",
+      "readableSha256": "4f91653fc0162cb1e64a47305a573b6f8aacb52c8fc4a98ee4a65d90ecb800fb"
+    },
+    {
+      "path": "smoke-build.txt",
+      "change": "Removed terminal trailing spaces only; original bytes preserved in .raw.gz",
+      "rawSha256": "c4ea38ba076fcea47dda37c1df17ef5f240c308c87b222a0f668df73253af0b4",
+      "readableSha256": "71f4e11da391b09dc33aebe5e5139697da3bbdfd9390b0e66761f7d983ba15f9"
+    },
+    {
+      "path": "train-semantics-red.txt",
+      "change": "Removed terminal trailing spaces only; original bytes preserved in .raw.gz",
+      "rawSha256": "3ee1c7383e3ed0c3b903760f2cf956949e0f5fa3c17a99d5094c5ed99cd8632b",
+      "readableSha256": "742f41d161355c2c9e4abb23f5b4124b9b11e04960392a25d493759e20e0f884"
+    }
+  ],
+  "additionalChecks": [
+    "Planning-document regression suite:12/12 passed after normal child-process access. Initial sandbox invocation could not spawn Node worker (EPERM); no assertion ran or changed.",
+    "Actual repository planning check passed25documents/phases00-19/local links/status consistency."
+  ],
+  "scope": "Application/test inputs remain exactly ed7dc82. Documentation-only reconciliation and archived readable log padding do not change validated runtime."
+}

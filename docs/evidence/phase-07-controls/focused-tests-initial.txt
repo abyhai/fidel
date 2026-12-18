@@ -1,0 +1,120 @@
+00:00 +0: loading J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart
+00:00 +0: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: matching pause/resume keeps support and fences old callbacks: false
+00:01 +1: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: covered Word retirement still acknowledges but does not change word
+00:02 +2: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: covered Word retirement still acknowledges but does not change word
+00:02 +3: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: covered Word retirement still acknowledges but does not change word
+00:03 +4: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: Practice system Back retries abandonment before popping: lost=false
+00:03 +5: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: Train pause hides cars and keeps hint, retry and used controls
+00:03 +6: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: Train pause hides cars and keeps hint, retry and used controls
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following StateError was thrown running a test:
+Bad state: No element
+
+When the exception was thrown, this was the stack:
+#0      Iterable.single (dart:core/iterable.dart:675:25)
+#1      WidgetController.element (package:flutter_test/src/controller.dart:872:30)
+#2      WidgetController.dragUntilVisible.<anonymous closure> (package:flutter_test/src/controller.dart:2231:38)
+<asynchronous suspension>
+#3      TestAsyncUtils.guard.<anonymous closure> (package:flutter_test/src/test_async_utils.dart:120:7)
+<asynchronous suspension>
+#4      WidgetController.scrollUntilVisible.<anonymous closure> (package:flutter_test/src/controller.dart:2197:7)
+<asynchronous suspension>
+#5      TestAsyncUtils.guard.<anonymous closure> (package:flutter_test/src/test_async_utils.dart:120:7)
+<asynchronous suspension>
+#6      _tap (file:///J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart:21:5)
+<asynchronous suspension>
+#7      main.<anonymous closure> (file:///J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart:108:7)
+<asynchronous suspension>
+#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:189:15)
+<asynchronous suspension>
+#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1027:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  Train pause hides cars and keeps hint, retry and used controls
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:04 +6 -1: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: Practice system Back retries abandonment before popping: lost=true
+00:04 +6 -1: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: Train pause hides cars and keeps hint, retry and used controls [E]
+  Test failed. See exception logs above.
+  The test description was: Train pause hides cars and keeps hint, retry and used controls
+
+00:04 +7 -1: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: Word resume keeps used tile IDs and fences a captured word navigation
+00:05 +8 -1: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: pending final finish cannot be replaced by Pause, Restart or Back
+00:05 +9 -1: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: Word navigation waits for exact abandon ACK, lost false
+00:05 +10 -1: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: Practice keeps original learner and never auto-starts a changed destination
+00:06 +11 -1: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: Practice keeps original learner and never auto-starts a changed destination
+00:06 +12 -1: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: Word navigation waits for exact abandon ACK, lost true
+00:06 +13 -1: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: invalidating a pending Practice leave clears navigation intent: expiry=false
+00:06 +14 -1: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: Train restart ends old round before returning to intro, lost true
+00:07 +15 -1: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: invalidating a pending Practice leave clears navigation intent: expiry=true
+00:07 +16 -1: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: Train system Back remains on route until the lost abandon reply retries
+00:07 +16 -1: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: matching controls and confirmation fit320px2xtext: AM=false
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: null
+  Actual: FlutterError:<A RenderFlex overflowed by 31 pixels on the bottom.>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart:383:11)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:189:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1027:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart line 383
+The test description was:
+  matching controls and confirmation fit320px2xtext: AM=false
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:07 +16 -2: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: Train system Back remains on route until the lost abandon reply retries
+00:07 +16 -2: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: matching controls and confirmation fit320px2xtext: AM=false [E]
+  Test failed. See exception logs above.
+  The test description was: matching controls and confirmation fit320px2xtext: AM=false
+
+00:07 +17 -2: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: matching controls and confirmation fit320px2xtext: AM=true
+00:08 +18 -2: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: matching controls and confirmation fit320px2xtext: AM=true
+00:08 +19 -2: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: a global preference write prevents old Word pause and navigation callbacks
+00:08 +20 -2: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: hidden retained root game never retires for another pop handler
+00:08 +21 -2: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: Train lifecycle controls support320px and2x text, Amharic false
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following StateError was thrown running a test:
+Bad state: No element
+
+When the exception was thrown, this was the stack:
+#0      Iterable.single (dart:core/iterable.dart:675:25)
+#1      WidgetController.element (package:flutter_test/src/controller.dart:872:30)
+#2      WidgetController.dragUntilVisible.<anonymous closure> (package:flutter_test/src/controller.dart:2231:38)
+<asynchronous suspension>
+#3      TestAsyncUtils.guard.<anonymous closure> (package:flutter_test/src/test_async_utils.dart:120:7)
+<asynchronous suspension>
+#4      WidgetController.scrollUntilVisible.<anonymous closure> (package:flutter_test/src/controller.dart:2197:7)
+<asynchronous suspension>
+#5      TestAsyncUtils.guard.<anonymous closure> (package:flutter_test/src/test_async_utils.dart:120:7)
+<asynchronous suspension>
+#6      _tap (file:///J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart:21:5)
+<asynchronous suspension>
+#7      main.<anonymous closure> (file:///J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart:388:9)
+<asynchronous suspension>
+#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:189:15)
+<asynchronous suspension>
+#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1027:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  Train lifecycle controls support320px and2x text, Amharic false
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:09 +21 -3: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: Train lifecycle controls support320px and2x text, Amharic false [E]
+  Test failed. See exception logs above.
+  The test description was: Train lifecycle controls support320px and2x text, Amharic false
+
+00:09 +21 -3: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: Train lifecycle controls support320px and2x text, Amharic true
+00:09 +22 -3: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: Word pending retirement clears on deletion or expiry, deleted false
+00:09 +23 -3: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: Word pending retirement clears on deletion or expiry, deleted true
+00:09 +24 -3: Some tests failed.

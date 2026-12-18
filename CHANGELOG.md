@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-17 — Explicit game lifecycle controls
+
+- Added acknowledged bilingual Pause/Resume, Restart and Leave behavior to all four existing games, preserving exact pending retries and requiring retirement before unfinished navigation.
+- Corrected the bundled Ethiopic fallback for TextButton labels and retained Train board identity so accessible car/progress labels survive completion.
+- Validated 431 native tests, both release builds and unchanged actual Chrome/Edge game/report/offline flows; 24 accurately staged font-loaded narrow captures cover English/Amharic at 200% text. Hosted acceptance remains; [discovery and learner-switch coordination remain separate](docs/game-lifecycle-controls.md).
+- Recorded PR #36's six accepted checks: 401 native/263 each browser and 3/3 iOS tests, then merge `0076916`.
+
 ## 2026-12-17 — Phase 07 Train and Word Builder consumers
 
 - Moved the two sequencing activities onto registry-created rounds and acknowledged receipts, preserving seven-car Train, indexed repeated tiles, artwork and the existing durable recorder.

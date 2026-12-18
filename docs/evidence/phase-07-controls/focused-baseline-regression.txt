@@ -1,0 +1,81 @@
+00:00 +0: loading J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/detective_train_evidence_test.dart
+00:00 +0: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:01 +1: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:01 +2: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:01 +3: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_framework_integration_test.dart: Train browses without a round and registry start always keeps seven slots
+00:02 +4: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_framework_integration_test.dart: Train browses without a round and registry start always keeps seven slots
+00:02 +5: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/detective_train_evidence_test.dart: Train hint is exposed only after its durable acknowledgement
+00:03 +6: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_framework_integration_test.dart: Train refreshes same-target hint and wrong snapshots before further writes
+00:03 +7: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/learning_activity_flow_test.dart: practice opens profiles and resumes after choosing an explorer
+00:03 +8: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/learning_activity_flow_test.dart: practice opens profiles and resumes after choosing an explorer
+00:03 +9: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/learning_activity_flow_test.dart: practice opens profiles and resumes after choosing an explorer
+00:04 +10: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/learning_activity_flow_test.dart: practice opens profiles and resumes after choosing an explorer
+00:04 +11: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/learning_activity_flow_test.dart: practice opens profiles and resumes after choosing an explorer
+00:04 +12: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/learning_activity_flow_test.dart: practice opens profiles and resumes after choosing an explorer
+00:04 +13: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/learning_activity_flow_test.dart: practice opens profiles and resumes after choosing an explorer
+00:05 +14: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/learning_activity_flow_test.dart: practice opens profiles and resumes after choosing an explorer
+00:05 +15: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:05 +16: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:05 +17: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:05 +18: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:06 +19: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:06 +20: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:06 +21: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:06 +22: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:06 +23: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:06 +24: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:06 +25: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:06 +26: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:07 +27: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:08 +28: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:08 +29: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:09 +30: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:09 +31: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: matching pause/resume keeps support and fences old callbacks: false
+00:09 +32: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: matching pause/resume keeps support and fences old callbacks: false
+00:10 +33: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: matching pause/resume keeps support and fences old callbacks: false
+00:10 +34: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: matching pause/resume keeps support and fences old callbacks: false
+00:10 +35: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: matching pause/resume keeps support and fences old callbacks: false
+00:11 +36: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_controller_recovery_test.dart: Family clears selection and companion errors after fresh retries
+00:11 +37: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: legacy learners require a chooser and deleting the last learner keeps configured preferences
+00:11 +38: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: legacy learners require a chooser and deleting the last learner keeps configured preferences
+00:11 +39: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: matching pause/resume keeps support and fences old callbacks: true
+00:12 +40: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: matching pause/resume keeps support and fences old callbacks: true
+00:12 +41: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: learner switches retain library search and preferences retain the current reading round
+00:12 +42: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: learner switches retain library search and preferences retain the current reading round
+00:13 +43: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: learner switches retain library search and preferences retain the current reading round
+00:14 +44: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: learner switches retain library search and preferences retain the current reading round
+00:14 +45: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: learner switches retain library search and preferences retain the current reading round
+00:14 +46: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: learner switches retain library search and preferences retain the current reading round
+00:14 +47: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: covered captured Retry cannot write; fresh visible Retry preserves exact intent
+00:15 +48: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: covered captured Retry cannot write; fresh visible Retry preserves exact intent
+00:15 +49: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: covered captured Retry cannot write; fresh visible Retry preserves exact intent
+00:15 +50: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: covered captured Retry cannot write; fresh visible Retry preserves exact intent
+00:15 +51: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: pending final finish cannot be replaced by Pause, Restart or Back
+00:15 +52: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: pending final finish cannot be replaced by Pause, Restart or Back
+00:16 +53: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: covered Word retirement still acknowledges but does not change word
+00:16 +54: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: practice entered from Games refreshes Home after a committed answer
+00:17 +55: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: practice entered from Games refreshes Home after a committed answer
+00:17 +56: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: practice entered from Games refreshes Home after a committed answer
+00:17 +57: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: practice entered from Games refreshes Home after a committed answer
+00:17 +58: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: Word resume keeps used tile IDs and fences a captured word navigation
+00:17 +59: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: Word resume keeps used tile IDs and fences a captured word navigation
+00:17 +60: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: Home Retry reloads selection after an externally deleted learner
+00:18 +61: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: matching controls and confirmation fit320px2xtext: AM=false
+00:18 +62: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/matching_lifecycle_controls_test.dart: matching controls and confirmation fit320px2xtext: AM=false
+00:18 +63: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: learner switches start fresh reading tiles and game scores
+00:18 +64: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: learner switches start fresh reading tiles and game scores
+00:19 +65: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: learner switches start fresh reading tiles and game scores
+00:19 +66: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: learner switches start fresh reading tiles and game scores
+00:19 +67: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: learner switches start fresh reading tiles and game scores
+00:19 +68: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: learner switches start fresh reading tiles and game scores
+00:20 +69: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: Train system Back remains on route until the lost abandon reply retries
+00:20 +70: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: a pushed practice route keeps its original learner after the shell switches
+00:20 +71: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: a pushed practice route keeps its original learner after the shell switches
+00:21 +72: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: a pushed practice route keeps its original learner after the shell switches
+00:21 +73: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: Train lifecycle controls support320px and2x text, Amharic false
+00:21 +74: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: Train lifecycle controls support320px and2x text, Amharic false
+00:21 +75: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: a setup completed elsewhere is adopted only after explicit reload
+00:21 +76: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/journey_flow_test.dart: a setup completed elsewhere is adopted only after explicit reload
+00:21 +77: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: Word pending retirement clears on deletion or expiry, deleted false
+00:21 +78: J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/mobile/test/sequencing_lifecycle_controls_test.dart: Word pending retirement clears on deletion or expiry, deleted true
+00:22 +79: All tests passed!

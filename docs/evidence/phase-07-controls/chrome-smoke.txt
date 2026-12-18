@@ -1,0 +1,5 @@
+Error: Timed out waiting for visible text: 7 of 7 letters placed.
+    at waitFor (file:///J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/tool/run-web-smoke.mjs:147:9)
+    at async waitForText (file:///J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/tool/run-web-smoke.mjs:160:3)
+    at async playEvidenceActivities (file:///J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/tool/run-web-smoke.mjs:318:5)
+    at async file:///J:/fidel/fidel/.tools/worktrees/phase07-lifecycle-ui/tool/run-web-smoke.mjs:432:18
