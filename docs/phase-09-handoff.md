@@ -16,7 +16,8 @@ passage list and offline page/reread reader. Production contains no passages.
 Synthetic reader fixtures are test-only. No audio/comprehension approvals, new
 skills, database formats or data collection are introduced.
 
-Local validation: baseline 531 native tests; final 546 native tests; 288 each in
+Foundation checkpoint `fa4b22f60a9fcf20dd819e1e69f47fdfec5060be` local validation:
+baseline 531 native tests; 546 native tests; 288 each in
 actual Chrome and Edge; 164-file non-writing formatting; clean analysis; unchanged
 offline enforced lock; 62 Node regressions and the 25-document planning validator.
 Sixteen affected cases including real-font capture also pass. A new pending-answer
@@ -29,6 +30,12 @@ online Story Forest, origin-stopped offline Story Forest and exact envelope
 preservation. [Local evidence and source hashes](evidence/phase-09/local-validation.json),
 [Chrome](evidence/phase-09/chrome-walkthrough.json),
 [Edge](evidence/phase-09/edge-walkthrough.json).
+All [six hosted foundation checks](evidence/phase-09/foundation-ci.json) passed on
+`fa4b22f`, including Android and iOS. These do not substitute for the follow-up head.
+Follow-up explicitly applies the reduced-motion-aware duration to word controls;
+14 affected reading/evidence cases pass, including immediate open/close hit testing
+with animations disabled. See [follow-up source hashes](evidence/phase-09/reduced-motion-followup.json).
+The PR records its final exact head separately from the foundation checkpoint.
 Hosted Android/iOS and exact-head checks remain
 separate from local Windows validation; no physical-device acceptance is claimed.
 

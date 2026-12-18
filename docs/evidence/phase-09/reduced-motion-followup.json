@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "foundationCommit": "fa4b22f60a9fcf20dd819e1e69f47fdfec5060be",
+  "change": "Use the existing reduced-motion-aware duration for ExpansionTile in both directions",
+  "checks": {
+    "affectedReadingAndEvidenceTests": 14,
+    "reducedMotionImmediateOpenAndClose": "PASS; real controls become hit-testable immediately and disappear immediately on collapse",
+    "analyze": "No issues found",
+    "sourceHashBasis": "SHA-256 of local Windows working-tree bytes"
+  },
+  "sourceInputs": [
+    {
+      "path": "mobile/lib/features/reading/reading_screen.dart",
+      "sha256": "18cf3698b3a76cea10b20d0258aedb8e1f9cbc4f3ccc98dc1c743e9c6f7829d6"
+    },
+    {
+      "path": "mobile/test/reading_screen_test.dart",
+      "sha256": "f3fd6be68578571653878943adfd518d6772009f5e38cfdb8321a9e9e582bb40"
+    }
+  ],
+  "limitations": [
+    "Foundation full-suite/build/walkthrough evidence remains attributed to the foundation commit.",
+    "Final exact-head platform validation is reported separately in PR #43."
+  ]
+}

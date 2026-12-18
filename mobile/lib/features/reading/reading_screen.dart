@@ -413,6 +413,8 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                 const SizedBox(height: 24),
                 ExpansionTile(
                   key: const PageStorageKey('reading-word-controls'),
+                  expansionAnimationStyle: AnimationStyle(
+                      duration: duration, reverseDuration: duration),
                   tilePadding: EdgeInsets.zero,
                   title: Text(tr('Explore words', 'ቃላትን እንመልከት')),
                   children: [

@@ -90,5 +90,6 @@
       "sha256": "267efe17ffe214275b0647f8de449b6883842d62d438183c8703ca105bcbd7e9"
     }
   ],
-  "sourceHashBasis": "SHA-256 of local Windows working-tree bytes; Git may normalize line endings. The PR records the exact commit."
+  "sourceHashBasis": "SHA-256 of local Windows working-tree bytes; Git may normalize line endings. The PR records the exact commit.",
+  "sourceCommit": "fa4b22f60a9fcf20dd819e1e69f47fdfec5060be"
 }

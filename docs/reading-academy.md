@@ -10,7 +10,8 @@ celebration and acknowledged Word Builder recorder are preserved. The word explo
 adds Food/Home/Nature/Family/Objects filters and Standard/Large text. Filters keep
 the existing order, restrict Previous/Next to the selection, and retire unfinished
 rounds through the existing lifecycle bridge before changing words. Selecting the
-current category does nothing. Word text wraps instead of scaling down.
+current category does nothing. Word text wraps instead of scaling down. Word
+controls expand and collapse immediately when reduced motion is enabled.
 
 Story Forest opens through the same bridge. Unfinished rounds require existing
 leave confirmation; saving work blocks navigation, including captured stale callbacks.
