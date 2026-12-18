@@ -1,0 +1,28 @@
+{
+  "browser": "edge",
+  "browserVersion": {
+    "protocolVersion": "1.3",
+    "product": "Edg/159.0.4402.55",
+    "revision": "@981554cd2b984e60274c04ab7a6cbaaa34d644c7",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "jsVersion": "15.9.17.4"
+  },
+  "basePath": "/fidel/",
+  "fixtureOnly": true,
+  "flutterEngineTested": false,
+  "twoScopedTabs": true,
+  "failedInstallPreservesA": true,
+  "waitingPreservesActiveRound": true,
+  "adviceDismissal": true,
+  "narrow320ReducedMotion": true,
+  "noFocusSteal": true,
+  "lastTabNaturalActivation": true,
+  "schemaMigration": "synthetic IndexedDB 1 -> 2",
+  "savedDataPreserved": true,
+  "originStoppedOfflineReload": true,
+  "revisions": {
+    "A": "358f2151ba3c33625e6ad93ee95b1a8d7bc136396a06673122366bdba6491789",
+    "B": "8115f621f8bebff2a8a47ee65fba1c89270f830bb2e41fed12ece09101999f7f",
+    "failed": "4fe3e944e4eb83b8f71f872c41e0f31fc5ecbe8d7c77fc69c21b3485f6f8c9e7"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "previousHead": "44d32f4920b77a69d235ca2a7b51fa777e3fa5fd",
+  "failedHostedJob": "https://github.com/abyhai/fidel/actions/runs/50337785222/job/155282010632",
+  "observedFailure": "Historical redundant event while registration.installing still reported installing; failed cache was checked before that install completed.",
+  "change": "Await both registrations and observe a specific failed worker plus settled registration. Cache/data assertions and timeouts unchanged.",
+  "nodeTests": 63,
+  "browserScenarios": [
+    "Edge current",
+    "Edge legacy",
+    "Chrome current",
+    "Chrome legacy"
+  ],
+  "sourceHashes": {
+    "tool/browser-update-fixture.mjs": "55bd9568a742e2471e5366d833609967e2739f1ae92aa1ae0589afa5b5c95020",
+    "tool/update-advisory.test.mjs": "06c81b0f1007027c0bee297b6b9ab82e3652438779f5cdc307730cb26cd78176",
+    "tool/run-browser-update-smoke.mjs": "f868fe179063693ba43ac1f2899f64a45fbec3e403742c41c0df8ea314a3eefd"
+  }
+}
