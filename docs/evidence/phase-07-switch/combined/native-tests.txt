@@ -1,0 +1,496 @@
+00:00 +0: loading J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/adventure_home_test.dart
+00:00 +0: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/adventure_home_test.dart: a high-five gets a friendly response without leaving home
+00:00 +1: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/adventure_home_test.dart: adventure dashboard at 320.0
+00:01 +2: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/adventure_home_test.dart: adventure dashboard at 1024.0
+00:01 +3: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/app_test.dart: library opens seven orders
+00:03 +4: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_app_integration_test.dart: actual app tab and committed learner changes stop the shared narration
+00:05 +5: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_app_integration_test.dart: actual app tab and committed learner changes stop the shared narration
+00:05 +6: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_app_integration_test.dart: actual app tab and committed learner changes stop the shared narration
+00:05 +7: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_app_integration_test.dart: actual app tab and committed learner changes stop the shared narration
+00:05 +8: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_app_integration_test.dart: actual app tab and committed learner changes stop the shared narration
+00:05 +9: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_app_integration_test.dart: actual app tab and committed learner changes stop the shared narration
+00:05 +10: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_app_integration_test.dart: actual app tab and committed learner changes stop the shared narration
+00:05 +11: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_app_integration_test.dart: actual app tab and committed learner changes stop the shared narration
+00:05 +12: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_app_integration_test.dart: actual app tab and committed learner changes stop the shared narration
+00:05 +13: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_app_integration_test.dart: actual app tab and committed learner changes stop the shared narration
+00:05 +14: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_app_integration_test.dart: actual app tab and committed learner changes stop the shared narration
+00:05 +15: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_app_integration_test.dart: actual app tab and committed learner changes stop the shared narration
+00:05 +16: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_app_integration_test.dart: actual app tab and committed learner changes stop the shared narration
+00:05 +17: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_app_integration_test.dart: actual app tab and committed learner changes stop the shared narration
+00:05 +18: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_app_integration_test.dart: actual app tab and committed learner changes stop the shared narration
+00:05 +19: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_app_integration_test.dart: actual app tab and committed learner changes stop the shared narration
+00:05 +20: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_app_integration_test.dart: actual app tab and committed learner changes stop the shared narration
+00:05 +21: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_app_integration_test.dart: actual app tab and committed learner changes stop the shared narration
+00:05 +22: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_app_integration_test.dart: actual app tab and committed learner changes stop the shared narration
+00:05 +23: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_app_integration_test.dart: actual app tab and committed learner changes stop the shared narration
+00:05 +24: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_app_integration_test.dart: actual app tab and committed learner changes stop the shared narration
+00:05 +25: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_app_integration_test.dart: actual app tab and committed learner changes stop the shared narration
+00:05 +26: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_app_integration_test.dart: actual app tab and committed learner changes stop the shared narration
+00:05 +27: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_app_integration_test.dart: actual app tab and committed learner changes stop the shared narration
+00:05 +28: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_app_integration_test.dart: actual saved sound preference blocks playback and enabling never replays
+00:06 +29: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_app_integration_test.dart: actual app route push/pop and app disposal cancel the shared owner
+00:07 +30: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_widget_test.dart: empty compiled audio stays disabled in locale false and reduced motion
+00:07 +31: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_widget_test.dart: empty compiled audio stays disabled in locale false and reduced motion
+00:07 +32: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_widget_test.dart: empty compiled audio stays disabled in locale false and reduced motion
+00:07 +33: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_widget_test.dart: empty compiled audio stays disabled in locale false and reduced motion
+00:07 +34: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_widget_test.dart: empty compiled audio stays disabled in locale false and reduced motion
+00:07 +35: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_widget_test.dart: empty compiled audio stays disabled in locale true and reduced motion
+00:07 +36: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_widget_test.dart: rapid callbacks load once, Stop cancels, and completion allows replay
+00:08 +37: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_widget_test.dart: glyph replacement rejects a late load and the previous glyph callback
+00:08 +38: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_widget_test.dart: hidden retained tab stops playback and cannot restart through a stale callback
+00:08 +39: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_widget_test.dart: route push and pop cancel playback without stale route resurrection
+00:08 +40: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_widget_test.dart: disposing an older button never stops the newer playback owner
+00:08 +41: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_widget_test.dart: mute during load cancels and sound-on never automatically replays
+00:08 +42: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_widget_test.dart: inactive lifecycle cancels load and resume requires a fresh gesture
+00:08 +43: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_widget_test.dart: load failures remain bilingual and retryable in locale false
+00:08 +44: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_widget_test.dart: terminal stop failure requires reopening in locale false
+00:08 +45: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_widget_test.dart: load failures remain bilingual and retryable in locale true
+00:08 +46: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/audio_widget_test.dart: terminal stop failure requires reopening in locale true
+00:09 +47: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:09 +48: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:09 +49: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:09 +50: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:09 +51: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:09 +52: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:09 +53: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:09 +54: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:09 +55: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:09 +56: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:09 +57: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:09 +58: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:09 +59: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:09 +60: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:09 +61: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:09 +62: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:09 +63: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:09 +64: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:09 +65: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:09 +66: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:09 +67: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:09 +68: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:09 +69: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:09 +70: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:09 +71: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:09 +72: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:09 +73: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:09 +74: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:09 +75: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:09 +76: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:09 +77: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:09 +78: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:09 +79: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:09 +80: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:09 +81: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:10 +82: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:10 +83: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:10 +84: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:10 +85: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:10 +86: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:10 +87: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:10 +88: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:10 +89: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:10 +90: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:10 +91: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:10 +92: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:10 +93: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:10 +94: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:10 +95: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:10 +96: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:10 +97: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:10 +98: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:10 +99: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:10 +100: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:10 +101: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:10 +102: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_lifecycle_test.dart: pending answer blocks lifecycle replacement and keeps wrong/hint support
+00:10 +103: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: constructing/browsing never prepares and concurrent starts reserve once
+00:10 +104: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: constructing/browsing never prepares and concurrent starts reserve once
+00:11 +105: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: constructing/browsing never prepares and concurrent starts reserve once
+00:11 +106: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: constructing/browsing never prepares and concurrent starts reserve once
+00:11 +107: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: constructing/browsing never prepares and concurrent starts reserve once
+00:11 +108: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: constructing/browsing never prepares and concurrent starts reserve once
+00:11 +109: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:11 +110: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:11 +111: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:11 +112: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:11 +113: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:11 +114: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:11 +115: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:11 +116: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:11 +117: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:11 +118: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:11 +119: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:11 +120: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:11 +121: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:11 +122: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:11 +123: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:11 +124: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:11 +125: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:12 +126: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/detective_train_evidence_test.dart: Train completion lost reply replays once and remains bound to its original learner
+00:12 +127: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/fidel_classroom_test.dart: search by non-root glyph and explore orders
+00:12 +128: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/fidel_classroom_test.dart: search by non-root glyph and explore orders
+00:12 +129: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/fidel_classroom_test.dart: search by non-root glyph and explore orders
+00:12 +130: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/fidel_classroom_test.dart: search by non-root glyph and explore orders
+00:12 +131: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/fidel_classroom_test.dart: search by non-root glyph and explore orders
+00:12 +132: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/fidel_classroom_test.dart: search by non-root glyph and explore orders
+00:12 +133: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/fidel_classroom_test.dart: search by non-root glyph and explore orders
+00:13 +134: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/fidel_classroom_test.dart: search by non-root glyph and explore orders
+00:13 +135: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/fidel_classroom_test.dart: search by non-root glyph and explore orders
+00:13 +136: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/fidel_classroom_test.dart: search by non-root glyph and explore orders
+00:13 +137: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/fidel_classroom_test.dart: search by non-root glyph and explore orders
+00:13 +138: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/fidel_classroom_test.dart: search by non-root glyph and explore orders
+00:13 +139: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/fidel_classroom_test.dart: search by non-root glyph and explore orders
+00:13 +140: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/fidel_classroom_test.dart: search by non-root glyph and explore orders
+00:13 +141: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/fidel_classroom_test.dart: search by non-root glyph and explore orders
+00:15 +142: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +143: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +144: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +145: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +146: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +147: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +148: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +149: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +150: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +151: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +152: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +153: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +154: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +155: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +156: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +157: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +158: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +159: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +160: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +161: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +162: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +163: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +164: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +165: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +166: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +167: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +168: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +169: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +170: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +171: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +172: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +173: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +174: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +175: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +176: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +177: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +178: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +179: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +180: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:15 +181: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:16 +182: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:16 +183: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:16 +184: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:16 +185: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:16 +186: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:16 +187: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:16 +188: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:16 +189: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:16 +190: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:16 +191: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:16 +192: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:16 +193: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:16 +194: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:16 +195: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:16 +196: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:16 +197: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:17 +198: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:17 +199: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:17 +200: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:17 +201: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:17 +202: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:17 +203: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:17 +204: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:17 +205: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:17 +206: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:17 +207: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:17 +208: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:17 +209: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:17 +210: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:18 +211: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:18 +212: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:18 +213: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:18 +214: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:18 +215: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:18 +216: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:18 +217: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:18 +218: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:18 +219: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:18 +220: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:18 +221: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:18 +222: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:18 +223: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:18 +224: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:18 +225: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:18 +226: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_controller_recovery_test.dart: a stale Home retry cannot reopen storage during a pending save
+00:18 +227: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_controller_recovery_test.dart: a stale Home retry cannot reopen storage during a pending save
+00:18 +228: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_controller_recovery_test.dart: a stale Home retry cannot reopen storage during a pending save
+00:19 +229: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_controller_recovery_test.dart: a stale Home retry cannot reopen storage during a pending save
+00:19 +230: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/game_screen_test.dart: narrow game scales text and remains playable in English
+00:19 +231: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_controller_recovery_test.dart: pending assessed writes reject settings, reopen and stale game callbacks
+00:19 +232: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_controller_recovery_test.dart: pending assessed writes reject settings, reopen and stale game callbacks
+00:19 +233: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:20 +234: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:20 +235: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:20 +236: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:20 +237: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:20 +238: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:20 +239: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:20 +240: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:20 +241: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:20 +242: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:20 +243: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:20 +244: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:20 +245: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:20 +246: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:20 +247: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:20 +248: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:20 +249: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:20 +250: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:21 +251: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:21 +252: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:21 +253: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:21 +254: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:21 +255: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:21 +256: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:21 +257: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +258: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +259: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +260: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +261: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +262: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +263: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +264: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +265: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +266: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +267: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +268: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +269: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +270: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +271: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +272: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +273: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +274: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +275: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +276: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +277: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +278: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +279: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +280: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +281: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +282: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +283: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +284: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +285: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +286: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +287: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +288: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +289: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +290: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +291: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +292: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +293: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:22 +294: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:23 +295: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:23 +296: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:23 +297: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:23 +298: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:23 +299: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:23 +300: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:23 +301: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:23 +302: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:23 +303: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:23 +304: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:23 +305: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:24 +306: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:24 +307: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:24 +308: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:24 +309: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:24 +310: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:24 +311: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:24 +312: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:24 +313: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/learning_activity_flow_test.dart: practice opens profiles and resumes after choosing an explorer
+00:24 +314: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/learning_activity_flow_test.dart: practice opens profiles and resumes after choosing an explorer
+00:24 +315: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:25 +316: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:25 +317: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:25 +318: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:25 +319: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/learning_report_screen_test.dart: separates observed skill/activity outcomes from preserved matching totals
+00:26 +320: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/learning_report_screen_test.dart: separates observed skill/activity outcomes from preserved matching totals
+00:26 +321: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/learning_report_screen_test.dart: separates observed skill/activity outcomes from preserved matching totals
+00:26 +322: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/learning_report_screen_test.dart: separates observed skill/activity outcomes from preserved matching totals
+00:26 +323: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/learning_report_screen_test.dart: separates observed skill/activity outcomes from preserved matching totals
+00:26 +324: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/learning_report_screen_test.dart: separates observed skill/activity outcomes from preserved matching totals
+00:26 +325: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: learner switches retain library search and preferences retain the current reading round
+00:26 +326: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: learner switches retain library search and preferences retain the current reading round
+00:27 +327: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: learner switches retain library search and preferences retain the current reading round
+00:27 +328: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: learner switches retain library search and preferences retain the current reading round
+00:27 +329: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: learner switches retain library search and preferences retain the current reading round
+00:27 +330: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: learner switches retain library search and preferences retain the current reading round
+00:27 +331: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: learner switches retain library search and preferences retain the current reading round
+00:27 +332: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: learner switches retain library search and preferences retain the current reading round
+00:27 +333: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: learner switches retain library search and preferences retain the current reading round
+00:27 +334: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: learner switches retain library search and preferences retain the current reading round
+00:28 +335: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: learner switches retain library search and preferences retain the current reading round
+00:28 +336: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: learner switches retain library search and preferences retain the current reading round
+00:28 +337: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_framework_integration_test.dart: registry-created matching consumers use shared AgeBand.toddler defaults and seeded input
+00:28 +338: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_framework_integration_test.dart: registry-created matching consumers use shared AgeBand.toddler defaults and seeded input
+00:28 +339: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_framework_integration_test.dart: registry-created matching consumers use shared AgeBand.toddler defaults and seeded input
+00:28 +340: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_framework_integration_test.dart: registry-created matching consumers use shared AgeBand.toddler defaults and seeded input
+00:28 +341: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_framework_integration_test.dart: registry-created matching consumers use shared AgeBand.toddler defaults and seeded input
+00:29 +342: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_framework_integration_test.dart: registry-created matching consumers use shared AgeBand.toddler defaults and seeded input
+00:30 +343: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: practice entered from Games refreshes Home after a committed answer
+00:30 +344: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_framework_integration_test.dart: registry-created matching consumers use shared AgeBand.preschool defaults and seeded input
+00:30 +345: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: Home Retry reloads selection after an externally deleted learner
+00:30 +346: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: Home Retry reloads selection after an externally deleted learner
+00:30 +347: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: Home Retry reloads selection after an externally deleted learner
+00:31 +348: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: Home Retry reloads selection after an externally deleted learner
+00:31 +349: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: Home Retry reloads selection after an externally deleted learner
+00:31 +350: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:31 +351: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:31 +352: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:31 +353: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:31 +354: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:31 +355: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:31 +356: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:31 +357: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:31 +358: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:31 +359: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:31 +360: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:31 +361: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:32 +362: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:32 +363: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:32 +364: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:32 +365: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:32 +366: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:32 +367: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:32 +368: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: learner switches start fresh reading tiles and game scores
+00:32 +369: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: learner switches start fresh reading tiles and game scores
+00:33 +370: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: learner switches start fresh reading tiles and game scores
+00:33 +371: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/journey_flow_test.dart: learner switches start fresh reading tiles and game scores
+00:33 +372: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: matching pause/resume keeps support and fences old callbacks: false
+00:33 +373: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:33 +374: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:34 +375: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:34 +376: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:34 +377: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:34 +378: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:35 +379: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:35 +380: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:35 +381: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:35 +382: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:35 +383: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:35 +384: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:35 +385: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:35 +386: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:35 +387: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:35 +388: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:35 +389: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:35 +390: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:35 +391: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:35 +392: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:35 +393: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:35 +394: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:36 +395: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:36 +396: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:36 +397: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:36 +398: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: Detective restart waits for exact abandon ACK: lost=true
+00:36 +399: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: Detective restart waits for exact abandon ACK: lost=true
+00:36 +400: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: Detective restart waits for exact abandon ACK: lost=true
+00:36 +401: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: Detective restart waits for exact abandon ACK: lost=true
+00:36 +402: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/navigation_test.dart: narrow phone home has no layout overflow
+00:36 +403: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: Practice system Back retries abandonment before popping: lost=true
+00:36 +404: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: Practice system Back retries abandonment before popping: lost=true
+00:36 +405: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: Practice system Back retries abandonment before popping: lost=true
+00:36 +406: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: Practice system Back retries abandonment before popping: lost=true
+00:37 +407: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: Practice system Back retries abandonment before popping: lost=true
+00:37 +408: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/matching_lifecycle_controls_test.dart: pending final finish cannot be replaced by Pause, Restart or Back
+00:37 +409: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/profile_screen_test.dart: parent gate controls profile creation
+00:37 +410: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/profile_screen_test.dart: parent gate controls profile creation
+00:37 +411: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/profile_screen_test.dart: parent gate controls profile creation
+00:37 +412: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/profile_screen_test.dart: parent gate controls profile creation
+00:38 +413: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/profile_screen_test.dart: parent gate controls profile creation
+00:38 +414: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/profile_screen_test.dart: parent gate controls profile creation
+00:38 +415: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/profile_screen_test.dart: parent gate controls profile creation
+00:38 +416: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/profile_screen_test.dart: parent gate controls profile creation
+00:38 +417: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/profile_screen_test.dart: parent gate controls profile creation
+00:39 +418: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/profile_screen_test.dart: parent gate controls profile creation
+00:39 +419: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/reading_evidence_test.dart: wrong pending tile retries exactly; used callbacks add no false outcomes
+00:39 +420: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/reading_evidence_test.dart: wrong pending tile retries exactly; used callbacks add no false outcomes
+00:40 +421: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/reading_evidence_test.dart: wrong pending tile retries exactly; used callbacks add no false outcomes
+00:40 +422: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/reading_evidence_test.dart: wrong pending tile retries exactly; used callbacks add no false outcomes
+00:40 +423: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/reading_evidence_test.dart: wrong pending tile retries exactly; used callbacks add no false outcomes
+00:40 +424: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/reading_evidence_test.dart: wrong pending tile retries exactly; used callbacks add no false outcomes
+00:41 +425: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/reading_screen_test.dart: word building retries without consuming a tile and completes
+00:41 +426: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/reading_screen_test.dart: word building retries without consuming a tile and completes
+00:41 +427: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/reading_screen_test.dart: word building retries without consuming a tile and completes
+00:41 +428: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/reading_screen_test.dart: word building retries without consuming a tile and completes
+00:41 +429: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/reading_screen_test.dart: word building retries without consuming a tile and completes
+00:42 +430: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/reading_screen_test.dart: word building retries without consuming a tile and completes
+00:42 +431: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_framework_integration_test.dart: Train browses without a round and registry start always keeps seven slots
+00:42 +432: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_framework_integration_test.dart: Train browses without a round and registry start always keeps seven slots
+00:42 +433: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_framework_integration_test.dart: Train browses without a round and registry start always keeps seven slots
+00:42 +434: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/reading_evidence_test.dart: active word retry and completion fit 320px at 2x text: true
+00:43 +435: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/reading_screen_test.dart: completed word can restart with reduced motion
+00:43 +436: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_framework_integration_test.dart: Train refreshes same-target hint and wrong snapshots before further writes
+00:43 +437: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/reading_screen_test.dart: learning screens fit narrow phones with large text, Amharic: false
+00:43 +438: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/reading_screen_test.dart: learning screens fit narrow phones with large text, Amharic: false
+00:43 +439: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_framework_integration_test.dart: Train clears selected family and placed glyph views, deleted false
+00:44 +440: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: completed Train keeps its board identity and every progress label
+00:44 +441: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: completed Train keeps its board identity and every progress label
+00:44 +442: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: completed Train keeps its board identity and every progress label
+00:44 +443: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: completed Train keeps its board identity and every progress label
+00:45 +444: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: completed Train keeps its board identity and every progress label
+00:45 +445: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: completed Train keeps its board identity and every progress label
+00:45 +446: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: completed Train keeps its board identity and every progress label
+00:45 +447: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: completed Train keeps its board identity and every progress label
+00:46 +448: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: completed Train keeps its board identity and every progress label
+00:46 +449: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:46 +450: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:46 +451: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:47 +452: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:47 +453: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:47 +454: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:48 +455: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:48 +456: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:48 +457: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:48 +458: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:48 +459: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:48 +460: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:48 +461: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:48 +462: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:48 +463: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:48 +464: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:48 +465: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:48 +466: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:48 +467: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:48 +468: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:48 +469: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:48 +470: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:48 +471: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+00:48 +472: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/storage_recovery_test.dart: report retry replaces a cached connection that later closed
+00:48 +473: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: Word resume keeps used tile IDs and fences a captured word navigation
+00:49 +474: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: Word resume keeps used tile IDs and fences a captured word navigation
+00:49 +475: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/session_navigation_test.dart: shell and home support large text in locale false
+00:49 +476: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/session_navigation_test.dart: shell and home support large text in locale false
+00:49 +477: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: Word navigation waits for exact abandon ACK, lost false
+00:49 +478: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/storage_recovery_test.dart: hinted answer retry stays bound to its original learner
+00:50 +479: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/storage_recovery_test.dart: hinted answer retry stays bound to its original learner
+00:50 +480: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/storage_recovery_test.dart: hinted answer retry stays bound to its original learner
+00:50 +481: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: Word navigation waits for exact abandon ACK, lost true
+00:50 +482: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/storage_recovery_test.dart: a failed wrong outcome is confirmed before an assisted correction
+00:50 +483: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: Train restart ends old round before returning to intro, lost true
+00:50 +484: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/storage_recovery_test.dart: a failed correct write keeps the same retry independent
+00:50 +485: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: Train system Back remains on route until the lost abandon reply retries
+00:51 +486: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/storage_recovery_test.dart: a lost committed reply replays one independent outcome without double count
+00:51 +487: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: Word pending finish cannot be replaced by captured navigation or restart
+00:51 +488: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/storage_recovery_test.dart: Family retains committed choices until an explicit fresh reload
+00:51 +489: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/storage_recovery_test.dart: Family retains committed choices until an explicit fresh reload
+00:51 +490: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/storage_recovery_test.dart: Family retains committed choices until an explicit fresh reload
+00:51 +491: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: Train lifecycle controls support320px and2x text, Amharic true
+00:52 +492: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: Word pending retirement clears on deletion or expiry, deleted false
+00:52 +493: J:/fidel/fidel/.tools/worktrees/phase07-learner-switch/mobile/test/sequencing_lifecycle_controls_test.dart: Word pending retirement clears on deletion or expiry, deleted true
+00:52 +494: All tests passed!

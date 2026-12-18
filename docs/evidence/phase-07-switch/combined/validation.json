@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "1",
+  "recordedAtUtc": "2026-12-18T00:39:26.145Z",
+  "overallExitCode": 0,
+  "combinedSourceCheckpoint": "d6d99549f077696ad4503ef90f646069f7af1d0a",
+  "combinedSourceTree": "8f157c20cf8e22f0ac8adb337707c9baf351e8a4",
+  "finalHead": "d6d99549f077696ad4503ef90f646069f7af1d0a",
+  "finalTree": "8f157c20cf8e22f0ac8adb337707c9baf351e8a4",
+  "originalApiCommit": "cfd01835a2200f110232d16112d966e040b630e1",
+  "originalEvidence": "mobile/build/phase07-switch-foundation-validation/validation.json",
+  "originalEvidenceRewrittenByThisValidation": false,
+  "originalEvidenceDuplicatedInCombinedArchive": false,
+  "documentationReconciliation": {
+    "applicationInputsUnchanged": true,
+    "changedDocumentationFiles": 0
+  },
+  "sourceHashes": "source-hashes.json",
+  "hashedCombinedInputs": 176,
+  "featureFilesUnchangedFromOriginal": [
+    {
+      "path": "mobile/lib/features/games/learner_switch_coordinator.dart",
+      "sha256": "af41e02250483050ed12fa552ec333340c2cacfc2dc4b91bffe45a579d0aa3d9",
+      "unchangedFromOriginalValidation": true
+    },
+    {
+      "path": "mobile/lib/features/games/game_lifecycle_controls.dart",
+      "sha256": "8d9b3729c1176ba689ea501462472e0d8bd0e97b0a540d683fec48b11c414754",
+      "unchangedFromOriginalValidation": true
+    },
+    {
+      "path": "mobile/test/learner_switch_coordinator_test.dart",
+      "sha256": "14286638647fb59c29f910037475fa2702cf991de103216f46a7dd49ba3a4e4b",
+      "unchangedFromOriginalValidation": true
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "mobile/pubspec.yaml",
+      "sha256": "a17a84ca151939db9400fb1e595c2ba87539ed44f58ca5e2911796f37ae97f3e"
+    },
+    {
+      "path": "mobile/pubspec.lock",
+      "sha256": "fdfd4764dbdaa40d78dc229a2dc67299503c7a3e549e293968a9e9fab01e13ed"
+    }
+  ],
+  "sdk": {
+    "frameworkVersion": "3.27.4",
+    "channel": "stable",
+    "repositoryUrl": "https://github.com/flutter/flutter.git",
+    "frameworkRevision": "d8a9f9a52e5af486f80d932e838ee93861ffd863",
+    "frameworkCommitDate": "2025-01-31 16:07:18 -0500",
+    "engineRevision": "82bd5b7209295a5b7ff8cae0df96e7870171e3a5",
+    "dartSdkVersion": "3.6.2",
+    "devToolsVersion": "2.40.3",
+    "flutterVersion": "3.27.4"
+  },
+  "nodeVersion": "v25.8.0",
+  "browserExecutables": {
+    "source": "Executable VersionInfo (not CDP)",
+    "chrome": {
+      "executable": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+      "productVersion": "158.0.8127.108"
+    },
+    "edge": {
+      "executable": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+      "productVersion": "159.0.4402.55"
+    }
+  },
+  "results": {
+    "native": 494,
+    "chromeHtml": 277,
+    "edgeHtml": 277,
+    "analysisIssues": 0,
+    "formattedFiles": 154,
+    "formatChanged": 0
+  },
+  "checks": [
+    {
+      "command": "flutter pub get --offline --enforce-lockfile",
+      "log": "pub-get.txt",
+      "exitCode": 0
+    },
+    {
+      "command": "flutter analyze --no-pub",
+      "log": "analyze.txt",
+      "exitCode": 0
+    },
+    {
+      "command": "dart format --output=none --set-exit-if-changed lib test tool",
+      "log": "format.txt",
+      "exitCode": 0
+    },
+    {
+      "command": "flutter test --no-pub --reporter expanded",
+      "concurrency": "default",
+      "log": "native-tests.txt",
+      "exitCode": 0,
+      "passed": 494
+    },
+    {
+      "command": "flutter test --no-pub --platform chrome --web-renderer html test/browser_repository_test.dart --reporter expanded",
+      "executableEnvironment": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+      "log": "chrome-tests.txt",
+      "exitCode": 0,
+      "passed": 277
+    },
+    {
+      "command": "flutter test --no-pub --platform chrome --web-renderer html test/browser_repository_test.dart --reporter expanded",
+      "executableEnvironment": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+      "log": "edge-tests.txt",
+      "exitCode": 0,
+      "passed": 277
+    },
+    {
+      "command": "flutter build web --release --no-pub --base-href /fidel/ --no-web-resources-cdn",
+      "log": "production-build.txt",
+      "exitCode": 0
+    },
+    {
+      "command": "node tool/prepare-web-offline.mjs --build=mobile/build/web",
+      "workingDirectory": "repository root",
+      "log": "production-offline.txt",
+      "exitCode": 0
+    }
+  ],
+  "productionBuild": {
+    "type": "normal release, default renderer; compilation only",
+    "compileSeconds": 48.7,
+    "basePath": "/fidel/",
+    "offlineRevision": "26eb723a443cafbd58c64b68e71da6f8ae05065762aeba5824742ecc00e54561",
+    "cachedAssets": 41,
+    "mainDartJsSha256": "aea51b34c5339dba23631d9e0a97dcaeb03242cedd4061144451ffc5995cc4ba",
+    "workerSha256": "2027bdbcec45473b6adc659a5b5c8f7b4021ccfabe275c6e502f194de8d8bb20"
+  },
+  "scope": "Three-file switch API and narrow bridge capability remain unused by App, Family/chooser and game-owner registration. Combined validation reconciles the already accepted catalog and main sources.",
+  "validationBoundary": "Per root instruction, no repeated local HTML test-entry build, full app smokes or screenshots for this unused API slice. Hosted exact-head checks remain separate. Original473-native/42-new/93-existing evidence stays untouched in its original directory.",
+  "limitations": [
+    "This is not live learner-switch UI acceptance or a completed Phase07 claim.",
+    "New coordinator cases use the real SQLite engine in memory; they do not independently establish file-durability behavior.",
+    "No automatic tab/background/disposal writes, new schema, content, audio approvals or commercial decisions.",
+    "Browser unit versions come from the selected executable VersionInfo, not a CDP runtime probe.",
+    "No physical-device, native screen-reader or native-speaker review claimed."
+  ]
+}

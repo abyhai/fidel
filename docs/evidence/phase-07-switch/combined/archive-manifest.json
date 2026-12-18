@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1",
+  "base": "mobile/build/phase07-switch-foundation-combined",
+  "sourceCheckpoint": "d6d99549f077696ad4503ef90f646069f7af1d0a",
+  "files": [
+    "validation.json",
+    "source-hashes.json",
+    "browser-executables.json",
+    "pub-get.txt",
+    "analyze.txt",
+    "format.txt",
+    "native-tests.txt",
+    "chrome-tests.txt",
+    "edge-tests.txt",
+    "production-build.txt",
+    "production-offline.txt"
+  ],
+  "originalEvidenceReference": "mobile/build/phase07-switch-foundation-validation/validation.json",
+  "originalEvidenceCopied": false,
+  "notes": [
+    "Archive only these combined results; do not duplicate or rewrite original473-native/42-new/93-existing evidence.",
+    "SDK facts are embedded in validation.json without local flutterRoot; raw sdk.json need not be copied.",
+    "This unused API slice intentionally has no local HTML test build, full app smoke or screenshots.",
+    "Coordinator-specific tests use the real SQLite engine in memory; do not describe them as file-backed durability tests.",
+    "Root may normalize absolute local log prefixes using its standard evidence publication procedure."
+  ]
+}
