@@ -20,10 +20,10 @@ The owner approved **OS-managed backups under parent/device settings** on 2026-1
 | --- | --- |
 | Flutter / Dart | 3.27.4 / 3.6.2; framework revision above, committed [Android/iOS/web metadata](../mobile/.metadata), bootstrap guard and CI. The declared Dart floor is 3.6.0, matching the locked resolution. |
 | Android | Minimum API 21; compile/target API 35 and NDK 26.1.10909125 from the pinned Flutter SDK. Orientation remains unlocked and handled by Flutter. These are configuration floors, not physical-device certification. |
-| Android build | Java 17, AGP 8.1.0, Kotlin 1.8.22, Gradle 8.3; Java/Kotlin bytecode target 1.8. The unrelated local experiment's upgraded Gradle/Kotlin settings are not imported. |
-| Gradle launcher | Official 8.3 scripts/JAR and verified distribution checksum. The SDK-generated project contained an older launcher; the reviewed replacement keeps the same Gradle distribution while enforcing its checksum. See [provenance](../mobile/android/gradle/wrapper/PROVENANCE.md). |
+| Android build | Phase 19 candidate: Java 17, AGP 8.13.2, Kotlin 2.3.10, Gradle 8.13, explicit compile/target API 36; bytecode target 1.8 and minimum API 21 retained. Actual new build evidence pending. |
+| Gradle launcher | Official 8.3 scripts/JAR retained; properties select the verified official Gradle 8.13 distribution. See [provenance](../mobile/android/gradle/wrapper/PROVENANCE.md). |
 | iOS | Minimum 12.0, Swift 5, phone portrait/landscape left/right, iPad all four orientations. |
-| Mac CI | Selects Xcode 16.4, verifies CocoaPods 1.17.0 and records actual Ruby/macOS/SDK versions. The [macOS 15 runner image inventory](https://github.com/actions/runner-images/blob/main/images/macos/macos-15-Readme.md) lists this toolchain; actual run evidence remains the authority. |
+| Mac CI | Phase 19 candidate selects Xcode 26.3 / iOS SDK 26.2, verifies CocoaPods 1.17.0 and records actual Ruby/macOS/SDK versions. The [macOS 15 runner image inventory](https://github.com/actions/runner-images/blob/main/images/macos/macos-15-Readme.md) lists this toolchain; actual run evidence remains the authority. |
 | Native dependencies | Committed Flutter lockfile is enforced. The actual CocoaPods lock and portable project integration were captured on Mac, with lock SHA-256 `2919e9dc0be4964691491d7ae03fd80bd9baf67e7ef348cdc226caef3ebedad6`. CI requires the tracked lock and `pod install --deployment`; the local guard verifies the Podfile byte checksum, and Git pins both files to LF. The clean locked CI rerun passed. They were not invented on Windows. |
 
 ## Reproducible checkout and CI

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-18 — Current native release toolchain preparation
+
+- Prepared explicit Android API 36 and compatible pinned Gradle/AGP/Kotlin versions, retaining the minimum supported Android API and existing SQLite data.
+- Prepared Xcode/iOS SDK 26 validation and unsigned release review artifacts. Actual CI results and owner release gates remain separate; see [toolchain scope](docs/release-toolchain.md).
+
 ## 2026-12-18 — Native integration QA preparation
 
 - Reused persistence/security regression contracts in SDK integration tests with isolated native SQLite files and an actual assisted/independent UI restart case.

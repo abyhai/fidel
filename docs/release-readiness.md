@@ -2,6 +2,10 @@
 
 Status: development foundation, NOT approved for commercial distribution.
 
+[Native toolchain preparation](release-toolchain.md) records the current store
+SDK requirements, unsigned review-artifact builds and the owner release package.
+These changes do not satisfy signing, device, content, commerce or legal gates.
+
 Required evidence before release:
 - Feature parity: remaining approved games, complete reading curriculum, teacher tools, age-specific experience and premium artwork.
 - Educational review: core and extended Fidel, structural hints, translations and native pronunciation recordings; record reviewer and version.
