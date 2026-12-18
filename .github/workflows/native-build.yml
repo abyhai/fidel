@@ -22,13 +22,13 @@ jobs:
         with:
           flutter-version: '3.27.4'
           channel: stable
-      - name: Generate a reviewable SDK integration lock
+      - name: Generate a reviewable SQLite dependency lock
         working-directory: mobile
         shell: bash
         run: |
           set -euo pipefail
           flutter pub get --enforce-lockfile
-          (cd ios && pod install)
+          (cd ios && pod update sqlite3 sqlite3_flutter_libs)
           mkdir -p build/lock-preview
           cp ios/Podfile.lock build/lock-preview/Podfile.lock
           git diff -- ios/Podfile.lock > build/lock-preview/review.patch

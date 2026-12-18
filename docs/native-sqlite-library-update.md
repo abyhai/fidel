@@ -41,3 +41,8 @@ Connection defensive/untrusted-schema safeguards remain enabled.
 Actual lock generation, native runtime and artifact results are pending for this
 follow-up. They must be attached with the exact source SHA; prior 43-case native
 passes on 3.49.x establish the baseline, not this dependency update's result.
+Local analysis and all 669 VM regressions pass. The first review-artifact
+resolution correctly refused to retain the incompatible old 3.49.2 lock. The
+manual artifact-only producer now uses targeted `pod update sqlite3
+sqlite3_flutter_libs`; ordinary CI still requires `pod install --deployment`
+against the reviewed committed lock.
