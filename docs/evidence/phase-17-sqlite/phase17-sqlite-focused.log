@@ -1,0 +1,20 @@
+00:00 +0: loading J:/fidel/fidel/mobile/test/sqlite_safety_test.dart
+00:00 +0: J:/fidel/fidel/mobile/test/sqlite_safety_test.dart: Learning SQLite safety extension loading and accidental string-literal identifiers are disabled
+00:00 +1: J:/fidel/fidel/mobile/test/sqlite_safety_test.dart: Learning SQLite safety defensive mode blocks direct schema corruption and preserves existing values
+00:00 +2: J:/fidel/fidel/mobile/test/sqlite_safety_test.dart: Learning SQLite safety untrusted schema cannot invoke an application-defined function
+00:00 +3: J:/fidel/fidel/mobile/test/sqlite_safety_test.dart: Content SQLite safety extension loading and accidental string-literal identifiers are disabled
+00:00 +4: J:/fidel/fidel/mobile/test/sqlite_safety_test.dart: Content SQLite safety defensive mode blocks direct schema corruption and preserves existing values
+00:00 +5: J:/fidel/fidel/mobile/test/sqlite_safety_test.dart: Content SQLite safety untrusted schema cannot invoke an application-defined function
+00:01 +6: J:/fidel/fidel/mobile/test/content_repository_test.dart: Native content transactions empty is safe; activation is idempotent and explicit rollback retains history
+00:01 +7: J:/fidel/fidel/mobile/test/content_repository_test.dart: Native content transactions same version different digest rejected; invalid import preserves active
+00:01 +8: J:/fidel/fidel/mobile/test/content_repository_test.dart: Native content transactions storage failure rolls back the whole mutation
+00:01 +9: J:/fidel/fidel/mobile/test/content_repository_test.dart: Native content transactions corrupt active recovers previous offline and preserves damaged storage
+00:01 +10: J:/fidel/fidel/mobile/test/content_repository_test.dart: Native content transactions no valid package falls back to bundled content without clearing evidence
+00:01 +11: J:/fidel/fidel/mobile/test/content_repository_test.dart: Native content transactions unknown storage schema fails visibly and cannot be overwritten
+00:01 +12: J:/fidel/fidel/mobile/test/content_repository_test.dart: restart reuses the same content database and never creates learner tables
+00:02 +13: J:/fidel/fidel/mobile/test/content_repository_test.dart: actual SQLite write failure preserves known-good package
+00:03 +14: J:/fidel/fidel/mobile/test/learning_backup_test.dart: confirmed restore retires mounted activities and opens a fresh journey
+00:06 +15: J:/fidel/fidel/mobile/test/learning_backup_test.dart: a failure after replacement begins rolls back profiles, settings and evidence
+00:06 +16: J:/fidel/fidel/mobile/test/learning_backup_test.dart: malformed backup mastery, binding and counts are rejected
+00:06 +17: J:/fidel/fidel/mobile/test/learning_backup_test.dart: backup and age editing require the gate; invalid restore preserves learning
+00:07 +18: All tests passed!

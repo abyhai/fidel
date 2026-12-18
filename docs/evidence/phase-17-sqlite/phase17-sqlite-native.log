@@ -1,0 +1,671 @@
+00:00 +0: loading J:/fidel/fidel/mobile/test/adaptive_learning_test.dart
+00:00 +0: J:/fidel/fidel/mobile/test/adaptive_learning_test.dart: empty histories are unseen and produce bounded new recommendations
+00:00 +1: J:/fidel/fidel/mobile/test/adaptive_learning_test.dart: three consecutive same-session matches remain provisional
+00:00 +2: J:/fidel/fidel/mobile/test/adaptive_learning_test.dart: due independent cross-session answers advance spaced evidence
+00:00 +3: J:/fidel/fidel/mobile/test/adaptive_learning_test.dart: early sessions cannot advance spacing or postpone due review
+00:00 +4: J:/fidel/fidel/mobile/test/adaptive_learning_test.dart: a long session cannot replace cross-session review
+00:00 +5: J:/fidel/fidel/mobile/test/adaptive_learning_test.dart: all assistance kinds and unflagged retries cannot advance mastery
+00:00 +6: J:/fidel/fidel/mobile/test/adaptive_learning_test.dart: recovery preserves cumulative observations and resumes conservatively
+00:00 +7: J:/fidel/fidel/mobile/test/adaptive_learning_test.dart: skills, learners and content versions never transfer confidence
+00:00 +8: J:/fidel/fidel/mobile/test/adaptive_learning_test.dart: future observations are excluded and local clocks rejected
+00:00 +9: J:/fidel/fidel/mobile/test/adaptive_learning_test.dart: replay is idempotent, input order irrelevant, conflicting IDs rejected
+00:00 +10: J:/fidel/fidel/mobile/test/adaptive_learning_test.dart: same-prompt successes cannot build a provisional streak
+00:00 +11: J:/fidel/fidel/mobile/test/adaptive_learning_test.dart: incorrect prompt remains assisted even with missing retry flag
+00:00 +12: J:/fidel/fidel/mobile/test/adaptive_learning_test.dart: hint recommendation counts distinct struggling prompts and resets
+00:00 +13: J:/fidel/fidel/mobile/test/adaptive_learning_test.dart: different histories produce new, review and recovery reasons
+00:00 +14: J:/fidel/fidel/mobile/test/adaptive_learning_test.dart: review/new balance preserves one new slot for every age
+00:00 +15: J:/fidel/fidel/mobile/test/adaptive_learning_test.dart: explicit prerequisites require spaced evidence, never provisional streak
+00:00 +16: J:/fidel/fidel/mobile/test/adaptive_learning_test.dart: invalid dependency graphs fail explicitly
+00:00 +17: J:/fidel/fidel/mobile/test/adaptive_learning_test.dart: injected seed and canonical candidates produce identical plans
+00:00 +18: J:/fidel/fidel/mobile/test/adventure_home_test.dart: a high-five gets a friendly response without leaving home
+00:00 +19: J:/fidel/fidel/mobile/test/adventure_home_test.dart: a high-five gets a friendly response without leaving home
+00:00 +20: J:/fidel/fidel/mobile/test/adventure_home_test.dart: a high-five gets a friendly response without leaving home
+00:00 +21: J:/fidel/fidel/mobile/test/adventure_home_test.dart: a high-five gets a friendly response without leaving home
+00:00 +22: J:/fidel/fidel/mobile/test/adventure_home_test.dart: a high-five gets a friendly response without leaving home
+00:00 +23: J:/fidel/fidel/mobile/test/adventure_home_test.dart: a high-five gets a friendly response without leaving home
+00:00 +24: J:/fidel/fidel/mobile/test/adventure_home_test.dart: a high-five gets a friendly response without leaving home
+00:00 +25: J:/fidel/fidel/mobile/test/adventure_home_test.dart: a high-five gets a friendly response without leaving home
+00:01 +26: J:/fidel/fidel/mobile/test/adventure_home_test.dart: adventure dashboard at 320.0
+00:01 +27: J:/fidel/fidel/mobile/test/adventure_home_test.dart: adventure dashboard at 1024.0
+00:02 +28: J:/fidel/fidel/mobile/test/adventure_screen_test.dart: storage failure shows retry without fake zero rewards; explicit retry recovers
+00:03 +29: J:/fidel/fidel/mobile/test/app_test.dart: library opens seven orders
+00:04 +30: J:/fidel/fidel/mobile/test/app_test.dart: library opens seven orders
+00:04 +31: J:/fidel/fidel/mobile/test/app_test.dart: library opens seven orders
+00:04 +32: J:/fidel/fidel/mobile/test/app_test.dart: library opens seven orders
+00:04 +33: J:/fidel/fidel/mobile/test/app_test.dart: library opens seven orders
+00:05 +34: J:/fidel/fidel/mobile/test/app_test.dart: library opens seven orders
+00:05 +35: J:/fidel/fidel/mobile/test/app_test.dart: library opens seven orders
+00:05 +36: J:/fidel/fidel/mobile/test/app_test.dart: library opens seven orders
+00:05 +37: J:/fidel/fidel/mobile/test/app_test.dart: library opens seven orders
+00:05 +38: J:/fidel/fidel/mobile/test/app_test.dart: library opens seven orders
+00:05 +39: J:/fidel/fidel/mobile/test/app_test.dart: library opens seven orders
+00:05 +40: J:/fidel/fidel/mobile/test/app_test.dart: library opens seven orders
+00:05 +41: J:/fidel/fidel/mobile/test/audio_app_integration_test.dart: actual app tab and committed learner changes stop the shared narration
+00:05 +42: J:/fidel/fidel/mobile/test/audio_app_integration_test.dart: actual saved sound preference blocks playback and enabling never replays
+00:06 +43: J:/fidel/fidel/mobile/test/audio_bundle_integration_test.dart: actual generated bundle contains mascots and zero approved audio
+00:06 +44: J:/fidel/fidel/mobile/test/audio_app_integration_test.dart: actual app route push/pop and app disposal cancel the shared owner
+00:06 +45: J:/fidel/fidel/mobile/test/audio_app_integration_test.dart: actual app route push/pop and app disposal cancel the shared owner
+00:06 +46: J:/fidel/fidel/mobile/test/audio_app_integration_test.dart: actual app route push/pop and app disposal cancel the shared owner
+00:06 +47: J:/fidel/fidel/mobile/test/audio_app_integration_test.dart: actual app route push/pop and app disposal cancel the shared owner
+00:06 +48: J:/fidel/fidel/mobile/test/audio_app_integration_test.dart: actual app route push/pop and app disposal cancel the shared owner
+00:06 +49: J:/fidel/fidel/mobile/test/audio_app_integration_test.dart: actual app route push/pop and app disposal cancel the shared owner
+00:06 +50: J:/fidel/fidel/mobile/test/audio_app_integration_test.dart: actual app route push/pop and app disposal cancel the shared owner
+00:06 +51: J:/fidel/fidel/mobile/test/audio_app_integration_test.dart: actual app route push/pop and app disposal cancel the shared owner
+00:06 +52: J:/fidel/fidel/mobile/test/audio_app_integration_test.dart: actual app route push/pop and app disposal cancel the shared owner
+00:06 +53: J:/fidel/fidel/mobile/test/audio_app_integration_test.dart: actual app route push/pop and app disposal cancel the shared owner
+00:06 +54: J:/fidel/fidel/mobile/test/audio_app_integration_test.dart: actual app route push/pop and app disposal cancel the shared owner
+00:06 +55: J:/fidel/fidel/mobile/test/audio_app_integration_test.dart: actual app route push/pop and app disposal cancel the shared owner
+00:06 +56: J:/fidel/fidel/mobile/test/audio_app_integration_test.dart: actual app route push/pop and app disposal cancel the shared owner
+00:06 +57: J:/fidel/fidel/mobile/test/audio_manifest_test.dart: unknown fields, future content and unapproved target kinds are rejected
+00:06 +58: J:/fidel/fidel/mobile/test/audio_manifest_test.dart: missing or mismatched build inventory never activates approved metadata
+00:06 +59: J:/fidel/fidel/mobile/test/audio_manifest_test.dart: all content, evidence and inventory collections are immutable copies
+00:08 +60: J:/fidel/fidel/mobile/test/audio_widget_test.dart: empty compiled audio stays disabled in locale false and reduced motion
+00:08 +61: J:/fidel/fidel/mobile/test/audio_widget_test.dart: empty compiled audio stays disabled in locale false and reduced motion
+00:08 +62: J:/fidel/fidel/mobile/test/audio_widget_test.dart: empty compiled audio stays disabled in locale false and reduced motion
+00:08 +63: J:/fidel/fidel/mobile/test/audio_widget_test.dart: empty compiled audio stays disabled in locale false and reduced motion
+00:08 +64: J:/fidel/fidel/mobile/test/audio_widget_test.dart: empty compiled audio stays disabled in locale false and reduced motion
+00:08 +65: J:/fidel/fidel/mobile/test/audio_widget_test.dart: empty compiled audio stays disabled in locale false and reduced motion
+00:08 +66: J:/fidel/fidel/mobile/test/audio_widget_test.dart: empty compiled audio stays disabled in locale false and reduced motion
+00:08 +67: J:/fidel/fidel/mobile/test/audio_widget_test.dart: empty compiled audio stays disabled in locale true and reduced motion
+00:08 +68: J:/fidel/fidel/mobile/test/audio_widget_test.dart: rapid callbacks load once, Stop cancels, and completion allows replay
+00:09 +69: J:/fidel/fidel/mobile/test/audio_widget_test.dart: glyph replacement rejects a late load and the previous glyph callback
+00:09 +70: J:/fidel/fidel/mobile/test/audio_widget_test.dart: hidden retained tab stops playback and cannot restart through a stale callback
+00:09 +71: J:/fidel/fidel/mobile/test/audio_widget_test.dart: route push and pop cancel playback without stale route resurrection
+00:09 +72: J:/fidel/fidel/mobile/test/audio_widget_test.dart: disposing an older button never stops the newer playback owner
+00:09 +73: J:/fidel/fidel/mobile/test/audio_widget_test.dart: mute during load cancels and sound-on never automatically replays
+00:09 +74: J:/fidel/fidel/mobile/test/audio_widget_test.dart: inactive lifecycle cancels load and resume requires a fresh gesture
+00:09 +75: J:/fidel/fidel/mobile/test/audio_widget_test.dart: load failures remain bilingual and retryable in locale false
+00:09 +76: J:/fidel/fidel/mobile/test/audio_widget_test.dart: terminal stop failure requires reopening in locale false
+00:09 +77: J:/fidel/fidel/mobile/test/audio_widget_test.dart: load failures remain bilingual and retryable in locale true
+00:09 +78: J:/fidel/fidel/mobile/test/audio_widget_test.dart: terminal stop failure requires reopening in locale true
+00:10 +79: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: stale learner selection creates no session
+00:10 +80: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: stale learner selection creates no session
+00:10 +81: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: stale learner selection creates no session
+00:10 +82: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: stale learner selection creates no session
+00:10 +83: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: stale learner selection creates no session
+00:10 +84: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: stale learner selection creates no session
+00:10 +85: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: stale learner selection creates no session
+00:10 +86: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: stale learner selection creates no session
+00:10 +87: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: stale learner selection creates no session
+00:10 +88: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: stale learner selection creates no session
+00:10 +89: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: stale learner selection creates no session
+00:10 +90: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: stale learner selection creates no session
+00:10 +91: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: stale learner selection creates no session
+00:10 +92: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: stale learner selection creates no session
+00:10 +93: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: stale learner selection creates no session
+00:11 +94: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: stale learner selection creates no session
+00:11 +95: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: stale learner selection creates no session
+00:11 +96: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: stale learner selection creates no session
+00:11 +97: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: stale learner selection creates no session
+00:11 +98: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: stale learner selection creates no session
+00:11 +99: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: stale learner selection creates no session
+00:11 +100: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: stale learner selection creates no session
+00:11 +101: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: stale learner selection creates no session
+00:11 +102: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: stale learner selection creates no session
+00:11 +103: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: stale learner selection creates no session
+00:11 +104: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: stale learner selection creates no session
+00:11 +105: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: stale learner selection creates no session
+00:11 +106: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: stale package selection creates no session
+00:11 +107: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: confirmed import/rollback preserve learner history at 320px/200%, am false
+00:13 +108: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: confirmed import/rollback preserve learner history at 320px/200%, am true
+00:13 +109: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: confirmed import/rollback preserve learner history at 320px/200%, am true
+00:14 +110: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: confirmed import/rollback preserve learner history at 320px/200%, am true
+00:14 +111: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: confirmed import/rollback preserve learner history at 320px/200%, am true
+00:14 +112: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: confirmed import/rollback preserve learner history at 320px/200%, am true
+00:14 +113: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: confirmed import/rollback preserve learner history at 320px/200%, am true
+00:14 +114: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: confirmed import/rollback preserve learner history at 320px/200%, am true
+00:14 +115: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: confirmed import/rollback preserve learner history at 320px/200%, am true
+00:14 +116: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: confirmed import/rollback preserve learner history at 320px/200%, am true
+00:14 +117: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: confirmed import/rollback preserve learner history at 320px/200%, am true
+00:14 +118: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: confirmed import/rollback preserve learner history at 320px/200%, am true
+00:14 +119: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: confirmed import/rollback preserve learner history at 320px/200%, am true
+00:14 +120: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: confirmed import/rollback preserve learner history at 320px/200%, am true
+00:14 +121: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: confirmed import/rollback preserve learner history at 320px/200%, am true
+00:14 +122: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: confirmed import/rollback preserve learner history at 320px/200%, am true
+00:14 +123: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: confirmed import/rollback preserve learner history at 320px/200%, am true
+00:14 +124: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: confirmed import/rollback preserve learner history at 320px/200%, am true
+00:14 +125: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: confirmed import/rollback preserve learner history at 320px/200%, am true
+00:14 +126: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: confirmed import/rollback preserve learner history at 320px/200%, am true
+00:14 +127: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: confirmed import/rollback preserve learner history at 320px/200%, am true
+00:14 +128: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: confirmed import/rollback preserve learner history at 320px/200%, am true
+00:14 +129: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: confirmed import/rollback preserve learner history at 320px/200%, am true
+00:14 +130: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: confirmed import/rollback preserve learner history at 320px/200%, am true
+00:14 +131: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: confirmed import/rollback preserve learner history at 320px/200%, am true
+00:14 +132: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: confirmed import/rollback preserve learner history at 320px/200%, am true
+00:14 +133: J:/fidel/fidel/mobile/test/content_package_screen_test.dart: confirmed import/rollback preserve learner history at 320px/200%, am true
+00:14 +134: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:14 +135: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:14 +136: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:14 +137: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:14 +138: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:14 +139: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:14 +140: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:14 +141: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:14 +142: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:14 +143: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:14 +144: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:14 +145: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:14 +146: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:15 +147: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:15 +148: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:15 +149: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:15 +150: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:15 +151: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:15 +152: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:15 +153: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:15 +154: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:15 +155: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:15 +156: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:15 +157: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:15 +158: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:15 +159: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:15 +160: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: browsing and missing-learner starts create no assessed session
+00:15 +161: J:/fidel/fidel/mobile/test/durable_evidence_database_test.dart: learning_summaries failure rolls back attempt, receipt, session and all projections
+00:15 +162: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:15 +163: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:15 +164: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:15 +165: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:15 +166: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:15 +167: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:15 +168: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:15 +169: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:15 +170: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:15 +171: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:15 +172: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:15 +173: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:15 +174: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:15 +175: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:15 +176: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:15 +177: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:15 +178: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:15 +179: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: Detective retries the original wrong save before an assisted correct answer
+00:16 +180: J:/fidel/fidel/mobile/test/evidence_game_driver_test.dart: constructing/browsing never prepares and concurrent starts reserve once
+00:16 +181: J:/fidel/fidel/mobile/test/evidence_game_driver_test.dart: constructing/browsing never prepares and concurrent starts reserve once
+00:16 +182: J:/fidel/fidel/mobile/test/evidence_game_driver_test.dart: constructing/browsing never prepares and concurrent starts reserve once
+00:16 +183: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: Train completion lost reply replays once and remains bound to its original learner
+00:16 +184: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: Train completion lost reply replays once and remains bound to its original learner
+00:16 +185: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: Train completion lost reply replays once and remains bound to its original learner
+00:16 +186: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: Train completion lost reply replays once and remains bound to its original learner
+00:16 +187: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: Train completion lost reply replays once and remains bound to its original learner
+00:16 +188: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: Train completion lost reply replays once and remains bound to its original learner
+00:16 +189: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: Train completion lost reply replays once and remains bound to its original learner
+00:16 +190: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: Train completion lost reply replays once and remains bound to its original learner
+00:16 +191: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: Train completion lost reply replays once and remains bound to its original learner
+00:16 +192: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: Train completion lost reply replays once and remains bound to its original learner
+00:16 +193: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: Train completion lost reply replays once and remains bound to its original learner
+00:16 +194: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: Train completion lost reply replays once and remains bound to its original learner
+00:16 +195: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: Train completion lost reply replays once and remains bound to its original learner
+00:16 +196: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: Train completion lost reply replays once and remains bound to its original learner
+00:17 +197: J:/fidel/fidel/mobile/test/evidence_game_driver_test.dart: mounted resume drops expired raw details and prunes before reuse
+00:17 +198: J:/fidel/fidel/mobile/test/detective_train_evidence_test.dart: Train hint is exposed only after its durable acknowledgement
+00:17 +199: J:/fidel/fidel/mobile/test/fidel_classroom_test.dart: search by non-root glyph and explore orders
+00:18 +200: J:/fidel/fidel/mobile/test/fidel_classroom_test.dart: search by non-root glyph and explore orders
+00:18 +201: J:/fidel/fidel/mobile/test/fidel_classroom_test.dart: search by non-root glyph and explore orders
+00:18 +202: J:/fidel/fidel/mobile/test/fidel_classroom_test.dart: search by non-root glyph and explore orders
+00:18 +203: J:/fidel/fidel/mobile/test/fidel_classroom_test.dart: search by non-root glyph and explore orders
+00:18 +204: J:/fidel/fidel/mobile/test/fidel_classroom_test.dart: search by non-root glyph and explore orders
+00:18 +205: J:/fidel/fidel/mobile/test/fidel_classroom_test.dart: search by non-root glyph and explore orders
+00:18 +206: J:/fidel/fidel/mobile/test/fidel_classroom_test.dart: search by non-root glyph and explore orders
+00:18 +207: J:/fidel/fidel/mobile/test/fidel_classroom_test.dart: search by non-root glyph and explore orders
+00:18 +208: J:/fidel/fidel/mobile/test/fidel_classroom_test.dart: search by non-root glyph and explore orders
+00:18 +209: J:/fidel/fidel/mobile/test/fidel_classroom_test.dart: search by non-root glyph and explore orders
+00:18 +210: J:/fidel/fidel/mobile/test/fidel_classroom_test.dart: search by non-root glyph and explore orders
+00:18 +211: J:/fidel/fidel/mobile/test/fidel_classroom_test.dart: search by non-root glyph and explore orders
+00:18 +212: J:/fidel/fidel/mobile/test/fidel_classroom_test.dart: search by non-root glyph and explore orders
+00:20 +213: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:20 +214: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:20 +215: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:20 +216: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:20 +217: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:20 +218: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:20 +219: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:20 +220: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:20 +221: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:21 +222: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:21 +223: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:21 +224: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:21 +225: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:21 +226: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:21 +227: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: default discovery retains two adventures and opens only their introductions
+00:22 +228: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: registered matching adventure delegates its factory only on a fresh open
+00:22 +229: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: a captured grid callback cannot open a covered game view
+00:22 +230: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +231: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +232: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +233: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +234: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +235: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +236: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +237: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +238: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +239: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +240: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +241: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +242: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +243: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +244: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +245: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +246: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +247: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +248: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +249: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +250: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +251: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +252: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +253: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +254: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +255: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +256: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +257: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +258: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +259: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +260: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +261: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +262: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +263: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +264: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +265: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +266: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +267: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +268: J:/fidel/fidel/mobile/test/game_discovery_integration_test.dart: captured discovery cannot displace pending start, live round or pending finish
+00:23 +269: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:23 +270: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:23 +271: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:23 +272: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:24 +273: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:24 +274: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:24 +275: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:24 +276: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:24 +277: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:25 +278: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:25 +279: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:25 +280: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:25 +281: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:25 +282: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:26 +283: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:26 +284: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:26 +285: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:26 +286: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:26 +287: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:26 +288: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:26 +289: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:26 +290: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:26 +291: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:26 +292: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:26 +293: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:26 +294: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:26 +295: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:26 +296: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:26 +297: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:26 +298: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:26 +299: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:26 +300: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:26 +301: J:/fidel/fidel/mobile/test/game_screen_test.dart: matching challenge supports retry, hint, completion and replay
+00:26 +302: J:/fidel/fidel/mobile/test/journey_controller_recovery_test.dart: a stale Home retry cannot reopen storage during a pending save
+00:26 +303: J:/fidel/fidel/mobile/test/journey_controller_recovery_test.dart: a stale Home retry cannot reopen storage during a pending save
+00:27 +304: J:/fidel/fidel/mobile/test/journey_controller_recovery_test.dart: a stale Home retry cannot reopen storage during a pending save
+00:27 +305: J:/fidel/fidel/mobile/test/journey_controller_recovery_test.dart: a stale Home retry cannot reopen storage during a pending save
+00:27 +306: J:/fidel/fidel/mobile/test/journey_controller_recovery_test.dart: a stale Home retry cannot reopen storage during a pending save
+00:27 +307: J:/fidel/fidel/mobile/test/journey_controller_recovery_test.dart: a stale Home retry cannot reopen storage during a pending save
+00:27 +308: J:/fidel/fidel/mobile/test/journey_controller_recovery_test.dart: a stale Home retry cannot reopen storage during a pending save
+00:27 +309: J:/fidel/fidel/mobile/test/journey_controller_recovery_test.dart: a stale Home retry cannot reopen storage during a pending save
+00:27 +310: J:/fidel/fidel/mobile/test/journey_controller_recovery_test.dart: a stale Home retry cannot reopen storage during a pending save
+00:27 +311: J:/fidel/fidel/mobile/test/journey_controller_recovery_test.dart: a stale Home retry cannot reopen storage during a pending save
+00:27 +312: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:27 +313: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:28 +314: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:28 +315: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:28 +316: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:28 +317: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:28 +318: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:28 +319: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:28 +320: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:28 +321: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:28 +322: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:28 +323: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:29 +324: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:29 +325: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:30 +326: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:30 +327: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:30 +328: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:30 +329: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:30 +330: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:30 +331: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:30 +332: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:30 +333: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:30 +334: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:30 +335: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic false
+00:30 +336: J:/fidel/fidel/mobile/test/learner_switch_coordinator_test.dart: failed abandon keeps exact queue and active learner until receipt: lost false
+00:30 +337: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:30 +338: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:30 +339: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:30 +340: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:30 +341: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:30 +342: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:30 +343: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:30 +344: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:30 +345: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:30 +346: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:30 +347: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:30 +348: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:30 +349: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:30 +350: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:30 +351: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:30 +352: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:30 +353: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:30 +354: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:30 +355: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:30 +356: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:30 +357: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:30 +358: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:31 +359: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:31 +360: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:31 +361: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:31 +362: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:31 +363: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:31 +364: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:31 +365: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:31 +366: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:31 +367: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:31 +368: J:/fidel/fidel/mobile/test/journey_flow_test.dart: first setup is explicit, bilingual and durable: Amharic true
+00:31 +369: J:/fidel/fidel/mobile/test/journey_flow_test.dart: legacy learners require a chooser and deleting the last learner keeps configured preferences
+00:31 +370: J:/fidel/fidel/mobile/test/journey_flow_test.dart: learner switches retain library search and preferences retain the current reading round
+00:33 +371: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: Family retries the original assisted answer before retirement
+00:33 +372: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: Family retries the original assisted answer before retirement
+00:33 +373: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: Family retries the original assisted answer before retirement
+00:34 +374: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: Family retries the original assisted answer before retirement
+00:34 +375: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: Family retries the original assisted answer before retirement
+00:35 +376: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: Family retries the original assisted answer before retirement
+00:35 +377: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: Family retries the original assisted answer before retirement
+00:35 +378: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: Family retries the original assisted answer before retirement
+00:36 +379: J:/fidel/fidel/mobile/test/learning_backup_test.dart: confirmed restore retires mounted activities and opens a fresh journey
+00:36 +380: J:/fidel/fidel/mobile/test/learning_backup_test.dart: confirmed restore retires mounted activities and opens a fresh journey
+00:36 +381: J:/fidel/fidel/mobile/test/learning_backup_test.dart: confirmed restore retires mounted activities and opens a fresh journey
+00:36 +382: J:/fidel/fidel/mobile/test/learning_backup_test.dart: confirmed restore retires mounted activities and opens a fresh journey
+00:36 +383: J:/fidel/fidel/mobile/test/learning_backup_test.dart: confirmed restore retires mounted activities and opens a fresh journey
+00:36 +384: J:/fidel/fidel/mobile/test/learning_backup_test.dart: confirmed restore retires mounted activities and opens a fresh journey
+00:36 +385: J:/fidel/fidel/mobile/test/learning_backup_test.dart: confirmed restore retires mounted activities and opens a fresh journey
+00:36 +386: J:/fidel/fidel/mobile/test/learning_backup_test.dart: confirmed restore retires mounted activities and opens a fresh journey
+00:36 +387: J:/fidel/fidel/mobile/test/learning_backup_test.dart: confirmed restore retires mounted activities and opens a fresh journey
+00:36 +388: J:/fidel/fidel/mobile/test/learning_backup_test.dart: confirmed restore retires mounted activities and opens a fresh journey
+00:36 +389: J:/fidel/fidel/mobile/test/learning_backup_test.dart: confirmed restore retires mounted activities and opens a fresh journey
+00:36 +390: J:/fidel/fidel/mobile/test/learning_backup_test.dart: confirmed restore retires mounted activities and opens a fresh journey
+00:37 +391: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: post-switch toddler menu clears the previous manual choice count
+00:37 +392: J:/fidel/fidel/mobile/test/journey_flow_test.dart: learner switches start fresh reading tiles and game scores
+00:37 +393: J:/fidel/fidel/mobile/test/journey_flow_test.dart: learner switches start fresh reading tiles and game scores
+00:37 +394: J:/fidel/fidel/mobile/test/journey_flow_test.dart: learner switches start fresh reading tiles and game scores
+00:37 +395: J:/fidel/fidel/mobile/test/journey_flow_test.dart: learner switches start fresh reading tiles and game scores
+00:37 +396: J:/fidel/fidel/mobile/test/journey_flow_test.dart: learner switches start fresh reading tiles and game scores
+00:38 +397: J:/fidel/fidel/mobile/test/journey_flow_test.dart: learner switches start fresh reading tiles and game scores
+00:38 +398: J:/fidel/fidel/mobile/test/journey_flow_test.dart: learner switches start fresh reading tiles and game scores
+00:38 +399: J:/fidel/fidel/mobile/test/journey_flow_test.dart: learner switches start fresh reading tiles and game scores
+00:38 +400: J:/fidel/fidel/mobile/test/journey_flow_test.dart: learner switches start fresh reading tiles and game scores
+00:38 +401: J:/fidel/fidel/mobile/test/journey_flow_test.dart: learner switches start fresh reading tiles and game scores
+00:38 +402: J:/fidel/fidel/mobile/test/journey_flow_test.dart: learner switches start fresh reading tiles and game scores
+00:38 +403: J:/fidel/fidel/mobile/test/journey_flow_test.dart: learner switches start fresh reading tiles and game scores
+00:38 +404: J:/fidel/fidel/mobile/test/journey_flow_test.dart: learner switches start fresh reading tiles and game scores
+00:38 +405: J:/fidel/fidel/mobile/test/journey_flow_test.dart: learner switches start fresh reading tiles and game scores
+00:39 +406: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: Family keeps the pending Start ticket: lost=true
+00:39 +407: J:/fidel/fidel/mobile/test/learning_report_screen_test.dart: separates observed skill/activity outcomes from preserved matching totals
+00:39 +408: J:/fidel/fidel/mobile/test/learning_report_screen_test.dart: separates observed skill/activity outcomes from preserved matching totals
+00:39 +409: J:/fidel/fidel/mobile/test/learning_report_screen_test.dart: separates observed skill/activity outcomes from preserved matching totals
+00:40 +410: J:/fidel/fidel/mobile/test/learning_report_screen_test.dart: separates observed skill/activity outcomes from preserved matching totals
+00:40 +411: J:/fidel/fidel/mobile/test/learning_report_screen_test.dart: separates observed skill/activity outcomes from preserved matching totals
+00:40 +412: J:/fidel/fidel/mobile/test/learning_report_screen_test.dart: separates observed skill/activity outcomes from preserved matching totals
+00:40 +413: J:/fidel/fidel/mobile/test/learning_report_screen_test.dart: separates observed skill/activity outcomes from preserved matching totals
+00:40 +414: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: pushed Practice confirms the exact lost finish before selection
+00:40 +415: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: pushed Practice confirms the exact lost finish before selection
+00:40 +416: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: pushed Practice confirms the exact lost finish before selection
+00:40 +417: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: pushed Practice confirms the exact lost finish before selection
+00:41 +418: J:/fidel/fidel/mobile/test/learning_report_screen_test.dart: summary failure is visible and explicit retry reopens without resetting evidence
+00:41 +419: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: Train registration retires only its original hinted round
+00:41 +420: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: Train registration retires only its original hinted round
+00:41 +421: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: Train registration retires only its original hinted round
+00:41 +422: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: Train registration retires only its original hinted round
+00:41 +423: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: Train registration retires only its original hinted round
+00:41 +424: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: Train registration retires only its original hinted round
+00:41 +425: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: Train registration retires only its original hinted round
+00:41 +426: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: Train registration retires only its original hinted round
+00:42 +427: J:/fidel/fidel/mobile/test/lifetime_access_screen_test.dart: Family purchase controls require grown-up interaction and default preview cannot grant access
+00:42 +428: J:/fidel/fidel/mobile/test/lifetime_access_screen_test.dart: Family purchase controls require grown-up interaction and default preview cannot grant access
+00:42 +429: J:/fidel/fidel/mobile/test/lifetime_access_screen_test.dart: Family purchase controls require grown-up interaction and default preview cannot grant access
+00:42 +430: J:/fidel/fidel/mobile/test/lifetime_access_screen_test.dart: Family purchase controls require grown-up interaction and default preview cannot grant access
+00:42 +431: J:/fidel/fidel/mobile/test/lifetime_access_screen_test.dart: Family purchase controls require grown-up interaction and default preview cannot grant access
+00:42 +432: J:/fidel/fidel/mobile/test/lifetime_access_screen_test.dart: Family purchase controls require grown-up interaction and default preview cannot grant access
+00:42 +433: J:/fidel/fidel/mobile/test/lifetime_access_screen_test.dart: Family purchase controls require grown-up interaction and default preview cannot grant access
+00:42 +434: J:/fidel/fidel/mobile/test/lifetime_access_screen_test.dart: Family purchase controls require grown-up interaction and default preview cannot grant access
+00:42 +435: J:/fidel/fidel/mobile/test/lifetime_access_screen_test.dart: Family purchase controls require grown-up interaction and default preview cannot grant access
+00:42 +436: J:/fidel/fidel/mobile/test/lifetime_access_screen_test.dart: Family purchase controls require grown-up interaction and default preview cannot grant access
+00:42 +437: J:/fidel/fidel/mobile/test/lifetime_access_screen_test.dart: Family purchase controls require grown-up interaction and default preview cannot grant access
+00:43 +438: J:/fidel/fidel/mobile/test/lifetime_access_screen_test.dart: Family purchase controls require grown-up interaction and default preview cannot grant access
+00:43 +439: J:/fidel/fidel/mobile/test/lifetime_access_screen_test.dart: Family purchase controls require grown-up interaction and default preview cannot grant access
+00:43 +440: J:/fidel/fidel/mobile/test/lifetime_access_screen_test.dart: Family purchase controls require grown-up interaction and default preview cannot grant access
+00:43 +441: J:/fidel/fidel/mobile/test/lifetime_access_screen_test.dart: Family purchase controls require grown-up interaction and default preview cannot grant access
+00:43 +442: J:/fidel/fidel/mobile/test/lifetime_access_screen_test.dart: Family purchase controls require grown-up interaction and default preview cannot grant access
+00:43 +443: J:/fidel/fidel/mobile/test/localization_journey_test.dart: language toggle retains actual reading evidence and translates existing feedback
+00:44 +444: J:/fidel/fidel/mobile/test/localization_journey_test.dart: language toggle retains actual reading evidence and translates existing feedback
+00:44 +445: J:/fidel/fidel/mobile/test/localization_journey_test.dart: language toggle retains actual reading evidence and translates existing feedback
+00:44 +446: J:/fidel/fidel/mobile/test/localization_journey_test.dart: language toggle retains actual reading evidence and translates existing feedback
+00:44 +447: J:/fidel/fidel/mobile/test/localization_journey_test.dart: language toggle retains actual reading evidence and translates existing feedback
+00:45 +448: J:/fidel/fidel/mobile/test/localization_journey_test.dart: language toggle retains actual reading evidence and translates existing feedback
+00:45 +449: J:/fidel/fidel/mobile/test/localization_journey_test.dart: language toggle retains actual reading evidence and translates existing feedback
+00:45 +450: J:/fidel/fidel/mobile/test/localization_journey_test.dart: language toggle retains actual reading evidence and translates existing feedback
+00:45 +451: J:/fidel/fidel/mobile/test/localization_journey_test.dart: language toggle retains actual reading evidence and translates existing feedback
+00:45 +452: J:/fidel/fidel/mobile/test/localization_journey_test.dart: language toggle retains actual reading evidence and translates existing feedback
+00:45 +453: J:/fidel/fidel/mobile/test/localization_journey_test.dart: language toggle retains actual reading evidence and translates existing feedback
+00:45 +454: J:/fidel/fidel/mobile/test/localization_journey_test.dart: language toggle retains actual reading evidence and translates existing feedback
+00:45 +455: J:/fidel/fidel/mobile/test/localization_journey_test.dart: language toggle retains actual reading evidence and translates existing feedback
+00:46 +456: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: practice cancel after lost abandon ACK permits one explicit fresh original-learner Start
+00:46 +457: J:/fidel/fidel/mobile/test/localization_journey_test.dart: pushed practice inherits language changes without recreating its route or round
+00:47 +458: J:/fidel/fidel/mobile/test/localization_journey_test.dart: pushed practice inherits language changes without recreating its route or round
+00:47 +459: J:/fidel/fidel/mobile/test/localization_journey_test.dart: pushed practice inherits language changes without recreating its route or round
+00:47 +460: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: train cancel after lost abandon ACK permits one explicit fresh original-learner Start
+00:47 +461: J:/fidel/fidel/mobile/test/matching_framework_integration_test.dart: registry-created matching consumers use shared AgeBand.toddler defaults and seeded input
+00:48 +462: J:/fidel/fidel/mobile/test/matching_framework_integration_test.dart: registry-created matching consumers use shared AgeBand.toddler defaults and seeded input
+00:48 +463: J:/fidel/fidel/mobile/test/matching_framework_integration_test.dart: registry-created matching consumers use shared AgeBand.toddler defaults and seeded input
+00:48 +464: J:/fidel/fidel/mobile/test/matching_framework_integration_test.dart: registry-created matching consumers use shared AgeBand.toddler defaults and seeded input
+00:48 +465: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:48 +466: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:48 +467: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:48 +468: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:48 +469: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:48 +470: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:48 +471: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:48 +472: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:48 +473: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:48 +474: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:49 +475: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:49 +476: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:49 +477: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:49 +478: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:49 +479: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:49 +480: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:49 +481: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:49 +482: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:49 +483: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:49 +484: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:49 +485: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:49 +486: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: actual Amharic text-button labels inherit bundled Ethiopic fallback
+00:49 +487: J:/fidel/fidel/mobile/test/matching_framework_integration_test.dart: explicit Detective choice override survives replay without changing age length
+00:50 +488: J:/fidel/fidel/mobile/test/matching_framework_integration_test.dart: explicit Detective choice override survives replay without changing age length
+00:50 +489: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: matching pause/resume keeps support and fences old callbacks: false
+00:50 +490: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: failed preference selection retries without repeating committed retirement
+00:50 +491: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: failed preference selection retries without repeating committed retirement
+00:50 +492: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: failed preference selection retries without repeating committed retirement
+00:51 +493: J:/fidel/fidel/mobile/test/navigation_test.dart: inactive retained tabs cannot receive keyboard focus
+00:51 +494: J:/fidel/fidel/mobile/test/navigation_test.dart: inactive retained tabs cannot receive keyboard focus
+00:51 +495: J:/fidel/fidel/mobile/test/navigation_test.dart: inactive retained tabs cannot receive keyboard focus
+00:51 +496: J:/fidel/fidel/mobile/test/navigation_test.dart: inactive retained tabs cannot receive keyboard focus
+00:51 +497: J:/fidel/fidel/mobile/test/navigation_test.dart: inactive retained tabs cannot receive keyboard focus
+00:51 +498: J:/fidel/fidel/mobile/test/navigation_test.dart: inactive retained tabs cannot receive keyboard focus
+00:52 +499: J:/fidel/fidel/mobile/test/navigation_test.dart: inactive retained tabs cannot receive keyboard focus
+00:52 +500: J:/fidel/fidel/mobile/test/navigation_test.dart: inactive retained tabs cannot receive keyboard focus
+00:52 +501: J:/fidel/fidel/mobile/test/navigation_test.dart: inactive retained tabs cannot receive keyboard focus
+00:52 +502: J:/fidel/fidel/mobile/test/navigation_test.dart: inactive retained tabs cannot receive keyboard focus
+00:52 +503: J:/fidel/fidel/mobile/test/navigation_test.dart: inactive retained tabs cannot receive keyboard focus
+00:52 +504: J:/fidel/fidel/mobile/test/navigation_test.dart: inactive retained tabs cannot receive keyboard focus
+00:52 +505: J:/fidel/fidel/mobile/test/navigation_test.dart: inactive retained tabs cannot receive keyboard focus
+00:52 +506: J:/fidel/fidel/mobile/test/navigation_test.dart: inactive retained tabs cannot receive keyboard focus
+00:52 +507: J:/fidel/fidel/mobile/test/navigation_test.dart: inactive retained tabs cannot receive keyboard focus
+00:52 +508: J:/fidel/fidel/mobile/test/navigation_test.dart: inactive retained tabs cannot receive keyboard focus
+00:52 +509: J:/fidel/fidel/mobile/test/navigation_test.dart: inactive retained tabs cannot receive keyboard focus
+00:52 +510: J:/fidel/fidel/mobile/test/navigation_test.dart: inactive retained tabs cannot receive keyboard focus
+00:52 +511: J:/fidel/fidel/mobile/test/navigation_test.dart: inactive retained tabs cannot receive keyboard focus
+00:52 +512: J:/fidel/fidel/mobile/test/navigation_test.dart: inactive retained tabs cannot receive keyboard focus
+00:52 +513: J:/fidel/fidel/mobile/test/navigation_test.dart: inactive retained tabs cannot receive keyboard focus
+00:52 +514: J:/fidel/fidel/mobile/test/navigation_test.dart: inactive retained tabs cannot receive keyboard focus
+00:52 +515: J:/fidel/fidel/mobile/test/navigation_test.dart: inactive retained tabs cannot receive keyboard focus
+00:52 +516: J:/fidel/fidel/mobile/test/navigation_test.dart: inactive retained tabs cannot receive keyboard focus
+00:52 +517: J:/fidel/fidel/mobile/test/navigation_test.dart: inactive retained tabs cannot receive keyboard focus
+00:52 +518: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: detective deleted launch cannot bind a re-added learner: delayedReply
+00:53 +519: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: Practice system Back retries abandonment before popping: lost=true
+00:53 +520: J:/fidel/fidel/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:53 +521: J:/fidel/fidel/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:53 +522: J:/fidel/fidel/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:53 +523: J:/fidel/fidel/mobile/test/navigation_test.dart: phone navigation and language toggle
+00:53 +524: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: pending final finish cannot be replaced by Pause, Restart or Back
+00:54 +525: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: practice deleted launch cannot bind a re-added learner: lostReply
+00:54 +526: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: practice deleted launch cannot bind a re-added learner: lostReply
+00:54 +527: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: Practice keeps original learner and never auto-starts a changed destination
+00:54 +528: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: Practice keeps original learner and never auto-starts a changed destination
+00:54 +529: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: Practice keeps original learner and never auto-starts a changed destination
+00:54 +530: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: Practice keeps original learner and never auto-starts a changed destination
+00:54 +531: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: Practice keeps original learner and never auto-starts a changed destination
+00:54 +532: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: Practice keeps original learner and never auto-starts a changed destination
+00:54 +533: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: train deleted launch cannot bind a re-added learner: beforeIssue
+00:55 +534: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: train deleted launch cannot bind a re-added learner: beforeIssue
+00:55 +535: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: invalidating a pending Practice leave clears navigation intent: expiry=true
+00:55 +536: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: invalidating a pending Practice leave clears navigation intent: expiry=true
+00:55 +537: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: invalidating a pending Practice leave clears navigation intent: expiry=true
+00:55 +538: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: invalidating a pending Practice leave clears navigation intent: expiry=true
+00:55 +539: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: train deleted launch cannot bind a re-added learner: lostReply
+00:55 +540: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: matching controls and confirmation fit320px2xtext: AM=false
+00:56 +541: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: matching controls and confirmation fit320px2xtext: AM=false
+00:56 +542: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: matching controls and confirmation fit320px2xtext: AM=false
+00:56 +543: J:/fidel/fidel/mobile/test/matching_lifecycle_controls_test.dart: matching controls and confirmation fit320px2xtext: AM=false
+00:56 +544: J:/fidel/fidel/mobile/test/profile_screen_test.dart: parent gate controls profile creation
+00:56 +545: J:/fidel/fidel/mobile/test/profile_screen_test.dart: parent gate controls profile creation
+00:56 +546: J:/fidel/fidel/mobile/test/profile_screen_test.dart: parent gate controls profile creation
+00:56 +547: J:/fidel/fidel/mobile/test/profile_screen_test.dart: parent gate controls profile creation
+00:57 +548: J:/fidel/fidel/mobile/test/profile_screen_test.dart: parent gate controls profile creation
+00:57 +549: J:/fidel/fidel/mobile/test/profile_screen_test.dart: parent gate controls profile creation
+00:57 +550: J:/fidel/fidel/mobile/test/profile_screen_test.dart: parent gate controls profile creation
+00:57 +551: J:/fidel/fidel/mobile/test/pronunciation_catalog_test.dart: unrecorded glyph cannot trigger playback
+00:57 +552: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: word deleted launch cannot bind a re-added learner: delayedReply
+00:57 +553: J:/fidel/fidel/mobile/test/pronunciation_catalog_test.dart: saved sound-off preference disables playback honestly
+00:57 +554: J:/fidel/fidel/mobile/test/reading_catalog_test.dart: bundled package preserves vocabulary, artwork and draft boundary
+00:57 +555: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: deleted Practice preparation cannot publish an old delayed error
+00:57 +556: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: deleted Practice preparation cannot publish an old delayed error
+00:57 +557: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: deleted Practice preparation cannot publish an old delayed error
+00:57 +558: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: deleted Practice preparation cannot publish an old delayed error
+00:57 +559: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: deleted Practice preparation cannot publish an old delayed error
+00:58 +560: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: old Family confirmation never revives after cover/pop
+00:58 +561: J:/fidel/fidel/mobile/test/reading_evidence_test.dart: wrong pending tile retries exactly; used callbacks add no false outcomes
+00:59 +562: J:/fidel/fidel/mobile/test/reading_evidence_test.dart: wrong pending tile retries exactly; used callbacks add no false outcomes
+00:59 +563: J:/fidel/fidel/mobile/test/reading_evidence_test.dart: wrong pending tile retries exactly; used callbacks add no false outcomes
+00:59 +564: J:/fidel/fidel/mobile/test/reading_evidence_test.dart: wrong pending tile retries exactly; used callbacks add no false outcomes
+00:59 +565: J:/fidel/fidel/mobile/test/reading_evidence_test.dart: wrong pending tile retries exactly; used callbacks add no false outcomes
+00:59 +566: J:/fidel/fidel/mobile/test/reading_evidence_test.dart: wrong pending tile retries exactly; used callbacks add no false outcomes
+00:59 +567: J:/fidel/fidel/mobile/test/reading_evidence_test.dart: wrong pending tile retries exactly; used callbacks add no false outcomes
+00:59 +568: J:/fidel/fidel/mobile/test/reading_evidence_test.dart: wrong pending tile retries exactly; used callbacks add no false outcomes
+00:59 +569: J:/fidel/fidel/mobile/test/reading_evidence_test.dart: wrong pending tile retries exactly; used callbacks add no false outcomes
+00:59 +570: J:/fidel/fidel/mobile/test/reading_evidence_test.dart: wrong pending tile retries exactly; used callbacks add no false outcomes
+00:59 +571: J:/fidel/fidel/mobile/test/reading_evidence_test.dart: wrong pending tile retries exactly; used callbacks add no false outcomes
+00:59 +572: J:/fidel/fidel/mobile/test/reading_evidence_test.dart: wrong pending tile retries exactly; used callbacks add no false outcomes
+01:00 +573: J:/fidel/fidel/mobile/test/reading_evidence_test.dart: wrong pending tile retries exactly; used callbacks add no false outcomes
+01:00 +574: J:/fidel/fidel/mobile/test/reading_screen_test.dart: word building retries without consuming a tile and completes
+01:00 +575: J:/fidel/fidel/mobile/test/reading_screen_test.dart: word building retries without consuming a tile and completes
+01:00 +576: J:/fidel/fidel/mobile/test/reading_evidence_test.dart: word completion waits for an exact lost finish reply
+01:00 +577: J:/fidel/fidel/mobile/test/learner_switch_ui_test.dart: late eighth learner reveals inline confirmation at320px 2x: am=true
+01:00 +578: J:/fidel/fidel/mobile/test/reading_screen_test.dart: word collection supports direct navigation and restarting
+01:01 +579: J:/fidel/fidel/mobile/test/reading_screen_test.dart: word collection supports direct navigation and restarting
+01:01 +580: J:/fidel/fidel/mobile/test/reading_screen_test.dart: word collection supports direct navigation and restarting
+01:01 +581: J:/fidel/fidel/mobile/test/sequencing_framework_integration_test.dart: Train browses without a round and registry start always keeps seven slots
+01:02 +582: J:/fidel/fidel/mobile/test/sequencing_framework_integration_test.dart: Train browses without a round and registry start always keeps seven slots
+01:02 +583: J:/fidel/fidel/mobile/test/sequencing_framework_integration_test.dart: Train browses without a round and registry start always keeps seven slots
+01:02 +584: J:/fidel/fidel/mobile/test/sequencing_lifecycle_controls_test.dart: completed Train keeps its board identity and every progress label
+01:02 +585: J:/fidel/fidel/mobile/test/sequencing_lifecycle_controls_test.dart: completed Train keeps its board identity and every progress label
+01:02 +586: J:/fidel/fidel/mobile/test/sequencing_lifecycle_controls_test.dart: completed Train keeps its board identity and every progress label
+01:03 +587: J:/fidel/fidel/mobile/test/sequencing_lifecycle_controls_test.dart: completed Train keeps its board identity and every progress label
+01:03 +588: J:/fidel/fidel/mobile/test/sequencing_lifecycle_controls_test.dart: completed Train keeps its board identity and every progress label
+01:03 +589: J:/fidel/fidel/mobile/test/sequencing_lifecycle_controls_test.dart: completed Train keeps its board identity and every progress label
+01:03 +590: J:/fidel/fidel/mobile/test/sequencing_lifecycle_controls_test.dart: completed Train keeps its board identity and every progress label
+01:03 +591: J:/fidel/fidel/mobile/test/sequencing_lifecycle_controls_test.dart: completed Train keeps its board identity and every progress label
+01:03 +592: J:/fidel/fidel/mobile/test/sequencing_lifecycle_controls_test.dart: completed Train keeps its board identity and every progress label
+01:04 +593: J:/fidel/fidel/mobile/test/sequencing_lifecycle_controls_test.dart: completed Train keeps its board identity and every progress label
+01:04 +594: J:/fidel/fidel/mobile/test/reading_evidence_test.dart: active word retry and completion fit 320px at 2x text: false
+01:04 +595: J:/fidel/fidel/mobile/test/reading_evidence_test.dart: active word retry and completion fit 320px at 2x text: false
+01:04 +596: J:/fidel/fidel/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+01:04 +597: J:/fidel/fidel/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+01:04 +598: J:/fidel/fidel/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+01:05 +599: J:/fidel/fidel/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+01:05 +600: J:/fidel/fidel/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+01:05 +601: J:/fidel/fidel/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+01:05 +602: J:/fidel/fidel/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+01:05 +603: J:/fidel/fidel/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+01:05 +604: J:/fidel/fidel/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+01:05 +605: J:/fidel/fidel/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+01:05 +606: J:/fidel/fidel/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+01:05 +607: J:/fidel/fidel/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+01:05 +608: J:/fidel/fidel/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+01:06 +609: J:/fidel/fidel/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+01:06 +610: J:/fidel/fidel/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+01:06 +611: J:/fidel/fidel/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+01:06 +612: J:/fidel/fidel/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+01:06 +613: J:/fidel/fidel/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+01:07 +614: J:/fidel/fidel/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+01:07 +615: J:/fidel/fidel/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+01:07 +616: J:/fidel/fidel/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+01:08 +617: J:/fidel/fidel/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+01:08 +618: J:/fidel/fidel/mobile/test/session_navigation_test.dart: tabs retain library search and an unfinished reading activity
+01:08 +619: J:/fidel/fidel/mobile/test/storage_recovery_test.dart: report retry replaces a cached connection that later closed
+01:08 +620: J:/fidel/fidel/mobile/test/storage_recovery_test.dart: report retry replaces a cached connection that later closed
+01:09 +621: J:/fidel/fidel/mobile/test/session_navigation_test.dart: shell and home support large text in locale false
+01:09 +622: J:/fidel/fidel/mobile/test/sequencing_lifecycle_controls_test.dart: Train system Back remains on route until the lost abandon reply retries
+01:09 +623: J:/fidel/fidel/mobile/test/story_forest_test.dart: bundled Story Forest truthfully has no reviewed stories
+01:09 +624: J:/fidel/fidel/mobile/test/story_forest_test.dart: bundled Story Forest truthfully has no reviewed stories
+01:09 +625: J:/fidel/fidel/mobile/test/story_forest_test.dart: bundled Story Forest truthfully has no reviewed stories
+01:09 +626: J:/fidel/fidel/mobile/test/session_navigation_test.dart: shell and home support large text in locale true
+01:09 +627: J:/fidel/fidel/mobile/test/storage_recovery_test.dart: hinted answer retry stays bound to its original learner
+01:09 +628: J:/fidel/fidel/mobile/test/storage_recovery_test.dart: hinted answer retry stays bound to its original learner
+01:10 +629: J:/fidel/fidel/mobile/test/storage_recovery_test.dart: hinted answer retry stays bound to its original learner
+01:10 +630: J:/fidel/fidel/mobile/test/storage_recovery_test.dart: hinted answer retry stays bound to its original learner
+01:10 +631: J:/fidel/fidel/mobile/test/story_forest_test.dart: reviewed fixture pages independently, rereads and fences stale actions
+01:10 +632: J:/fidel/fidel/mobile/test/sequencing_lifecycle_controls_test.dart: Train lifecycle controls support320px and2x text, Amharic true
+01:10 +633: J:/fidel/fidel/mobile/test/storage_recovery_test.dart: a failed wrong outcome is confirmed before an assisted correction
+01:10 +634: J:/fidel/fidel/mobile/test/storage_recovery_test.dart: a failed wrong outcome is confirmed before an assisted correction
+01:10 +635: J:/fidel/fidel/mobile/test/storage_recovery_test.dart: a failed wrong outcome is confirmed before an assisted correction
+01:10 +636: J:/fidel/fidel/mobile/test/story_forest_test.dart: reader fits 320px at 200% and large display, Amharic false
+01:11 +637: J:/fidel/fidel/mobile/test/teacher_tools_test.dart: long supported-practice labels wrap at 320px and 200% text
+01:11 +638: J:/fidel/fidel/mobile/test/teacher_tools_test.dart: long supported-practice labels wrap at 320px and 200% text
+01:11 +639: J:/fidel/fidel/mobile/test/teacher_tools_test.dart: long supported-practice labels wrap at 320px and 200% text
+01:11 +640: J:/fidel/fidel/mobile/test/teacher_tools_test.dart: long supported-practice labels wrap at 320px and 200% text
+01:11 +641: J:/fidel/fidel/mobile/test/teacher_tools_test.dart: long supported-practice labels wrap at 320px and 200% text
+01:12 +642: J:/fidel/fidel/mobile/test/storage_recovery_test.dart: Family retains committed choices until an explicit fresh reload
+01:12 +643: J:/fidel/fidel/mobile/test/storage_recovery_test.dart: Family retains committed choices until an explicit fresh reload
+01:12 +644: J:/fidel/fidel/mobile/test/storage_recovery_test.dart: Family retains committed choices until an explicit fresh reload
+01:12 +645: J:/fidel/fidel/mobile/test/storage_recovery_test.dart: Family retains committed choices until an explicit fresh reload
+01:12 +646: J:/fidel/fidel/mobile/test/storage_recovery_test.dart: Family retains committed choices until an explicit fresh reload
+01:12 +647: J:/fidel/fidel/mobile/test/storage_recovery_test.dart: Family retains committed choices until an explicit fresh reload
+01:12 +648: J:/fidel/fidel/mobile/test/storage_recovery_test.dart: Family retains committed choices until an explicit fresh reload
+01:12 +649: J:/fidel/fidel/mobile/test/storage_recovery_test.dart: Family retains committed choices until an explicit fresh reload
+01:12 +650: J:/fidel/fidel/mobile/test/storage_recovery_test.dart: Family retains committed choices until an explicit fresh reload
+01:12 +651: J:/fidel/fidel/mobile/test/storage_recovery_test.dart: Family retains committed choices until an explicit fresh reload
+01:12 +652: J:/fidel/fidel/mobile/test/storage_recovery_test.dart: Family retains committed choices until an explicit fresh reload
+01:12 +653: J:/fidel/fidel/mobile/test/storage_recovery_test.dart: Family retains committed choices until an explicit fresh reload
+01:12 +654: J:/fidel/fidel/mobile/test/storage_recovery_test.dart: Family retains committed choices until an explicit fresh reload
+01:12 +655: J:/fidel/fidel/mobile/test/storage_recovery_test.dart: Family retains committed choices until an explicit fresh reload
+01:12 +656: J:/fidel/fidel/mobile/test/storage_recovery_test.dart: Family retains committed choices until an explicit fresh reload
+01:12 +657: J:/fidel/fidel/mobile/test/storage_recovery_test.dart: Family retains committed choices until an explicit fresh reload
+01:12 +658: J:/fidel/fidel/mobile/test/storage_recovery_test.dart: Family retains committed choices until an explicit fresh reload
+01:12 +659: J:/fidel/fidel/mobile/test/storage_recovery_test.dart: Family retains committed choices until an explicit fresh reload
+01:12 +660: J:/fidel/fidel/mobile/test/storage_recovery_test.dart: Family retains committed choices until an explicit fresh reload
+01:12 +661: J:/fidel/fidel/mobile/test/ui_refinement_test.dart: choice chip exposes checked state, keyboard activation and non-color feedback
+01:13 +662: J:/fidel/fidel/mobile/test/ui_refinement_test.dart: choice chip exposes checked state, keyboard activation and non-color feedback
+01:13 +663: J:/fidel/fidel/mobile/test/teacher_tools_test.dart: teacher reference remains draft, isolated and safe at 320px/200%, am true
+01:13 +664: J:/fidel/fidel/mobile/test/teacher_tools_test.dart: teacher reference remains draft, isolated and safe at 320px/200%, am true
+01:13 +665: J:/fidel/fidel/mobile/test/ui_refinement_test.dart: status actions remain reachable at Size(800.0, 320.0) and 200% text
+01:13 +666: J:/fidel/fidel/mobile/test/ui_refinement_test.dart: core text pairs preserve at least 4.5 contrast without changing the palette
+01:13 +667: J:/fidel/fidel/mobile/test/weekly_learning_test.dart: weekly observations separate assistance, exclude future/expired windows and reject mixed learners
+01:13 +668: J:/fidel/fidel/mobile/test/word_builder_test.dart: all vocabulary words can be built including repeated letters
+01:13 +669: All tests passed!

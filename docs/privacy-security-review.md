@@ -143,6 +143,11 @@ dependencies and future store/verification data need professional review.
 No unresolved item is marked passed. The source/network tripwires and factual
 data page are safeguards and review aids, not substitutes for these gates.
 
+A [separate connection-hardening slice](sqlite-connection-safety.md) adds defensive,
+untrusted-schema, extension-loading and SQL-literal safeguards. It preserves data
+and is an additional mitigation, not a declaration that the native patch-line
+risk or physical-device validation is cleared.
+
 ## Final slice validation
 
 663 native tests, 377 portable tests in each Chrome/Edge, 90 Node tests and

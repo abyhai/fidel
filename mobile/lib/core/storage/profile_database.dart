@@ -11,6 +11,7 @@ import '../learning/durable_evidence.dart';
 import '../learning/learning_evidence.dart';
 import '../learning/learning_evidence_repository.dart';
 import 'sqlite_learning_evidence.dart';
+import 'sqlite_safety.dart';
 
 /// SQLite adapter. Owns its connection; callers must close it.
 final class SqliteProfileRepository
@@ -20,6 +21,7 @@ final class SqliteProfileRepository
         LearningArchiveRepository {
   SqliteProfileRepository(this._db, {DateTime Function()? clock})
       : _clock = clock ?? (() => DateTime.now().toUtc()) {
+    configureSqliteSafety(_db);
     _db.execute('PRAGMA foreign_keys = ON');
     // Clears deleted SQLite cells. This cannot erase device backup snapshots.
     _db.execute('PRAGMA secure_delete = ON');

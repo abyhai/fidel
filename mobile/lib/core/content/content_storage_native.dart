@@ -2,6 +2,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:sqlite3/sqlite3.dart';
 import 'content_repository.dart';
+import '../storage/sqlite_safety.dart';
 
 Future<ContentStorage> openContentStorage() async {
   final directory = await getApplicationSupportDirectory();
@@ -17,6 +18,7 @@ Future<ContentStorage> openContentStorage() async {
 /// Owns a connection to the content-only database, never the learner database.
 final class SqliteContentStorage implements ContentStorage {
   SqliteContentStorage(this.database) {
+    configureSqliteSafety(database);
     final version =
         database.select('PRAGMA user_version').single['user_version'];
     if (version != 0 && version != 1) {

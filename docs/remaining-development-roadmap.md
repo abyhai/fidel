@@ -23,7 +23,7 @@ Phases 00–04 are accepted through [PR #30](https://github.com/abyhai/fidel/pul
 - [ ] [Phase 14 — Complete bilingual localization](prompts/14-localization.md) — [central catalog and retained-route engineering](bilingual-localization.md); native-speaker and physical-device review remains.
 - [ ] [Phase 15 — Content management and expansion](prompts/15-content-management.md) — [shared schema/local maintainer CLI](content-packages.md) implemented; [runtime storage/known-good rollback](content-runtime.md) implemented; [gated teacher import/lesson practice](teacher-content-lessons.md) implemented; other content runtime consumers and human/device review remain.
 - [ ] [Phase 16 — Lifetime purchase integration](prompts/16-lifetime-purchase.md) — [parent flow and trusted-result orchestration](lifetime-purchase-flow.md) implemented; real store adapters, price/IDs, trusted cache/verification and sandbox evidence remain blocked.
-- [ ] [Phase 17 — Privacy, security and child safety](prompts/17-privacy-security.md) — [repeatable audit, risk register and draft factual disclosures](privacy-security-review.md) implemented; professional review, native remediation and physical-device evidence remain.
+- [ ] [Phase 17 — Privacy, security and child safety](prompts/17-privacy-security.md) — [repeatable audit, risk register and draft factual disclosures](privacy-security-review.md) implemented; [connection safeguards](sqlite-connection-safety.md) implemented; professional review, native patch/toolchain remediation and physical-device evidence remain.
 - [ ] [Phase 18 — Comprehensive QA and family beta](prompts/18-quality-assurance.md)
 - [ ] [Phase 19 — Commercial release preparation](prompts/19-commercial-release.md)
 

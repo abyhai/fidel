@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-18 — Native SQLite connection safety
+
+- Enabled defensive/untrusted-schema safeguards, disabled extension loading and double-quoted string literals on learning/content connections before schema access.
+- Preserved database versions, values, migrations, backups and transactions; 669 native regressions passed, including six new security cases. This is mitigation, not a native patch upgrade; see [scope](docs/sqlite-connection-safety.md).
+
 ## 2026-12-18 — Privacy inventory, request checks and parent data information
 
 - Added source/dependency/license/asset inventory with telemetry/network/credential/permission tripwires and redacted application-target browser request checks.
