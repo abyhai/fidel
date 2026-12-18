@@ -31,6 +31,6 @@ The test description was:
 00:02 +12 -1: J:/fidel/fidel/.tools/worktrees/phase07-discovery/mobile/test/game_adventure_grid_test.dart: disabled owner callback exposes disabled buttons and opens nothing [E]
   Test failed. See exception logs above.
   The test description was: disabled owner callback exposes disabled buttons and opens nothing
-  
+
 00:02 +12 -1: J:/fidel/fidel/.tools/worktrees/phase07-discovery/mobile/test/game_adventure_grid_test.dart: registered existing-task variant renders without consumer edits or factory side effects
 00:02 +13 -1: Some tests failed.

@@ -21,9 +21,12 @@ older in-memory-only description is superseded by the shared durable evidence
 driver already used by these screens.
 
 No new game, lesson, linguistic rule, recording, framework dependency, database
-schema, stored seed or child-data field is introduced. Registry-driven screen
-discovery and shell coordination remain separate work. [Visible pause/restart/exit
-controls](game-lifecycle-controls.md) now pass local validation on all four consumers
+schema, stored seed or child-data field is introduced. [Registry-driven
+presentation](game-presentation-catalog.md) now supplies the existing Play menu and
+Read header, with guarded local destination construction; the candidate passes
+452 native/277 each browser tests, both builds and full app/offline flows.
+Shell coordination remains separate work. [Visible pause/restart/exit
+controls](game-lifecycle-controls.md) also pass local validation on all four consumers
 and await hosted acceptance. This foundation alone does not complete the Phase 07 acceptance
 criteria or establish release readiness.
 
@@ -170,7 +173,11 @@ mapped to its declared existing activity. New custom adapters implement the
 documented engine hooks and use the inherited evaluation/receipt gate; renderers
 use the public round operations rather than calling engine hooks directly.
 Register the corresponding renderer and bilingual/accessibility presentation in
-the later consumer layer. The current screens are not yet registry-driven.
+the [typed presentation catalog](game-presentation-catalog.md). The existing Play
+menu delegates guarded destination construction to those mappings; Word Builder
+stays embedded in Read. A new presentation of an existing task needs no unrelated
+screen edit. A genuinely new assessed activity still needs its intentional
+evidence and compatibility contracts.
 
 `SeededGameRandom` implements `Random` using specified Park–Miller integer steps,
 rejection sampling for bounded integers and a 53-bit fractional construction. Its

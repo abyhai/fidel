@@ -1,0 +1,255 @@
+{
+  "browser": "chrome",
+  "browserVersion": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.108",
+    "revision": "@5ff9b21a37fbc784561076fb23670ae4694bb605",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.84"
+  },
+  "urlPath": "/fidel/",
+  "productionEntry": {
+    "origin": "http://127.0.0.1:56737/fidel/",
+    "separateFromSmokeOrigin": true,
+    "onboarding": true,
+    "fullReload": true,
+    "navigation": true,
+    "rendererBuilds": [
+      "canvaskit"
+    ],
+    "smokeBridgeAbsent": true
+  },
+  "testEntryRenderer": "html",
+  "fullReload": true,
+  "preferencesPersisted": true,
+  "learnerSwitchPersisted": true,
+  "fourActivitiesPlayed": true,
+  "wrongAndHintAssistance": true,
+  "skillReports": true,
+  "realAudioBundleGate": true,
+  "mediaRequests": [],
+  "offlineReload": true,
+  "originStoppedDuringOffline": true,
+  "fonts": [
+    {
+      "family": "MaterialIcons",
+      "status": "loaded"
+    },
+    {
+      "family": "Nunito",
+      "status": "loaded"
+    },
+    {
+      "family": "Nunito",
+      "status": "loaded"
+    },
+    {
+      "family": "Nunito",
+      "status": "loaded"
+    },
+    {
+      "family": "Nunito",
+      "status": "loaded"
+    },
+    {
+      "family": "Nunito",
+      "status": "loaded"
+    },
+    {
+      "family": "NotoSansEthiopic",
+      "status": "loaded"
+    },
+    {
+      "family": "NotoSansEthiopic",
+      "status": "loaded"
+    },
+    {
+      "family": "packages/cupertino_icons/CupertinoIcons",
+      "status": "loaded"
+    },
+    {
+      "family": "packages/cupertino_icons/CupertinoIcons",
+      "status": "loaded"
+    }
+  ],
+  "initialSyntheticData": {
+    "databaseName": "fidel_smoke_98f717de_31c4_487e_9eb0_e9a246f56717",
+    "audioBundleGate": {
+      "realGeneratedBundle": true,
+      "bundledMascotBytesRead": true,
+      "approvedRecordings": 0,
+      "validatedAudioAssets": 0
+    },
+    "profiles": [
+      {
+        "id": "smoke-a",
+        "ageBand": "preschool"
+      },
+      {
+        "id": "smoke-b",
+        "ageBand": "toddler"
+      }
+    ],
+    "preferences": {
+      "activeProfileId": "smoke-a",
+      "language": "en",
+      "soundEnabled": false,
+      "reduceMotion": true,
+      "setupComplete": true
+    },
+    "learnerPreferences": {
+      "smoke-a": {
+        "profileId": "smoke-a",
+        "companion": "tera"
+      },
+      "smoke-b": {
+        "profileId": "smoke-b",
+        "companion": "anbessa"
+      }
+    },
+    "evidence": {
+      "smoke-a": {
+        "schemaVersion": "1",
+        "profileId": "smoke-a",
+        "activities": []
+      },
+      "smoke-b": {
+        "schemaVersion": "1",
+        "profileId": "smoke-b",
+        "activities": []
+      }
+    },
+    "attemptsA": 3,
+    "correctA": 3,
+    "streakA": 3,
+    "masteredA": true,
+    "dueA": 1767830400000,
+    "attemptsB": 1,
+    "streakB": 0,
+    "reportAttemptsA": 3,
+    "reportPracticedA": 1
+  },
+  "syntheticData": {
+    "databaseName": "fidel_smoke_98f717de_31c4_487e_9eb0_e9a246f56717",
+    "audioBundleGate": {
+      "realGeneratedBundle": true,
+      "bundledMascotBytesRead": true,
+      "approvedRecordings": 0,
+      "validatedAudioAssets": 0
+    },
+    "profiles": [
+      {
+        "id": "smoke-a",
+        "ageBand": "preschool"
+      },
+      {
+        "id": "smoke-b",
+        "ageBand": "toddler"
+      }
+    ],
+    "preferences": {
+      "activeProfileId": "smoke-b",
+      "language": "en",
+      "soundEnabled": false,
+      "reduceMotion": true,
+      "setupComplete": true
+    },
+    "learnerPreferences": {
+      "smoke-a": {
+        "profileId": "smoke-a",
+        "companion": "tera"
+      },
+      "smoke-b": {
+        "profileId": "smoke-b",
+        "companion": "anbessa"
+      }
+    },
+    "evidence": {
+      "smoke-a": {
+        "schemaVersion": "1",
+        "profileId": "smoke-a",
+        "activities": [
+          {
+            "schemaVersion": "1",
+            "profileId": "smoke-a",
+            "activityId": "fidel.detective",
+            "activity": {
+              "schemaVersion": "1",
+              "id": "fidel.detective",
+              "kind": "detective",
+              "rulesVersion": "1"
+            },
+            "attempts": 6,
+            "incorrect": 1,
+            "independentCorrect": 3,
+            "assistedCorrect": 2,
+            "completedSessions": 1
+          },
+          {
+            "schemaVersion": "1",
+            "profileId": "smoke-a",
+            "activityId": "fidel.personalizedPractice",
+            "activity": {
+              "schemaVersion": "1",
+              "id": "fidel.personalizedPractice",
+              "kind": "personalizedPractice",
+              "rulesVersion": "1"
+            },
+            "attempts": 6,
+            "incorrect": 1,
+            "independentCorrect": 3,
+            "assistedCorrect": 2,
+            "completedSessions": 1
+          },
+          {
+            "schemaVersion": "1",
+            "profileId": "smoke-a",
+            "activityId": "fidel.familyTrain",
+            "activity": {
+              "schemaVersion": "1",
+              "id": "fidel.familyTrain",
+              "kind": "familyTrain",
+              "rulesVersion": "1"
+            },
+            "attempts": 8,
+            "incorrect": 1,
+            "independentCorrect": 6,
+            "assistedCorrect": 1,
+            "completedSessions": 1
+          },
+          {
+            "schemaVersion": "1",
+            "profileId": "smoke-a",
+            "activityId": "fidel.wordBuilder",
+            "activity": {
+              "schemaVersion": "1",
+              "id": "fidel.wordBuilder",
+              "kind": "wordBuilder",
+              "rulesVersion": "1"
+            },
+            "attempts": 3,
+            "incorrect": 1,
+            "independentCorrect": 1,
+            "assistedCorrect": 1,
+            "completedSessions": 1
+          }
+        ]
+      },
+      "smoke-b": {
+        "schemaVersion": "1",
+        "profileId": "smoke-b",
+        "activities": []
+      }
+    },
+    "attemptsA": 5,
+    "correctA": 4,
+    "streakA": 0,
+    "masteredA": false,
+    "dueA": 1797554055239,
+    "attemptsB": 1,
+    "streakB": 0,
+    "reportAttemptsA": 9,
+    "reportPracticedA": 5
+  },
+  "uncaughtExceptions": []
+}

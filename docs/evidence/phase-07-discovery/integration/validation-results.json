@@ -1,0 +1,208 @@
+{
+  "schemaVersion": "1",
+  "recordedAtUtc": "2026-12-18T00:25:57.241Z",
+  "overallExitCode": 0,
+  "baselineHead": "2f9b3bac2641045c6a174f75686e4dd2bc829696",
+  "baselineTree": "9614a95b315bf1a481490d0657f7d737825cf21f",
+  "implementationCheckpoint": "6462ee0b0a0c692a5acc991ddbb9aee358a86b46",
+  "finalHead": "abf784713dd86ca9ec22b924d216b210f773fddf",
+  "documentationReconciliation": {
+    "applicationInputsUnchanged": true,
+    "changedDocumentationFiles": 179
+  },
+  "sourceBoundary": "Baseline plus six integration Dart files, recorded after mechanical formatting; root checkpoint preserves validated bytes.",
+  "sourceHashes": "source-hashes.json",
+  "integrationFiles": [
+    {
+      "path": "mobile/lib/features/games/game_screen.dart",
+      "sha256": "1789abedb70ee37924d4c19cadff9665ddd213bc1aa03963ec298173f647b4fd"
+    },
+    {
+      "path": "mobile/lib/features/reading/reading_screen.dart",
+      "sha256": "856e01276a3cdc9c6cfb7ee466d24993bc6cee80dd8b8816f303c188e7a8733a"
+    },
+    {
+      "path": "mobile/lib/features/games/presentation/game_presentation_providers.dart",
+      "sha256": "a6bb31f917ff899edcc5e40c8ecc88ac50c99cc94acd4a1e61b7d241317188ae"
+    },
+    {
+      "path": "mobile/test/browser_repository_test.dart",
+      "sha256": "895a6d098440173c05910de0e2db94b4e95c634843a8e7a45cf2282a33cb0fe4"
+    },
+    {
+      "path": "mobile/test/support/game_lifecycle_widget_fixture.dart",
+      "sha256": "98e6f86e4e2143d51352ccee8b8a09ff5467231be1ccdd9387b6e52bcfb4496a"
+    },
+    {
+      "path": "mobile/test/game_discovery_integration_test.dart",
+      "sha256": "50cd4562f1e27eceb1b859d2aa8aa91a20a3a9f16d38b668756eb637b2f6d101"
+    }
+  ],
+  "catalogFoundationFiles": [
+    {
+      "path": "mobile/lib/features/games/presentation/game_presentation_catalog.dart",
+      "sha256": "da0fcfc4f6dcb39d4f5ced09bdcdef0d714f95cf822d5efcc828511a93246892"
+    },
+    {
+      "path": "mobile/lib/features/games/presentation/game_adventure_grid.dart",
+      "sha256": "fff0f86d9975ddc93ad60441a8836bb06208a4f5c10689be44b2e9d772e87b98"
+    },
+    {
+      "path": "mobile/lib/features/games/presentation/game_presentation_providers.dart",
+      "sha256": "a6bb31f917ff899edcc5e40c8ecc88ac50c99cc94acd4a1e61b7d241317188ae"
+    },
+    {
+      "path": "mobile/test/game_presentation_catalog_test.dart",
+      "sha256": "42a89638dd9a3432158856cddf82347ad50c264f4c5e45d395c03ba156241d61"
+    },
+    {
+      "path": "mobile/test/game_adventure_grid_test.dart",
+      "sha256": "959f95cb2bde50ca7098380eb934bf25026d2d1424551c538fbe5e58b84bf4c8"
+    }
+  ],
+  "pubspecSha256": "a17a84ca151939db9400fb1e595c2ba87539ed44f58ca5e2911796f37ae97f3e",
+  "lockSha256": "fdfd4764dbdaa40d78dc229a2dc67299503c7a3e549e293968a9e9fab01e13ed",
+  "sdk": {
+    "frameworkVersion": "3.27.4",
+    "channel": "stable",
+    "repositoryUrl": "https://github.com/flutter/flutter.git",
+    "frameworkRevision": "d8a9f9a52e5af486f80d932e838ee93861ffd863",
+    "frameworkCommitDate": "2025-01-31 16:07:18 -0500",
+    "engineRevision": "82bd5b7209295a5b7ff8cae0df96e7870171e3a5",
+    "dartSdkVersion": "3.6.2",
+    "devToolsVersion": "2.40.3",
+    "flutterVersion": "3.27.4"
+  },
+  "nodeVersion": "v25.8.0",
+  "commands": {
+    "packageDirectory": "mobile",
+    "pub": "flutter pub get --offline --enforce-lockfile",
+    "format": "dart format --output=none --set-exit-if-changed lib test tool",
+    "analyze": "flutter analyze --no-pub",
+    "native": "flutter test --no-pub --reporter expanded",
+    "nativeConcurrency": "default",
+    "browser": "flutter test --no-pub --platform chrome --web-renderer html test/browser_repository_test.dart --reporter expanded",
+    "production": "flutter build web --release --no-pub --base-href /fidel/ --no-web-resources-cdn",
+    "smoke": "flutter build web --release --no-pub --web-renderer html --base-href /fidel/ --no-web-resources-cdn --target tool/browser_smoke.dart --output build/web-smoke",
+    "finalizersFromRoot": [
+      "node tool/prepare-web-offline.mjs --build=mobile/build/web",
+      "node tool/prepare-web-offline.mjs --build=mobile/build/web-smoke"
+    ],
+    "appSmokeFromRoot": [
+      "node tool/run-web-smoke.mjs --browser=chrome --artifacts=mobile/build/phase07-discovery-integration-validation/chrome-smoke",
+      "node tool/run-web-smoke.mjs --browser=edge --artifacts=mobile/build/phase07-discovery-integration-validation/edge-smoke"
+    ]
+  },
+  "results": {
+    "native": 452,
+    "chromeHtml": 277,
+    "edgeHtml": 277,
+    "formattedFiles": 152,
+    "formatChanged": 0,
+    "analysisIssues": 0,
+    "separateRealFontCaptureTests": 4,
+    "capturePngs": 4
+  },
+  "mechanicalFormatting": {
+    "targetedFiles": 4,
+    "changedFiles": 2,
+    "paths": [
+      "mobile/lib/features/games/game_screen.dart",
+      "mobile/lib/features/reading/reading_screen.dart"
+    ]
+  },
+  "builds": [
+    {
+      "name": "production",
+      "renderer": "canvaskit",
+      "basePath": "/fidel/",
+      "offlineRevision": "b74b3d808e444e75a2d076e9e0db0136f8eeaeff211e128da05d7af3349ce995",
+      "cachedAssets": 41,
+      "mainDartJsSha256": "a3bc879d6c1d8f0f69a71d303da30b5760f0e61c40c2788f60c7e1325d57b7d7",
+      "workerSha256": "68e4d15c6f6829746964d7f2bf5ae3bed66803a728f92ed180359dbe951cee37"
+    },
+    {
+      "name": "smoke",
+      "renderer": "html",
+      "basePath": "/fidel/",
+      "offlineRevision": "f0eb90e0e5ebc78a554c33173f92b4f2286462e707008932e390904bd3d431f2",
+      "cachedAssets": 41,
+      "mainDartJsSha256": "8297b437a4da172209dbb14dcecd4c24615b333b313c745ab7f6679dd32b7000",
+      "workerSha256": "f0f3803302e923361d28601213fdae1d2df4530f3ed51e68843f9a83bfb6fba9"
+    }
+  ],
+  "browsers": [
+    {
+      "name": "chrome",
+      "version": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.108",
+        "revision": "@5ff9b21a37fbc784561076fb23670ae4694bb605",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.84"
+      },
+      "result": "chrome-smoke/result.json",
+      "teardown": "chrome-smoke/teardown.json",
+      "commandExitCode": 0,
+      "nativeExitCode": 0,
+      "profileRemoved": true
+    },
+    {
+      "name": "edge",
+      "version": {
+        "protocolVersion": "1.3",
+        "product": "Edg/159.0.4402.55",
+        "revision": "@981554cd2b984e60274c04ab7a6cbaaa34d644c7",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "jsVersion": "15.9.17.4"
+      },
+      "result": "edge-smoke/result.json",
+      "teardown": "edge-smoke/teardown.json",
+      "commandExitCode": 0,
+      "nativeExitCode": 0,
+      "profileRemoved": true
+    }
+  ],
+  "captures": {
+    "renderer": "Flutter VM widget rasterizer",
+    "realFontManifestLoaded": true,
+    "files": [
+      {
+        "path": "captures/play-menu-am-320-2x.png",
+        "width": 320,
+        "height": 740,
+        "textScale": 2,
+        "sha256": "bb66ed99f56ec80110180135a752849edacedc95bfdb0b1e0d06189c66452e89"
+      },
+      {
+        "path": "captures/play-menu-am-wide.png",
+        "width": 1280,
+        "height": 900,
+        "textScale": 1,
+        "sha256": "c73dbe20634fe9d27e44c2953d6ff4d0ae911ebba8ce991be7588f480190273c"
+      },
+      {
+        "path": "captures/play-menu-en-320-2x.png",
+        "width": 320,
+        "height": 740,
+        "textScale": 2,
+        "sha256": "6ce1b81e11fe1e5f2962f95a36a43af044121dbe57f036b93c7a88b9e856befa"
+      },
+      {
+        "path": "captures/play-menu-en-wide.png",
+        "width": 1280,
+        "height": 900,
+        "textScale": 1,
+        "sha256": "cc9a7ba3cdfab31a3a114ec2a2a63b4042300e99285799f03b27bbbe3a6633fe"
+      }
+    ],
+    "harness": "capture_discovery_test.dart",
+    "harnessSha256": "e8825ceec5c532f566728f789d35620b4f2b42a71e476cb4a1dbe3c8c9d4ee0f",
+    "note": "Live catalog-backed Play menu. Wide EN/AM shows two-column placement; narrow EN/AM uses2x text and scrollable stacked cards, whose continuation may extend below the capture."
+  },
+  "limitations": [
+    "No automatic lifecycle, shell/profile-disposal or new assessed-task policy added.",
+    "No physical Android/iOS, native screen-reader or native-speaker wording approval claimed.",
+    "Approved audio remains empty; actual bundle gate/media-request checks do not claim real pronunciation playback."
+  ]
+}
