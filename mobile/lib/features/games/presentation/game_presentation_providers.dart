@@ -9,7 +9,7 @@ import '../personalized_practice.dart';
 import 'game_presentation_catalog.dart';
 
 /// Presentation composition follows the same registry override as round launch.
-/// No screen consumes this provider until the guarded wiring follow-up.
+/// Screens retain their existing layout and own all guarded starts/navigation.
 final gamePresentationCatalogProvider = Provider<GamePresentationCatalog>(
     (ref) => currentGamePresentationCatalog(ref.watch(gameRegistryProvider)));
 
