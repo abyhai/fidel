@@ -126,6 +126,277 @@ const fidelMessages = <String, (String, String, int)>{
     "የአማርኛ በይነገጽ፣ የኢትዮጵያ ፊደልና ረቂቅ የላቲን ማጣቀሻ። ይህ የግዕዝ ቋንቋ ትምህርት አይደለም፤ የላቲን ምልክቶች የጸደቀ አጠራር አይደሉም።",
     0
   ),
+  "life.bowl": (
+    "Ingredients in your dish: {p0}/{p1}",
+    "በምግብህ ውስጥ ያሉ ቅመሞች፦ {p0}/{p1}",
+    2
+  ),
+  "life.completed": ("Mission complete!", "ተልዕኮው ተጠናቋል!", 0),
+  "life.correct": ("You did it!", "ተሳክቶልሃል!", 0),
+  "life.entry": (
+    "Cook with Buna, practice kindness with Tera, and explore technology with Anbessa.",
+    "ከቡና ጋር ምግብ አዘጋጅ፣ ከቴራ ጋር ደግነትን ተለማመድ፣ ከአንበሳ ጋር ቴክኖሎጂን አስስ።",
+    0
+  ),
+  "life.hint": ("Show a picture hint", "የምስል ፍንጭ አሳይ", 0),
+  "life.item.askadult": ("Ask a trusted grown-up", "የምታምነውን አዋቂ ጠይቅ", 0),
+  "life.item.banana": ("Banana", "ሙዝ", 0),
+  "life.item.beans": ("Beans", "ባቄላ", 0),
+  "life.item.carrot": ("Carrot", "ካሮት", 0),
+  "life.item.click": ("Open it", "ክፈተው", 0),
+  "life.item.close": ("Close it", "ዝጋው", 0),
+  "life.item.down": ("Down", "ወደ ታች", 0),
+  "life.item.grab": ("Grab the toy", "መጫወቻውን ነጠቅ", 0),
+  "life.item.hello": ("Say hello", "ሰላም በል", 0),
+  "life.item.help": ("Offer to help", "እርዳታ አቅርብ", 0),
+  "life.item.ignore": ("Ignore it", "ችላ በል", 0),
+  "life.item.injera": ("Injera", "እንጀራ", 0),
+  "life.item.keyboard": ("Keyboard", "ኪቦርድ", 0),
+  "life.item.left": ("Left", "ወደ ግራ", 0),
+  "life.item.lentils": ("Lentils", "ምስር", 0),
+  "life.item.listen": ("Listen", "አዳምጥ", 0),
+  "life.item.mouse": ("Mouse", "ማውስ", 0),
+  "life.item.oats": ("Oats", "አጃ", 0),
+  "life.item.please": ("Say please", "እባክህ በል", 0),
+  "life.item.rice": ("Rice", "ሩዝ", 0),
+  "life.item.right": ("Right", "ወደ ቀኝ", 0),
+  "life.item.screen": ("Screen", "ስክሪን", 0),
+  "life.item.share": ("Share a toy", "መጫወቻ አካፍል", 0),
+  "life.item.shout": ("Shout", "ጩኽ", 0),
+  "life.item.sorry": ("Say sorry", "ይቅርታ በል", 0),
+  "life.item.speaker": ("Speaker", "ድምፅ ማጉያ", 0),
+  "life.item.tellname": ("Share your name", "ስምህን ንገር", 0),
+  "life.item.thanks": ("Say thank you", "አመሰግናለሁ በል", 0),
+  "life.item.up": ("Up", "ወደ ላይ", 0),
+  "life.item.vegetables": ("Vegetables", "አትክልቶች", 0),
+  "life.item.wait": ("Wait your turn", "ተራህን ጠብቅ", 0),
+  "life.item.water": ("Water", "ውሃ", 0),
+  "life.learner_changed": (
+    "The learner has changed. Return to Play to start again.",
+    "ተማሪው ተቀይሯል። እንደገና ለመጀመር ወደ ጨዋታ ተመለስ።",
+    0
+  ),
+  "life.level": ("Level {p0}", "ደረጃ {p0}", 1),
+  "life.locked": ("Opens at {p0} stars", "በ{p0} ኮከቦች ይከፈታል", 1),
+  "life.map": ("Back to worlds", "ወደ ዓለማት ተመለስ", 0),
+  "life.mission.breakfast": (
+    "Breakfast: Banana porridge",
+    "ቁርስ፦ የአጃና ሙዝ ገንፎ",
+    0
+  ),
+  "life.mission.devices": ("Meet the computer", "ኮምፒውተሩን እወቅ", 0),
+  "life.mission.dinner": ("Dinner: Rice and bean bowl", "እራት፦ ሩዝና ባቄላ", 0),
+  "life.mission.empathy": ("Be a helping friend", "ረዳት ጓደኛ ሁን", 0),
+  "life.mission.greetings": ("Hello, little friend", "ሰላም ትንሽ ጓደኛ", 0),
+  "life.mission.lunch": ("Lunch: Injera and lentils", "ምሳ፦ እንጀራና ምስር", 0),
+  "life.mission.robot": ("Robot flower delivery", "ሮቦቱ አበባ ያድርስ", 0),
+  "life.mission.safety": ("Safe screen explorer", "በደህና ቴክኖሎጂ ተጠቀም", 0),
+  "life.mission.sharing": ("Share and take turns", "አካፍል፣ ተራህን ጠብቅ", 0),
+  "life.next": ("Next step", "ቀጣይ ደረጃ", 0),
+  "life.open": ("Explore life adventures", "የሕይወት ጀብዱዎችን አስስ", 0),
+  "life.parent_note": (
+    "For grown-ups: this is an idea for a meal, not a cooking task for a child. An adult handles heat and knives, checks allergies, and prepares food in a form suitable for the child.",
+    "ለአዋቂዎች፦ ይህ የምግብ ሐሳብ እንጂ የልጅ የማብሰል ሥራ አይደለም። እሳትና ቢላዋ አዋቂ ብቻ ይጠቀም፣ አለርጂንም ያረጋግጥ፣ ለልጁ ተስማሚ በሆነ መልክ ምግቡን ያዘጋጅ።",
+    0
+  ),
+  "life.pick": ("Choose one.", "አንዱን ምረጥ።", 0),
+  "life.play_stars": (
+    "Play stars this visit: {p0}",
+    "በዚህ ጉብኝት የጨዋታ ኮከቦች፦ {p0}",
+    1
+  ),
+  "life.result.breakfast": (
+    "Banana porridge! Meal idea: a grown-up cooks oats in water until soft, then stirs in mashed banana.",
+    "የሙዝ ገንፎ! የምግብ ሐሳብ፦ አዋቂ አጃን በውሃ እስኪለሰልስ ያብስል፣ የተፈጨ ሙዝም ይጨምር።",
+    0
+  ),
+  "life.result.devices": (
+    "The screen shows pictures, the keyboard types, and the speakers play sound.",
+    "ስክሪኑ ምስል ያሳያል፣ ኪቦርዱ ለመጻፍ ይረዳል፣ ድምፅ ማጉያው ድምፅ ያሰማል።",
+    0
+  ),
+  "life.result.dinner": (
+    "Rice and bean bowl! Meal idea: combine cooked rice, thoroughly cooked beans, and soft cooked vegetables.",
+    "የሩዝና ባቄላ ምግብ! የምግብ ሐሳብ፦ የበሰለ ሩዝን፣ በደንብ የበሰለ ባቄላንና ለስላሳ የበሰሉ አትክልቶችን ያዋህዱ።",
+    0
+  ),
+  "life.result.empathy": (
+    "You can help a friend, apologize when you make a mistake, and listen to their feelings.",
+    "ጓደኛህን መርዳት፣ ስትሳሳት ይቅርታ መጠየቅና ስሜቱን ማዳመጥ ትችላለህ።",
+    0
+  ),
+  "life.result.greetings": (
+    "Hello, please, and thank you help friends feel welcome.",
+    "ሰላም፣ እባክህ እና አመሰግናለሁ ማለት ጓደኞችን ያስደስታል።",
+    0
+  ),
+  "life.result.lunch": (
+    "Injera lunch! Meal idea: serve injera with thoroughly cooked lentils and soft cooked carrots.",
+    "የእንጀራ ምሳ! የምግብ ሐሳብ፦ እንጀራን በደንብ ከበሰለ ምስርና ለስላሳ ከበሰለ ካሮት ጋር ያቅርቡ።",
+    0
+  ),
+  "life.result.robot": (
+    "Up, right, right! Your robot reached the flower. Commands in order make a simple program.",
+    "ወደ ላይ፣ ወደ ቀኝ፣ ወደ ቀኝ! ሮቦትህ አበባው ጋር ደረሰ። ትዕዛዞችን በቅደም ተከተል ማስቀመጥ ቀላል ፕሮግራም ይፈጥራል።",
+    0
+  ),
+  "life.result.safety": (
+    "Ask a trusted grown-up before sharing information or opening something unfamiliar.",
+    "መረጃ ከማካፈልህ ወይም የማታውቀውን ነገር ከመክፈትህ በፊት የምታምነውን አዋቂ ጠይቅ።",
+    0
+  ),
+  "life.result.sharing": (
+    "Sharing, waiting and listening help everyone enjoy playing together.",
+    "ማካፈል፣ ተራ መጠበቅና ማዳመጥ ሁሉም በጋራ እንዲጫወቱ ይረዳል።",
+    0
+  ),
+  "life.retry": ("Good try! Look again.", "ጥሩ ሙከራ! እንደገና ተመልከት።", 0),
+  "life.reward_rule": (
+    "One play star per mission. Play stars reset when you leave this adventure. Together with saved stars, 3 open level 2 and 6 open level 3.",
+    "በእያንዳንዱ ተልዕኮ አንድ የጨዋታ ኮከብ። ከጀብዱው ስትወጣ የጨዋታ ኮከቦች ይጠፋሉ። ከተቀመጡት ኮከቦች ጋር 3 ደረጃ 2ን፣ 6 ደረጃ 3ን ይከፍታሉ።",
+    0
+  ),
+  "life.saved_stars": (
+    "Saved Fidel adventure stars: {p0}",
+    "የተቀመጡ የፊደል ጀብዱ ኮከቦች፦ {p0}",
+    1
+  ),
+  "life.star_earned": (
+    "Star earned! Play again anytime.",
+    "ኮከብ አግኝተሃል! በማንኛውም ጊዜ እንደገና ተጫወት።",
+    0
+  ),
+  "life.stars_unavailable": (
+    "Saved stars are unavailable. You can still play.",
+    "የተቀመጡ ኮከቦች አልተገኙም። አሁንም መጫወት ትችላለህ።",
+    0
+  ),
+  "life.step_count": ("Step {p0} of {p1}", "ደረጃ {p0} ከ{p1}", 2),
+  "life.step.askadult": (
+    "A game asks for your real name. What should you do first?",
+    "ጨዋታ እውነተኛ ስምህን ጠየቀህ። መጀመሪያ ምን ማድረግ አለብህ?",
+    0
+  ),
+  "life.step.banana": (
+    "Which fruit will we mash into the porridge?",
+    "ከገንፎው ጋር የምንፈጨው የትኛውን ፍራፍሬ ነው?",
+    0
+  ),
+  "life.step.beans": ("Add beans to our rice.", "በሩዙ ላይ ባቄላ ጨምር።", 0),
+  "life.step.carrot": ("Add the orange vegetable.", "ብርቱካናማውን አትክልት ጨምር።", 0),
+  "life.step.close": (
+    "A strange window appears. What can you do instead of opening it?",
+    "የማታውቀው መስኮት ተከፈተ። እሱን ከመክፈት ይልቅ ምን ማድረግ ትችላለህ?",
+    0
+  ),
+  "life.step.empathy": (
+    "A friend feels sad and wants to talk. What can you do?",
+    "ጓደኛህ አዝኖ ማውራት ይፈልጋል። ምን ማድረግ ትችላለህ?",
+    0
+  ),
+  "life.step.hello": (
+    "A friend arrives. What can you say?",
+    "ጓደኛ መጣ። ምን ማለት ትችላለህ?",
+    0
+  ),
+  "life.step.help": (
+    "A friend drops some blocks. What could you do?",
+    "ጓደኛህ የመጫወቻ ቁርጥራጮችን ጣለ። ምን ማድረግ ትችላለህ?",
+    0
+  ),
+  "life.step.injera": (
+    "Choose injera for our lunch plate.",
+    "ለምሳችን እንጀራ ምረጥ።",
+    0
+  ),
+  "life.step.keyboard": (
+    "Which part helps you type letters?",
+    "ፊደላትን ለመጻፍ የሚረዳው ክፍል የትኛው ነው?",
+    0
+  ),
+  "life.step.lentils": ("Add lentils for our lunch.", "ለምሳችን ምስር ጨምር።", 0),
+  "life.step.listen": (
+    "Your friend is telling a story. What helps them feel heard?",
+    "ጓደኛህ ታሪክ እየነገረህ ነው። ምን ማድረግ ይረዳል?",
+    0
+  ),
+  "life.step.oats": ("Find oats for our porridge.", "ለገንፎአችን አጃ ፈልግ።", 0),
+  "life.step.please": (
+    "You would like a toy. How can you ask kindly?",
+    "መጫወቻ ትፈልጋለህ። በደግነት እንዴት ትጠይቃለህ?",
+    0
+  ),
+  "life.step.rice": ("Find rice for the dinner bowl.", "ለእራት ሩዝ ፈልግ።", 0),
+  "life.step.right": (
+    "Move the robot one square right.",
+    "ሮቦቱን አንድ ሳጥን ወደ ቀኝ አንቀሳቅስ።",
+    0
+  ),
+  "life.step.safety": (
+    "A picture makes you uncomfortable. Who can help?",
+    "አንድ ምስል አስጨንቆሃል። ማን ሊረዳህ ይችላል?",
+    0
+  ),
+  "life.step.screen": (
+    "Which part shows pictures and words?",
+    "ምስሎችና ቃላትን የሚያሳየው ክፍል የትኛው ነው?",
+    0
+  ),
+  "life.step.share": (
+    "You have two toys. Your friend has none. What could you do?",
+    "ሁለት መጫወቻዎች አሉህ። ጓደኛህ የለውም። ምን ማድረግ ትችላለህ?",
+    0
+  ),
+  "life.step.sorry": (
+    "You bump into a friend by mistake. What can you say?",
+    "በስህተት ጓደኛህን ገፋህ። ምን ማለት ትችላለህ?",
+    0
+  ),
+  "life.step.speaker": (
+    "Which part plays sound?",
+    "ድምፅ የሚያሰማው ክፍል የትኛው ነው?",
+    0
+  ),
+  "life.step.thanks": (
+    "A friend gives you a toy. What can you say?",
+    "ጓደኛህ መጫወቻ ሰጠህ። ምን ማለት ትችላለህ?",
+    0
+  ),
+  "life.step.up": (
+    "Move the robot one square up.",
+    "ሮቦቱን አንድ ሳጥን ወደ ላይ አንቀሳቅስ።",
+    0
+  ),
+  "life.step.vegetables": (
+    "What colorful vegetables can we add?",
+    "ምን ዓይነት ባለቀለም አትክልት እንጨምር?",
+    0
+  ),
+  "life.step.wait": (
+    "Your friend is taking a turn. What can you do?",
+    "ጓደኛህ በተራው እየተጫወተ ነው። ምን ማድረግ ትችላለህ?",
+    0
+  ),
+  "life.step.water": (
+    "What liquid will we add to the oats?",
+    "በአጃው ላይ ምን ፈሳሽ እንጨምር?",
+    0
+  ),
+  "life.title": ("Little Life Adventures", "የሕይወት ትናንሽ ጀብዱዎች", 0),
+  "life.wait_storage": (
+    "Please wait while the app updates.",
+    "መተግበሪያው እስኪዘምን እባክህ ጠብቅ።",
+    0
+  ),
+  "life.welcome": ("Choose a world to explore", "የምታስሰውን ዓለም ምረጥ", 0),
+  "life.welcome_detail": (
+    "Make meals, help friends, and guide a robot. Small children can match pictures with a grown-up.",
+    "ምግብ አዘጋጅ፣ ጓደኞችን እርዳ፣ ሮቦትን ምራ። ትናንሽ ልጆች ከአዋቂ ጋር ምስሎችን ማዛመድ ይችላሉ።",
+    0
+  ),
+  "life.world.kindness": ("Tera's Kindness Garden", "የቴራ የደግነት አትክልት", 0),
+  "life.world.kitchen": ("Buna's Magic Kitchen", "የቡና አስደሳች ወጥ ቤት", 0),
+  "life.world.technology": ("Anbessa's Tech Lab", "የአንበሳ ቴክኖሎጂ ላብ", 0),
   "loading.failure": (
     "Learning data could not be opened. Your saved data has not been reset.",
     "የመማር መረጃን መክፈት አልተቻለም። የተቀመጠው መረጃ አልተሰረዘም።",
