@@ -509,7 +509,9 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                 const SizedBox(height: 8),
                 FilledButton.icon(
                   key: const ValueKey('open-life-play'),
-                  onPressed: lifecycle.blocked || storageBusy
+                  onPressed: lifecycle.blocked ||
+                          storageBusy ||
+                          ref.watch(activeChildProvider) == null
                       ? null
                       : () => _openLifePlay(view),
                   icon: const Icon(Icons.restaurant),

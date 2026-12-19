@@ -76,7 +76,11 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
                     child: Text(tr('life.learner_changed')),
                   )
                 : ListView(
-                    key: ValueKey(play.mission?.id),
+                    key: ValueKey((
+                      play.mission?.id,
+                      play.stepIndex,
+                      play.finished
+                    )),
                     padding: const EdgeInsets.all(20),
                     children: [
                       _rewards(
