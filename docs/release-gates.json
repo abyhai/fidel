@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "candidateSha": "30c62ee8f5db372d6e1d56534dc881610a4ce9ba",
+  "gates": [
+    {
+      "id": "owner-commerce",
+      "status": "blocked",
+      "reason": "Price, product IDs, free/paid boundary and release version pending."
+    },
+    {
+      "id": "operator-contact-countries",
+      "status": "blocked",
+      "reason": "Kids Technology Inc. supplied; support/privacy contacts and launch countries pending."
+    },
+    {
+      "id": "trusted-billing",
+      "status": "blocked",
+      "reason": "Pending-only restart guard implemented; official adapters, trusted verification, secure offline entitlement cache and sandbox evidence remain pending."
+    },
+    {
+      "id": "content-language-audio",
+      "status": "blocked",
+      "reason": "Educator/native-speaker review and approved recordings pending; earlier content phases remain partial."
+    },
+    {
+      "id": "security-privacy-licenses",
+      "status": "blocked",
+      "reason": "Professional review, native dependency maintenance and final binary audit pending."
+    },
+    {
+      "id": "physical-devices-accessibility",
+      "status": "blocked",
+      "reason": "Physical Android phone/tablet, iPhone/iPad, screen readers, backup and lifecycle validation pending."
+    },
+    {
+      "id": "supervised-family-beta",
+      "status": "blocked",
+      "reason": "Supervised acceptance in ages 2–3, 4–5 and 6–7 pending."
+    },
+    {
+      "id": "signed-artifacts-store-validation",
+      "status": "blocked",
+      "reason": "Unsigned review artifacts exist; signed AAB/archive and store validation pending."
+    },
+    {
+      "id": "exact-candidate-ci",
+      "status": "blocked",
+      "reason": "Historical source checks exist; no final release candidate selected or validated."
+    },
+    {
+      "id": "store-materials-support",
+      "status": "blocked",
+      "reason": "Draft materials exist; reviewed native screenshots, declarations, support and rollback package pending."
+    },
+    {
+      "id": "owner-final-release",
+      "status": "blocked",
+      "reason": "No commercial release approval supplied."
+    }
+  ]
+}

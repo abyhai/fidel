@@ -1,0 +1,20 @@
+{
+  "sourceCodeSha": "30c62ee8f5db372d6e1d56534dc881610a4ce9ba",
+  "ciCheckout": "e20de49c10f3d0dcf82177262c8376aedee70732",
+  "artifactId": 17268130844,
+  "bundletoolVersion": "1.18.3",
+  "bundletoolSha256": "a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29",
+  "bundleValidation": "passed",
+  "package": "com.fidelkids.app",
+  "versionName": "0.3.0",
+  "versionCode": "2",
+  "minSdk": "21",
+  "targetSdk": "36",
+  "allowBackup": "true",
+  "debuggable": "false (platform default)",
+  "permissions": [
+    "android.permission.ACCESS_NETWORK_STATE",
+    "com.fidelkids.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+  ],
+  "releaseApproved": false
+}

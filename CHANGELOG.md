@@ -1,5 +1,100 @@
 # Changelog
 
+## 2026-12-18 — Responsive adventure map and authorized integration
+
+- Centered wide map content, restored original scene proportions and rounded clipping, and made quests/collectibles adapt to width and text size.
+- Added wide/landscape bilingual regressions and actual desktop/phone captures. Recorded the owner's authorization to integrate PRs47–64 with the layout fix; commercial/device/human release gates remain open.
+
+## 2026-12-18 — Native maintenance assessment
+
+- Verified published SQLite/Drift SDK constraints and documented the coordinated migration scope, data-preservation checks and remaining exact-binary/security review.
+- Kept the maintained SDK migration and physical-device/professional acceptance open; no dependency or minimum-OS change is made by the assessment.
+- Recorded all seven passing purchase-recovery source checks: 678 VM tests, 377 each browser, 44 native integration cases each Android/iOS and unsigned review builds. Store/device/human acceptance remains open.
+
+## 2026-12-18 — Interrupted purchase restart guard
+
+- Persist a minimal pending marker before a purchase request and recover it before allowing another purchase. Storage errors block retries; authoritative revocation still removes access.
+- Added backup-excluded Android/iOS storage, channel/controller regressions and a real-native integration case. No receipt, learner data or entitlement is stored; trusted billing and device/store acceptance remain incomplete.
+
+## 2026-12-18 — Candidate release gate tracking
+
+- Added an explicit record of eleven blocked release gates and tested source-bound review metadata validation.
+- Planning CI validates the record; a separate strict command rejects incomplete final packages. Human approval, billing and device work remain pending.
+
+## 2026-12-18 — Native QA evidence and owner operator record
+
+- Recorded 43 passing real SQLite/assessed-UI integration cases on each Android API35 and iOS18.5, alongside exact-SHA review-stack checks and explicit physical-device/beta limitations.
+- Recorded Kids Technology Inc. as the owner-supplied legal operator in draft materials; contact details, countries, professional review and publication remain pending.
+- Linked current unsigned release-bundle evidence and remaining engineering/release gates in the [phase handoff](docs/phases-12-19-handoff.md).
+
+## 2026-12-18 — Current native release toolchain preparation
+
+- Prepared explicit Android API 36 and compatible pinned Gradle/AGP/Kotlin versions, retaining the minimum supported Android API and existing SQLite data.
+- Prepared Xcode/iOS SDK 26 validation and unsigned release review artifacts. Actual CI results and owner release gates remain separate; see [toolchain scope](docs/release-toolchain.md).
+
+## 2026-12-18 — Native integration QA preparation
+
+- Reused persistence/security regression contracts in SDK integration tests with isolated native SQLite files and an actual assisted/independent UI restart case.
+- Added simulator execution, a review-only CocoaPods lock artifact job and an explicit physical-device/accessibility/family-beta matrix. Native execution remains pending until actual results are recorded.
+
+## 2026-12-18 — Native SQLite connection safety
+
+- Enabled defensive/untrusted-schema safeguards, disabled extension loading and double-quoted string literals on learning/content connections before schema access.
+- Preserved database versions, values, migrations, backups and transactions; 669 native regressions passed, including six new security cases. This is mitigation, not a native patch upgrade; see [scope](docs/sqlite-connection-safety.md).
+
+## 2026-12-18 — Privacy inventory, request checks and parent data information
+
+- Added source/dependency/license/asset inventory with telemetry/network/credential/permission tripwires and redacted application-target browser request checks.
+- Added tested read-only native artifact inspection and CI metadata/permission/dependency reports, plus bilingual factual backup/retention/export/deletion/shared-device information for parents.
+- Recorded actual development-artifact results, current policy sources and unresolved native/store/legal/device risks. No compliance or release approval is claimed; see [privacy review](docs/privacy-security-review.md).
+
+## 2026-12-18 — Parent lifetime-access flow preparation
+
+- Added grown-up-gated, bilingual store-offer/restore UI and serialized purchase orchestration that cannot grant access from a callback, pending payment or unavailable verification.
+- Added matching SKU/store-price checks, cancellation/interruption handling, duplicate prevention and authoritative entitlement reconciliation tests with unchanged learner history.
+- Production gateway stays explicitly unavailable. Official adapters, secure cache, pricing/IDs and real sandbox verification remain blocked; see [scope and store requirements](docs/lifetime-purchase-flow.md).
+
+## 2026-12-18 — Gated package controls and reviewed lesson practice
+
+- Added explicit package paste/preview, source/reviewer evidence, confirmed activation/rollback and local export under Teacher controls, with draft bilingual copy.
+- Connected reviewed age-sized visual matching lessons to the existing receipt/lifecycle/hint engine, rejecting stale package/learner starts and preserving actual history. Added CLI snapshot rollback.
+- Added bilingual large-text confirmation/history regressions, actual assisted lesson completion and browser package captures. Other authored content consumers and human/device review remain; see [teacher content architecture](docs/teacher-content-lessons.md).
+
+## 2026-12-18 — Isolated offline content storage
+
+- Added separate SQLite/IndexedDB content databases with atomic activation, digest/version conflicts, previous-package rollback and offline corruption recovery.
+- Added shared adapter regressions, actual SQL failure injection and concurrent browser/restart coverage. Teacher import/lesson controls remain a subsequent slice; see [runtime architecture](docs/content-runtime.md).
+
+## 2026-12-18 — Data-only content packages and local review tooling
+
+- Added bounded schemas for curriculum references and authored content, exact review hashes/provenance, dependency/asset validation and stable progress identities.
+- Added local draft/edit/preview/review/approve/reject/version/import/export commands sharing the same Dart validator; no production approval or backend was added.
+- Added native/browser regressions and a synthetic reviewed-lesson authoring test. Runtime installation/rollback remains the next slice; see [content package architecture](docs/content-packages.md).
+
+## 2026-12-18 — Central bilingual UI and retained language changes
+
+- Centralized English/Amharic UI messages, strict placeholders, plural forms, review metadata and generated-source checks; filled Family/loading/dialog/semantic gaps with draft translations.
+- Added a shared route language scope and immutable temporary feedback messages so language changes retain games, assistance and exact saved evidence.
+- Added catalog/route regressions and actual bilingual large-text captures. Native-speaker review remains pending; see [localization architecture](docs/bilingual-localization.md).
+
+## 2026-12-18 — Teacher reference and printable Ethiopic sheets
+
+- Added a gated curriculum browser with actual draft/review status, per-learner provisional visual-matching starting points and an honest empty reviewed-lesson list.
+- Added offline original PDF copy sheets with embedded bundled fonts and draft/version labels, plus explicit browser/Android/iOS document-export ports with cancellation/error handling.
+- Added actual bilingual PDF renders, text/font/bounds verification, narrow-layout regressions and browser download/no-progress checks. See [teacher architecture and limits](docs/phase-13-teacher-tools.md).
+
+## 2026-12-18 — Family summary backup and retained observations
+
+- Added gated age editing and a varied grown-up interaction, retaining learner progress and stable in-progress challenges.
+- Added bounded/versioned summary copy/paste backup with transactional SQLite/IndexedDB restore, fresh learner generations, invalid-input rejection and rollback coverage. Restores reset unfinished activities; purchases and detailed sessions are excluded.
+- Added actual seven-day/target evidence to reports and made the legacy matching milestone explicitly provisional. Teacher tools remain a separate Phase 13 slice; see [architecture and limits](docs/phase-13-family-tools.md).
+
+## 2026-12-18 — Accessible UI refinement
+
+- Added checked radio semantics and visible checkmarks to Play difficulty choices, preserving Material keyboard and pointer behavior.
+- Excluded hidden retained tabs from focus and made Family/report/map status panels scroll safely at large text and in landscape.
+- Added keyboard, semantics, contrast and narrow-layout regressions plus four actual bilingual captures. See [Phase 12 evidence](docs/phase-12-refinement.md).
+
 ## 2026-12-18 — Adventure quests and earned keepsakes
 
 - Added optional daily quests, completion-derived stars/badges and deterministic original collectibles, with an original Treasure Island scene and four-world adventure map.

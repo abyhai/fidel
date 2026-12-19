@@ -1,8 +1,27 @@
 import 'support/journey_app_fixture.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fidel_kids/features/home/adventure_home.dart';
+import 'package:fidel_kids/features/library/fidel_library.dart';
 
 void main() {
+  testWidgets('inactive retained tabs cannot receive keyboard focus',
+      (tester) async {
+    await pumpReadyJourney(tester);
+    await tester.tap(find.text('Learn'));
+    await tester.pumpAndSettle();
+    final home =
+        tester.element(find.byType(AdventureHome, skipOffstage: false));
+    final library = tester.element(find.byType(FidelLibrary));
+    expect(Focus.of(home).descendants.every((node) => !node.canRequestFocus),
+        isTrue);
+    expect(Focus.of(library).descendants.any((node) => node.canRequestFocus),
+        isTrue);
+    await tester.tap(find.text('Home'));
+    await tester.pumpAndSettle();
+    expect(
+        Focus.of(home).descendants.any((node) => node.canRequestFocus), isTrue);
+  });
   testWidgets('phone navigation and language toggle', (tester) async {
     await tester.binding.setSurfaceSize(const Size(390, 844));
     addTearDown(() => tester.binding.setSurfaceSize(null));

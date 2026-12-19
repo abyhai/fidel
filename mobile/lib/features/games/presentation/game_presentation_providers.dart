@@ -17,11 +17,8 @@ GamePresentationCatalog currentGamePresentationCatalog(GameRegistry registry) =>
     GamePresentationCatalog(registry: registry, entries: [
       GamePresentation(
         definitionId: 'detective',
-        title: GamePresentationText(
-            english: 'Fidel Detective', amharic: 'ፊደል ፈልግ'),
-        subtitle: GamePresentationText(
-            english: 'Can you find the same letter?',
-            amharic: 'ተመሳሳይ ፊደል ፈልግ።'),
+        title: GamePresentationText.localized('s_a7e5d5ee8e0a'),
+        subtitle: GamePresentationText.localized('s_1f0fa3d8f005'),
         icon: FidelIconType.search,
         color: FidelColors.sky,
         placement: GamePlacement.playFeatured,
@@ -29,11 +26,8 @@ GamePresentationCatalog currentGamePresentationCatalog(GameRegistry registry) =>
       ),
       GamePresentation(
         definitionId: 'family-train',
-        title:
-            GamePresentationText(english: 'Family Train', amharic: 'የፊደል ባቡር'),
-        subtitle: GamePresentationText(
-            english: 'Put the seven letters in order.',
-            amharic: 'ፊደሎቹን በቅደም ተከተል ምረጥ።'),
+        title: GamePresentationText.localized('s_cfa312857a98'),
+        subtitle: GamePresentationText.localized('s_ace2caec89db'),
         icon: FidelIconType.train,
         color: FidelColors.peach,
         placement: GamePlacement.playAdventure,
@@ -43,10 +37,8 @@ GamePresentationCatalog currentGamePresentationCatalog(GameRegistry registry) =>
       ),
       GamePresentation(
         definitionId: 'personalized-practice',
-        title:
-            GamePresentationText(english: 'My practice', amharic: 'የእኔ ልምምድ'),
-        subtitle: GamePresentationText(
-            english: 'A little review, just for you.', amharic: 'የፊደል ልምምድ።'),
+        title: GamePresentationText.localized('s_ccdca2bce8bb'),
+        subtitle: GamePresentationText.localized('s_5a038d059421'),
         icon: FidelIconType.leaf,
         color: FidelColors.mint,
         placement: GamePlacement.playAdventure,
@@ -56,11 +48,8 @@ GamePresentationCatalog currentGamePresentationCatalog(GameRegistry registry) =>
       ),
       GamePresentation(
         definitionId: 'word-builder',
-        title: GamePresentationText(
-            english: 'Reading Academy', amharic: 'የንባብ ትምህርት'),
-        subtitle: GamePresentationText(
-            english: 'Pick a picture. Build its word!',
-            amharic: 'ፊደሎቹን በቅደም ተከተል ምረጥ'),
+        title: GamePresentationText.localized('s_2ee29de9dfb9'),
+        subtitle: GamePresentationText.localized('s_fcca6881d25b'),
         icon: FidelIconType.read,
         color: FidelColors.sky,
         placement: GamePlacement.readEmbedded,

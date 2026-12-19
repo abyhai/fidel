@@ -1,0 +1,2540 @@
+{
+  "count.due_letters.one": {
+    "en": "{p0} letter due for review",
+    "placeholders": [
+      "p0"
+    ],
+    "am": "{p0} ለክለሳ የደረሰ ፊደል",
+    "review": "draft"
+  },
+  "count.due_letters.other": {
+    "en": "{p0} letters due for review",
+    "placeholders": [
+      "p0"
+    ],
+    "am": "{p0} ለክለሳ የደረሱ ፊደሎች",
+    "review": "draft"
+  },
+  "count.earned_stars.one": {
+    "en": "{p0} earned star",
+    "placeholders": [
+      "p0"
+    ],
+    "am": "{p0} የተገኘ ኮከብ",
+    "review": "draft"
+  },
+  "count.earned_stars.other": {
+    "en": "{p0} earned stars",
+    "placeholders": [
+      "p0"
+    ],
+    "am": "{p0} የተገኙ ኮከቦች",
+    "review": "draft"
+  },
+  "count.matching_answers.one": {
+    "en": "{p0} saved matching answer",
+    "placeholders": [
+      "p0"
+    ],
+    "am": "{p0} የተቀመጠ መልስ",
+    "review": "draft"
+  },
+  "count.matching_answers.other": {
+    "en": "{p0} saved matching answers",
+    "placeholders": [
+      "p0"
+    ],
+    "am": "{p0} የተቀመጡ መልሶች",
+    "review": "draft"
+  },
+  "count.treasures.one": {
+    "en": "{p0} treasure",
+    "placeholders": [
+      "p0"
+    ],
+    "am": "{p0} ስጦታ",
+    "review": "draft"
+  },
+  "count.treasures.other": {
+    "en": "{p0} treasures",
+    "placeholders": [
+      "p0"
+    ],
+    "am": "{p0} ስጦታዎች",
+    "review": "draft"
+  },
+  "s_004dd4982bca": {
+    "en": "Fewer animated movements.",
+    "am": "የምስሎች እንቅስቃሴ ይቀንሳል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_006e1d345c87": {
+    "en": "One family. Seven stops.",
+    "am": "ሰባቱን ፊደሎች እንማር።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_01efb466d429": {
+    "en": "Put the seven orders in sequence",
+    "am": "ሰባቱን ፊደሎች በቅደም ተከተል አስቀምጥ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_0228ca28e1d2": {
+    "en": "Your saved answers stay. This round will end.",
+    "am": "የተቀመጡ መልሶች ይቆያሉ። ይህ ዙር ያበቃል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_02d5f22647be": {
+    "en": "Choose an age group. The first matching activities start gently.",
+    "am": "የዕድሜ ቡድን ይምረጡ። ልምምዱ ቀስ ብሎ ይጀምራል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_03d908e2cf7c": {
+    "en": "Independent correct: {p0}",
+    "am": "ያለ እገዛ ትክክለኛ፦ {p0}",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_05f90fb8a5ee": {
+    "en": "{p0} / 4 treasures earned",
+    "am": "{p0} / 4 ስጦታዎች ተገኝተዋል",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_065059b7437e": {
+    "en": "Saved matching progress could not be opened.",
+    "am": "የተቀመጠውን ልምምድ መክፈት አልተቻለም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_06c632b58224": {
+    "en": "Please try again.",
+    "am": "እንደገና ይሞክሩ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_07ab99780e0d": {
+    "en": "Well done!",
+    "am": "በጣም ጥሩ!",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_08d4e388170b": {
+    "en": "Your trail · {p0} / 4 treasures",
+    "am": "የአንተ ጉዞ · {p0} / 4 ስጦታዎች",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_09b4c9df2627": {
+    "en": "A closer look",
+    "am": "በቅርበት እንመልከት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_0bc2aa6d0cdb": {
+    "en": "Restart",
+    "am": "እንደገና ጀምር",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_0cea9e1e4ba0": {
+    "en": "Reference snapshot: {p0}",
+    "am": "የማጣቀሻ ስሪት፦ {p0}",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_0cf52b60c64b": {
+    "en": "Provisional matching milestone: {p0} / 231",
+    "am": "ጊዜያዊ የማዛመድ ደረጃ፦ {p0} / 231",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_0df189f6882e": {
+    "en": "This round belongs to Explorer {p0}.",
+    "am": "ይህ ዙር የአሳሽ {p0} ነው።",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_0e8aba9a1286": {
+    "en": "Games",
+    "am": "ጨዋታ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_0ea341994641": {
+    "en": "How many letters?",
+    "am": "ምርጫዎች",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_10a8e3c02c68": {
+    "en": "Tap a friend to come along. You can choose again later.",
+    "am": "አብሮ የሚጓዝ ጓደኛ ንካ። በኋላ መቀየር ይቻላል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_10d38372b9ce": {
+    "en": "{p0} of {p1} matches complete",
+    "am": "{p0} / {p1}",
+    "placeholders": [
+      "p0",
+      "p1"
+    ],
+    "review": "draft"
+  },
+  "s_11bd1f7c90bf": {
+    "en": "Continue",
+    "am": "ቀጥል",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_123e0d2b4a05": {
+    "en": "Letters with submitted matching answers",
+    "am": "የማዛመድ መልስ የተሰጠባቸው ፊደሎች",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_12607b6f1012": {
+    "en": "Unable to open this learner. Please retry.",
+    "am": "መለያውን መክፈት አልተቻለም። እንደገና ይሞክሩ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_12bc4b270eaa": {
+    "en": "Choose an explorer in Family first.",
+    "am": "መጀመሪያ ከቤተሰብ ውስጥ ተጫዋች ምረጥ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_14e49a38f4d0": {
+    "en": "Vowel guide: {p0}",
+    "am": "የድምፅ ምልክት: {p0}",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_15a94bf553c9": {
+    "en": "A challenge for their age",
+    "am": "ለዕድሜው የሚስማማ ልምምድ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_164c9c71cca3": {
+    "en": "A little break",
+    "am": "ትንሽ እረፍት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_170e89560201": {
+    "en": "Back",
+    "am": "ተመለስ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_17477335aec2": {
+    "en": "Ten adventures",
+    "am": "አስር ጀብዱዎች",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_18f2cc1ca62b": {
+    "en": "Let’s play",
+    "am": "እንጫወት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_191acd891a71": {
+    "en": "Detailed sessions expire after 90 days and are excluded from summary backups. No dated history is inferred from older totals. Specific confusion pairs are not measured; selected wrong answers are not collected.",
+    "am": "ዝርዝር ታሪክ ከ90 ቀናት በኋላ ይወገዳል፤ በድምር ቅጂ ውስጥ አይካተትም። የተመረጡ የተሳሳቱ ፊደሎች አይሰበሰቡም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_1a2016cbdb4f": {
+    "en": "Words",
+    "am": "ቃላት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_1ae082c4b356": {
+    "en": "Family",
+    "am": "ቤተሰብ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_1b0c0b40d60a": {
+    "en": "Learner starting point",
+    "am": "የተማሪ መነሻ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_1cc918a0cf46": {
+    "en": "Tap another letter. What changes?",
+    "am": "የፊደሎቹን ቅርጽ አወዳድር።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_1cf6997a36dc": {
+    "en": "This round ended. Start a new round.",
+    "am": "ይህ ዙር አልቋል። አዲስ ዙር ጀምር።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_1e5ca4c3e8ab": {
+    "en": "Next word",
+    "am": "ቀጣይ ቃል",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_1ec6bfd1006f": {
+    "en": "Delete Explorer {p0}",
+    "am": "ተጫዋች {p0} ሰርዝ",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_212da6ce1c16": {
+    "en": "Large",
+    "am": "ትልቅ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_21f98704f1e0": {
+    "en": "Opening saved progress…",
+    "am": "የተቀመጠውን እድገት በመክፈት ላይ…",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_255df0f74451": {
+    "en": "Start over",
+    "am": "እንደገና ጀምር",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_255e25babdf1": {
+    "en": "Incorrect answers: {p0}",
+    "am": "የተሳሳቱ መልሶች፦ {p0}",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_25749f51b5f7": {
+    "en": "Letters",
+    "am": "ፊደል",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_26439441e7b1": {
+    "en": "Tap a letter to explore.",
+    "am": "ፊደል ምረጥ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_28910844f33d": {
+    "en": "Fidel family",
+    "am": "የፊደል ቤተሰብ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_293772a60392": {
+    "en": "Audio unavailable. Try again.",
+    "am": "እንደገና ሞክር",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_2a00babd1935": {
+    "en": "Search Fidel",
+    "am": "ፊደል ፈልግ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_2a2032031d2e": {
+    "en": "Compare the shapes carefully.",
+    "am": "የፊደሎቹን ቅርጽ አወዳድር።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_2b919afc1167": {
+    "en": "One finished activity earns one star. Hints are welcome. Replay anytime.",
+    "am": "አንድ የተጠናቀቀ ጨዋታ አንድ ኮከብ ያስገኛል። ፍንጭ መጠቀም ትችላለህ። እንደገና ተጫወት።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_2bb15e6fdec1": {
+    "en": "A moment for grown-ups",
+    "am": "ለወላጆች ትንሽ ጊዜ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_2cb972dbc1a4": {
+    "en": "Backup copied. Save it somewhere private; your clipboard may be shared by your operating system.",
+    "am": "ቅጂው ተቀድቷል። በግል ቦታ ያስቀምጡት፤ የመሣሪያው ቅንጥብ ሰሌዳ ሊጋራ ይችላል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_2dd3aef06ef1": {
+    "en": "Supported practice",
+    "am": "በእገዛ ልምምድ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_2e9970ae4100": {
+    "en": "Reload saved choices",
+    "am": "እንደገና ክፈት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_2ef2ae9964f6": {
+    "en": "Choose an explorer to begin.",
+    "am": "ለመጀመር ተጫዋች ምረጥ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_2f9c42e6f1d7": {
+    "en": "GROW TOGETHER",
+    "am": "አብረን እንደግ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_2fa1ab2bbc3f": {
+    "en": "Back to games",
+    "am": "ወደ ጨዋታ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_309bcc4f0a95": {
+    "en": "Ages 2–3",
+    "am": "ዕድሜ 2–3",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_311398a08e5a": {
+    "en": "High-five {p0}",
+    "am": "{p0} ነካ አድርግ",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_3144b49a92ac": {
+    "en": "Train complete!",
+    "am": "ተጠናቋል!",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_3198ef0f1082": {
+    "en": "Family profiles",
+    "am": "የቤተሰብ መለያዎች",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_31b4643c90f5": {
+    "en": "My matching practice",
+    "am": "የእኔ ልምምድ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_31c8e8df06e5": {
+    "en": "Fidel Mountain",
+    "am": "የፊደል ተራራ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_31ef3b67cc25": {
+    "en": "High-five! Let’s learn together!",
+    "am": "ጎበዝ! አብረን እንማር!",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_31fb0e589431": {
+    "en": "Leave game",
+    "am": "ከጨዋታው ውጣ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_32a3402df2cf": {
+    "en": "Reviewed lessons",
+    "am": "የተገመገሙ ትምህርቶች",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_32e9f09f0141": {
+    "en": "Clear search",
+    "am": "ዝጋ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_330e0ebb864a": {
+    "en": "Which letter comes next?",
+    "am": "ቀጣዩን ፊደል ምረጥ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_332b3b35b125": {
+    "en": "Select a child in Family profiles first.",
+    "am": "መጀመሪያ የልጅ መለያ ምረጥ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_34006da3fa9b": {
+    "en": "Explore words",
+    "am": "ቃላትን እንመልከት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_34680ab1e7f6": {
+    "en": "Who’s coming along?",
+    "am": "የጉዞ ጓደኛ ምረጥ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_3559a38d0877": {
+    "en": "Last seven days · retained observations",
+    "am": "ያለፉት ሰባት ቀናት · የተቀመጡ ምልከታዎች",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_36335276a9e6": {
+    "en": "Retries: {p0}",
+    "am": "ድጋሚ ሙከራ: {p0}",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_369479378712": {
+    "en": "Finish a tile-copy word",
+    "am": "የቃላት ማዛመድ ጨዋታ ጨርስ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_37ab4611d768": {
+    "en": "We could not confirm the switch. Saved answers stay. Try again.",
+    "am": "መቀየሩን ማረጋገጥ አልተቻለም። የተቀመጡ መልሶች ይቆያሉ። እንደገና ሞክር።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_37fc2a27a77e": {
+    "en": "This learner was removed. Start a new round to continue.",
+    "am": "ይህ ተማሪ ተወግዷል። ለመቀጠል አዲስ ዙር ጀምር።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_381364c35623": {
+    "en": "Target letter: {p0}",
+    "am": "የሚፈለገው ፊደል፦ {p0}",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_384c84188800": {
+    "en": "Find this letter",
+    "am": "ይህን ፊደል ፈልግ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_3b069a154712": {
+    "en": "Play again",
+    "am": "እንደገና ተጫወት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_3b3ccb44431f": {
+    "en": "Three-world explorer",
+    "am": "የሶስት ቦታዎች ተጓዥ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_3b64826e30d8": {
+    "en": "Next page",
+    "am": "ቀጣዩ ገጽ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_3c36fb3457a5": {
+    "en": "All worlds are open. Your treasures celebrate completed activities.",
+    "am": "ሁሉም ቦታዎች ክፍት ናቸው። ስጦታዎችህ የተጠናቀቁ ጨዋታዎችን ያከብራሉ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_3d38bb23fd25": {
+    "en": "Worksheet export requested. Check your chosen destination.",
+    "am": "ወረቀቱ እንዲላክ ተጠይቋል። የመረጡትን ቦታ ይፈትሹ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_3e8bffc22437": {
+    "en": "Due for review: {p0}",
+    "am": "ለክለሳ የደረሱ፦ {p0}",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_3ebfbf26db64": {
+    "en": "The inherited letter inventory is draft. Pronunciation, stroke order and beginner lesson sequences await educator review. Browsing and worksheets do not earn learning progress.",
+    "am": "የፊደል ዝርዝሩ ረቂቅ ነው። አጠራር፣ የአጻጻፍ ቅደም ተከተልና የጀማሪ ትምህርቶች የአስተማሪ ግምገማ ይጠብቃሉ። ማሰስና ወረቀቶች የመማር እድገት አይጨምሩም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_3f4a17e9f97c": {
+    "en": "Next letter: {p0}",
+    "am": "ቀጣይ ፊደል: {p0}",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_40442650cb19": {
+    "en": "Accuracy: No attempts yet",
+    "am": "ትክክለኛነት፦ እስካሁን መልስ የለም",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_408015895b5a": {
+    "en": "{p0} completed activities",
+    "am": "{p0} የተጠናቀቁ ጨዋታዎች",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_4150ef4cd471": {
+    "en": "A calm matching session, shaped around your child’s age and letters ready to revisit.",
+    "am": "ለልጅዎ ዕድሜ የሚስማማ የፊደል ልምምድ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_42908b8d10ce": {
+    "en": "Watch their confidence grow.",
+    "am": "እምነታቸው ሲያድግ ይመልከቱ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_42e82f76ebac": {
+    "en": "Unable to save your choice. Please retry.",
+    "am": "ምርጫውን ማስቀመጥ አልተቻለም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_455e6c09a15e": {
+    "en": "Your learner choice was saved. Try again to return to the selected explorer.",
+    "am": "የተጫዋች ምርጫህ ተቀምጧል። ወደ ተመረጠው ተጫዋች ለመመለስ እንደገና ሞክር።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_45dc8ca16be4": {
+    "en": "Your learner choice was saved. Return to the selected explorer.",
+    "am": "የተጫዋች ምርጫህ ተቀምጧል። ወደ ተመረጠው ተጫዋች ተመለስ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_461ad2c89e50": {
+    "en": "Learning report: Explorer {p0}",
+    "am": "የመማር ሪፖርት፦ ተጫዋች {p0}",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_469f0b3bc6f6": {
+    "en": "Start personalized practice",
+    "am": "የእኔን ልምምድ ጀምር",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_47e17697b31c": {
+    "en": "Home",
+    "am": "ቤት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_47efac415794": {
+    "en": "Let’s play together!",
+    "am": "እየተጫወትን እንማር።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_48c6fd72fb6c": {
+    "en": "{p0} choices",
+    "am": "{p0} ምርጫዎች",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_48db964a80e6": {
+    "en": "Pick another adventure",
+    "am": "ተጨማሪ ጨዋታዎች",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_48dfcbf337e1": {
+    "en": "Independent matches: {p0}",
+    "am": "ያለ እገዛ: {p0}",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_49423aacbc5b": {
+    "en": "A few choices for a comfortable start. No name or photo needed.",
+    "am": "ለጥሩ ጅማሬ ጥቂት ምርጫዎች። ስም ወይም ፎቶ አያስፈልግም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_4979bc6b1dec": {
+    "en": "7 letters to explore",
+    "am": "7 ፊደላት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_497ffb627a1e": {
+    "en": "The report could not be opened. Your saved progress has not been reset.",
+    "am": "ሪፖርቱን መክፈት አልተቻለም። የተቀመጠው እድገት አልተሰረዘም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_4b5f67ef009a": {
+    "en": "{p0} choices per prompt; allow hints and stop whenever comfortable.",
+    "am": "በእያንዳንዱ ጥያቄ {p0} ምርጫዎች፤ ፍንጭ ይፍቀዱ፣ ሲፈልጉ ያቁሙ።",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_4dca2ab8e219": {
+    "en": "Your next little adventure",
+    "am": "የሚቀጥለው ትንሽ ጉዞ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_4e6cb8799168": {
+    "en": "You changed explorers. This round still belongs to the learner who started it.",
+    "am": "ተጫዋቹ ተቀይሯል። ይህ ዙር አሁንም ለጀመረው ተጫዋች ነው።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_50bcc596770a": {
+    "en": "A little more challenge",
+    "am": "ተጨማሪ ልምምድ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_517826a5aef0": {
+    "en": "Retry",
+    "am": "እንደገና ሞክር",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_517ddb78f29d": {
+    "en": "Reload saved choices",
+    "am": "የተቀመጡ ምርጫዎችን እንደገና ክፈት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_5313254aeb86": {
+    "en": "You’ve got this!",
+    "am": "በደስታ እንደግ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_5327e4145974": {
+    "en": "Learning is saved locally. Device backups and exported copies are managed separately.",
+    "am": "የመማር መረጃ በመሣሪያው ይቀመጣል። የመሣሪያ ቅጂዎችና የተላኩ ቅጂዎች ለየብቻ ይተዳደራሉ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_547e1441e6b3": {
+    "en": "Export draft copy sheet",
+    "am": "ረቂቅ የመቅጃ ወረቀት ላክ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_548a00774bbb": {
+    "en": "Draft reference - educator review pending. Use with a grown-up.",
+    "am": "ረቂቅ ማጣቀሻ - የአስተማሪ ግምገማ ይጠብቃል። ከአዋቂ ጋር ይጠቀሙ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_55c0689d52fc": {
+    "en": "Who’s coming to play?",
+    "am": "ማን ይጫወታል?",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_55c1d8d04737": {
+    "en": "ONE LITTLE STEP AT A TIME",
+    "am": "አንድ ትንሽ እርምጃ በአንድ ጊዜ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_569d94912892": {
+    "en": "Today’s little quests",
+    "am": "የዛሬ ትንንሽ ጀብዱዎች",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_56a1e75a982f": {
+    "en": "Choose age group",
+    "am": "የዕድሜ ቡድን ይምረጡ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_57403a0d754d": {
+    "en": "Getting your practice ready",
+    "am": "ልምምዱን በማዘጋጀት ላይ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_578f0412f68e": {
+    "en": "Choose an explorer in Family first.",
+    "am": "መጀመሪያ በቤተሰብ ውስጥ ተጫዋች ምረጥ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_58b5d317adfb": {
+    "en": "We couldn’t confirm your saved choices. Your choices are still here. Try again.",
+    "am": "ምርጫዎቹን ማስቀመጥ አልተረጋገጠም። እንደገና ይሞክሩ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_58dd94b84545": {
+    "en": "Saved adventures could not be opened.",
+    "am": "የተቀመጡ ጀብዱዎችን መክፈት አልተቻለም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_592690f89655": {
+    "en": "These totals cover activities played after this update. Earlier matching progress is preserved below.",
+    "am": "እነዚህ ድምሮች ከዚህ ማሻሻያ በኋላ የተጫወቱ ልምምዶችን ያካትታሉ። የቀድሞው የማዛመድ እድገት ከታች ተጠብቋል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_5ac7a20b54af": {
+    "en": "Read with Buna",
+    "am": "የንባብ ትምህርት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_5b78d809dd6c": {
+    "en": "Resume",
+    "am": "ቀጥል",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_5bcad4884d3e": {
+    "en": "Backup could not be copied. Saved learning is unchanged.",
+    "am": "ቅጂውን መቅዳት አልተቻለም። የተቀመጠው መረጃ አልተቀየረም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_5c940f0518bc": {
+    "en": "Add child profile",
+    "am": "የልጅ መለያ ጨምር",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_5caf9b5a4f7d": {
+    "en": "Audio is unavailable. Reopen the app to try again.",
+    "am": "ድምፅ አይገኝም። እንደገና ለመሞከር መተግበሪያውን እንደገና ክፈት።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_5d4127908ffd": {
+    "en": "Learning report",
+    "am": "የመማር ሪፖርት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_5f03880003e8": {
+    "en": "Step {p0} of 4",
+    "am": "ደረጃ {p0} ከ 4",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_603b1e8ee9f5": {
+    "en": "Pronunciation recordings are coming later.",
+    "am": "የአነባበብ ድምፆች በቅርቡ ይጨመራሉ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_6089624a840b": {
+    "en": "I’m {p0}. Tap me for a high-five!",
+    "am": "{p0} ነኝ። ነካ አድርገኝ!",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_611c478c3096": {
+    "en": "{p0} matches · take your time",
+    "am": "{p0} ጥያቄዎች",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_6146ee033da2": {
+    "en": "Market sunshine",
+    "am": "የገበያ ፀሐይ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_622dcd7de6a0": {
+    "en": "Saving your turn…",
+    "am": "ተራህን በማስቀመጥ ላይ…",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_62660d02b92e": {
+    "en": "You finished all {p0} matches.",
+    "am": "{p0} ማዛመዶች ጨርሰሃል።",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_62b62d03f8fa": {
+    "en": "Great work!",
+    "am": "በጣም ጥሩ!",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_6341e2bb8e64": {
+    "en": "Document export is unavailable on this device.",
+    "am": "በዚህ መሣሪያ ሰነድ መላክ አይገኝም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_63825adf921b": {
+    "en": "Ready, set, explore!",
+    "am": "ፊደል እንማር!",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_63a7bbc0abb5": {
+    "en": "Food",
+    "am": "ምግብ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_6400d29b478c": {
+    "en": "Submitted answers: {p0}",
+    "am": "የተሰጡ መልሶች፦ {p0}",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_6454f6ef4208": {
+    "en": "Let’s explore together!",
+    "am": "አብረን እንጫወት!",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_6526a340c744": {
+    "en": "Completed rounds: {p0}",
+    "am": "የተጠናቀቁ ዙሮች፦ {p0}",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_659171fbbe49": {
+    "en": "Text size",
+    "am": "የፊደል መጠን",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_65cf9ec3d699": {
+    "en": "Look at each shown letter. Copy it in the empty boxes if you wish. This sheet does not teach stroke order or assess reading.",
+    "am": "እያንዳንዱን ፊደል ተመልከት። ከፈለግህ በባዶ ሳጥኖቹ ቅዳ። ይህ ወረቀት የአጻጻፍ ቅደም ተከተልን አያስተምርም፤ ንባብንም አይገመግምም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_664eff481fa1": {
+    "en": "Pause",
+    "am": "ለአፍታ አቁም",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_66d10b178d13": {
+    "en": "Restore failed. Retry loading saved data before continuing.",
+    "am": "መመለስ አልተቻለም። ከመቀጠልዎ በፊት የተቀመጠውን መረጃ እንደገና ይክፈቱ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_673ab0b30a8f": {
+    "en": "Try again",
+    "am": "እንደገና ሞክር",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_67fd921ee247": {
+    "en": "After {p0} completed activities",
+    "am": "ከ{p0} የተጠናቀቁ ጨዋታዎች በኋላ",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_68c965dcc094": {
+    "en": "Invalid or unsupported backup. Nothing was restored.",
+    "am": "ቅጂው ትክክል አይደለም ወይም አይደገፍም። ምንም አልተመለሰም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_69c784a06c55": {
+    "en": "A fresh start awaits. Unlock the grown-up controls to add your first explorer.",
+    "am": "አዲስ ጉዞ ይጠብቃል። የመጀመሪያውን መለያ ለመጨመር የአዋቂ ቁጥጥሮችን ይክፈቱ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_6aaf961b4c2c": {
+    "en": "{p0} of 7 letters placed",
+    "am": "{p0} / 7",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_6b920486289f": {
+    "en": "Today: {p0} matching choices to explore · {p1} for review",
+    "am": "ዛሬ፦ {p0} የማዛመድ ልምምዶች · {p1} ለክለሳ",
+    "placeholders": [
+      "p0",
+      "p1"
+    ],
+    "review": "draft"
+  },
+  "s_6c5a8a5b2e5e": {
+    "en": "Buna says: “Let’s play with letters!”",
+    "am": "ቡና፦ አብረን እንማር!",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_6d0b3c9c51f2": {
+    "en": "Explorer {p0}",
+    "am": "ተጫዋች {p0}",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_6d7bbeea64a4": {
+    "en": "Accuracy includes assisted correct answers.",
+    "am": "ትክክለኛነት በእገዛ የተሰጡ ትክክለኛ መልሶችንም ያካትታል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_6e0e4ef05d3e": {
+    "en": "Replace and restore",
+    "am": "ተክተው ይመልሱ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_6e8bb117b1b1": {
+    "en": "Treasure Island",
+    "am": "የስጦታ ደሴት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_6ea67784d086": {
+    "en": "Cancel",
+    "am": "ይቅር",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_6f6cacce24ec": {
+    "en": "Detailed history is unavailable.",
+    "am": "ዝርዝር ታሪክ አይገኝም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_6f6ec9a01e47": {
+    "en": "Local learning backup",
+    "am": "የአካባቢ መረጃ ቅጂ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_70e22039616f": {
+    "en": "Browser development preview. Profiles are saved in this browser, separately from the mobile app. Clearing site data can remove them. Use demonstration profiles here.",
+    "am": "የአሳሽ ልማት ቅድመ ዕይታ። መለያዎች ከስልኩ መተግበሪያ ለየብቻ በዚህ አሳሽ ይቀመጣሉ። የድረ ገጽ መረጃን ማጽዳት ሊሰርዛቸው ይችላል። እዚህ የሙከራ መለያዎችን ይጠቀሙ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_7237552ef697": {
+    "en": "Small steps. Lasting roots.",
+    "am": "በራስህ ፍጥነት ተማር።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_72e8c6e0aaf3": {
+    "en": "One little discovery at a time.",
+    "am": "በራስህ ፍጥነት ተማር።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_7449f65fd536": {
+    "en": "Try another Fidel, such as ሀ or ሙ.",
+    "am": "ፊደል ፈልግ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_75c218923a2d": {
+    "en": "Learning data could not be opened. Your saved data has not been reset.",
+    "am": "የመማር መረጃን መክፈት አልተቻለም። የተቀመጠው መረጃ አልተሰረዘም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_75c41f9fc298": {
+    "en": "Ready for your first letter game?",
+    "am": "የመጀመሪያውን የፊደል ጨዋታ እንጀምር?",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_75ed02b8176d": {
+    "en": "Recording coming soon",
+    "am": "ድምፅ በቅርቡ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_7659962eadeb": {
+    "en": "Anbessa",
+    "am": "አንበሳ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_780be8f8f829": {
+    "en": "Page {p0} of {p1}",
+    "am": "ገጽ {p0} / {p1}",
+    "placeholders": [
+      "p0",
+      "p1"
+    ],
+    "review": "draft"
+  },
+  "s_789b0f099707": {
+    "en": "Letter reference and copy sheets",
+    "am": "የፊደል ማጣቀሻና የመቅጃ ወረቀቶች",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_79c3ebdaba5d": {
+    "en": "Gentler motion",
+    "am": "እንቅስቃሴ ይቀንስ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_7c32c2466c93": {
+    "en": "You can use a hint whenever you like.",
+    "am": "በፈለግህ ጊዜ ፍንጭ መጠቀም ትችላለህ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_7cb26c4f0313": {
+    "en": "For grown-ups",
+    "am": "ለወላጆች",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_7d30954b4d42": {
+    "en": "Choose a word",
+    "am": "ቃላት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_7ec4e18f1ad3": {
+    "en": "Edit age group: Explorer {p0}",
+    "am": "የዕድሜ ቡድን ቀይር፦ ተጫዋች {p0}",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_7f607ef4875e": {
+    "en": "Opening saved profiles…",
+    "am": "የተቀመጡ መለያዎችን በመክፈት ላይ…",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_7f968ca4a8e6": {
+    "en": "Paste backup text to restore",
+    "am": "ለመመለስ የቅጂ ጽሑፍ ይለጥፉ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_80510adb4a8c": {
+    "en": "Ages 6–7",
+    "am": "ዕድሜ 6–7",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_807692a55beb": {
+    "en": "No target evidence yet.",
+    "am": "እስካሁን የግብ ማስረጃ የለም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_80cfddcbc917": {
+    "en": "Story Forest",
+    "am": "የንባብ ደን",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_81029a0dfb99": {
+    "en": "Local backup and restore",
+    "am": "የአካባቢ ቅጂና መመለስ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_81ce8b8da9aa": {
+    "en": "Assisted correct: {p0}",
+    "am": "በእገዛ ትክክለኛ፦ {p0}",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_81d7f9286060": {
+    "en": "Fidel Detective",
+    "am": "የፊደል መርማሪ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_82144f95d270": {
+    "en": "Start a new round for the selected explorer",
+    "am": "ለተመረጠው ተጫዋች አዲስ ዙር ጀምር",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_82eed9b42694": {
+    "en": "Explore",
+    "am": "ተጫወት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_83315743ebe9": {
+    "en": "Growing curiosity · three choices",
+    "am": "ሦስት ምርጫዎች",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_83e0647b87c8": {
+    "en": "Practice complete!",
+    "am": "ተጠናቋል!",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_84b9e7cb2c5b": {
+    "en": "This round: Explorer {p0}",
+    "am": "ይህ ዙር፦ ተጫዋች {p0}",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_863de48bb894": {
+    "en": "Word {p0}: {p1}",
+    "am": "ቃል {p0}: {p1}",
+    "placeholders": [
+      "p0",
+      "p1"
+    ],
+    "review": "draft"
+  },
+  "s_86ed16e79787": {
+    "en": "Finish the current save before switching.",
+    "am": "ከመቀየርህ በፊት የአሁኑ ማስቀመጥ ያብቃ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_87c8ace3f90f": {
+    "en": "{p0} Fidel families",
+    "am": "{p0} የፊደል ቤተሰቦች",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_87e57683d70a": {
+    "en": "You kept going. Well done!",
+    "am": "ቀጥለሃል። በጣም ጥሩ!",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_8815b657db79": {
+    "en": "Open Family profiles",
+    "am": "የልጅ መለያዎች",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_883b6836ad04": {
+    "en": "Let’s find something fun.",
+    "am": "ፊደል ልጆች",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_88a644a1594a": {
+    "en": "Leave round",
+    "am": "ከዙሩ ውጣ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_88d33b2c20c1": {
+    "en": "Unable to save profiles. Please retry.",
+    "am": "መለያዎቹን ማስቀመጥ አልተቻለም። እንደገና ይሞክሩ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_88fa68255d58": {
+    "en": "Retry switch",
+    "am": "መቀየርን እንደገና ሞክር",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_8a6360599e76": {
+    "en": "Fidel - look and copy",
+    "am": "ፊደል - ተመልከትና ቅዳ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_8b10eab650f4": {
+    "en": "Highland leaf",
+    "am": "የተራራ ቅጠል",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_8b6b99c8bacc": {
+    "en": "Anbessa says: “You can do it!”",
+    "am": "አንበሳ፦ አብረን እንማር!",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_8be783136fa3": {
+    "en": "{p0} independent correct · {p1} assisted correct · {p2} incorrect · review stage {p3} (provisional)",
+    "am": "{p0} ያለ እገዛ ትክክል · {p1} በእገዛ ትክክል · {p2} የተሳሳቱ · የክለሳ ደረጃ {p3} (ጊዜያዊ)",
+    "placeholders": [
+      "p0",
+      "p1",
+      "p2",
+      "p3"
+    ],
+    "review": "draft"
+  },
+  "s_8c131fd18406": {
+    "en": "Completed today",
+    "am": "ዛሬ ተጠናቋል",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_8d32fd4bd1e2": {
+    "en": "Opening your saved matching practice…",
+    "am": "የተቀመጠውን ልምምድ በመክፈት ላይ…",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_8d8206e732c5": {
+    "en": "ALL ABOARD FOR A LITTLE DISCOVERY",
+    "am": "የፊደል ባቡር",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_8dcaae1f3785": {
+    "en": "Practice again",
+    "am": "እንደገና ተለማመድ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_90a83720e891": {
+    "en": "Magic Market",
+    "am": "የጨዋታ ገበያ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_91073a12e280": {
+    "en": "Ages 4–5",
+    "am": "ዕድሜ 4–5",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_911d745d71ac": {
+    "en": "Explore the curriculum with a grown-up",
+    "am": "ከአዋቂ ጋር የትምህርት ይዘቱን ይመልከቱ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_932cc500fd4f": {
+    "en": "Copy summary backup",
+    "am": "የድምር ቅጂ ቅዳ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_932d5fbc21db": {
+    "en": "Word Builder",
+    "am": "ቃል ገንቢ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_939336cd8925": {
+    "en": "Ending the open rounds…",
+    "am": "ክፍት ዙሮችን በማብቃት ላይ…",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_94a726cf22fd": {
+    "en": "No letters are due right now. A lovely moment to explore something new.",
+    "am": "አሁን ለክለሳ የደረሰ ፊደል የለም። አዲስ ነገር ለማሰስ ጥሩ ጊዜ ነው።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_94f7d2d057f5": {
+    "en": "Progress saved on this device",
+    "am": "እድገት በዚህ መሣሪያ ይቀመጣል",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_95b91e9c14a6": {
+    "en": "We couldn’t open that journey. Try again. Saved learning has not been reset.",
+    "am": "ጉዞውን መክፈት አልተቻለም። እንደገና ሞክር።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_95c941e17b9c": {
+    "en": "I’m Buna! Which language shall we explore together?",
+    "am": "ቡና ነኝ! በየትኛው ቋንቋ እንጀምር?",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_9618d03b92d1": {
+    "en": "Amharic",
+    "am": "አማርኛ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_9622abd1bcbb": {
+    "en": "Keep playing",
+    "am": "መጫወት ቀጥል",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_96765d8bcc81": {
+    "en": "No educator-approved lessons are bundled yet.",
+    "am": "እስካሁን በአስተማሪ የጸደቁ ትምህርቶች አልተካተቱም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_967eec53ceb9": {
+    "en": "Visual matching only - provisional suggestion, not a reading placement.",
+    "am": "በእይታ ማዛመድ ብቻ - ጊዜያዊ ሀሳብ ነው፤ የንባብ ደረጃ አይደለም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_969b40802cbf": {
+    "en": "Finish a Family Train",
+    "am": "የፊደል ባቡር ጨዋታ ጨርስ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_96c0329304b4": {
+    "en": "Listen",
+    "am": "አዳምጥ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_97ecfa0cfee0": {
+    "en": "Grown-ups: what is {p0} + {p1}?",
+    "am": "ወላጆች፦ {p0} + {p1} ስንት ነው?",
+    "placeholders": [
+      "p0",
+      "p1"
+    ],
+    "review": "draft"
+  },
+  "s_997495b47fab": {
+    "en": "Little roots.\nA wonderful adventure.",
+    "am": "ትንሽ ጅማሬ።\nአስደሳች ጉዞ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_99e617971ac1": {
+    "en": "Recorded activities",
+    "am": "የተመዘገቡ ልምምዶች",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_99f7e8d4f5db": {
+    "en": "All words",
+    "am": "ሁሉም",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_9a342afa0cad": {
+    "en": "Reviewed",
+    "am": "የተገመገመ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_9b755f4231e2": {
+    "en": "Every adventure needs a friend.",
+    "am": "ለጉዟችን ጓደኛ እንምረጥ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_9ca5d51db0b4": {
+    "en": "Story Forest",
+    "am": "የታሪክ ጫካ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_9cf9d252a43d": {
+    "en": "Your device’s reduced motion setting is always respected.",
+    "am": "የመሣሪያው የእንቅስቃሴ ቅንብር ሁልጊዜ ይከበራል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_9d447512dfaf": {
+    "en": "Forest book",
+    "am": "የደን መጽሐፍ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_9da3b5f9a0cb": {
+    "en": "A turn is waiting to be saved. Save it before switching explorers.",
+    "am": "አንድ ተራ ለመቀመጥ እየጠበቀ ነው። ተጫዋች ከመቀየር በፊት አስቀምጠው።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_9df2eff5b43f": {
+    "en": "Export cancelled.",
+    "am": "መላክ ተሰርዟል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_9e1ce0d970d5": {
+    "en": "This learner was removed. Start a new round to continue.",
+    "am": "ይህ መለያ ተሰርዟል። ለመቀጠል አዲስ ዙር ጀምር።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_9e78a6ae0b84": {
+    "en": "Hello, letters!",
+    "am": "ፊደል እንማር!",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_9f12fbd0fef5": {
+    "en": "Practiced: {p0} / 231",
+    "am": "የተለማመዱ፦ {p0} / 231",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_9f894eaa6eec": {
+    "en": "Saved adventures could not be opened. Please retry.",
+    "am": "የተቀመጡ ጀብዱዎችን መክፈት አልተቻለም። እንደገና ሞክር።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_a0d0d42f8f3d": {
+    "en": "A comfortable adventure",
+    "am": "ምቹ ጉዞ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_a0e7d11bde12": {
+    "en": "Choose a learner in Family before starting.",
+    "am": "ከመጀመርህ በፊት በቤተሰብ ክፍል ተማሪ ምረጥ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_a18cc7484a09": {
+    "en": "Copying shown word tiles",
+    "am": "የታዩ የቃል ፊደሎችን መቅዳት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_a254dceceb48": {
+    "en": "Independent correct means no hint or earlier incorrect answer for that prompt. Activity counts describe the tasks shown; copying word tiles does not establish reading comprehension, pronunciation or independent spelling.",
+    "am": "ያለ እገዛ ትክክለኛ ማለት ለዚያ ጥያቄ ፍንጭ ወይም ቀደም ያለ የተሳሳተ መልስ አልነበረም ማለት ነው። የቃል ፊደሎችን መቅዳት የንባብ ግንዛቤን፣ አጠራርን ወይም ያለ እገዛ ፊደል ማስቀመጥን አያረጋግጥም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_a68c83bf5611": {
+    "en": "YOUR LETTER TRAIN",
+    "am": "የፊደል ባቡር",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_a7c92101d3a7": {
+    "en": "Standard",
+    "am": "መደበኛ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_a7e5d5ee8e0a": {
+    "en": "Fidel Detective",
+    "am": "ፊደል ፈልግ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_a80e75638c16": {
+    "en": "Sound is off",
+    "am": "ድምፅ ጠፍቷል",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_a9992d6a5f30": {
+    "en": "Retry report",
+    "am": "ሪፖርቱን እንደገና ክፈት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_aaf30a0cba1a": {
+    "en": "Matching practice totals",
+    "am": "የማዛመድ ልምምድ ድምሮች",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_ab27475f42de": {
+    "en": "Nature",
+    "am": "ተፈጥሮ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_ab3c57b01913": {
+    "en": "Use My practice to review these letters. Matching progress does not establish reading or pronunciation proficiency.",
+    "am": "እነዚህን ፊደሎች ለመከለስ የእኔ ልምምድን ይጠቀሙ። የማዛመድ እድገት የንባብ ወይም የአጠራር ችሎታን አያረጋግጥም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_abb1f8d05a98": {
+    "en": "End rounds and switch",
+    "am": "ዙሮችን ጨርስና ቀይር",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_abd62312dc40": {
+    "en": "Observed skill targets",
+    "am": "የታዩ የክህሎት ግቦች",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_ac886f24892a": {
+    "en": "One moment…",
+    "am": "አንድ አፍታ…",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_acb3e0c354de": {
+    "en": "Treasures",
+    "am": "ስጦታዎች",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_af1f961001b9": {
+    "en": "Three consecutive independent matches; not confirmed mastery",
+    "am": "ሦስት ተከታታይ ያለ እገዛ ትክክለኛ ማዛመዶች",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_afdf1209b640": {
+    "en": "Retry save",
+    "am": "እንደገና አስቀምጥ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_b21946a46378": {
+    "en": "Stop",
+    "am": "አቁም",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_b292b8532dff": {
+    "en": "Compare each shape carefully with the big letter.",
+    "am": "የፊደሎቹን ቅርጽ አወዳድር።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_b2f4d503a677": {
+    "en": "Little steps · two choices",
+    "am": "ቀላል ጅማሬ · ሁለት ምርጫዎች",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_b364a95255db": {
+    "en": "Switch explorers? Your saved answers stay. Open rounds will end.",
+    "am": "ተጫዋች ትቀይራለህ? የተቀመጡ መልሶች ይቆያሉ። ክፍት ዙሮች ያበቃሉ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_b3d009fb2bea": {
+    "en": "Retry starting point",
+    "am": "መነሻውን እንደገና ክፈት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_b4503df74006": {
+    "en": "Delete this profile?",
+    "am": "ይህን መለያ ይሰርዙ?",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_b4e24946b651": {
+    "en": "Anbessa has a letter game for you.",
+    "am": "አብረን እንጫወት።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_b6f0443f1d91": {
+    "en": "Tera",
+    "am": "ቴራ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_b74d08bcdcc8": {
+    "en": "Leave word",
+    "am": "ከቃሉ ውጣ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_b835b627c448": {
+    "en": "Let’s get ready together.",
+    "am": "አብረን እንዘጋጅ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_b87dc11bc423": {
+    "en": "Retry loading profiles",
+    "am": "መለያዎችን እንደገና ክፈት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_b8af94a8fc81": {
+    "en": "This removes the learner and their learning from this app on this device. Manage device backups separately in your device settings.",
+    "am": "ይህ በዚህ መሣሪያ ያለውን መለያና የመማር መረጃ ይሰርዛል። የመሣሪያ ቅጂዎችን በመሣሪያዎ ቅንብሮች ለየብቻ ያስተዳድሩ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_ba3a55be45a7": {
+    "en": "A little review, just for you",
+    "am": "ለአንተ ትንሽ ክለሳ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_bb0786c2417b": {
+    "en": "Draft - review pending",
+    "am": "ረቂቅ - ግምገማ ይጠብቃል",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_bbb5da4a6e0a": {
+    "en": "Word complete!",
+    "am": "ተጠናቋል!",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_bcfbf4f173ae": {
+    "en": "Next",
+    "am": "ቀጣይ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_bd2bcc06e589": {
+    "en": "Leave this round?",
+    "am": "ከዚህ ዙር ትወጣለህ?",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_bdbef8971a12": {
+    "en": "Visual matching progress",
+    "am": "የቅርጽ ማዛመድ እድገት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_bdf34f73a496": {
+    "en": "Made for little explorers. Made with love.",
+    "am": "አማርኛን በፍቅር እንማር።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_be427b43912b": {
+    "en": "Review",
+    "am": "ክለሳ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_bf594c2a0219": {
+    "en": "Choose an explorer to open their saved journey.",
+    "am": "የተቀመጠውን ጉዞ ለመክፈት ተጫዋች ምረጥ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_bfaebedd0d21": {
+    "en": "Finish a matching practice",
+    "am": "የማዛመድ ልምምድ ጨርስ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_bfb79dd071b7": {
+    "en": "Family-order sequencing",
+    "am": "የፊደል ቤተሰብ ቅደም ተከተል",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_c06c5514c6ee": {
+    "en": "New stories are on the way. Explore the word pictures with Buna while we prepare them.",
+    "am": "አዳዲስ ታሪኮች እየተዘጋጁ ነው። እስከዚያ ቃላትን እንመልከት።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_c0b7348987ba": {
+    "en": "Hello, little explorer!",
+    "am": "ሰላም ጀግና!",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_c13e76a55fab": {
+    "en": "Lock grown-up controls",
+    "am": "የአዋቂ ቁጥጥሮችን ዝጋ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_c1d75c760f96": {
+    "en": "Explore",
+    "am": "ይመልከቱ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_c32db65a888e": {
+    "en": "Earned",
+    "am": "ተገኝቷል",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_c3bad6ea2b6e": {
+    "en": "{p0} of {p1} letters placed. {p2}",
+    "am": "{p0} ከ{p1} ፊደሎች ተቀምጠዋል። {p2}",
+    "placeholders": [
+      "p0",
+      "p1",
+      "p2"
+    ],
+    "review": "draft"
+  },
+  "s_c5a0e2fd0eef": {
+    "en": "Treasure Island collection",
+    "am": "የስጦታ ደሴት ስብስብ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_c5def2789d79": {
+    "en": "{p0} answers · {p1} independent correct · {p2} assisted correct · {p3} incorrect · {p4} completed activities",
+    "am": "{p0} መልሶች · {p1} ያለ እገዛ ትክክል · {p2} በእገዛ ትክክል · {p3} የተሳሳቱ · {p4} የተጠናቀቁ ተግባራት",
+    "placeholders": [
+      "p0",
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "review": "draft"
+  },
+  "s_c67167128256": {
+    "en": "Your turn is waiting. Try saving again.",
+    "am": "ተራህ እየጠበቀ ነው። እንደገና ለማስቀመጥ ሞክር።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_c6bc519b0e35": {
+    "en": "Start Family Train",
+    "am": "የፊደል ባቡርን ጀምር",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_caa61fbb459c": {
+    "en": "My adventure map",
+    "am": "የእኔ የጀብዱ ካርታ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_cb0c6b5f9ce5": {
+    "en": "A LITTLE REVIEW, JUST FOR YOU",
+    "am": "የእኔ ልምምድ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_ccdca2bce8bb": {
+    "en": "My practice",
+    "am": "የእኔ ልምምድ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_ce08e5b34c2b": {
+    "en": "Buna",
+    "am": "ቡና",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_cf6006bcaad8": {
+    "en": "Loading…",
+    "am": "በመጫን ላይ…",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_cfa312857a98": {
+    "en": "Family Train",
+    "am": "የፊደል ባቡር",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_d065e8322862": {
+    "en": "Let’s explore",
+    "am": "እንጀምር",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_d0e0b59dd1d3": {
+    "en": "Adventure badges",
+    "am": "የጀብዱ ምልክቶች",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_d1ca63454db7": {
+    "en": "This restores {p0} learners and replaces current learning. Unfinished activities and detailed history will be removed. Keep a backup of this device first.",
+    "am": "{p0} መለያዎችን ይመልሳል። ያልተጠናቀቁ ተግባራትና ዝርዝር ታሪክ ይወገዳሉ። መጀመሪያ የዚህን መሣሪያ ቅጂ ያስቀምጡ።",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_d1da774c185a": {
+    "en": "Opening the selected explorer…",
+    "am": "የተመረጠውን ተጫዋች በመክፈት ላይ…",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_d243cf1d85ae": {
+    "en": "Island sparkle",
+    "am": "የደሴት ብልጭታ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_d3f225304427": {
+    "en": "Worksheet could not be exported. Please retry.",
+    "am": "ወረቀቱን መላክ አልተቻለም። እንደገና ይሞክሩ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_d487c6b26639": {
+    "en": "Keep exploring at your own pace",
+    "am": "በራስህ ፍጥነት ተጫወት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_d55185fc1735": {
+    "en": "Start this round over?",
+    "am": "ይህን ዙር እንደገና ጀምር?",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_d6d5564aa798": {
+    "en": "Unable to load practice. Please retry.",
+    "am": "ልምምዱን መክፈት አልተቻለም። እንደገና ሞክር።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_d6f2ce26504d": {
+    "en": "Your adventure trail",
+    "am": "የአንተ የጀብዱ ጉዞ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_d9652d0b5098": {
+    "en": "አማርኛ",
+    "am": "English",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_da9e2e9f1091": {
+    "en": "Previous page",
+    "am": "ያለፈው ገጽ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_db6bf58178a7": {
+    "en": "This story is not available.",
+    "am": "ይህ ታሪክ አይገኝም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_dcd7b65448c5": {
+    "en": "Back to words",
+    "am": "ወደ ቃላት ተመለስ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_dde42b70a3b4": {
+    "en": "Review restore",
+    "am": "መመለስን ይገምግሙ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_de6fea46c092": {
+    "en": "Hello, explorer!",
+    "am": "ሰላም ጀግና!",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_de8accfb65f6": {
+    "en": "We couldn’t confirm your saved choices. Try again.",
+    "am": "ምርጫዎቹን ማረጋገጥ አልተቻለም። እንደገና ይሞክሩ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_df4d0a841c30": {
+    "en": "Pick a word",
+    "am": "ቃላት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_df5f6cfe25b1": {
+    "en": "Pick your adventure!",
+    "am": "የት እንሂድ?",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_e0ff7d5aa278": {
+    "en": "Hint",
+    "am": "ፍንጭ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_e142cd0d1841": {
+    "en": " · Playing now",
+    "am": " · አሁን በመጫወት ላይ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_e243ec9f9d70": {
+    "en": "{p0} family, seven letters",
+    "am": "{p0} የፊደል ቤተሰብ",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_e258aa3c635c": {
+    "en": "Growing at their own pace.",
+    "am": "በራሳቸው ፍጥነት ያድጋሉ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_e373420ba77f": {
+    "en": "Saving…",
+    "am": "በማስቀመጥ ላይ…",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_e48512e41720": {
+    "en": "Opening saved adventures…",
+    "am": "የተቀመጡ ጀብዱዎችን በመክፈት ላይ…",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_e5c4512072db": {
+    "en": "Every little explorer,\ntheir own adventure.",
+    "am": "እያንዳንዱ ትንሽ ተጓዥ፣\nየራሱ ጀብዱ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_e75ba1564ea7": {
+    "en": "Retry saved turn",
+    "am": "ተራውን እንደገና አስቀምጥ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_ea133aaad23e": {
+    "en": "A little more confident, one letter at a time.",
+    "am": "በጣም ጥሩ!",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_eb94050acbd8": {
+    "en": "You did it! Buna is cheering for you.",
+    "am": "በጣም ጥሩ!",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_ec0e96306f64": {
+    "en": "Try again.",
+    "am": "እንደገና ሞክር።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_ec42fb22e462": {
+    "en": "Close notice",
+    "am": "መልእክቱን ዝጋ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_f1016715c34d": {
+    "en": "Stories are growing",
+    "am": "ታሪኮች በዝግጅት ላይ ናቸው",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_f1288fc9f1b5": {
+    "en": "Replace all local learners?",
+    "am": "ሁሉንም የአካባቢ መለያዎች ይተኩ?",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_f1cce2af3e21": {
+    "en": "Objects",
+    "am": "ዕቃዎች",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_f2e582998568": {
+    "en": "Seven letters, all together. Great exploring!",
+    "am": "በጣም ጥሩ!",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_f2ff4ff84b89": {
+    "en": "Their first little adventure is still ahead.",
+    "am": "የመጀመሪያው ትንሽ ጉዞ ገና ይጠብቃል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_f321bca23fd6": {
+    "en": "Tera says: “Let’s go on an adventure!”",
+    "am": "ቴራ፦ አብረን እንማር!",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_f3806b851a10": {
+    "en": "Choose the letters in order",
+    "am": "ፊደሎቹን በቅደም ተከተል ምረጥ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_f3f1c185d38c": {
+    "en": "This includes earlier matching progress and new My practice answers. New practice answers also appear above, so these sections must not be added together.",
+    "am": "ይህ የቀድሞውን የማዛመድ እድገት እና አዲስ የእኔ ልምምድ መልሶችን ይዟል። አዲሶቹ መልሶች ከላይም ስለሚታዩ የክፍሎቹን ድምሮች አንድ ላይ አይደምሩ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_f4d8b72639ac": {
+    "en": "Visual matching",
+    "am": "የፊደል ቅርጽ ማዛመድ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_f5a82092aecd": {
+    "en": "Build it again",
+    "am": "እንደገና ሞክር",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_f682785c2ec4": {
+    "en": "Accuracy: {p0}%",
+    "am": "ትክክለኛነት፦ {p0}%",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "s_f7344787169f": {
+    "en": "No matching letters",
+    "am": "ፊደል አልተገኘም",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_f7e6408d8900": {
+    "en": "Cancel switch",
+    "am": "መቀየርን ተው",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_f87c53cec15a": {
+    "en": "First adventure",
+    "am": "የመጀመሪያ ጀብዱ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_f9081b73c1a7": {
+    "en": "Opening saved observations…",
+    "am": "የተቀመጡ ምልከታዎችን በመክፈት ላይ…",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_f9e830ee453a": {
+    "en": "Delete",
+    "am": "ሰርዝ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_fa4ab421984b": {
+    "en": "Sound",
+    "am": "ድምፅ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_fa4c7f33342e": {
+    "en": "No recorded answers yet.",
+    "am": "እስካሁን የተመዘገበ መልስ የለም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_fa594336dbd7": {
+    "en": "Previous",
+    "am": "ቀዳሚ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_fa5a8f9a5add": {
+    "en": "Build this word",
+    "am": "ቃሉን ሥራ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_fa9129334fc6": {
+    "en": "Choose who’s playing. Each child has a separate learning journey.",
+    "am": "ማን እንደሚጫወት ይምረጡ። እያንዳንዱ ልጅ የራሱ የመማር ጉዞ አለው።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_fae2d32edd34": {
+    "en": "Teacher Academy",
+    "am": "የአስተማሪ አካዳሚ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_fcc40b2fc4f2": {
+    "en": "Familiar letters to revisit",
+    "am": "የፊደል ክለሳ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_fcfcbbe55338": {
+    "en": "Read again",
+    "am": "እንደገና አንብብ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_fdb405a49ad3": {
+    "en": "Visual matching",
+    "am": "በእይታ ማዛመድ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_ff1647e9d5b3": {
+    "en": "Copying visible word tiles",
+    "am": "የሚታዩ የቃል ፊደሎችን ማስቀመጥ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_ff842f34e2c9": {
+    "en": "Let’s play\nwith Fidel!",
+    "am": "አብረን\nእንጫወት!",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_ff980ff00bfc": {
+    "en": "Summary backup includes all local learners, age groups, settings, cumulative learning and achievements. It excludes purchases and detailed sessions. It is unencrypted text; share only with someone you trust.",
+    "am": "ቅጂው መለያዎችን፣ የዕድሜ ቡድኖችን፣ ቅንብሮችንና የመማር ድምሮችን ያካትታል። ግዢዎችንና ዝርዝር ታሪክን አያካትትም። ያልተመሰጠረ ጽሑፍ ነው፤ ለሚያምኑት ሰው ብቻ ያጋሩ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "summary.adventure": {
+    "en": "{p0} · {p1}",
+    "placeholders": [
+      "p0",
+      "p1"
+    ],
+    "am": "{p0} · {p1}",
+    "review": "draft"
+  },
+  "summary.matching": {
+    "en": "{p0} · {p1}",
+    "placeholders": [
+      "p0",
+      "p1"
+    ],
+    "am": "{p0} · {p1}",
+    "review": "draft"
+  },
+  "train.order": {
+    "placeholders": [
+      "p0",
+      "p1"
+    ],
+    "review": "draft",
+    "en": "Order {p0}, {p1}",
+    "am": "ቅደም {p0}: {p1}"
+  },
+  "train.waiting": {
+    "placeholders": [],
+    "review": "draft",
+    "en": "waiting",
+    "am": "በመጠባበቅ ላይ"
+  },
+  "nav.family_profiles": {
+    "en": "Family profiles",
+    "am": "የቤተሰብ መለያዎች",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "loading.preserved": {
+    "en": "Your adventure is still here.",
+    "am": "ጀብዱህ አሁንም እዚህ አለ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "loading.opening": {
+    "en": "Buna is opening your adventure…",
+    "am": "ቡና ጀብዱህን በመክፈት ላይ ነው…",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "loading.failure": {
+    "en": "Learning data could not be opened. Your saved data has not been reset.",
+    "am": "የመማር መረጃን መክፈት አልተቻለም። የተቀመጠው መረጃ አልተሰረዘም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "loading.retry": {
+    "en": "Retry opening Fidel",
+    "am": "ፊደልን እንደገና ክፈት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "brand.name": {
+    "en": "Fidel Kids",
+    "am": "ፊደል ልጆች",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "brand.wordmark": {
+    "en": "fidel",
+    "am": "fidel",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "brand.tagline": {
+    "en": "LITTLE ROOTS. BIG WORLDS.",
+    "am": "ትንሽ መሠረት። ትልቅ ዓለም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "nav.home": {
+    "en": "Home",
+    "am": "መነሻ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "nav.learn": {
+    "en": "Learn",
+    "am": "ፊደል",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "nav.play": {
+    "en": "Play",
+    "am": "ጨዋታ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "nav.read": {
+    "en": "Read",
+    "am": "ንባብ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "welcome": {
+    "en": "Welcome, explorer!",
+    "am": "እንኳን ደህና መጣህ!",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "explore": {
+    "en": "Explore Fidel",
+    "am": "ፊደል እንማር",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "close": {
+    "en": "Close",
+    "am": "ዝጋ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "pending": {
+    "en": "Coming soon",
+    "am": "በቅርቡ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "library.reference_note": {
+    "en": "Amharic UI, Ethiopic script, draft Latin transliteration. This is not a Ge’ez language course; the Latin symbols are not approved pronunciation.",
+    "am": "የአማርኛ በይነገጽ፣ የኢትዮጵያ ፊደልና ረቂቅ የላቲን ማጣቀሻ። ይህ የግዕዝ ቋንቋ ትምህርት አይደለም፤ የላቲን ምልክቶች የጸደቀ አጠራር አይደሉም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_1f0fa3d8f005": {
+    "en": "Can you find the same letter?",
+    "am": "ተመሳሳይ ፊደል ፈልግ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_ace2caec89db": {
+    "en": "Put the seven letters in order.",
+    "am": "ፊደሎቹን በቅደም ተከተል ምረጥ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_5a038d059421": {
+    "en": "A little review, just for you.",
+    "am": "የፊደል ልምምድ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_2ee29de9dfb9": {
+    "en": "Reading Academy",
+    "am": "የንባብ ትምህርት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "s_fcca6881d25b": {
+    "en": "Pick a picture. Build its word!",
+    "am": "ፊደሎቹን በቅደም ተከተል ምረጥ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "count.families.one": {
+    "review": "draft",
+    "placeholders": [
+      "p0"
+    ],
+    "am": "{p0} የፊደል ቤተሰብ",
+    "en": "{p0} Fidel family"
+  },
+  "count.families.other": {
+    "review": "draft",
+    "placeholders": [
+      "p0"
+    ],
+    "am": "{p0} የፊደል ቤተሰቦች",
+    "en": "{p0} Fidel families"
+  },
+  "worksheet.footer": {
+    "review": "draft",
+    "placeholders": [
+      "p0",
+      "p1"
+    ],
+    "am": "Fidel Kids | {p0} | {p1} | DRAFT",
+    "en": "Fidel Kids | {p0} | {p1} | DRAFT"
+  },
+  "language.english": {
+    "review": "draft",
+    "placeholders": [],
+    "am": "English",
+    "en": "English"
+  },
+  "app.title": {
+    "review": "draft",
+    "placeholders": [],
+    "am": "Fidel Kids · ፊደል ልጆች",
+    "en": "Fidel Kids · ፊደል ልጆች"
+  },
+  "language.amharic": {
+    "review": "draft",
+    "placeholders": [],
+    "am": "አማርኛ",
+    "en": "አማርኛ"
+  },
+  "privacy.title": {"en":"Local data and privacy","am":"የመሣሪያ መረጃና ግላዊነት","placeholders":[],"review":"draft"},
+  "privacy.records": {"en":"This preview saves a local learner identifier, age group, preferences, completed activities and learning evidence such as target letters, correctness, hints, retries and dates. It does not ask for a child’s name, contact details, birth date, photo or voice recording.","am":"ይህ ቅድመ እይታ የመሣሪያ የተማሪ መለያ፣ የዕድሜ ቡድን፣ ምርጫዎች፣ የተጠናቀቁ እንቅስቃሴዎችና እንደ ግብ ፊደሎች፣ ትክክለኛነት፣ ፍንጮች፣ ዳግም ሙከራዎችና ቀኖች ያሉ የመማር መረጃዎችን ያስቀምጣል። የልጅ ስም፣ የመገናኛ መረጃ፣ የልደት ቀን፣ ፎቶ ወይም የድምፅ ቅጂ አይጠይቅም።","placeholders":[],"review":"draft"},
+  "privacy.retention": {"en":"Detailed sessions and answers expire after 90 days. The app checks expiry when it opens and works with learning records, including after a backup restore. Summary progress stays until you delete the learner; it does not reconstruct expired detailed history.","am":"ዝርዝር ክፍለ ልምምዶችና መልሶች ከ90 ቀናት በኋላ ጊዜያቸው ያልፋል። መተግበሪያው ሲከፈትና ከመማር መዝገቦች ጋር ሲሠራ፣ ቅጂ ከተመለሰ በኋላም፣ ጊዜውን ያረጋግጣል። ተማሪውን እስኪሰርዙ ድረስ አጠቃላይ እድገት ይቆያል፤ ጊዜው ያለፈ ዝርዝር ታሪክን እንደገና አይፈጥርም።","placeholders":[],"review":"draft"},
+  "privacy.backups": {"en":"Learning is saved locally. Native device backups may copy app data to the device owner’s account or cloud under operating-system settings. This app does not provide its own learning-sync service. Browser storage is managed by the browser and may be cleared or evicted.","am":"የመማር መረጃ በመሣሪያው ይቀመጣል። የመሣሪያ ቅጂዎች በስርዓቱ ቅንብሮች መሠረት የመተግበሪያ መረጃን ወደ መሣሪያ ባለቤቱ መለያ ወይም ደመና ሊቀዱ ይችላሉ። መተግበሪያው የራሱ የመማር ማመሳሰል አገልግሎት አያቀርብም። የአሳሽ ማከማቻ በአሳሹ ይተዳደራል፤ ሊጸዳ ወይም ሊወገድ ይችላል።","placeholders":[],"review":"draft"},
+  "privacy.deletion": {"en":"Deleting a learner in Family removes that learner’s local detailed history, progress and achievements. Existing exported copies, clipboard history and operating-system backups must be managed separately. Local deletion cannot erase those older copies.","am":"በቤተሰብ ውስጥ ተማሪን መሰረዝ የዚያን ተማሪ የመሣሪያ ዝርዝር ታሪክ፣ እድገትና ስኬቶች ያስወግዳል። አስቀድመው የተላኩ ቅጂዎች፣ የቅንጥብ ሰሌዳ ታሪክና የስርዓት ቅጂዎች ለየብቻ መተዳደር አለባቸው። የመሣሪያ ስረዛ እነዚያን የቆዩ ቅጂዎች አያጠፋም።","placeholders":[],"review":"draft"},
+  "privacy.exports": {"en":"Summary backups are unencrypted text copied only when you request it. Clipboard history or synchronization may retain copies. Restore replaces local learning data after confirmation and excludes purchases and detailed sessions. Worksheets and lesson-package exports contain public curriculum and reviewer references, not learner history. You choose the system export destination, which may be another app or cloud service.","am":"የማጠቃለያ ቅጂዎች ያልተመሰጠሩ ጽሑፎች ናቸው፤ ሲጠይቁ ብቻ ይቀዳሉ። የቅንጥብ ሰሌዳ ታሪክ ወይም ማመሳሰል ቅጂዎችን ሊያቆይ ይችላል። መልሶ ማግኘት ከማረጋገጫ በኋላ የመሣሪያውን የመማር መረጃ ይተካል፤ ግዢዎችንና ዝርዝር ክፍለ ልምምዶችን አያካትትም። የሥራ ወረቀቶችና የትምህርት ጥቅል ላኪዎች የሕዝብ ሥርዓተ ትምህርትና የገምጋሚ ማጣቀሻዎችን ይይዛሉ፤ የተማሪ ታሪክ አይይዙም። ሌላ መተግበሪያ ወይም ደመና ሊሆን የሚችለውን የስርዓት የመላኪያ መድረሻ እርስዎ ይመርጣሉ።","placeholders":[],"review":"draft"},
+  "privacy.network": {"en":"No ads, analytics or app-operated learning server are configured in this preview. The browser downloads the app and assets from its host; the host, browser and operating system may keep their own request or diagnostic records. Store purchases are unavailable in this preview. Store-data handling will need another review before purchases are enabled.","am":"በዚህ ቅድመ እይታ ማስታወቂያ፣ ትንታኔ ወይም በመተግበሪያው የሚተዳደር የመማር አገልጋይ አልተዋቀረም። አሳሹ መተግበሪያውንና ሀብቶቹን ከአስተናጋጁ ያወርዳል፤ አስተናጋጁ፣ አሳሹና ስርዓቱ የራሳቸውን የጥያቄ ወይም የምርመራ መዝገቦች ሊያቆዩ ይችላሉ። በዚህ ቅድመ እይታ የመደብር ግዢዎች አይገኙም። ግዢዎች ከመከፈታቸው በፊት የመደብር መረጃ አያያዝ ሌላ ግምገማ ይፈልጋል።","placeholders":[],"review":"draft"},
+  "privacy.shared_device": {"en":"The grown-up challenge is not authentication or legal parental consent. Someone else using the device may solve it. Use device passcodes and account settings to manage shared-device access. This page describes the development preview; final privacy disclosures and translations still require professional review.","am":"የአዋቂ ጥያቄ የማንነት ማረጋገጫ ወይም ሕጋዊ የወላጅ ፈቃድ አይደለም። መሣሪያውን የሚጠቀም ሌላ ሰው ሊፈታው ይችላል። የጋራ መሣሪያ አጠቃቀምን ለመቆጣጠር የመሣሪያ የይለፍ ቁጥሮችንና የመለያ ቅንብሮችን ይጠቀሙ። ይህ ገጽ የልማት ቅድመ እይታውን ይገልጻል፤ የመጨረሻ የግላዊነት መግለጫዎችና ትርጉሞች የባለሙያ ግምገማ ገና ይፈልጋሉ።","placeholders":[],"review":"draft"},
+  "purchase.title": {"en":"Lifetime access","am":"የዕድሜ ልክ አገልግሎት","placeholders":[],"review":"draft"},
+  "purchase.model": {"en":"Free sample, one-time lifetime unlock","am":"ነፃ ናሙና፣ አንድ ጊዜ የሚገዛ የዕድሜ ልክ አገልግሎት","placeholders":[],"review":"draft"},
+  "purchase.boundary": {"en":"For grown-ups. No ads or subscriptions. A purchase uses your device’s store account. Restore with the same store account; purchases on different platforms are not automatically linked. Purchases do not move or erase learner history. You can keep using the sample while a purchase is pending or cannot be checked.","am":"ለአዋቂዎች። ማስታወቂያ ወይም ምዝገባ የለም። ግዢ የመሣሪያዎን የመደብር መለያ ይጠቀማል። በዚያው የመደብር መለያ መልሰው ያግኙ፤ በተለያዩ መድረኮች ያሉ ግዢዎች በራስ ሰር አይገናኙም። ግዢዎች የተማሪ ታሪክን አያንቀሳቅሱም ወይም አያጠፉም። ግዢ በመጠባበቅ ላይ ሲሆን ወይም ማረጋገጥ ሳይቻል ናሙናውን መጠቀም ይችላሉ።","placeholders":[],"review":"draft"},
+  "purchase.offer_unavailable": {"en":"No purchase offer is available right now. You can keep learning.","am":"አሁን የግዢ አማራጭ የለም። መማርዎን መቀጠል ይችላሉ።","placeholders":[],"review":"draft"},
+  "purchase.cancelled": {"en":"Purchase cancelled. Your learning history is unchanged.","am":"ግዢው ተሰርዟል። የትምህርት ታሪክዎ አልተቀየረም።","placeholders":[],"review":"draft"},
+  "purchase.pending": {"en":"Waiting for the store to confirm the purchase. You can return later and restore to check again.","am":"መደብሩ ግዢውን እስኪያረጋግጥ እየተጠበቀ ነው። ቆይተው በመመለስ እንደገና ለማረጋገጥ መልሰው ማግኘት ይችላሉ።","placeholders":[],"review":"draft"},
+  "purchase.failed": {"en":"The purchase did not complete. Check the store and try again.","am":"ግዢው አልተጠናቀቀም። መደብሩን አረጋግጠው እንደገና ይሞክሩ።","placeholders":[],"review":"draft"},
+  "purchase.verification_unavailable": {"en":"Purchase access could not be verified. This does not mean that no purchase exists. This check does not change previously verified access. Try restoring again later.","am":"የግዢ አገልግሎትን ማረጋገጥ አልተቻለም። ይህ ግዢ የለም ማለት አይደለም። ይህ ማረጋገጫ ቀድሞ የተረጋገጠውን አገልግሎት አይቀይርም። ቆይተው እንደገና መልሰው ለማግኘት ይሞክሩ።","placeholders":[],"review":"draft"},
+  "purchase.verified": {"en":"Lifetime access verified.","am":"የዕድሜ ልክ አገልግሎት ተረጋግጧል።","placeholders":[],"review":"draft"},
+  "purchase.no_purchase": {"en":"The store confirmed no current lifetime purchase for this account.","am":"መደብሩ ለዚህ መለያ የአሁኑ የዕድሜ ልክ ግዢ እንደሌለ አረጋግጧል።","placeholders":[],"review":"draft"},
+  "purchase.status_unknown": {"en":"Lifetime access has not been verified.","am":"የዕድሜ ልክ አገልግሎት ገና አልተረጋገጠም።","placeholders":[],"review":"draft"},
+  "purchase.status_free": {"en":"Sample access is available.","am":"የናሙና አገልግሎት ይገኛል።","placeholders":[],"review":"draft"},
+  "purchase.status_lifetime": {"en":"Lifetime access is available.","am":"የዕድሜ ልክ አገልግሎት ይገኛል።","placeholders":[],"review":"draft"},
+  "purchase.checking": {"en":"Checking the store","am":"መደብሩን በማረጋገጥ ላይ","placeholders":[],"review":"draft"},
+  "purchase.buy": {"en":"Unlock once for {p0}","am":"ለአንድ ጊዜ በ{p0} ክፈት","placeholders":["p0"],"review":"draft"},
+  "purchase.restore": {"en":"Restore lifetime purchase","am":"የዕድሜ ልክ ግዢን መልሰህ አግኝ","placeholders":[],"review":"draft"},
+  "purchase.refresh": {"en":"Check available offer","am":"ያለውን የግዢ አማራጭ አረጋግጥ","placeholders":[],"review":"draft"},
+  "content.title": {"en":"Lesson packages","am":"የትምህርት ጥቅሎች","placeholders":[],"review":"draft"},
+  "content.review_evidence": {"en":"Reviewer: {p0}\nEvidence: {p1}\nReview date: {p2}","am":"ገምጋሚ፦ {p0}\nማስረጃ፦ {p1}\nየግምገማ ቀን፦ {p2}","placeholders":["p0","p1","p2"],"review":"draft"},
+  "content.active_learner": {"en":"Lessons use the current learner. To practice with another learner, select them in Family first.","am":"ትምህርቶች የአሁኑን ተማሪ ይጠቀማሉ። ከሌላ ተማሪ ጋር ለመለማመድ መጀመሪያ በቤተሰብ ውስጥ ይምረጡት።","placeholders":[],"review":"draft"},
+  "content.boundary": {"en":"For grown-ups: import a package from a trusted maintainer. Review records are supplied by its author. This version supports reviewed visual matching lessons. Packages contain curriculum and reviewer references, not learner history. Exports use your chosen device destination.","am":"ለአዋቂዎች፦ ከሚታመን አዘጋጅ የትምህርት ጥቅል ያስገቡ። የግምገማ መረጃውን አዘጋጁ ያቀርባል። ይህ እትም የተገመገሙ የምስል ማዛመድ ትምህርቶችን ይደግፋል። ጥቅሎች የትምህርትና የገምጋሚ ማጣቀሻዎችን ይይዛሉ፤ የተማሪ ታሪክ አይይዙም። የሚላኩ ቅጂዎች የመረጡትን የመሣሪያ መድረሻ ይጠቀማሉ።","placeholders":[],"review":"draft"},
+  "content.confirm_body": {"en":"Change the lesson package on this device? Learner history stays saved. An activity already running keeps its current targets.","am":"በዚህ መሣሪያ ላይ ያለውን የትምህርት ጥቅል ይቀይሩ? የተማሪ ታሪክ ተቀምጦ ይቆያል። እየተካሄደ ያለ እንቅስቃሴ የአሁኑን ግቦች ይጠብቃል።","placeholders":[],"review":"draft"},
+  "content.cancel": {"en":"Cancel","am":"ይቅር","placeholders":[],"review":"draft"},
+  "content.confirm": {"en":"Confirm","am":"አረጋግጥ","placeholders":[],"review":"draft"},
+  "content.failed": {"en":"The package could not be loaded or changed. The saved content was preserved. Check the package review, version and supported lesson type, then retry.","am":"ጥቅሉን መክፈት ወይም መቀየር አልተቻለም። የተቀመጠው ይዘት ተጠብቋል። ግምገማውን፣ እትሙንና የሚደገፈውን የትምህርት ዓይነት አረጋግጠው ደግመው ይሞክሩ።","placeholders":[],"review":"draft"},
+  "content.invalid": {"en":"This is not a valid lesson package. Nothing was installed.","am":"ይህ ትክክለኛ የትምህርት ጥቅል አይደለም። ምንም አልተጫነም።","placeholders":[],"review":"draft"},
+  "content.activate": {"en":"Use this reviewed package","am":"ይህን የተገመገመ ጥቅል ተጠቀም","placeholders":[],"review":"draft"},
+  "content.rollback": {"en":"Return to previous package","am":"ወደ ቀድሞው ጥቅል ተመለስ","placeholders":[],"review":"draft"},
+  "content.saved": {"en":"Lesson package saved on this device.","am":"የትምህርት ጥቅሉ በዚህ መሣሪያ ተቀምጧል።","placeholders":[],"review":"draft"},
+  "content.exported": {"en":"Package exported.","am":"ጥቅሉ ተልኳል።","placeholders":[],"review":"draft"},
+  "content.export_cancelled": {"en":"Package export was cancelled or unavailable.","am":"ጥቅሉን መላክ ተሰርዟል ወይም አልተቻለም።","placeholders":[],"review":"draft"},
+  "content.retry": {"en":"Retry package storage","am":"የጥቅል ማከማቻውን እንደገና ሞክር","placeholders":[],"review":"draft"},
+  "content.recovered": {"en":"A saved package needs attention. A valid previous package or bundled content is being used.","am":"የተቀመጠ ጥቅል ማስተካከያ ይፈልጋል። ትክክለኛው የቀድሞ ጥቅል ወይም የመተግበሪያው ይዘት እየተጠቀመ ነው።","placeholders":[],"review":"draft"},
+  "content.bundled": {"en":"Using bundled reference content.","am":"የመተግበሪያውን የማጣቀሻ ይዘት እየተጠቀመ ነው።","placeholders":[],"review":"draft"},
+  "content.active": {"en":"Active package: {p0}, version {p1}","am":"በአገልግሎት ላይ ያለ ጥቅል፦ {p0}፣ እትም {p1}","placeholders":["p0","p1"],"review":"draft"},
+  "content.export": {"en":"Export package","am":"ጥቅል ላክ","placeholders":[],"review":"draft"},
+  "content.paste": {"en":"Paste package from clipboard","am":"ጥቅል ከቅንጥብ ሰሌዳ ለጥፍ","placeholders":[],"review":"draft"},
+  "content.input": {"en":"Package text","am":"የጥቅል ጽሑፍ","placeholders":[],"review":"draft"},
+  "content.preview": {"en":"Preview package","am":"ጥቅሉን ቀድመህ ተመልከት","placeholders":[],"review":"draft"},
+  "content.preview_summary": {"en":"{p0}, version {p1}: {p2} records","am":"{p0}፣ እትም {p1}፦ {p2} መዝገቦች","placeholders":["p0","p1","p2"],"review":"draft"},
+  "content.review_draft": {"en":"Draft: review is still needed.","am":"ረቂቅ፦ ግምገማ ገና ያስፈልጋል።","placeholders":[],"review":"draft"},
+  "content.review_approved": {"en":"The author supplied review evidence. Check its source before use.","am":"አዘጋጁ የግምገማ ማስረጃ አቅርቧል። ከመጠቀምዎ በፊት ምንጩን ያረጋግጡ።","placeholders":[],"review":"draft"},
+  "content.review_rejected": {"en":"Rejected: this package cannot be used.","am":"ውድቅ፦ ይህን ጥቅል መጠቀም አይቻልም።","placeholders":[],"review":"draft"},
+  "content.lesson_start": {"en":"Practice lesson: {p0}","am":"ትምህርቱን ተለማመድ፦ {p0}","placeholders":["p0"],"review":"draft"},
+  "worksheet.document_title": {
+    "review": "draft",
+    "placeholders": [],
+    "am": "ፊደል ልጆች - ረቂቅ የመቅጃ ማጣቀሻ",
+    "en": "Fidel Kids - draft visual copy reference"
+  }
+}

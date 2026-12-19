@@ -1,0 +1,771 @@
+{
+  "capturedAt": "2026-12-18T21:27:31.602501+00:00",
+  "acceptedMain": "a87b85e10beb5e491395b6397dcba88513657130",
+  "mainChanged": false,
+  "manualLockArtifactJob": "Not run on PR events; this is not a skipped test",
+  "pullRequests": [
+    {
+      "baseRefName": "main",
+      "headRefOid": "674106068c9770451d70e6ca51b1df9b5eb5f499",
+      "isDraft": false,
+      "number": 47,
+      "title": "Refine accessible choices, retained-tab focus and retry layouts",
+      "url": "https://github.com/abyhai/fidel/pull/47",
+      "requiredChecks": [
+        {
+          "id": 155258875350,
+          "name": "planning-docs",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50331163333/job/155258875350"
+        },
+        {
+          "id": 155258876074,
+          "name": "test",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50331163526/job/155258876074"
+        },
+        {
+          "id": 155258875547,
+          "name": "browser (chrome)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50331163275/job/155258875547"
+        },
+        {
+          "id": 155258876224,
+          "name": "browser (edge)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50331163275/job/155258876224"
+        },
+        {
+          "id": 155258876127,
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50331163447/job/155258876127"
+        },
+        {
+          "id": 155258875625,
+          "name": "ios",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50331163447/job/155258875625"
+        }
+      ],
+      "allRequiredChecksPassed": true
+    },
+    {
+      "baseRefName": "feature/phase-12-accessible-refinement",
+      "headRefOid": "db9838504c9190c2929e94784b9d77b8b84d93e7",
+      "isDraft": false,
+      "number": 48,
+      "title": "Add gated Family summary restore and retained learning reports",
+      "url": "https://github.com/abyhai/fidel/pull/48",
+      "requiredChecks": [
+        {
+          "id": 155270757681,
+          "name": "planning-docs",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50334540430/job/155270757681"
+        },
+        {
+          "id": 155270757778,
+          "name": "test",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50334540434/job/155270757778"
+        },
+        {
+          "id": 155270757569,
+          "name": "browser (chrome)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50334540439/job/155270757569"
+        },
+        {
+          "id": 155270757829,
+          "name": "browser (edge)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50334540439/job/155270757829"
+        },
+        {
+          "id": 155270759223,
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50334541025/job/155270759223"
+        },
+        {
+          "id": 155270759678,
+          "name": "ios",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50334541025/job/155270759678"
+        }
+      ],
+      "allRequiredChecksPassed": true
+    },
+    {
+      "baseRefName": "feature/phase-13-family-tools",
+      "headRefOid": "dc4409a2af3654e0d7e7ad9a68a71647eebaa6a5",
+      "isDraft": false,
+      "number": 49,
+      "title": "Add gated teacher reference, Ethiopic worksheets and local export",
+      "url": "https://github.com/abyhai/fidel/pull/49",
+      "requiredChecks": [
+        {
+          "id": 155295031769,
+          "name": "planning-docs",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50341512585/job/155295031769"
+        },
+        {
+          "id": 155295031015,
+          "name": "test",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50341512606/job/155295031015"
+        },
+        {
+          "id": 155295031033,
+          "name": "browser (chrome)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50341512745/job/155295031033"
+        },
+        {
+          "id": 155295031503,
+          "name": "browser (edge)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50341512745/job/155295031503"
+        },
+        {
+          "id": 155295030220,
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50341512592/job/155295030220"
+        },
+        {
+          "id": 155295030873,
+          "name": "ios",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50341512592/job/155295030873"
+        }
+      ],
+      "allRequiredChecksPassed": true
+    },
+    {
+      "baseRefName": "feature/phase-13-teacher-tools",
+      "headRefOid": "d8df301c541aa6d3d1ba87b011f724671c869302",
+      "isDraft": false,
+      "number": 50,
+      "title": "Centralize bilingual UI and preserve active rounds on language changes",
+      "url": "https://github.com/abyhai/fidel/pull/50",
+      "requiredChecks": [
+        {
+          "id": 155304019492,
+          "name": "planning-docs",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50344086326/job/155304019492"
+        },
+        {
+          "id": 155304019780,
+          "name": "test",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50344086267/job/155304019780"
+        },
+        {
+          "id": 155304019967,
+          "name": "browser (chrome)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50344086348/job/155304019967"
+        },
+        {
+          "id": 155304020501,
+          "name": "browser (edge)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50344086348/job/155304020501"
+        },
+        {
+          "id": 155304020831,
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50344086426/job/155304020831"
+        },
+        {
+          "id": 155304020363,
+          "name": "ios",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50344086426/job/155304020363"
+        }
+      ],
+      "allRequiredChecksPassed": true
+    },
+    {
+      "baseRefName": "feature/phase-14-localization",
+      "headRefOid": "4b96238d1063ad747fcac5781d106bf5fca64807",
+      "isDraft": false,
+      "number": 51,
+      "title": "Phase 15: versioned data-only packages and local review CLI",
+      "url": "https://github.com/abyhai/fidel/pull/51",
+      "requiredChecks": [
+        {
+          "id": 155314648539,
+          "name": "planning-docs",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50347155963/job/155314648539"
+        },
+        {
+          "id": 155314648719,
+          "name": "test",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50347155601/job/155314648719"
+        },
+        {
+          "id": 155314648887,
+          "name": "browser (chrome)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50347156002/job/155314648887"
+        },
+        {
+          "id": 155314649288,
+          "name": "browser (edge)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50347156002/job/155314649288"
+        },
+        {
+          "id": 155314649963,
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50347156031/job/155314649963"
+        },
+        {
+          "id": 155314649220,
+          "name": "ios",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50347156031/job/155314649220"
+        }
+      ],
+      "allRequiredChecksPassed": true
+    },
+    {
+      "baseRefName": "feature/phase-15-content-packages",
+      "headRefOid": "6b963fd6e6841d39b9bea689d54525402fccb7f2",
+      "isDraft": false,
+      "number": 52,
+      "title": "Phase 15: isolated offline content activation and rollback",
+      "url": "https://github.com/abyhai/fidel/pull/52",
+      "requiredChecks": [
+        {
+          "id": 155318559750,
+          "name": "planning-docs",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50348294840/job/155318559750"
+        },
+        {
+          "id": 155318561883,
+          "name": "test",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50348294955/job/155318561883"
+        },
+        {
+          "id": 155318561172,
+          "name": "browser (chrome)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50348294957/job/155318561172"
+        },
+        {
+          "id": 155318560580,
+          "name": "browser (edge)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50348294957/job/155318560580"
+        },
+        {
+          "id": 155345240219,
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50348294854/job/155345240219"
+        },
+        {
+          "id": 155345247187,
+          "name": "ios",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50348294854/job/155345247187"
+        }
+      ],
+      "allRequiredChecksPassed": true
+    },
+    {
+      "baseRefName": "feature/phase-15-package-runtime",
+      "headRefOid": "906659a0e885583cc83df1dd207fd4f752bf64f6",
+      "isDraft": false,
+      "number": 53,
+      "title": "Phase 15: gated package import and reviewed lesson practice",
+      "url": "https://github.com/abyhai/fidel/pull/53",
+      "requiredChecks": [
+        {
+          "id": 155350885203,
+          "name": "planning-docs",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50357583307/job/155350885203"
+        },
+        {
+          "id": 155350885033,
+          "name": "test",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50357583268/job/155350885033"
+        },
+        {
+          "id": 155350884771,
+          "name": "browser (chrome)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50357583130/job/155350884771"
+        },
+        {
+          "id": 155350885113,
+          "name": "browser (edge)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50357583130/job/155350885113"
+        },
+        {
+          "id": 155350884785,
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50357583147/job/155350884785"
+        },
+        {
+          "id": 155350895686,
+          "name": "ios",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50357583147/job/155350895686"
+        }
+      ],
+      "allRequiredChecksPassed": true
+    },
+    {
+      "baseRefName": "feature/phase-15-teacher-lessons",
+      "headRefOid": "b66403ed7f0fc7fb2b677a60fb72497cc6520d5d",
+      "isDraft": false,
+      "number": 54,
+      "title": "Phase 16: parent lifetime-access flow with trusted-result gates",
+      "url": "https://github.com/abyhai/fidel/pull/54",
+      "requiredChecks": [
+        {
+          "id": 155358824218,
+          "name": "planning-docs",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50359867084/job/155358824218"
+        },
+        {
+          "id": 155358825878,
+          "name": "test",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50359867209/job/155358825878"
+        },
+        {
+          "id": 155358825994,
+          "name": "browser (chrome)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50359867235/job/155358825994"
+        },
+        {
+          "id": 155358825507,
+          "name": "browser (edge)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50359867235/job/155358825507"
+        },
+        {
+          "id": 155358825449,
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50359867044/job/155358825449"
+        },
+        {
+          "id": 155358825390,
+          "name": "ios",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50359867044/job/155358825390"
+        }
+      ],
+      "allRequiredChecksPassed": true
+    },
+    {
+      "baseRefName": "feature/phase-16-purchase-flow",
+      "headRefOid": "888232c57aafa260cc88dd44f2b429aa059a0197",
+      "isDraft": false,
+      "number": 55,
+      "title": "Phase 17: privacy audit, factual data controls and implicit font-egress fix",
+      "url": "https://github.com/abyhai/fidel/pull/55",
+      "requiredChecks": [
+        {
+          "id": 155395379195,
+          "name": "planning-docs",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50370373183/job/155395379195"
+        },
+        {
+          "id": 155395379023,
+          "name": "test",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50370373094/job/155395379023"
+        },
+        {
+          "id": 155395379363,
+          "name": "browser (chrome)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50370373087/job/155395379363"
+        },
+        {
+          "id": 155395379039,
+          "name": "browser (edge)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50370373087/job/155395379039"
+        },
+        {
+          "id": 155395379129,
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50370373114/job/155395379129"
+        },
+        {
+          "id": 155395379733,
+          "name": "ios",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50370373114/job/155395379733"
+        }
+      ],
+      "allRequiredChecksPassed": true
+    },
+    {
+      "baseRefName": "feature/phase-17-privacy-audit",
+      "headRefOid": "7f6228af18ff32f8da18d9dc98d566396e0f7cb1",
+      "isDraft": false,
+      "number": 56,
+      "title": "Phase 17: defensive native SQLite connections with preserved data",
+      "url": "https://github.com/abyhai/fidel/pull/56",
+      "requiredChecks": [
+        {
+          "id": 155399833217,
+          "name": "planning-docs",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50371638613/job/155399833217"
+        },
+        {
+          "id": 155399832996,
+          "name": "test",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50371638614/job/155399832996"
+        },
+        {
+          "id": 155399833925,
+          "name": "browser (chrome)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50371638710/job/155399833925"
+        },
+        {
+          "id": 155399833434,
+          "name": "browser (edge)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50371638710/job/155399833434"
+        },
+        {
+          "id": 155399833406,
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50371638600/job/155399833406"
+        },
+        {
+          "id": 155399832923,
+          "name": "ios",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50371638600/job/155399832923"
+        }
+      ],
+      "allRequiredChecksPassed": true
+    },
+    {
+      "baseRefName": "feature/phase-17-sqlite-safety",
+      "headRefOid": "123c38669624dc2651f609601e0495509c640bdb",
+      "isDraft": false,
+      "number": 57,
+      "title": "Phase 18: native SQLite and assessed learning integration coverage",
+      "url": "https://github.com/abyhai/fidel/pull/57",
+      "requiredChecks": [
+        {
+          "id": 155434983102,
+          "name": "planning-docs",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50381442176/job/155434983102"
+        },
+        {
+          "id": 155435259170,
+          "name": "test",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50381515750/job/155435259170"
+        },
+        {
+          "id": 155435271933,
+          "name": "browser (chrome)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50381519877/job/155435271933"
+        },
+        {
+          "id": 155435272256,
+          "name": "browser (edge)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50381519877/job/155435272256"
+        },
+        {
+          "id": 155434984270,
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50381442345/job/155434984270"
+        },
+        {
+          "id": 155434983439,
+          "name": "ios",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50381442345/job/155434983439"
+        }
+      ],
+      "allRequiredChecksPassed": true
+    },
+    {
+      "baseRefName": "feature/phase-18-android-integration",
+      "headRefOid": "4715b2d0ad92dfb299e22b0482b085e4832a2287",
+      "isDraft": false,
+      "number": 58,
+      "title": "Phase 19: current store SDKs and unsigned release review builds",
+      "url": "https://github.com/abyhai/fidel/pull/58",
+      "requiredChecks": [
+        {
+          "id": 155437360372,
+          "name": "planning-docs",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50382095141/job/155437360372"
+        },
+        {
+          "id": 155437360906,
+          "name": "test",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50382095378/job/155437360906"
+        },
+        {
+          "id": 155437360184,
+          "name": "browser (chrome)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50382095178/job/155437360184"
+        },
+        {
+          "id": 155437360568,
+          "name": "browser (edge)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50382095178/job/155437360568"
+        },
+        {
+          "id": 155437360641,
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50382095150/job/155437360641"
+        },
+        {
+          "id": 155437359986,
+          "name": "ios",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50382095150/job/155437359986"
+        },
+        {
+          "id": 155451237592,
+          "name": "android-integration",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50382095207/job/155451237592"
+        }
+      ],
+      "allRequiredChecksPassed": true
+    },
+    {
+      "baseRefName": "feature/phase-18-native-integration",
+      "headRefOid": "4be23e19c99d09323625b25a81c52108f6859851",
+      "isDraft": false,
+      "number": 59,
+      "title": "Phase 18: Android emulator learning and SQLite integration",
+      "url": "https://github.com/abyhai/fidel/pull/59",
+      "requiredChecks": [
+        {
+          "id": 155437179489,
+          "name": "planning-docs",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50382043769/job/155437179489"
+        },
+        {
+          "id": 155437179992,
+          "name": "test",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50382043898/job/155437179992"
+        },
+        {
+          "id": 155437180721,
+          "name": "browser (chrome)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50382043978/job/155437180721"
+        },
+        {
+          "id": 155437180415,
+          "name": "browser (edge)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50382043978/job/155437180415"
+        },
+        {
+          "id": 155437181092,
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50382044026/job/155437181092"
+        },
+        {
+          "id": 155437180689,
+          "name": "ios",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50382044026/job/155437180689"
+        },
+        {
+          "id": 155437180494,
+          "name": "android-integration",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50382043944/job/155437180494"
+        }
+      ],
+      "allRequiredChecksPassed": true
+    },
+    {
+      "baseRefName": "feature/phase-19-release-toolchain",
+      "headRefOid": "30c62ee8f5db372d6e1d56534dc881610a4ce9ba",
+      "isDraft": false,
+      "number": 61,
+      "title": "Update compatible native SQLite libraries with actual runtime verification",
+      "url": "https://github.com/abyhai/fidel/pull/61",
+      "requiredChecks": [
+        {
+          "id": 155457517971,
+          "name": "planning-docs",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50387834340/job/155457517971"
+        },
+        {
+          "id": 155457516655,
+          "name": "test",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50387834183/job/155457516655"
+        },
+        {
+          "id": 155457517644,
+          "name": "browser (chrome)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50387834273/job/155457517644"
+        },
+        {
+          "id": 155457517012,
+          "name": "browser (edge)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50387834273/job/155457517012"
+        },
+        {
+          "id": 155457517590,
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50387834175/job/155457517590"
+        },
+        {
+          "id": 155457517053,
+          "name": "ios",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50387834175/job/155457517053"
+        },
+        {
+          "id": 155457518894,
+          "name": "android-integration",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/abyhai/fidel/actions/runs/50387834544/job/155457518894"
+        }
+      ],
+      "allRequiredChecksPassed": true
+    }
+  ]
+}

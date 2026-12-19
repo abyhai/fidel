@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1",
+  "android": null,
+  "androidBundle": null,
+  "ios": null,
+  "iosDevice": {
+    "artifact": "unsigned-device-app.tar.gz",
+    "sha256": "229dad72d48ff43e1677d02e03b689f583c7b23e1991169a0f4810c6ccd03e86",
+    "bundle": {
+      "CFBundleIdentifier": "com.fidelkids.app",
+      "CFBundleShortVersionString": "0.3.0",
+      "CFBundleVersion": "2",
+      "DTXcode": "2630",
+      "DTSDKName": "iphoneos26.2",
+      "UIDeviceFamily": [
+        1,
+        2
+      ],
+      "NSAppTransportSecurity": null,
+      "usageDescriptions": {}
+    },
+    "privacyManifests": [
+      {
+        "path": "Runner.app/Frameworks/path_provider_foundation.framework/path_provider_foundation_privacy.bundle/PrivacyInfo.xcprivacy",
+        "tracking": false,
+        "trackingDomains": [],
+        "collectedDataTypes": [],
+        "accessedApiTypes": []
+      },
+      {
+        "path": "Runner.app/Frameworks/Flutter.framework/PrivacyInfo.xcprivacy",
+        "tracking": false,
+        "trackingDomains": [],
+        "collectedDataTypes": [],
+        "accessedApiTypes": [
+          {
+            "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryFileTimestamp",
+            "NSPrivacyAccessedAPITypeReasons": [
+              "0A2A.1",
+              "C617.1"
+            ]
+          },
+          {
+            "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategorySystemBootTime",
+            "NSPrivacyAccessedAPITypeReasons": [
+              "35F9.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "limit": "Unsigned device-app metadata only; no signed device archive, runtime traffic or professional privacy approval"
+  },
+  "releaseApproved": false
+}

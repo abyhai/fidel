@@ -4,6 +4,13 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { prepareWebOffline } from './prepare-web-offline.mjs';
 
+// A historical redundant event does not mean the current update finished.
+// The real browser must have retired the specifically observed failed worker
+// and have no replacement install/waiting worker before cache assertions.
+export function failedInstallSettled({ observed, installing, waiting }) {
+  return observed === 'redundant' && installing === null && waiting === null;
+}
+
 // Cache.addAll may cancel sibling requests after one response fails. A cancelled
 // ServerResponse closes without finishing, but must still leave the pending set.
 export function observeFixtureResponse(response, onSettled) {

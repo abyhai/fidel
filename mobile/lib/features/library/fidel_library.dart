@@ -67,13 +67,13 @@ class _FidelLibraryState extends State<FidelLibrary> {
                   suffixIcon: query.isEmpty
                       ? null
                       : IconButton(
-                          tooltip: am ? 'ዝጋ' : 'Clear search',
+                          tooltip: FidelStrings(am).message('s_32e9f09f0141'),
                           icon: const FidelIcon(FidelIconType.close, size: 18),
                           onPressed: () => setState(() {
                                 searchController.clear();
                                 query = '';
                               })),
-                  labelText: am ? 'ፊደል ፈልግ' : 'Search Fidel',
+                  labelText: FidelStrings(am).message('s_2a00babd1935'),
                   hintText: 'ሀ, ሙ, ቤ',
                   filled: true,
                   fillColor: FidelColors.paper,
@@ -87,12 +87,13 @@ class _FidelLibraryState extends State<FidelLibrary> {
                 onChanged: (value) => setState(() => query = value.trim()),
               ),
               const SizedBox(height: 24),
-              Text(
-                  am
-                      ? '${families.length} የፊደል ቤተሰቦች'
-                      : '${families.length} Fidel families',
+              Text(FidelStrings(am).familyCount(families.length),
                   style: const TextStyle(
                       fontWeight: FontWeight.w800, color: FidelColors.primary)),
+              const SizedBox(height: 14),
+              Text(widget.strings.message('library.reference_note'),
+                  style:
+                      const TextStyle(color: FidelColors.muted, height: 1.6)),
               const SizedBox(height: 14),
             ],
           )),
@@ -108,11 +109,10 @@ class _FidelLibraryState extends State<FidelLibrary> {
                       const FidelIcon(FidelIconType.search,
                           size: 48, color: FidelColors.muted),
                       const SizedBox(height: 16),
-                      Text(am ? 'ፊደል አልተገኘም' : 'No matching letters',
+                      Text(FidelStrings(am).message('s_f7344787169f'),
                           style: Theme.of(context).textTheme.titleLarge),
                       const SizedBox(height: 8),
-                      Text(
-                          am ? 'ፊደል ፈልግ' : 'Try another Fidel, such as ሀ or ሙ.',
+                      Text(FidelStrings(am).message('s_7449f65fd536'),
                           textAlign: TextAlign.center,
                           style: const TextStyle(color: FidelColors.muted)),
                     ]),
@@ -164,13 +164,13 @@ class _LibraryWelcome extends StatelessWidget {
         child: LayoutBuilder(builder: (context, constraints) {
           final words =
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(amharic ? 'ፊደል እንማር!' : 'Hello, letters!',
+            Text(FidelStrings(amharic).message('s_9e78a6ae0b84'),
                 style: Theme.of(context)
                     .textTheme
                     .headlineMedium
                     ?.copyWith(fontSize: 26, fontWeight: FontWeight.w900)),
             const SizedBox(height: 8),
-            Text(amharic ? 'ፊደል ምረጥ።' : 'Tap a letter to explore.',
+            Text(FidelStrings(amharic).message('s_26439441e7b1'),
                 style: const TextStyle(
                     color: FidelColors.primary,
                     fontWeight: FontWeight.w700,
@@ -229,9 +229,8 @@ class _FamilyTileState extends State<_FamilyTile> {
   @override
   Widget build(BuildContext context) => Semantics(
         button: true,
-        label: widget.amharic
-            ? '${widget.family.orders.first} የፊደል ቤተሰብ'
-            : '${widget.family.orders.first} family, seven letters',
+        label: FidelStrings(widget.amharic)
+            .message('s_e243ec9f9d70', [widget.family.orders.first]),
         child: DecoratedBox(
           decoration: BoxDecoration(
               color: Color.lerp(widget.color, FidelColors.primary, .15),
@@ -300,7 +299,9 @@ class _FamilyTileState extends State<_FamilyTile> {
                                         fontSize: 48,
                                         color: FidelColors.primary)))),
                       ))),
-                      Text(widget.amharic ? '7 ፊደላት' : '7 letters to explore',
+                      Text(
+                          FidelStrings(widget.amharic)
+                              .message('s_4979bc6b1dec'),
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                               fontSize: 11,
@@ -337,7 +338,7 @@ class _FamilyDialogState extends State<_FamilyDialog> {
       backgroundColor: FidelColors.paper,
       insetPadding: const EdgeInsets.all(16),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
-      title: Text(am ? 'የፊደል ቤተሰብ' : 'Fidel family'),
+      title: Text(FidelStrings(am).message('s_28910844f33d')),
       content: SizedBox(
           width: 380,
           child: SingleChildScrollView(
@@ -374,9 +375,8 @@ class _FamilyDialogState extends State<_FamilyDialog> {
                           color: FidelColors.primary)),
                   const SizedBox(height: 6),
                   Text(
-                      am
-                          ? 'የድምፅ ምልክት: ${fidelOrderSounds[selected]}'
-                          : 'Vowel guide: ${fidelOrderSounds[selected]}',
+                      FidelStrings(am).message(
+                          's_14e49a38f4d0', [fidelOrderSounds[selected]]),
                       style: const TextStyle(color: FidelColors.muted)),
                 ]),
               ),
@@ -411,10 +411,7 @@ class _FamilyDialogState extends State<_FamilyDialog> {
                           onSelected: (_) => setState(() => selected = i)),
                   ]),
               const SizedBox(height: 20),
-              Text(
-                  am
-                      ? 'የፊደሎቹን ቅርጽ አወዳድር።'
-                      : 'Tap another letter. What changes?',
+              Text(FidelStrings(am).message('s_1cc918a0cf46'),
                   textAlign: TextAlign.center,
                   style:
                       const TextStyle(color: FidelColors.muted, height: 1.5)),

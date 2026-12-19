@@ -10,7 +10,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { setTimeout as pause } from 'node:timers/promises';
-import { createBrowserUpdateFixture, observeFixtureResponse } from './browser-update-fixture.mjs';
+import { createBrowserUpdateFixture, observeFixtureResponse, failedInstallSettled } from './browser-update-fixture.mjs';
 import { createPreviewServer } from './serve-web.mjs';
 
 const options = Object.fromEntries(process.argv.slice(2).map((argument) => {
@@ -163,13 +163,18 @@ try {
   assert.equal(initial.version, 'A'); assert.equal(initial.schema, 1); assert.equal(initial.saved.attempts, 3);
   await evaluate(first, 'window.updateFixture.advance()');
   const second = await openPage(address); await fixtureReady(second);
+  for (const page of [first, second]) {
+    await evaluate(page, '(async()=>{await window.fixtureRegistration;await navigator.serviceWorker.ready;})()');
+    await waitFor(() => evaluate(page, '(async()=>{const reg=await window.fixtureRegistration;return reg.active?.state === "activated" && !reg.installing && !reg.waiting;})()'), 'A registration settled');
+  }
+  await waitFor(() => pendingResponses === 0 && Date.now() - lastResponseAt >= 250, 'A registration responses settled');
   const firstBefore = await snapshot(first); const secondBefore = await snapshot(second);
   assert.equal(firstBefore.steps, 2); assert.equal(secondBefore.saved.attempts, 4);
 
   serving = 'failed';
   console.log(`${browserName}: testing failed installation`);
-  await evaluate(first, '(async()=>{const reg=await window.fixtureRegistration;await reg.update();})()');
-  await waitFor(() => evaluate(first, 'window.fixtureInstallStates.includes("redundant")'), 'failed update is redundant');
+  await evaluate(first, '(async()=>{const reg=await window.fixtureRegistration;window.fixtureFailedWorker=null;reg.addEventListener("updatefound",()=>{window.fixtureFailedWorker=reg.installing;},{once:true});await reg.update();})()');
+  await waitFor(async () => failedInstallSettled(await evaluate(first, '(async()=>{const reg=await window.fixtureRegistration;return {observed:window.fixtureFailedWorker?.state ?? null,installing:reg.installing?.state ?? null,waiting:reg.waiting?.state ?? null};})()')), 'the observed failed update is redundant and registration is settled');
   assert.equal(await evaluate(first, '!!document.getElementById("fidel-update-advisory")'), false);
   assert.equal(hasRevision(await cacheNames(observer), builds.A.revision), true);
   assert.equal(hasRevision(await cacheNames(observer), builds.failed.revision), false);

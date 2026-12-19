@@ -1,6 +1,12 @@
-# Preliminary privacy inventory
+# Data inventory and audit scope
 
-Based on implemented mobile foundations, not a completed binary audit.
+The owner supplied **Kids Technology Inc.** as the legal operator on 2026-12-18.
+Support/privacy contact details, launch countries and professional review remain
+pending; this inventory and the draft policy are not published legal approval.
+
+Based on implemented behavior, source/dependency/asset checks and inspected
+development APK/simulator artifacts. This is not a final release-binary, physical
+device or legal audit. See the [Phase 17 risk register](privacy-security-review.md).
 Local SQLite: pseudonymous profile ID, age band, order, glyph, attempts, correct count, streak, next review timestamp. Phase 03 schema 3 also stores language, sound, reduced motion, setup completion and nullable selected learner ID, plus a companion per learner. Deletion cascades to mastery and companions and clears a deleted selection; app settings remain. No names, photos or birth dates are required. The arithmetic gate is not authentication. See [journey data/recovery](learning-journey.md).
 Browser development preview: the same fields in IndexedDB database version 2; original learning and new preference records remain record version 1. Storage is separate per browser profile and origin. Service-worker caches hold assets, not learning records. Browser storage can be cleared/evicted; no synchronization or old ignored localStorage import. Use demonstration profiles. See [browser boundaries](browser-preview.md).
 Bundled assets: mascot images; pronunciation recordings pending.
@@ -30,3 +36,42 @@ deterministic views of existing real `completedSessions` totals; there is no
 second reward ledger or child financial data. All summaries cascade on learner
 deletion. Map views/companion reactions never create evidence or transmission.
 Do not collect production child data or enable analytics without approved privacy design.
+
+## Parent-triggered summary backup
+
+The Phase 13 Family slice explicitly copies an unencrypted, versioned JSON summary to the OS clipboard after the grown-up interaction. It contains pseudonymous learner IDs/age bands, settings/companions, legacy matching and cumulative skill/activity/achievement summaries. It excludes detailed session/answer/receipt logs and all purchase state. Import is limited to 2 MiB/eight learners and requires replace confirmation; each adapter restores atomically and generates fresh learner incarnations. Restored summary data is user-supplied, not verified educational evidence or entitlement. App deletion cannot erase clipboard history, OS synchronization or copies saved elsewhere by the parent. There is no automatic clipboard reading or application network transfer. Physical-device clipboard/backup and disclosure review remain outstanding. See [architecture](phase-13-family-tools.md).
+
+Teacher worksheets contain only bundled public glyphs, curriculum/family IDs and draft instructions, with no learner data. Explicit export requests a browser download, Android create-document destination or iOS system activity sheet. The parent chooses the destination; the app does not automatically upload. iOS uses backup-excluded temporary files removed on completion/cancellation; process termination can leave an OS temporary file until platform cleanup. The PDF library and new transitive dependencies require the scoped/full audits described in [teacher architecture](phase-13-teacher-tools.md).
+
+Phase 14 localization uses a compiled English/Amharic catalog and the existing saved app-language preference. Temporary feedback keys/arguments stay in widget state and are not added to learning records or backups. No translation service, AI request, new telemetry or network transfer is introduced. Learning IDs, session receipts, retention and profile isolation are unchanged. Native-speaker review is still pending.
+
+Phase 15 package storage is separate from learning storage: native `fidel_content.sqlite` and browser `fidel_kids_content_v1`. It holds public curriculum snapshots, maintainer source/reviewer/evidence metadata and a bounded package identity/version ledger, with no child data or entitlement. Maintainers should use professional reviewer identifiers/evidence references and avoid personal information in package text. Package storage does not automatically download or upload anything. See [runtime transactions and recovery](content-runtime.md).
+
+Teacher package controls read the clipboard only on explicit Paste, validate before preview/confirmed activation, and export public package JSON through the existing chosen local-document destination. Clipboard text and preview stay in widget memory until the screen is disposed. Lesson practice uses the existing learning evidence fields and retention; no package hashes, reviewer identities or new child data fields are added to learner sessions/backups. Package changes preserve running rounds and stale starts are rejected; see [teacher integration](teacher-content-lessons.md).
+
+The Phase 16 parent lifetime-access preparation keeps offers/entitlement in memory.
+The [restart guard](purchase-restart-recovery.md) adds one native backup-excluded
+pending-only marker, written before a store request and retained until definite
+resolution. It contains no learner/product/account ID, receipt or timestamp and
+cannot grant access; it is absent from learner backups. The unavailable default
+gateway and missing product configuration perform no marker/store IO. No store
+SDK, receipts, purchase credentials, secure offline entitlement cache or
+verification backend are configured. No child/profile ID is passed to purchase
+orchestration. Real store data flows, SDK disclosures, verification/cache and
+retention require another audit when those adapters are approved/implemented;
+see [purchase scope](lifetime-purchase-flow.md).
+
+Phase18 adds the SDK integration-test dev dependency and synthetic temporary
+test databases. Flutter3.27 also bundles its native integration-test framework
+in the observed release device app. Production Dart `lib` does not import the
+test binding; inspection of the pinned plugin found local test-result/explicit
+screenshot channel handlers and no network API or automatic capture. This SDK
+component is not counted among hosted pub packages and remains part of native
+component/license/professional review. See [actual scope](native-integration-qa.md).
+
+Phase 17 renderer-request checks found the pinned web engine fetching an implicit
+default font from Google despite bundled app fonts. The existing unmodified
+Nunito file now supplies that internal fallback; engine fallback lookup and the
+document connection/font policy are same-origin. The zero-external-request
+assertion remains enforced. This correction does not imply absence of web-host,
+OS/browser diagnostics or future SDK behavior; see the scoped audit evidence.

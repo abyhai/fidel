@@ -1,0 +1,27 @@
+{
+  "sourceSha": "30c62ee8f5db372d6e1d56534dc881610a4ce9ba",
+  "ciCheckout": "e20de49c10f3d0dcf82177262c8376aedee70732",
+  "artifactId": 17268130844,
+  "releaseAabSha256": "0634ba7cd4da7270ee159c77cb69622bc4b5235d2d9121031a0f4fbe7e77dfa8",
+  "observedNativeLibraryMarkers": [
+    {
+      "path": "base/lib/arm64-v8a/libsqlite3.so",
+      "sha256": "305aa270abedca5913047c25232a583a028dbe5acfa4adcbc6fce9a1ab365956",
+      "containsSQLite3511VersionMarker": true,
+      "containsExpectedSourceId": true
+    },
+    {
+      "path": "base/lib/armeabi-v7a/libsqlite3.so",
+      "sha256": "7c208c456db0bfeec52e1a11c90d6a085350fc6b85c90ff40e59d65ac0a9b466",
+      "containsSQLite3511VersionMarker": true,
+      "containsExpectedSourceId": true
+    },
+    {
+      "path": "base/lib/x86_64/libsqlite3.so",
+      "sha256": "e0a753df5c536479eabef14b90f9a00f50f30f2b1bf260e1ee9dc60b2876212c",
+      "containsSQLite3511VersionMarker": true,
+      "containsExpectedSourceId": true
+    }
+  ],
+  "limit": "Embedded markers and hashes are not execution, vulnerability or signature certification"
+}

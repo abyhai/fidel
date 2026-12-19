@@ -1,0 +1,9 @@
+The HTML Renderer is deprecated. Do not use "--web-renderer=html".
+See: https://docs.flutter.dev/to/web-html-renderer-deprecation
+
+Compiling tool/browser_smoke.dart for the Web...                
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 8016 bytes (99.5% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Font asset "CupertinoIcons.ttf" was tree-shaken, reducing it from 257628 to 1172 bytes (99.5% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Compiling tool/browser_smoke.dart for the Web...                   64.1s
+√ Built build\web-smoke
+{"basePath":"/fidel/","revision":"367f4ed6506b19259fd62b56c80befd6e2da3adb1a73c5b80fc36871167aa1a3","assetsCached":41,"workerPath":"J:\\fidel\\fidel\\mobile\\build\\web-smoke\\flutter_service_worker.js"}

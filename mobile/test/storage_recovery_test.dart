@@ -1,6 +1,8 @@
 @TestOn('vm')
 library;
 
+import 'support/unlock_grown_up.dart';
+
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -492,7 +494,7 @@ void main() {
     await fixture.openInitialConnection();
     await fixture.pump(tester, const ProfileScreen());
     expect(find.text('Explorer 1'), findsOneWidget);
-    await _tapVisible(tester, find.text('12'));
+    await unlockGrownUp(tester);
     fixture.first.unavailable = true;
 
     await _tapVisible(tester, find.text('Add child profile'));

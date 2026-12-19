@@ -1,3 +1,5 @@
+import 'package:fidel_kids/core/localization/fidel_language_scope.dart';
+import 'package:fidel_kids/core/localization/fidel_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/design/fidel_icon.dart';
@@ -17,16 +19,33 @@ import 'game_lifecycle_controls.dart';
 import 'learner_switch_providers.dart';
 import 'matching_framework_providers.dart';
 import '../profiles/profile_screen.dart';
+import '../../core/content/content_providers.dart';
+import '../../core/content/lesson_matching.dart';
+import '../../core/profiles/child_profile.dart';
+
+class _LessonUnavailable implements Exception {
+  const _LessonUnavailable();
+}
 
 class PersonalizedPractice extends ConsumerStatefulWidget {
-  const PersonalizedPractice({super.key, this.amharic = false});
+  const PersonalizedPractice(
+      {super.key,
+      this.amharic = false,
+      this.contentHash,
+      this.lessonId,
+      this.lessonLearnerId})
+      : assert((contentHash == null) == (lessonId == null)),
+        assert((lessonId == null) == (lessonLearnerId == null));
   final bool amharic;
+  final String? contentHash, lessonId, lessonLearnerId;
   @override
   ConsumerState<PersonalizedPractice> createState() =>
       _PersonalizedPracticeState();
 }
 
 class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
+  bool get amharic =>
+      FidelLanguageScope.amharicOf(context, fallback: widget.amharic);
   late final GameLifecycleBridge lifecycle;
   final Object switchOwner = Object();
   void Function()? unregisterSwitch;
@@ -35,7 +54,7 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
   GamePrompt? answeredPrompt;
   String? profileId;
   String? picked;
-  String message = '';
+  FidelMessage? message;
   bool busy = false;
   bool get controlsBusy => busy || ref.read(learningStorageBusyProvider);
   bool needsProfile = false;
@@ -49,7 +68,8 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
   bool? correct;
   EvidenceGameDriver? _evidence;
   EvidenceGameDriver get evidence => _evidence!;
-  String tr(String en, String am) => widget.amharic ? am : en;
+  String tr(String key, [List<Object?> args = const []]) =>
+      FidelStrings(amharic).message(key, args);
 
   @override
   void initState() {
@@ -96,7 +116,7 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
     boundExplorer = null;
     launchChoices = 0;
     suggestedHints = {};
-    message = '';
+    message = null;
     if (!boundLearnerMissing) {
       removedLength = null;
       removedChoices = null;
@@ -126,8 +146,7 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
       _clearDetails();
       failed = false;
       storageNeedsReopen = false;
-      message =
-          tr('This round ended. Start a new round.', 'ይህ ዙር አልቋል። አዲስ ዙር ጀምር።');
+      message = FidelMessage('s_1cf6997a36dc');
     });
   }
 
@@ -149,9 +168,25 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
     if (!mounted) return;
     setState(() {
       needsProfile = ref.read(activeChildProvider) == null;
-      message = '';
+      message = null;
       failed = false;
     });
+  }
+
+  Future<MatchingConfiguration> lessonConfiguration(AgeBand age) async {
+    try {
+      if (ref.read(activeChildProvider) != widget.lessonLearnerId) {
+        throw const FormatException('Lesson learner changed');
+      }
+      final repository = await ref.read(contentRepositoryProvider.future);
+      final selection = await repository.load();
+      if (selection.active?.contentHash != widget.contentHash) {
+        throw const FormatException('Lesson package changed');
+      }
+      return lessonMatching(selection.active!, widget.lessonId!, age);
+    } catch (_) {
+      throw const _LessonUnavailable();
+    }
   }
 
   Future<void> start(
@@ -182,7 +217,7 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
       removedLength = null;
       removedChoices = null;
       busy = true;
-      message = '';
+      message = null;
       failed = false;
       needsProfile = false;
       correct = null;
@@ -203,8 +238,7 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
       if (child == null) {
         setState(() {
           needsProfile = true;
-          message = tr(
-              'Select a child in Family profiles first.', 'መጀመሪያ የልጅ መለያ ምረጥ።');
+          message = FidelMessage('s_332b3b35b125');
         });
         return;
       }
@@ -222,18 +256,28 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
           launchLearnerId != id) {
         return;
       }
-      final configuration = MatchingConfiguration(
-          ageBand: child.ageBand,
-          confusionChoices: bundledAdaptivePolicy.activeConfusions,
-          length:
-              plan.recommendations.isEmpty ? null : plan.recommendations.length,
-          reviewTargets: summary.progress.isEmpty && legacyDue.isNotEmpty
-              ? legacyDue.map(gameGlyphReference)
-              : plan.recommendations.map((r) => r.target.item));
-      suggestedHints = plan.recommendations
-          .where((r) => r.support == AdaptiveSupport.offerHint)
-          .map((r) => resolveGameGlyph(r.target.item).glyph)
-          .toSet();
+      final configuration = widget.lessonId != null
+          ? await lessonConfiguration(child.ageBand)
+          : MatchingConfiguration(
+              ageBand: child.ageBand,
+              confusionChoices: bundledAdaptivePolicy.activeConfusions,
+              length: plan.recommendations.isEmpty
+                  ? null
+                  : plan.recommendations.length,
+              reviewTargets: summary.progress.isEmpty && legacyDue.isNotEmpty
+                  ? legacyDue.map(gameGlyphReference)
+                  : plan.recommendations.map((r) => r.target.item));
+      if (!mounted ||
+          !identical(evidence, preparing) ||
+          launchLearnerId != id) {
+        return;
+      }
+      suggestedHints = widget.lessonId != null
+          ? {}
+          : plan.recommendations
+              .where((r) => r.support == AdaptiveSupport.offerHint)
+              .map((r) => resolveGameGlyph(r.target.item).glyph)
+              .toSet();
       final candidate = ref.read(matchingRoundFactoryProvider)(
           'personalized-practice', configuration);
       final writing = evidence;
@@ -264,13 +308,19 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
               _rejectAcknowledgement(candidate);
             }
           });
+    } on _LessonUnavailable {
+      if (mounted && identical(evidence, preparing)) {
+        setState(() {
+          failed = true;
+          message = FidelMessage('content.failed');
+        });
+      }
     } catch (_) {
       if (mounted && identical(evidence, preparing)) {
         setState(() {
           failed = true;
           storageNeedsReopen = true;
-          message = tr('Unable to load practice. Please retry.',
-              'ልምምዱን መክፈት አልተቻለም። እንደገና ሞክር።');
+          message = FidelMessage('s_d6d5564aa798');
         });
       }
     } finally {
@@ -300,7 +350,7 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
     setState(() {
       failed = false;
       picked = evaluated.choice.glyph;
-      message = '';
+      message = null;
       correct = null;
     });
     final writing = evidence;
@@ -325,8 +375,8 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
               answeredPrompt = current.awaitingAdvance ? prompt : null;
               correct = evaluated.correct;
               message = evaluated.correct
-                  ? tr('Well done!', 'በጣም ጥሩ!')
-                  : tr('Try again.', 'እንደገና ሞክር።');
+                  ? FidelMessage('s_07ab99780e0d')
+                  : FidelMessage('s_ec0e96306f64');
             });
           } on StateError {
             _rejectAcknowledgement(current);
@@ -374,8 +424,7 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
               answeredPrompt = null;
               failed = false;
               correct = null;
-              message =
-                  tr('Compare the shapes carefully.', 'የፊደሎቹን ቅርጽ አወዳድር።');
+              message = FidelMessage('s_2a2032031d2e');
             });
           } on StateError {
             _rejectAcknowledgement(current);
@@ -412,8 +461,8 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
   void requestRestart(GameViewStamp stamp) {
     lifecycle.retire(stamp,
         onRetired: _returnToIntroduction,
-        confirm: () => confirmGameRetirement(context,
-            amharic: widget.amharic, restarting: true));
+        confirm: () =>
+            confirmGameRetirement(context, amharic: amharic, restarting: true));
   }
 
   void requestLeave(GameViewStamp stamp) {
@@ -424,7 +473,7 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
           setState(_clearDetails);
           popRetiredGameRoute(context, lifecycle, exiting);
         },
-        confirm: () => confirmGameRetirement(context, amharic: widget.amharic));
+        confirm: () => confirmGameRetirement(context, amharic: amharic));
   }
 
   void requestSelectedExplorer(GameViewStamp stamp) {
@@ -442,8 +491,8 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
                 expectedView: lifecycle.stamp());
           }
         },
-        confirm: () => confirmGameRetirement(context,
-            amharic: widget.amharic, restarting: true));
+        confirm: () =>
+            confirmGameRetirement(context, amharic: amharic, restarting: true));
   }
 
   @override
@@ -505,10 +554,10 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
         child: Scaffold(
           appBar: AppBar(
               leading: BackButton(onPressed: () => requestLeave(view)),
-              title: Text(tr('My practice', 'የእኔ ልምምድ')),
+              title: Text(tr('s_ccdca2bce8bb')),
               actions: [
                 IconButton(
-                    tooltip: tr('Family profiles', 'የቤተሰብ መለያዎች'),
+                    tooltip: tr('s_3198ef0f1082'),
                     onPressed: controlsBusy
                         ? null
                         : () {
@@ -525,10 +574,7 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
                 padding: const EdgeInsets.fromLTRB(24, 20, 24, 32),
                 children: [
                   if (boundLearnerMissing && removedLength != null) ...[
-                    _notice(
-                        tr('This learner was removed. Start a new round to continue.',
-                            'ይህ መለያ ተሰርዟል። ለመቀጠል አዲስ ዙር ጀምር።'),
-                        error: true),
+                    _notice(tr('s_9e1ce0d970d5'), error: true),
                     const SizedBox(height: 12),
                     _removedShell(),
                     const SizedBox(height: 20),
@@ -537,52 +583,42 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
                     GameEvidenceStatus(
                         driver: evidence,
                         onRetry: () => lifecycle.retry(view),
-                        amharic: widget.amharic,
+                        amharic: amharic,
                         storageBusy: storageBusy || busy),
                   if (session == null)
                     _introduction(context, childSelected, round)
                   else ...[
-                    Text(
-                        tr('This round: Explorer $displayedExplorer',
-                            'ይህ ዙር፦ ተጫዋች $displayedExplorer'),
+                    Text(tr('s_84b9e7cb2c5b', [displayedExplorer]),
                         style: const TextStyle(
                             fontWeight: FontWeight.w800,
                             color: FidelColors.primary)),
                     if (missing || switched) ...[
                       const SizedBox(height: 10),
                       _notice(
-                          missing
-                              ? tr(
-                                  'This learner was removed. Start a new round to continue.',
-                                  'ይህ መለያ ተሰርዟል። ለመቀጠል አዲስ ዙር ጀምር።')
-                              : tr(
-                                  'You changed explorers. This round still belongs to the learner who started it.',
-                                  'ተጫዋቹ ተቀይሯል። ይህ ዙር አሁንም ለጀመረው ተጫዋች ነው።'),
+                          missing ? tr('s_9e1ce0d970d5') : tr('s_4e6cb8799168'),
                           error: missing),
                       OutlinedButton(
                           onPressed: controlsBusy || evidence.hasPending
                               ? null
                               : () => requestSelectedExplorer(view),
-                          child: Text(tr(
-                              'Start a new round for the selected explorer',
-                              'ለተመረጠው ተጫዋች አዲስ ዙር ጀምር'))),
+                          child: Text(tr('s_82144f95d270'))),
                       const SizedBox(height: 14),
                     ],
-                    Text(tr('A LITTLE REVIEW, JUST FOR YOU', 'የእኔ ልምምድ'),
+                    Text(tr('s_cb0c6b5f9ce5'),
                         style: const TextStyle(
                             fontSize: 11,
                             letterSpacing: 1.5,
                             fontWeight: FontWeight.w800,
                             color: FidelColors.primary)),
                     const SizedBox(height: 12),
-                    Text(
-                        tr('One little discovery at a time.', 'በራስህ ፍጥነት ተማር።'),
+                    Text(tr('s_72e8c6e0aaf3'),
                         style: Theme.of(context).textTheme.headlineMedium),
                     const SizedBox(height: 20),
                     Semantics(
-                        label: tr(
-                            '${session.completedItemCount} of ${session.plannedItemCount} matches complete',
-                            '${session.completedItemCount} / ${session.plannedItemCount}'),
+                        label: tr('s_10d38372b9ce', [
+                          session.completedItemCount,
+                          session.plannedItemCount
+                        ]),
                         child: ClipRRect(
                             borderRadius: BorderRadius.circular(8),
                             child: LinearProgressIndicator(
@@ -603,27 +639,23 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
                     if (!session.finished)
                       GameLifecycleControls(
                           bridge: lifecycle,
-                          amharic: widget.amharic,
+                          amharic: amharic,
                           onRestart: requestRestart,
                           onLeave: requestLeave),
                     if (session.finished)
                       _completion(context, session)
                     else if (question != null && !lifecycle.showPausePanel) ...[
-                      Text(tr('Find this letter', 'ይህን ፊደል ፈልግ'),
+                      Text(tr('s_384c84188800'),
                           textAlign: TextAlign.center,
                           style: Theme.of(context).textTheme.titleLarge),
                       const SizedBox(height: 18),
                       if (suggestedHints.contains(question.targetGlyph) &&
                           !session.awaitingAdvance)
-                        Text(
-                            tr('You can use a hint whenever you like.',
-                                'በፈለግህ ጊዜ ፍንጭ መጠቀም ትችላለህ።'),
-                            textAlign: TextAlign.center),
+                        Text(tr('s_7c32c2466c93'), textAlign: TextAlign.center),
                       Center(
                           child: Semantics(
-                              label: tr(
-                                  'Target letter: ${question.targetGlyph}',
-                                  'የሚፈለገው ፊደል፦ ${question.targetGlyph}'),
+                              label:
+                                  tr('s_381364c35623', [question.targetGlyph]),
                               child: ExcludeSemantics(
                                   child: Container(
                                 width: 180,
@@ -695,12 +727,13 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
                                 ));
                           }).toList()),
                       const SizedBox(height: 18),
-                      if (message.isNotEmpty)
-                        _notice(message, error: failed || correct == false),
+                      if (message != null)
+                        _notice(message!.resolve(amharic),
+                            error: failed || correct == false),
                       GameEvidenceStatus(
                           driver: evidence,
                           onRetry: () => lifecycle.retry(view),
-                          amharic: widget.amharic,
+                          amharic: amharic,
                           storageBusy: storageBusy || busy),
                       const SizedBox(height: 12),
                       if (session.awaitingAdvance)
@@ -720,13 +753,13 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
                                     setState(() {
                                       session.advance();
                                       answeredPrompt = null;
-                                      message = '';
+                                      message = null;
                                       picked = null;
                                       correct = null;
                                       failed = false;
                                     });
                                   },
-                            child: Text(tr('Next', 'ቀጣይ')))
+                            child: Text(tr('s_bcfbf4f173ae')))
                       else
                         Center(
                             child: TextButton.icon(
@@ -745,7 +778,7 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
                                         expectedGame: session,
                                         expectedQuestion: question,
                                         expectedView: view),
-                                label: Text(tr('Hint', 'ፍንጭ')))),
+                                label: Text(tr('s_e0ff7d5aa278')))),
                     ],
                   ],
                   if (busy)
@@ -753,8 +786,7 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
                         padding: const EdgeInsets.only(top: 18),
                         child: Semantics(
                             liveRegion: true,
-                            label: tr('Getting your practice ready',
-                                'ልምምዱን በማዘጋጀት ላይ'),
+                            label: tr('s_57403a0d754d'),
                             child: const Center(
                                 child: SizedBox(
                                     width: 24,
@@ -786,30 +818,24 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
                   child: const FidelIcon(FidelIconType.leaf,
                       size: 48, color: FidelColors.primary)),
               const SizedBox(height: 24),
-              Text(tr('Small steps. Lasting roots.', 'በራስህ ፍጥነት ተማር።'),
+              Text(tr('s_7237552ef697'),
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.headlineMedium),
               const SizedBox(height: 12),
-              Text(
-                  tr('A calm matching session, shaped around your child’s age and letters ready to revisit.',
-                      'ለልጅዎ ዕድሜ የሚስማማ የፊደል ልምምድ።'),
+              Text(tr('s_4150ef4cd471'),
                   textAlign: TextAlign.center,
                   style:
                       const TextStyle(color: FidelColors.muted, height: 1.6)),
               const SizedBox(height: 24),
-              _detail(FidelIconType.spark,
-                  tr('A challenge for their age', 'ለዕድሜው የሚስማማ ልምምድ')),
+              _detail(FidelIconType.spark, tr('s_15a94bf553c9')),
               const SizedBox(height: 14),
-              _detail(FidelIconType.leaf,
-                  tr('Familiar letters to revisit', 'የፊደል ክለሳ')),
+              _detail(FidelIconType.leaf, tr('s_fcc40b2fc4f2')),
               const SizedBox(height: 14),
-              _detail(FidelIconType.lock,
-                  tr('Progress saved on this device', 'እድገት በዚህ መሣሪያ ይቀመጣል')),
+              _detail(FidelIconType.lock, tr('s_94f7d2d057f5')),
             ])),
         const SizedBox(height: 20),
         if (!childSelected) ...[
-          _notice(tr('Select a child in Family profiles first.',
-              'መጀመሪያ የልጅ መለያ ምረጥ።')),
+          _notice(tr('s_332b3b35b125')),
           const SizedBox(height: 12),
           OutlinedButton.icon(
               onPressed: controlsBusy
@@ -819,11 +845,11 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
                     },
               icon: const FidelIcon(FidelIconType.people,
                   size: 21, color: FidelColors.primary),
-              label: Text(tr('Open Family profiles', 'የልጅ መለያዎች'))),
+              label: Text(tr('s_8815b657db79'))),
           const SizedBox(height: 12),
         ],
-        if (message.isNotEmpty && !needsProfile) ...[
-          _notice(message, error: failed),
+        if (message != null && !needsProfile) ...[
+          _notice(message!.resolve(amharic), error: failed),
           const SizedBox(height: 12),
         ],
         FilledButton(
@@ -833,8 +859,7 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
                     expectedDriver: round,
                     requireNoGame: true,
                     expectedView: view),
-            child: Text(tr('Start personalized practice', 'የእኔን ልምምድ ጀምር'),
-                textAlign: TextAlign.center)),
+            child: Text(tr('s_469f0b3bc6f6'), textAlign: TextAlign.center)),
       ],
     );
   }
@@ -899,17 +924,15 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
         const SizedBox(height: 20),
         Semantics(
             liveRegion: true,
-            child: Text(tr('Practice complete!', 'ተጠናቋል!'),
+            child: Text(tr('s_83e0647b87c8'),
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.headlineMedium)),
         const SizedBox(height: 10),
-        Text(tr('A little more confident, one letter at a time.', 'በጣም ጥሩ!'),
+        Text(tr('s_ea133aaad23e'),
             textAlign: TextAlign.center,
             style: const TextStyle(color: FidelColors.muted)),
         const SizedBox(height: 20),
-        Text(
-            tr('Independent matches: ${session.independentCorrect}',
-                'ያለ እገዛ: ${session.independentCorrect}'),
+        Text(tr('s_48dfcbf337e1', [session.independentCorrect]),
             textAlign: TextAlign.center,
             style: const TextStyle(
                 fontWeight: FontWeight.w800, color: FidelColors.primary)),
@@ -920,10 +943,10 @@ class _PersonalizedPracticeState extends ConsumerState<PersonalizedPractice> {
                 onPressed: controlsBusy
                     ? null
                     : () => start(expectedGame: session, expectedView: view),
-                child: Text(tr('Practice again', 'እንደገና ተለማመድ')))),
-        if (failed && message.isNotEmpty) ...[
+                child: Text(tr('s_8dcaae1f3785')))),
+        if (failed && message != null) ...[
           const SizedBox(height: 14),
-          _notice(message, error: true),
+          _notice(message!.resolve(amharic), error: true),
         ],
       ]),
     );

@@ -1,0 +1,85 @@
+{
+  "renderer": "PyMuPDF 1.26.1",
+  "results": [
+    {
+      "file": "fidel-1200-am.pdf",
+      "pages": 1,
+      "glyphs": [
+        "\u1200",
+        "\u1201",
+        "\u1202",
+        "\u1203",
+        "\u1204",
+        "\u1205",
+        "\u1206"
+      ],
+      "embeddedFonts": [
+        "NotoSansEthiopic-Regular",
+        "Nunito-Regular"
+      ],
+      "textExtracted": true,
+      "pageBoundsChecked": true,
+      "rendered": true
+    },
+    {
+      "file": "fidel-1200-en.pdf",
+      "pages": 1,
+      "glyphs": [
+        "\u1200",
+        "\u1201",
+        "\u1202",
+        "\u1203",
+        "\u1204",
+        "\u1205",
+        "\u1206"
+      ],
+      "embeddedFonts": [
+        "Nunito-Regular",
+        "NotoSansEthiopic-Regular"
+      ],
+      "textExtracted": true,
+      "pageBoundsChecked": true,
+      "rendered": true
+    },
+    {
+      "file": "fidel-1350-am.pdf",
+      "pages": 1,
+      "glyphs": [
+        "\u1350",
+        "\u1351",
+        "\u1352",
+        "\u1353",
+        "\u1354",
+        "\u1355",
+        "\u1356"
+      ],
+      "embeddedFonts": [
+        "NotoSansEthiopic-Regular",
+        "Nunito-Regular"
+      ],
+      "textExtracted": true,
+      "pageBoundsChecked": true,
+      "rendered": true
+    },
+    {
+      "file": "fidel-1350-en.pdf",
+      "pages": 1,
+      "glyphs": [
+        "\u1350",
+        "\u1351",
+        "\u1352",
+        "\u1353",
+        "\u1354",
+        "\u1355",
+        "\u1356"
+      ],
+      "embeddedFonts": [
+        "Nunito-Regular",
+        "NotoSansEthiopic-Regular"
+      ],
+      "textExtracted": true,
+      "pageBoundsChecked": true,
+      "rendered": true
+    }
+  ]
+}

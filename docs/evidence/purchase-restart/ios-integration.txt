@@ -1,0 +1,49 @@
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:53:50.7901160Z 00:00 +0: loading /Users/runner/work/fidel/fidel/mobile/integration_test/native_learning_test.dart
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:45.7661040Z 00:00 +0: (setUpAll)
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:45.8669150Z FIDEL_NATIVE_SQLITE_VERSION=Version(libVersion: 3.51.1, sourceId: 2025-11-28 17:28:25 281fc0e9afc38674b9b0991943b9e9d1e64c6cbdb133d35f6f5c87ff6af38a88, number: 3051001)
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:45.8671390Z 00:00 +0: Learning SQLite safety extension loading and accidental string-literal identifiers are disabled
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:46.9131970Z 00:01 +1: Learning SQLite safety defensive mode blocks direct schema corruption and preserves existing values
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:47.5279980Z 00:01 +2: Learning SQLite safety untrusted schema cannot invoke an application-defined function
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:47.5623430Z 00:01 +3: Content SQLite safety extension loading and accidental string-literal identifiers are disabled
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:47.7110240Z 00:02 +4: Content SQLite safety defensive mode blocks direct schema corruption and preserves existing values
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:47.8044000Z 00:02 +5: Content SQLite safety untrusted schema cannot invoke an application-defined function
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:47.8639500Z 00:02 +6: native purchase marker persists across controller recreation without granting access
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:47.9130210Z 00:02 +7: Native file SQLite learning repository contract new learners have no fabricated matching evidence
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:48.0111480Z 00:02 +8: Native file SQLite learning repository contract profiles and saved evidence remain isolated
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:48.0760110Z 00:02 +9: Native file SQLite learning repository contract reordering and changing age preserve retained evidence
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:48.1443580Z 00:02 +10: Native file SQLite learning repository contract deletion cascades and a reused id starts without old progress
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:48.4303210Z 00:02 +11: Native file SQLite learning repository contract wrong and assisted retries remain evidence without independent streak
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:48.9291310Z 00:02 +12: Native file SQLite learning repository contract due review uses the boundary and sorts by due time then glyph
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:49.0007280Z 00:02 +13: Native file SQLite learning repository contract invalid replacement collections preserve profiles and progress
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:49.1146540Z 00:03 +14: Native file SQLite learning repository contract invalid targets fail without creating learners or progress
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:49.1957530Z 00:03 +15: Native file SQLite learning repository contract concurrent distinct attempts atomically update aggregates
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:49.2844200Z 00:03 +16: Native file SQLite learning repository contract closing and reopening preserves profile order and aggregate values
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:49.5319320Z 00:03 +17: Native file SQLite durable evidence summary restore is isolated, restart-safe and rejects old same-ID tickets
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:49.6945370Z 00:03 +18: Native file SQLite durable evidence invalid backup version, references, unknown fields and oversized input cannot alter storage
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:49.7746600Z 00:03 +19: Native file SQLite durable evidence empty backup restores safely and does not retain removed learner evidence
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:49.8559560Z 00:03 +20: Native file SQLite durable evidence adventure rewards survive lost replies, restart, expiry and profile deletion
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:49.9376200Z 00:04 +21: Native file SQLite durable evidence a genuinely replayed activity earns a new star; a new day resets only daily goals
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:50.0203680Z 00:04 +22: Native file SQLite durable evidence retained target progress commits once, isolates learners and survives pruning
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:50.0898240Z 00:04 +23: Native file SQLite durable evidence retained spacing requires due different sessions and preserves recovery history
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:50.1723320Z 00:04 +24: Native file SQLite durable evidence retained hints and sequencing cannot inflate matching confidence
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:50.2083270Z 00:04 +25: Native file SQLite durable evidence migration does not manufacture sessions or summary outcomes
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:50.2919120Z 00:04 +26: Native file SQLite durable evidence reservation, activation and exact issuance replay survive reopen
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:50.3104450Z 00:04 +27: Native file SQLite durable evidence wrong and assisted retry commit once with matching projection parity
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:50.3645020Z 00:04 +28: Native file SQLite durable evidence hints are sticky and stale alternate commands cannot erase support
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:50.4077340Z 00:04 +29: Native file SQLite durable evidence conflicting replay and stale revision preserve committed evidence
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:50.5037740Z 00:04 +30: Native file SQLite durable evidence other observed skills never alter the existing practice projection
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:50.5887340Z 00:04 +31: Native file SQLite durable evidence pause, interruption and active learner switch never rebind a session
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:50.6500170Z 00:05 +32: Native file SQLite durable evidence completion counts are derived and exact terminal replay is idempotent
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:50.7153090Z 00:05 +33: Native file SQLite durable evidence deletion cascades evidence and summaries and readd changes incarnation
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:51.5218840Z 00:05 +34: Native file SQLite durable evidence expiry is absolute at ninety days and retains cumulative summaries only
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:51.6485540Z 00:05 +35: Native file SQLite durable evidence expired unactivated reservation and forged unknown tickets cannot issue
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:51.7037650Z 00:06 +36: Native file SQLite durable evidence legacy aggregates survive new outcomes and detail pruning without double count
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:51.7801790Z 00:06 +37: Native file content packages empty is safe; activation is idempotent and explicit rollback retains history
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:52.5110450Z 00:06 +38: Native file content packages same version different digest rejected; invalid import preserves active
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:52.7012790Z 00:06 +39: Native file content packages storage failure rolls back the whole mutation
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:52.7739240Z 00:06 +40: Native file content packages corrupt active recovers previous offline and preserves damaged storage
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:52.8853840Z 00:07 +41: Native file content packages no valid package falls back to bundled content without clearing evidence
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:52.8930110Z 00:07 +42: Native file content packages unknown storage schema fails visibly and cannot be overwritten
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:57:52.9408020Z 00:07 +43: actual assessed UI preserves assistance, isolation and file restart
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:58:07.2298160Z 00:20 +44: (tearDownAll)
+ios	Test real SQLite contracts and assessed UI on the simulator	2026-12-18T21:58:18.6590770Z 00:33 +44: All tests passed!

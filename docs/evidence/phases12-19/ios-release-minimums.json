@@ -1,0 +1,67 @@
+{
+  "artifactId": 17267106250,
+  "sourceCodeSha": "4715b2d0ad92dfb299e22b0482b085e4832a2287",
+  "declaredBundleMinimums": [
+    {
+      "path": "Runner.app/Info.plist",
+      "bundleId": "com.fidelkids.app",
+      "minimumOsVersion": "12.0",
+      "sdk": "iphoneos26.2"
+    },
+    {
+      "path": "Runner.app/Frameworks/audio_session.framework/Info.plist",
+      "bundleId": "org.cocoapods.audio-session",
+      "minimumOsVersion": "12.0",
+      "sdk": "iphoneos26.2"
+    },
+    {
+      "path": "Runner.app/Frameworks/path_provider_foundation.framework/Info.plist",
+      "bundleId": "org.cocoapods.path-provider-foundation",
+      "minimumOsVersion": "12.0",
+      "sdk": "iphoneos26.2"
+    },
+    {
+      "path": "Runner.app/Frameworks/path_provider_foundation.framework/path_provider_foundation_privacy.bundle/Info.plist",
+      "bundleId": "org.cocoapods.path-provider-foundation-privacy",
+      "minimumOsVersion": "12.0",
+      "sdk": "iphoneos26.2"
+    },
+    {
+      "path": "Runner.app/Frameworks/App.framework/Info.plist",
+      "bundleId": "io.flutter.flutter.app",
+      "minimumOsVersion": "12.0",
+      "sdk": null
+    },
+    {
+      "path": "Runner.app/Frameworks/Flutter.framework/Info.plist",
+      "bundleId": "io.flutter.flutter",
+      "minimumOsVersion": "12.0",
+      "sdk": null
+    },
+    {
+      "path": "Runner.app/Frameworks/just_audio.framework/Info.plist",
+      "bundleId": "org.cocoapods.just-audio",
+      "minimumOsVersion": "12.0",
+      "sdk": "iphoneos26.2"
+    },
+    {
+      "path": "Runner.app/Frameworks/sqlite3.framework/Info.plist",
+      "bundleId": "org.cocoapods.sqlite3",
+      "minimumOsVersion": "12.0",
+      "sdk": "iphoneos26.2"
+    },
+    {
+      "path": "Runner.app/Frameworks/integration_test.framework/Info.plist",
+      "bundleId": "org.cocoapods.integration-test",
+      "minimumOsVersion": "12.0",
+      "sdk": "iphoneos26.2"
+    },
+    {
+      "path": "Runner.app/Frameworks/sqlite3_flutter_libs.framework/Info.plist",
+      "bundleId": "org.cocoapods.sqlite3-flutter-libs",
+      "minimumOsVersion": "12.0",
+      "sdk": "iphoneos26.2"
+    }
+  ],
+  "physicalOlderOsTested": false
+}

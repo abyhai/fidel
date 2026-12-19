@@ -11,6 +11,13 @@ License sources: `https://raw.githubusercontent.com/google/fonts/main/ofl/nunito
 
 The files are bundled for offline rendering. Explicit static weights provide consistent weight selection across Flutter devices and screenshot tests. Ethiopic serves as the fallback for the Latin UI font. Physical-device rendering and native-speaker typography review remain release checks.
 
+Phase 17 also registers the same unmodified `Nunito.ttf` bytes under the web
+engine's internal `Roboto` fallback family. This is an application alias, not a
+new or modified font. It prevents the pinned CanvasKit engine from downloading
+an implicit default face from Google. Missing-glyph fallback requests are limited
+to the app origin and the document policy blocks third-party font/connections.
+No additional font asset or license was introduced.
+
 ## Platform icon font
 
 Phase 02 adds the pinned Flutter template's `cupertino_icons` 1.0.8 package for platform controls. Its `assets/CupertinoIcons.ttf` is bundled through the package declaration; the SHA-256 of the package archive is pinned in `pubspec.lock`. Source: [Flutter packages, Cupertino icons](https://github.com/flutter/packages/tree/main/third_party/packages/cupertino_icons). The package's MIT license is retained as [CupertinoIcons-MIT.txt](CupertinoIcons-MIT.txt). App-owned illustrated icons continue to use the original Fidel icon set.

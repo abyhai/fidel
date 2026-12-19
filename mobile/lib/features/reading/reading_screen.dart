@@ -1,3 +1,5 @@
+import 'package:fidel_kids/core/localization/fidel_language_scope.dart';
+import 'package:fidel_kids/core/localization/fidel_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/reading/reading_catalog.dart';
@@ -29,6 +31,8 @@ class ReadingScreen extends ConsumerStatefulWidget {
 }
 
 class _ReadingScreenState extends ConsumerState<ReadingScreen> {
+  bool get amharic =>
+      FidelLanguageScope.amharicOf(context, fallback: widget.amharic);
   int index = 0;
   ReadingCategory? category;
   bool largeText = false;
@@ -46,12 +50,15 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
   final Object switchOwner = Object();
   void Function()? unregisterSwitch;
   String? launchLearnerId;
-  String? feedback;
+  FidelMessage? feedback;
   bool? correct;
   EvidenceGameDriver? _evidence;
   EvidenceGameDriver get evidence => _evidence!;
-  String? startMessage;
-  String tr(String en, String am) => widget.amharic ? am : en;
+  FidelMessage? startMessage;
+  String tr(String key, [List<Object?> args = const []]) =>
+      FidelStrings(amharic).message(key, args);
+  String wordDescription(int i) =>
+      amharic ? vocabulary[i].word : vocabulary[i].meaning;
 
   @override
   void initState() {
@@ -109,8 +116,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
     replaceEvidence();
     setState(() {
       _clearRound();
-      startMessage =
-          tr('This round ended. Start a new round.', 'ይህ ዙር አልቋል። አዲስ ዙር ጀምር።');
+      startMessage = FidelMessage('s_1cf6997a36dc');
     });
   }
 
@@ -184,9 +190,9 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
           if (!mounted || !gameViewIsActive(context)) return;
           _returnToIntro();
           Navigator.of(context).push(MaterialPageRoute<void>(
-              builder: (_) => StoryForestScreen(amharic: widget.amharic)));
+              builder: (_) => StoryForestScreen(amharic: amharic)));
         },
-        confirm: () => confirmGameRetirement(context, amharic: widget.amharic));
+        confirm: () => confirmGameRetirement(context, amharic: amharic));
   }
 
   bool resetAfterLearnerSwitch(Object expectedDriver) {
@@ -204,14 +210,14 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
   void requestRestart(GameViewStamp stamp) {
     lifecycle.retire(stamp,
         onRetired: _returnToIntro,
-        confirm: () => confirmGameRetirement(context,
-            amharic: widget.amharic, restarting: true));
+        confirm: () =>
+            confirmGameRetirement(context, amharic: amharic, restarting: true));
   }
 
   void requestLeave(GameViewStamp stamp) {
     lifecycle.retire(stamp,
         onRetired: _returnToIntro,
-        confirm: () => confirmGameRetirement(context, amharic: widget.amharic));
+        confirm: () => confirmGameRetirement(context, amharic: amharic));
   }
 
   Future<void> startBuilding(
@@ -232,8 +238,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
     }
     final child = ref.read(journeyProvider).snapshot?.activeProfile;
     if (child == null) {
-      setState(() => startMessage = tr(
-          'Choose an explorer in Family first.', 'መጀመሪያ በቤተሰብ ውስጥ ተጫዋች ምረጥ።'));
+      setState(() => startMessage = FidelMessage('s_578f0412f68e'));
       return;
     }
     if (evidence.session != null || evidence.requiresNewRound) {
@@ -315,8 +320,8 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
               completedTiles = game.finished ? prompt.choices : null;
               correct = evaluated.correct;
               feedback = evaluated.correct
-                  ? tr('Well done!', 'በጣም ጥሩ!')
-                  : tr('Try again', 'እንደገና ሞክር');
+                  ? FidelMessage('s_07ab99780e0d')
+                  : FidelMessage('s_673ab0b30a8f');
             });
           } on StateError {
             _rejectAcknowledgement(game);
@@ -397,17 +402,17 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                       size: 18, color: FidelColors.primary),
                   const SizedBox(width: 8),
                   Expanded(
-                      child: Text(tr('Read with Buna', 'የንባብ ትምህርት'),
+                      child: Text(tr('s_5ac7a20b54af'),
                           style: const TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w800,
                               color: FidelColors.primary))),
                 ]),
                 const SizedBox(height: 12),
-                Text(presentation.title.resolve(amharic: widget.amharic),
+                Text(presentation.title.resolve(amharic: amharic),
                     style: theme.headlineMedium),
                 const SizedBox(height: 8),
-                Text(presentation.subtitle.resolve(amharic: widget.amharic),
+                Text(presentation.subtitle.resolve(amharic: amharic),
                     style:
                         const TextStyle(color: FidelColors.muted, height: 1.5)),
                 const SizedBox(height: 24),
@@ -416,13 +421,12 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                   expansionAnimationStyle: AnimationStyle(
                       duration: duration, reverseDuration: duration),
                   tilePadding: EdgeInsets.zero,
-                  title: Text(tr('Explore words', 'ቃላትን እንመልከት')),
+                  title: Text(tr('s_34006da3fa9b')),
                   children: [
                     Wrap(spacing: 8, runSpacing: 8, children: [
                       for (final value in [null, ...ReadingCategory.values])
                         ChoiceChip(
-                            label: Text(
-                                readingCategoryLabel(value, widget.amharic)),
+                            label: Text(readingCategoryLabel(value, amharic)),
                             selected: category == value,
                             onSelected: blocked
                                 ? null
@@ -433,7 +437,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                     const SizedBox(height: 12),
                     ReadingDisplayControl(
                         large: largeText,
-                        amharic: widget.amharic,
+                        amharic: amharic,
                         onChanged: (value) =>
                             setState(() => largeText = value)),
                     const SizedBox(height: 12),
@@ -443,11 +447,11 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                     alignment: Alignment.centerLeft,
                     child: TextButton(
                         onPressed: blocked ? null : () => openStories(stamp),
-                        child: Text(tr('Story Forest', 'የታሪክ ጫካ')))),
+                        child: Text(tr('s_9ca5d51db0b4')))),
                 const SizedBox(height: 12),
                 Row(children: [
                   Expanded(
-                      child: Text(tr('Pick a word', 'ቃላት'),
+                      child: Text(tr('s_df4d0a841c30'),
                           style: const TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w800,
@@ -460,7 +464,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                 ]),
                 const SizedBox(height: 10),
                 Semantics(
-                    label: tr('Choose a word', 'ቃላት'),
+                    label: tr('s_7d30954b4d42'),
                     child: Wrap(
                       spacing: 6,
                       runSpacing: 8,
@@ -468,14 +472,12 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                         for (final i in visible)
                           Tooltip(
                             message: tr(
-                                'Word ${i + 1}: ${vocabulary[i].meaning}',
-                                vocabulary[i].word),
+                                's_863de48bb894', [i + 1, wordDescription(i)]),
                             child: Semantics(
                               selected: index == i,
                               button: true,
-                              label: tr(
-                                  'Word ${i + 1}: ${vocabulary[i].meaning}',
-                                  vocabulary[i].word),
+                              label: tr('s_863de48bb894',
+                                  [i + 1, wordDescription(i)]),
                               child: Material(
                                 color: index == i
                                     ? FidelColors.primary
@@ -597,24 +599,23 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                 if (game != null && !game.finished)
                   GameLifecycleControls(
                       bridge: lifecycle,
-                      amharic: widget.amharic,
+                      amharic: amharic,
                       onRestart: requestRestart,
                       onLeave: requestLeave,
-                      leaveLabel: tr('Leave word', 'ከቃሉ ውጣ')),
+                      leaveLabel: tr('s_b74d08bcdcc8')),
                 if (game == null)
                   GameEvidenceStatus(
                       driver: evidence,
-                      amharic: widget.amharic,
+                      amharic: amharic,
                       storageBusy: storageBusy,
                       onRetry: () => lifecycle.retry(stamp)),
                 if (startMessage != null) ...[
-                  Text(startMessage!, textAlign: TextAlign.center),
+                  Text(startMessage!.resolve(amharic),
+                      textAlign: TextAlign.center),
                   const SizedBox(height: 12),
                 ],
                 if (game != null && boundIndex != null && boundIndex >= 0) ...[
-                  Text(
-                      tr('This round: Explorer ${boundIndex + 1}',
-                          'ይህ ዙር፦ ተጫዋች ${boundIndex + 1}'),
+                  Text(tr('s_84b9e7cb2c5b', [boundIndex + 1]),
                       style: const TextStyle(
                           color: FidelColors.primary,
                           fontWeight: FontWeight.w800)),
@@ -640,7 +641,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                                   size: 21, color: FidelColors.paper),
                               const SizedBox(width: 10),
                               Flexible(
-                                  child: Text(tr('Build this word', 'ቃሉን ሥራ'),
+                                  child: Text(tr('s_fa5a8f9a5add'),
                                       textAlign: TextAlign.center)),
                             ],
                           )))
@@ -652,9 +653,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                         border: Border.all(color: FidelColors.border),
                         borderRadius: BorderRadius.circular(24)),
                     child: Column(children: [
-                      Text(
-                          tr('Choose the letters in order',
-                              'ፊደሎቹን በቅደም ተከተል ምረጥ'),
+                      Text(tr('s_f3806b851a10'),
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                               fontWeight: FontWeight.w800,
@@ -662,9 +661,8 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                       const SizedBox(height: 16),
                       Semantics(
                         liveRegion: true,
-                        label: tr(
-                            '$position of ${word.letters.length} letters placed. $built',
-                            built),
+                        label: tr('s_c3bad6ea2b6e',
+                            [position, word.letters.length, built]),
                         child: ExcludeSemantics(
                             child: Wrap(
                                 spacing: 8,
@@ -746,7 +744,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                           ]),
                       GameEvidenceStatus(
                           driver: evidence,
-                          amharic: widget.amharic,
+                          amharic: amharic,
                           storageBusy: storageBusy,
                           onRetry: () => lifecycle.retry(stamp)),
                       if (feedback != null || game.finished) ...[
@@ -765,7 +763,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                                     expectedIndex: wordIndex,
                                     expectedDriver: round,
                                     stamp: stamp),
-                            child: Text(tr('Build it again', 'እንደገና ሞክር'))),
+                            child: Text(tr('s_f5a82092aecd'))),
                     ]),
                   ),
                 const SizedBox(height: 20),
@@ -784,7 +782,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                                   expectedIndex: wordIndex,
                                   expectedDriver: round,
                                   stamp: stamp),
-                          child: Text(tr('Previous', 'ቀዳሚ'))),
+                          child: Text(tr('s_fa594336dbd7'))),
                       TextButton(
                           onPressed: lifecycle.blocked ||
                                   storageBusy ||
@@ -796,7 +794,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                                   expectedDriver: round,
                                   stamp: stamp),
                           child: Row(mainAxisSize: MainAxisSize.min, children: [
-                            Flexible(child: Text(tr('Next word', 'ቀጣይ ቃል'))),
+                            Flexible(child: Text(tr('s_1e5ca4c3e8ab'))),
                             const SizedBox(width: 8),
                             const FidelIcon(FidelIconType.arrow, size: 18),
                           ])),
@@ -830,7 +828,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                   size: 26,
                   color: FidelColors.primary),
             const SizedBox(height: 6),
-            Text(complete ? tr('Word complete!', 'ተጠናቋል!') : feedback!,
+            Text(complete ? tr('s_bbb5da4a6e0a') : feedback!.resolve(amharic),
                 textAlign: TextAlign.center,
                 style: Theme.of(context)
                     .textTheme
@@ -838,7 +836,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                     ?.copyWith(color: FidelColors.primary)),
             if (complete) ...[
               const SizedBox(height: 4),
-              Text(tr('You did it! Buna is cheering for you.', 'በጣም ጥሩ!'),
+              Text(tr('s_eb94050acbd8'),
                   textAlign: TextAlign.center,
                   style:
                       const TextStyle(fontSize: 13, color: FidelColors.muted)),

@@ -10,6 +10,7 @@ import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { setTimeout as pause } from 'node:timers/promises';
 import { createPreviewServer } from './serve-web.mjs';
+import { privacyRequest } from './privacy-network.mjs';
 
 const options = Object.fromEntries(process.argv.slice(2).map((argument) => {
   const position = argument.indexOf('=');
@@ -28,6 +29,12 @@ const executable = options.executable ?? process.env.CHROME_EXECUTABLE ?? candid
 assert.ok(executable && existsSync(executable), `No ${browserName} executable found. Use --executable=path.`);
 assert.ok(existsSync(join(buildDirectory, 'main.dart.js')), 'Build the test-only smoke entry first.');
 assert.ok(existsSync(join(productionDirectory, 'main.dart.js')), 'Build the standard production entry first.');
+for (const directory of [buildDirectory, productionDirectory]) {
+  const manifest = JSON.parse(await readFile(join(directory, 'assets/FontManifest.json'), 'utf8'));
+  const fallback = manifest.filter(family => family.family === 'Roboto');
+  assert.equal(fallback.length, 1, 'The engine default font must be provided locally.');
+  assert.ok(fallback[0].fonts.some(font => font.asset === 'assets/fonts/Nunito.ttf'), 'The fallback must use existing unmodified Nunito.');
+}
 await mkdir(artifactDirectory, { recursive: true });
 for (const filename of ['result.json', 'failure.json', 'failure.png']) {
   await rm(join(artifactDirectory, filename), { force: true });
@@ -43,6 +50,9 @@ const port = server.address().port;
 const productionAddress = `http://127.0.0.1:${productionServer.address().port}/fidel/`;
 const databaseName = `fidel_smoke_${randomUUID().replaceAll('-', '_')}`;
 const address = `http://127.0.0.1:${port}/fidel/?smokeDatabase=${databaseName}`;
+const allowedOrigins = new Set([new URL(address).origin, new URL(productionAddress).origin]);
+const externalRequests = [], writeRequests = [];
+const observedAppOrigins = new Set();
 const temporaryBase = await realpath(tmpdir());
 const profileDirectory = await mkdtemp(join(temporaryBase, 'fidel-browser-smoke-'));
 const browser = spawn(executable, [
@@ -91,6 +101,8 @@ let sessionId;
 let bridgeReady = false;
 let productionRenderers = [];
 let browserVersion;
+const documentDownloads = [];
+const documentDownloadProgress = new Map();
 // Flutter's semantics may live in an open shadow root (notably CanvasKit).
 const deepElements = `(function collect(root = document) {
   const elements = [...root.querySelectorAll('*')];
@@ -110,10 +122,20 @@ class CdpClient {
         clearTimeout(pending.timeout); this.pending.delete(message.id);
         if (message.error) pending.reject(new Error(JSON.stringify(message.error)));
         else pending.resolve(message.result);
+      } else if (message.method === 'Browser.downloadWillBegin') {
+        documentDownloads.push(message.params);
+      } else if (message.method === 'Browser.downloadProgress') {
+        documentDownloadProgress.set(message.params.guid, message.params.state);
       } else if (message.method === 'Runtime.exceptionThrown') {
         exceptions.push(message.params.exceptionDetails.exception?.description ?? message.params.exceptionDetails.text);
       } else if (message.method === 'Network.requestWillBeSent') {
         const url = message.params.request.url;
+        const observed = privacyRequest(url, message.params.request.method, allowedOrigins);
+        if (observed) {
+          observedAppOrigins.add(observed.origin);
+          if (observed.external) externalRequests.push(observed);
+          if (observed.write) writeRequests.push(observed);
+        }
         if (/\.(mp3|m4a|wav|ogg|aac)(?:[?#]|$)|\/assets\/audio\//i.test(url)) mediaRequests.push(url);
       }
     });
@@ -160,6 +182,15 @@ async function waitForText(text) {
   await waitFor(() => evaluate(`(document.body.innerText + '\\n' + ${deepElements}.map(element => element.getAttribute('aria-label') ?? '').join('\\n')).includes(${JSON.stringify(text)})`), `visible text: ${text}`);
 }
 
+async function unlockGrownUp() {
+  const operands = await waitFor(() => evaluate(`(() => {
+    const match = (document.body.innerText + '\\n' + ${deepElements}.map(e => e.getAttribute('aria-label') ?? '').join('\\n'))
+      .match(/(?:Grown-ups: what is |ወላጆች፦ )(\\d+) \\+ (\\d+)/u);
+    return match ? [Number(match[1]),Number(match[2])] : null;
+  })()`), 'a varied grown-up challenge');
+  await clickLabel(String(operands[0]+operands[1]));
+}
+
 async function clickLabel(label) {
   const rectangle = await waitFor(async () => {
     const found = await evaluate(`(async () => {
@@ -173,11 +204,9 @@ async function clickLabel(label) {
     if (!candidates.length) return null;
     const target = candidates[0].element;
     const initial = target.getBoundingClientRect();
-    if (initial.x + initial.width/2 < 0 || initial.x + initial.width/2 > innerWidth ||
-        initial.y + initial.height/2 < 0 || initial.y + initial.height/2 > innerHeight) {
-      target.scrollIntoView({block:'center'});
-    }
-    const first = target.getBoundingClientRect();
+    // HTML semantics nodes can scroll independently from Flutter's painted
+    // surface. Only real wheel input may bring an offscreen control into view.
+    const first = initial;
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     if (!target.isConnected || target.getAttribute('aria-disabled') === 'true') return null;
     const box = target.getBoundingClientRect();
@@ -197,6 +226,17 @@ async function clickLabel(label) {
   }, `click target: ${label}`);
   await client.send('Input.dispatchMouseEvent', { type: 'mousePressed', ...rectangle, button: 'left', clickCount: 1 }, sessionId);
   await client.send('Input.dispatchMouseEvent', { type: 'mouseReleased', ...rectangle, button: 'left', clickCount: 1 }, sessionId);
+}
+
+async function revealLowerControl(label) {
+  await waitFor(async () => {
+    const present = await evaluate(`${deepElements}.some(element =>
+      element.matches('[flt-tappable], [role="button"], button') &&
+      [element.getAttribute('aria-label') ?? '', element.innerText ?? ''].some(text => text === ${JSON.stringify(label)} || text.startsWith(${JSON.stringify(label + ' ')})))`);
+    if (present) return true;
+    await client.send('Input.dispatchMouseEvent', {type:'mouseWheel',x:640,y:600,deltaX:0,deltaY:500},sessionId);
+    return false;
+  }, `reveal lower control: ${label}`);
 }
 
 async function screenshot(name) {
@@ -327,6 +367,7 @@ async function playMatchingRound(kind) {
 
 async function playEvidenceActivities() {
   await clickLabel('Play'); await waitForText('Fidel Detective');
+  await waitFor(() => evaluate(`${deepElements}.some(element => element.getAttribute('role') === 'radio' && (element.getAttribute('aria-label') ?? '').includes('3 choices') && element.getAttribute('aria-checked') === 'true')`), 'checked matching choice radio semantics');
   assert.deepEqual((await inspect()).evidence['smoke-a'].activities, [], 'Browsing creates no assessed evidence.');
   assert.equal(await storedSessionCount(), 0, 'Exploration and browsing must not even reserve a session.');
   await clickLabel('Let’s play');
@@ -358,6 +399,18 @@ async function playEvidenceActivities() {
   // The first inherited illustrated word is ማር. Select an incorrect visible
   // tile, then copy both shown letters; this never claims spelling from memory.
   await clickLabel('ር'); await waitForAttempts('wordBuilder', 1);
+  const beforeLanguage = await inspect();
+  const languageRecords = await storedSessionRecords();
+  await clickLabel('አማርኛ'); await waitForText('እንደገና ሞክር');
+  await waitFor(async () => (await inspect()).preferences.language === 'am', 'saved Amharic UI language');
+  const amharicState = structuredClone(beforeLanguage); amharicState.preferences.language = 'am';
+  assert.deepEqual(await inspect(), amharicState, 'Changing UI language changes only its saved preference.');
+  assert.deepEqual(await storedSessionRecords(), languageRecords, 'A language switch preserves every exact active/completed evidence envelope.');
+  await screenshot('reading-retained-am');
+  await clickLabel('English'); await waitForText('Try again');
+  await waitFor(async () => (await inspect()).preferences.language === 'en', 'saved English UI language');
+  assert.deepEqual(await inspect(), beforeLanguage);
+  assert.deepEqual(await storedSessionRecords(), languageRecords);
   await clickLabel('ማ'); await waitForAttempts('wordBuilder', 2);
   await waitForText('1 of 2 letters placed');
   await clickLabel('ር'); await waitForAttempts('wordBuilder', 3);
@@ -376,13 +429,56 @@ async function playEvidenceActivities() {
   assert.equal(played.attemptsB, 1, 'The sibling legacy aggregate is preserved.');
   assert.equal(await storedSessionCount(), 4, 'Exactly four explicit starts produce four retained session envelopes.');
   await clickLabel('Family profiles'); await waitForText('Every little explorer');
-  await clickLabel('12'); await clickLabel('Learning report: Explorer 1');
+  await unlockGrownUp();
+  await revealLowerControl('Local data and privacy'); await clickLabel('Local data and privacy');
+  await waitForText('Detailed sessions and answers expire after 90 days.');
+  await screenshot('local-data');
+  await client.send('Emulation.setDeviceMetricsOverride', { width: 320, height: 740, deviceScaleFactor: 1, mobile: true }, sessionId);
+  await waitForText('Local data and privacy'); await screenshot('local-data-320');
+  assert.deepEqual(await inspect(), played, 'Privacy information cannot collect or change learner history.');
+  await client.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false }, sessionId);
+  await clickLabel('Back'); await waitForText('Every little explorer');
+  await revealLowerControl('Lifetime access'); await clickLabel('Lifetime access');
+  await waitForText('No purchase offer is available right now.');
+  await screenshot('lifetime-access');
+  await clickLabel('Restore lifetime purchase');
+  await waitForText('Purchase access could not be verified.');
+  await client.send('Emulation.setDeviceMetricsOverride', { width: 320, height: 740, deviceScaleFactor: 1, mobile: true }, sessionId);
+  await waitForText('Lifetime access'); await screenshot('lifetime-access-320');
+  assert.deepEqual(await inspect(), played, 'Unavailable parent purchase controls cannot change learner history or grant activity progress.');
+  await client.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false }, sessionId);
+  await clickLabel('Back'); await waitForText('Every little explorer');
+  await clickLabel('Learning report: Explorer 1');
   await waitForText('Recorded activities'); await waitForText('Copying visible word tiles');
   await screenshot('learning-report');
   await client.send('Emulation.setDeviceMetricsOverride', { width: 320, height: 740, deviceScaleFactor: 1, mobile: true }, sessionId);
   await waitForText('Recorded activities'); await screenshot('learning-report-320');
   await client.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false }, sessionId);
   await clickLabel('Back');
+  await revealLowerControl('Teacher Academy');
+  await clickLabel('Teacher Academy');
+  await waitForText('No educator-approved lessons are bundled yet.');
+  await waitForText('not a reading placement');
+  await clickLabel('Lesson packages');
+  await waitForText('Using bundled reference content.');
+  await screenshot('lesson-packages');
+  await client.send('Emulation.setDeviceMetricsOverride', { width: 320, height: 740, deviceScaleFactor: 1, mobile: true }, sessionId);
+  await waitForText('Lesson packages');
+  await screenshot('lesson-packages-320');
+  await client.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false }, sessionId);
+  await clickLabel('Back');
+  await waitForText('No educator-approved lessons are bundled yet.');
+  assert.deepEqual(await inspect(), played, 'Package controls must not fabricate or change learner history.');
+  await revealLowerControl('ሀ'); await clickLabel('ሀ');
+  await clickLabel('Export draft copy sheet');
+  const worksheet = await waitFor(() => documentDownloads.find(item => item.suggestedFilename === 'fidel-family-1200-en.pdf'), 'the actual worksheet download');
+  await waitFor(() => documentDownloadProgress.get(worksheet.guid) === 'completed', 'completed worksheet download');
+  const worksheetBytes = await readFile(join(artifactDirectory, worksheet.guid));
+  assert.equal(worksheetBytes.subarray(0,5).toString('ascii'), '%PDF-');
+  await writeFile(join(artifactDirectory, worksheet.suggestedFilename), worksheetBytes);
+  await screenshot('teacher-academy');
+  assert.deepEqual(await inspect(), played, 'Teacher browsing and PDF export must not fabricate any learning.');
+  await clickLabel('Back'); await waitForText('Every little explorer');
   return played;
 }
 
@@ -394,6 +490,7 @@ try {
   const socket = new WebSocket(`ws://127.0.0.1:${Number(activePort[0])}${activePort[1]}`);
   await once(socket, 'open');
   client = new CdpClient(socket);
+  await client.send('Browser.setDownloadBehavior', { behavior:'allowAndName', downloadPath:artifactDirectory, eventsEnabled:true });
   browserVersion = await client.send('Browser.getVersion');
   const target = await client.send('Target.createTarget', { url: 'about:blank' });
   sessionId = (await client.send('Target.attachToTarget', { targetId: target.targetId, flatten: true })).sessionId;
@@ -413,8 +510,8 @@ try {
   await clickLabel('English');
   await screenshot('onboarding-language');
   await clickLabel('Continue');
-  await waitForText('Grown-ups: what is 7 + 5?');
-  await clickLabel('12');
+  await waitForText('Grown-ups: what is ');
+  await unlockGrownUp();
   await waitForText('No name or photo needed.');
   await screenshot('onboarding-grown-up');
   await clickLabel('Continue');
@@ -558,15 +655,16 @@ try {
   await screenshot('family-selected');
   await clickLabel('Back'); await waitForText('Fidel Detective');
   await waitForText('3 matches · take your time');
-  // Flutter 3.27 HTML exposes these as buttons without selected-state ARIA.
-  // The real-SQL native switch regression checks 2 selected and 3/4 unselected;
-  // here retain actual control, toddler-length, no-auto-start and data checks.
+  // The explicit wrapper exposes mutually exclusive checked radio controls.
   assert.deepEqual(await evaluate(`${deepElements}.filter(element =>
-    element.matches('[flt-tappable], [role="button"], button') &&
+    element.matches('[role="radio"]') &&
     element.getAttribute('aria-disabled') !== 'true' &&
     element.getBoundingClientRect().width > 0 && element.getBoundingClientRect().height > 0)
-    .map(element => (element.textContent ?? '').trim()).filter(text => /^[234] choices$/.test(text)).sort()`),
+    .map(element => (element.getAttribute('aria-label') ?? '').trim()).filter(text => /^[234] choices$/.test(text)).sort()`),
   ['2 choices', '3 choices', '4 choices'], 'The reset toddler menu retains all three enabled choice controls.');
+  assert.deepEqual(await evaluate(`${deepElements}.filter(element => element.getAttribute('role') === 'radio' &&
+    element.getAttribute('aria-checked') === 'true').map(element => element.getAttribute('aria-label')).sort()`),
+    ['2 choices'], 'Only the toddler default is checked after the learner switch.');
   await screenshot('switched-play-intro');
   await clickLabel('Read'); await waitForText('Reading Academy');
   await waitForText('Word 1: Honey');
@@ -611,7 +709,9 @@ try {
   await waitForText('Let’s play'); await screenshot('home-320');
   assert.deepEqual(exceptions, [], 'Browser must not report uncaught JavaScript/Dart exceptions.');
   assert.deepEqual(mediaRequests, [], 'The empty approved recording catalog must make no media requests.');
-  await writeFile(join(artifactDirectory, 'result.json'), JSON.stringify({ browser: browserName, browserVersion, urlPath: '/fidel/', productionEntry: { origin: productionAddress, separateFromSmokeOrigin: new URL(productionAddress).origin !== new URL(address).origin, onboarding: true, fullReload: true, navigation: true, rendererBuilds: productionRenderers, smokeBridgeAbsent: true }, testEntryRenderer: 'html', fullReload: true, preferencesPersisted: true, learnerSwitchPersisted: true, learnerSwitchRetiresOriginalRound: true, choiceChipSelectionAriaExposed: false, completedEnvelopesRetainedExactly: 4, abandonedEnvelopes: 1, fourActivitiesPlayed: true, wrongAndHintAssistance: true, skillReports: true, realAudioBundleGate: true, mediaRequests, offlineReload: true, originStoppedDuringOffline: true, fonts, initialSyntheticData: seeded, syntheticData: selected, uncaughtExceptions: exceptions }, null, 2));
+  assert.deepEqual(externalRequests, [], 'Observed app targets cannot send requests to unapproved origins.');
+  assert.deepEqual(writeRequests, [], 'The preview has no approved application network writes.');
+  await writeFile(join(artifactDirectory, 'result.json'), JSON.stringify({ browser: browserName, browserVersion, urlPath: '/fidel/', productionEntry: { origin: productionAddress, separateFromSmokeOrigin: new URL(productionAddress).origin !== new URL(address).origin, onboarding: true, fullReload: true, navigation: true, rendererBuilds: productionRenderers, smokeBridgeAbsent: true }, testEntryRenderer: 'html', fullReload: true, preferencesPersisted: true, learnerSwitchPersisted: true, learnerSwitchRetiresOriginalRound: true, choiceChipSelectionAriaExposed: true, completedEnvelopesRetainedExactly: 4, abandonedEnvelopes: 1, fourActivitiesPlayed: true, wrongAndHintAssistance: true, skillReports: true, realAudioBundleGate: true, mediaRequests, privacyNetwork: { scope: 'observed renderer targets', origins: [...observedAppOrigins], externalRequests, writeRequests }, offlineReload: true, originStoppedDuringOffline: true, fonts, initialSyntheticData: seeded, syntheticData: selected, uncaughtExceptions: exceptions }, null, 2));
   console.log(`${browserName} smoke passed: production onboarding, four assessed activities, skill reports, real audio-bundle gate with zero approved recordings/media requests, persistence, origin-stopped offline reload and 320px rendering.`);
 } catch (error) {
   if (client && sessionId) { try { await screenshot('failure'); } catch {} }

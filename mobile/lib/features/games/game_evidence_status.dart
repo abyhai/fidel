@@ -1,3 +1,4 @@
+import 'package:fidel_kids/core/localization/fidel_strings.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/design/fidel_theme.dart';
@@ -19,7 +20,8 @@ class GameEvidenceStatus extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (driver.error == null && !driver.busy) return const SizedBox.shrink();
-    String tr(String en, String am) => amharic ? am : en;
+    String tr(String key, [List<Object?> args = const []]) =>
+        FidelStrings(amharic).message(key, args);
     return Semantics(
       liveRegion: true,
       child: Container(
@@ -36,20 +38,18 @@ class GameEvidenceStatus extends StatelessWidget {
                 height: 22,
                 child: CircularProgressIndicator(strokeWidth: 2)),
             const SizedBox(height: 10),
-            Text(tr('Saving your turn…', 'ተራህን በማስቀመጥ ላይ…')),
+            Text(tr('s_622dcd7de6a0')),
           ] else ...[
             Text(
                 driver.requiresNewRound
-                    ? tr('This round ended. Start a new round.',
-                        'ይህ ዙር አልቋል። አዲስ ዙር ጀምር።')
-                    : tr('Your turn is waiting. Try saving again.',
-                        'ተራህ እየጠበቀ ነው። እንደገና ለማስቀመጥ ሞክር።'),
+                    ? tr('s_1cf6997a36dc')
+                    : tr('s_c67167128256'),
                 textAlign: TextAlign.center),
             if (!driver.requiresNewRound && driver.hasPending) ...[
               const SizedBox(height: 10),
               FilledButton(
                 onPressed: storageBusy ? null : onRetry ?? driver.retry,
-                child: Text(tr('Retry save', 'እንደገና አስቀምጥ')),
+                child: Text(tr('s_afdf1209b640')),
               ),
             ],
           ],

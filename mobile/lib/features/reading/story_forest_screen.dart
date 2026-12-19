@@ -1,4 +1,6 @@
+import 'package:fidel_kids/core/localization/fidel_strings.dart';
 import 'package:flutter/material.dart';
+import '../../core/localization/fidel_language_scope.dart';
 import '../../core/design/fidel_theme.dart';
 import '../../core/design/mascot.dart';
 import '../../core/reading/reading_catalog.dart';
@@ -13,10 +15,13 @@ class StoryForestScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final amharic =
+        FidelLanguageScope.amharicOf(context, fallback: this.amharic);
     final content = catalog ?? ReadingCatalog.bundled;
     final passages = content.approvedPassages;
     return Scaffold(
-      appBar: AppBar(title: Text(amharic ? 'የታሪክ ጫካ' : 'Story Forest')),
+      appBar:
+          AppBar(title: Text(FidelStrings(amharic).message('s_9ca5d51db0b4'))),
       body: Center(
           child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 880),
@@ -24,12 +29,10 @@ class StoryForestScreen extends StatelessWidget {
           const Center(child: MascotImage(mascot: FidelMascot.buna, size: 120)),
           const SizedBox(height: 16),
           if (passages.isEmpty) ...[
-            Text(amharic ? 'ታሪኮች በዝግጅት ላይ ናቸው' : 'Stories are growing',
+            Text(FidelStrings(amharic).message('s_f1016715c34d'),
                 style: Theme.of(context).textTheme.headlineMedium),
             const SizedBox(height: 12),
-            Text(amharic
-                ? 'አዳዲስ ታሪኮች እየተዘጋጁ ነው። እስከዚያ ቃላትን እንመልከት።'
-                : 'New stories are on the way. Explore the word pictures with Buna while we prepare them.'),
+            Text(FidelStrings(amharic).message('s_c06c5514c6ee')),
           ] else ...[
             for (final passage in passages)
               Padding(
@@ -50,7 +53,7 @@ class StoryForestScreen extends StatelessWidget {
           const SizedBox(height: 24),
           TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: Text(amharic ? 'ወደ ቃላት ተመለስ' : 'Back to words')),
+              child: Text(FidelStrings(amharic).message('s_dcd7b65448c5'))),
         ]),
       )),
     );
@@ -116,16 +119,15 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
     final passage = widget.catalog.approvedPassages
         .where((item) => item.id == widget.passageId)
         .firstOrNull;
-    final am = widget.amharic;
+    final am = FidelLanguageScope.amharicOf(context, fallback: widget.amharic);
     final currentPage = page;
     final currentRevision = revision;
     return Scaffold(
       appBar: AppBar(
-          title: Text(passage?.title ?? (am ? 'የታሪክ ጫካ' : 'Story Forest'))),
+          title: Text(
+              passage?.title ?? (FidelStrings(am).message('s_9ca5d51db0b4')))),
       body: passage == null
-          ? Center(
-              child:
-                  Text(am ? 'ይህ ታሪክ አይገኝም።' : 'This story is not available.'))
+          ? Center(child: Text(FidelStrings(am).message('s_db6bf58178a7')))
           : Center(
               child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 880),
@@ -140,9 +142,8 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
                     const SizedBox(height: 20),
                     Semantics(
                         liveRegion: true,
-                        child: Text(am
-                            ? 'ገጽ ${page + 1} / ${passage.pages.length}'
-                            : 'Page ${page + 1} of ${passage.pages.length}')),
+                        child: Text(FidelStrings(am).message('s_780be8f8f829',
+                            [page + 1, passage.pages.length]))),
                     const SizedBox(height: 16),
                     Center(
                         child: ExcludeSemantics(
@@ -169,16 +170,19 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
                           onPressed: page == 0
                               ? null
                               : () => turn(currentPage - 1, currentRevision),
-                          child: Text(am ? 'ያለፈው ገጽ' : 'Previous page')),
+                          child:
+                              Text(FidelStrings(am).message('s_da9e2e9f1091'))),
                       if (page + 1 < passage.pages.length)
                         FilledButton(
                             onPressed: () =>
                                 turn(currentPage + 1, currentRevision),
-                            child: Text(am ? 'ቀጣዩ ገጽ' : 'Next page'))
+                            child: Text(
+                                FidelStrings(am).message('s_3b64826e30d8')))
                       else
                         FilledButton(
                             onPressed: () => turn(0, currentRevision),
-                            child: Text(am ? 'እንደገና አንብብ' : 'Read again')),
+                            child: Text(
+                                FidelStrings(am).message('s_fcfcbbe55338'))),
                     ]),
                   ]),
             )),

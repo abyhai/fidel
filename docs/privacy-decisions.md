@@ -1,5 +1,10 @@
 # Approved local-data and backup decisions
 
+On **2026-12-18**, the owner supplied **Kids Technology Inc.** as the legal
+operator for draft privacy/store materials. Support/privacy contact details and
+launch countries were not supplied. Materials remain unpublished and subject
+to professional review; the name is not a compliance or release approval.
+
 The owner explicitly confirmed these decisions on **2026-12-17**. They are implementation requirements; do not ask for the same approvals again.
 
 | Decision | Approved behavior |
@@ -10,7 +15,7 @@ The owner explicitly confirmed these decisions on **2026-12-17**. They are imple
 
 Android explicitly declares `android:allowBackup="true"` and retains the standard system backup rules. iOS learning data remains in Application Support with normal backup eligibility. Backup availability, scheduling, quotas, transfer and snapshot retention are controlled by the platform and device/account settings. This creates no application-operated cloud synchronization service.
 
-The 90-day policy governs detailed records in active application storage. Durable evidence adapters must expire details, remove expired rows during app operations and prune restored data before exposing or using it. Summaries must not reconstruct deleted detailed history. The policy is approved; durable collection/pruning is still being implemented and is not supplied by the pure model foundation.
+The 90-day policy governs detailed records in active application storage. Durable evidence adapters expire details, remove expired rows during app operations and prune restored data before exposing or using it. Summaries do not reconstruct deleted detailed history. The approved policy is now implemented by the SQLite/IndexedDB adapters and covered by expiry/replay/restore regressions; this does not replace physical OS-backup validation or legal review.
 
 App deletion/pruning cannot retroactively erase existing OS-managed snapshots. Restoring a device backup can restore earlier app state; the app must reapply local expiration when it opens. Parent-facing deletion/backup explanations and final disclosures must state these boundaries accurately. Physical backup/restore tests and privacy/store review remain release requirements.
 

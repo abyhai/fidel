@@ -1,0 +1,16 @@
+00:00 +0: loading J:/fidel/fidel/mobile/test/content_package_test.dart
+00:00 +0: bounded canonical JSON rejects duplicate escaped keys and nesting
+00:00 +1: draft round trips without changing base identity or approving content
+00:00 +2: unknown schema fields and curriculum changes fail closed
+00:00 +3: reference overlay cannot reinterpret saved progress
+00:00 +4: entry IDs, duplicate IDs, declared dependencies and kinds validated
+00:00 +5: future engine/app package can be inspected but never activated
+00:00 +6: all authored text/config types validate without granting review
+00:00 +7: review requires exact hash, real calendar date and complete provenance
+00:00 +8: edit/version/reject retain explicit history and invalidate publication review
+00:00 +9: CLI import/export is canonical; preview/review do not write
+00:00 +10: executable/malformed asset rejected before review
+00:00 +11: approved lessons require full transitive reviewed core dependencies
+00:00 +12: authored lesson cycles cannot enter even as drafts
+00:00 +13: reviewed lesson can be authored without changing Flutter code
+00:00 +14: All tests passed!

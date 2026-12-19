@@ -1,9 +1,11 @@
+import 'package:fidel_kids/core/localization/fidel_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/learning/evidence_providers.dart';
 import '../../core/design/fidel_icon.dart';
 import '../../core/design/fidel_theme.dart';
+import '../../core/design/fidel_status_panel.dart';
 import '../../core/profiles/child_profile.dart';
 import '../../core/journey/journey_controller.dart';
 import '../../core/journey/journey_preferences.dart';
@@ -12,6 +14,10 @@ import '../journey/companion_picker.dart';
 import '../games/learner_switch_notice.dart';
 import '../games/learner_switch_providers.dart';
 import 'learning_report_screen.dart';
+import 'backup_screen.dart';
+import '../teacher/teacher_screen.dart';
+import 'lifetime_access_screen.dart';
+import 'local_data_screen.dart';
 
 export '../../core/journey/journey_controller.dart' show activeChildProvider;
 
@@ -34,7 +40,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   bool get amharic =>
       ref.read(journeyProvider).snapshot?.preferences.language ==
       AppLanguage.am;
-  String tr(String en, String am) => amharic ? am : en;
+  String tr(String key, [List<Object?> args = const []]) =>
+      FidelStrings(amharic).message(key, args);
 
   @override
   void didChangeDependencies() {
@@ -78,11 +85,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     }
     if (!saved && coordinator.state.request == null) {
       setState(() => error = coordinator.state.selectionCommitted
-          ? tr(
-              'Your learner choice was saved. Return to the selected explorer.',
-              'የተጫዋች ምርጫህ ተቀምጧል። ወደ ተመረጠው ተጫዋች ተመለስ።')
-          : tr('Unable to open this learner. Please retry.',
-              'መለያውን መክፈት አልተቻለም። እንደገና ይሞክሩ።'));
+          ? tr('s_45dc8ca16be4')
+          : tr('s_12607b6f1012'));
     }
   }
 
@@ -97,12 +101,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       final saved = await ref.read(journeyProvider.notifier).profiles(change);
       if (!mounted) return;
       if (!saved) {
-        setState(() => error = tr('Unable to save profiles. Please retry.',
-            'መለያዎቹን ማስቀመጥ አልተቻለም። እንደገና ይሞክሩ።'));
+        setState(() => error = tr('s_88d33b2c20c1'));
       }
     } catch (_) {
       if (mounted) {
-        setState(() => error = 'Unable to save profiles. Please retry.');
+        setState(() => error = tr('s_88d33b2c20c1'));
       }
     } finally {
       if (mounted) setState(() => busy = false);
@@ -114,7 +117,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final age = await showDialog<AgeBand>(
         context: context,
         builder: (context) =>
-            SimpleDialog(title: const Text('Choose age group'), children: [
+            SimpleDialog(title: Text(tr('s_56a1e75a982f')), children: [
               for (final band in AgeBand.values)
                 SimpleDialogOption(
                     padding: const EdgeInsets.symmetric(
@@ -135,26 +138,44 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final confirmed = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-                title: const Text('Delete this profile?'),
-                content: const Text(
-                    'This removes the learner and their learning from this app on this device. Manage device backups separately in your device settings.'),
+                scrollable: true,
+                title: Text(tr('s_b4503df74006')),
+                content: Text(tr('s_b8af94a8fc81')),
                 actions: [
                   TextButton(
                       onPressed: () => Navigator.pop(context, false),
-                      child: const Text('Cancel')),
+                      child: Text(tr('s_6ea67784d086'))),
                   FilledButton(
                       onPressed: () => Navigator.pop(context, true),
-                      child: const Text('Delete')),
+                      child: Text(tr('s_f9e830ee453a'))),
                 ]));
     if (!mounted || confirmed != true) return;
     await save(
         (profiles) => profiles.where((p) => p.id != profile.id).toList());
   }
 
-  static String ageLabel(AgeBand band) => switch (band) {
-        AgeBand.toddler => 'Ages 2–3',
-        AgeBand.preschool => 'Ages 4–5',
-        AgeBand.earlyReader => 'Ages 6–7',
+  Future<void> editAge(ChildProfile profile) async {
+    if (!unlocked || saving) return;
+    final age = await showDialog<AgeBand>(
+        context: context,
+        builder: (context) =>
+            SimpleDialog(title: Text(tr('s_56a1e75a982f')), children: [
+              for (final band in AgeBand.values)
+                SimpleDialogOption(
+                    onPressed: () => Navigator.pop(context, band),
+                    child: Text(ageLabel(band)))
+            ]));
+    if (!mounted || age == null) return;
+    await save((profiles) => [
+          for (final p in profiles)
+            p.id == profile.id ? ChildProfile(id: p.id, ageBand: age) : p
+        ]);
+  }
+
+  String ageLabel(AgeBand band) => switch (band) {
+        AgeBand.toddler => tr('s_309bcc4f0a95'),
+        AgeBand.preschool => tr('s_91073a12e280'),
+        AgeBand.earlyReader => tr('s_80510adb4a8c'),
       };
 
   @override
@@ -171,28 +192,19 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             : const AsyncLoading();
     final active = ref.watch(activeChildProvider);
     return Scaffold(
-      appBar: AppBar(title: Text(tr('Family profiles', 'የቤተሰብ መለያዎች'))),
+      appBar: AppBar(title: Text(tr('s_3198ef0f1082'))),
       body: profiles.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stack) => Center(
-            child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Semantics(
-                liveRegion: true,
-                child: const Text(
-                  'Learning data could not be opened. Your saved data has not been reset.',
-                  textAlign: TextAlign.center,
-                )),
-            const SizedBox(height: 16),
-            FilledButton(
-              onPressed: () {
-                ref.read(journeyProvider.notifier).retry();
-              },
-              child: const Text('Retry loading profiles'),
-            ),
-          ]),
-        )),
+        loading: () =>
+            FidelStatusPanel(message: tr('s_7f607ef4875e'), loading: true),
+        error: (error, stack) => FidelStatusPanel(
+          message: tr('s_75c218923a2d'),
+          action: FilledButton(
+            onPressed: () {
+              ref.read(journeyProvider.notifier).retry();
+            },
+            child: Text(tr('s_b87dc11bc423')),
+          ),
+        ),
         data: (items) => ListView(
           padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),
           children: [
@@ -202,23 +214,22 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const Text('GROW TOGETHER',
+                    Text(tr('s_2f9c42e6f1d7'),
                         style: TextStyle(
                             color: FidelColors.primary,
                             fontSize: 11,
                             letterSpacing: 1.8,
                             fontWeight: FontWeight.w800)),
                     const SizedBox(height: 8),
-                    Text('Every little explorer,\ntheir own adventure.',
+                    Text(tr('s_e5c4512072db'),
                         style: Theme.of(context).textTheme.headlineSmall),
                     const SizedBox(height: 8),
-                    const Text(
-                        'Choose who’s playing. Each child has a separate learning journey.',
+                    Text(tr('s_fa9129334fc6'),
                         style: TextStyle(color: FidelColors.muted)),
                     if (kIsWeb) ...[
                       const SizedBox(height: 12),
-                      const Text(
-                        'Browser development preview. Profiles are saved in this browser, separately from the mobile app. Clearing site data can remove them. Use demonstration profiles here.',
+                      Text(
+                        tr('s_70e22039616f'),
                         style:
                             TextStyle(fontSize: 12, color: FidelColors.muted),
                       ),
@@ -255,13 +266,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             color: FidelColors.paper,
                             borderRadius: BorderRadius.circular(24),
                             border: Border.all(color: FidelColors.border)),
-                        child: const Row(children: [
+                        child: Row(children: [
                           FidelIcon(FidelIconType.leaf,
                               size: 28, color: FidelColors.primary),
                           SizedBox(width: 16),
-                          Expanded(
-                              child: Text(
-                                  'A fresh start awaits. Unlock the grown-up controls to add your first explorer.')),
+                          Expanded(child: Text(tr('s_69c784a06c55'))),
                         ]),
                       ),
                       const SizedBox(height: 18),
@@ -279,12 +288,41 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                               }))
                     else ...[
                       _preferences(journey),
+                      OutlinedButton(
+                          onPressed: saving
+                              ? null
+                              : () => Navigator.of(context).push(
+                                  MaterialPageRoute<void>(
+                                      builder: (_) => const LocalDataScreen())),
+                          child: Text(tr('privacy.title'))),
+                      OutlinedButton(
+                          onPressed: saving
+                              ? null
+                              : () => Navigator.of(context).push(
+                                  MaterialPageRoute<void>(
+                                      builder: (_) =>
+                                          const LifetimeAccessScreen())),
+                          child: Text(tr('purchase.title'))),
+                      OutlinedButton(
+                          onPressed: saving
+                              ? null
+                              : () => Navigator.of(context).push(
+                                  MaterialPageRoute<void>(
+                                      builder: (_) => const TeacherScreen())),
+                          child: Text(tr('s_fae2d32edd34'))),
+                      OutlinedButton(
+                          onPressed: saving
+                              ? null
+                              : () => Navigator.of(context).push(
+                                  MaterialPageRoute<void>(
+                                      builder: (_) => const BackupScreen())),
+                          child: Text(tr('s_81029a0dfb99'))),
                       const SizedBox(height: 4),
                       FilledButton.icon(
                           onPressed: saving || items.length >= 8 ? null : add,
                           icon: const FidelIcon(FidelIconType.people,
                               size: 20, color: Colors.white),
-                          label: const Text('Add child profile')),
+                          label: Text(tr('s_5c940f0518bc'))),
                       const SizedBox(height: 4),
                       TextButton.icon(
                           onPressed: saving
@@ -292,18 +330,17 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                               : () => setState(() => unlocked = false),
                           icon: const FidelIcon(FidelIconType.lock,
                               size: 17, color: FidelColors.primary),
-                          label: const Text('Lock grown-up controls')),
+                          label: Text(tr('s_c13e76a55fab'))),
                     ],
                     const SizedBox(height: 18),
-                    const Row(
+                    Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           FidelIcon(FidelIconType.heart,
                               size: 17, color: FidelColors.muted),
                           SizedBox(width: 8),
                           Expanded(
-                              child: Text(
-                                  'Profiles and learning records stay on this device.',
+                              child: Text(tr('s_5327e4145974'),
                                   style: TextStyle(
                                       fontSize: 12, color: FidelColors.muted))),
                         ]),
@@ -321,17 +358,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       if (saving) return;
       final saved = await ref.read(journeyProvider.notifier).preferences(patch);
       if (mounted) {
-        setState(() => error = saved
-            ? null
-            : tr('Unable to save your choice. Please retry.',
-                'ምርጫውን ማስቀመጥ አልተቻለም።'));
+        setState(() => error = saved ? null : tr('s_42e82f76ebac'));
       }
     }
 
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       const SizedBox(height: 12),
-      Text(tr('A comfortable adventure', 'ምቹ ጉዞ'),
-          style: Theme.of(context).textTheme.titleLarge),
+      Text(tr('s_a0d0d42f8f3d'), style: Theme.of(context).textTheme.titleLarge),
       SwitchListTile(
           contentPadding: EdgeInsets.zero,
           value: preferences.language == AppLanguage.am,
@@ -339,32 +372,29 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               ? null
               : (value) => save(AppPreferencesPatch(
                   language: value ? AppLanguage.am : AppLanguage.en)),
-          title: Text(tr('Amharic', 'አማርኛ'))),
+          title: Text(tr('s_9618d03b92d1'))),
       SwitchListTile(
           contentPadding: EdgeInsets.zero,
           value: preferences.soundEnabled,
           onChanged: saving
               ? null
               : (value) => save(AppPreferencesPatch(soundEnabled: value)),
-          title: Text(tr('Sound', 'ድምፅ')),
-          subtitle: Text(tr('Pronunciation recordings are coming later.',
-              'የአነባበብ ድምፆች በቅርቡ ይጨመራሉ።'))),
+          title: Text(tr('s_fa4ab421984b')),
+          subtitle: Text(tr('s_603b1e8ee9f5'))),
       SwitchListTile(
           contentPadding: EdgeInsets.zero,
           value: preferences.reduceMotion,
           onChanged: saving
               ? null
               : (value) => save(AppPreferencesPatch(reduceMotion: value)),
-          title: Text(tr('Gentler motion', 'እንቅስቃሴ ይቀንስ')),
-          subtitle: Text(tr(
-              'Your device’s reduced motion setting is always respected.',
-              'የመሣሪያው የእንቅስቃሴ ቅንብር ሁልጊዜ ይከበራል።'))),
+          title: Text(tr('s_79c3ebdaba5d')),
+          subtitle: Text(tr('s_9cf9d252a43d'))),
       if (state.failure != null)
         TextButton(
             onPressed: saving
                 ? null
                 : () => ref.read(journeyProvider.notifier).retry(),
-            child: Text(tr('Reload saved choices', 'የተቀመጡ ምርጫዎችን እንደገና ክፈት'))),
+            child: Text(tr('s_517ddb78f29d'))),
       const SizedBox(height: 16),
     ]);
   }
@@ -397,15 +427,18 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       decoration: BoxDecoration(
                           color: color,
                           borderRadius: BorderRadius.circular(16)),
-                      child: Text(['ሀ', 'ለ', 'መ', 'በ'][index % 4],
-                          style: const TextStyle(
-                              fontSize: 28, color: FidelColors.primary)))),
-              title: Text('Explorer ${index + 1}',
+                      child: ExcludeSemantics(
+                          child: FittedBox(
+                              child: Text(['ሀ', 'ለ', 'መ', 'በ'][index % 4],
+                                  style: const TextStyle(
+                                      fontSize: 28,
+                                      color: FidelColors.primary)))))),
+              title: Text(tr('s_6d0b3c9c51f2', [index + 1]),
                   style: const TextStyle(fontWeight: FontWeight.w800)),
               subtitle: Padding(
                   padding: const EdgeInsets.only(top: 3),
                   child: Text(
-                      '${ageLabel(profile.ageBand)}${selected ? ' · Playing now' : ''}',
+                      '${ageLabel(profile.ageBand)}${selected ? tr('s_e142cd0d1841') : ''}',
                       style: const TextStyle(
                           fontSize: 12, color: FidelColors.muted))),
               onTap: saving || token == null
@@ -413,7 +446,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   : () => selectLearner(profile.id, token),
               trailing: unlocked
                   ? IconButton(
-                      tooltip: 'Delete Explorer ${index + 1}',
+                      tooltip: tr('s_1ec6bfd1006f', [index + 1]),
                       onPressed: saving ? null : () => remove(profile),
                       icon: const FidelIcon(FidelIconType.delete,
                           size: 22, color: FidelColors.muted))
@@ -422,6 +455,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                           size: 22, color: FidelColors.primary)
                       : null,
             ),
+            if (unlocked)
+              TextButton(
+                  onPressed: saving ? null : () => editAge(profile),
+                  child: Text(tr('s_7ec4e18f1ad3', [index + 1]))),
             if (unlocked)
               Padding(
                   padding: const EdgeInsets.fromLTRB(14, 4, 14, 12),
@@ -439,10 +476,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             .read(journeyProvider.notifier)
                             .companion(profile.id, companion);
                         if (mounted) {
-                          setState(() => error = saved
-                              ? null
-                              : tr('Unable to save your choice. Please retry.',
-                                  'ምርጫውን ማስቀመጥ አልተቻለም።'));
+                          setState(() =>
+                              error = saved ? null : tr('s_42e82f76ebac'));
                         }
                       })),
             if (unlocked)
@@ -457,8 +492,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                       profileId: profile.id))),
                       child: Align(
                           alignment: Alignment.centerLeft,
-                          child:
-                              Text('Learning report: Explorer ${index + 1}')))),
+                          child: Text(tr('s_461ad2c89e50', [index + 1]))))),
           ]),
         ));
   }

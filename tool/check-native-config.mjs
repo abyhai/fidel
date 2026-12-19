@@ -6,7 +6,7 @@ import { basename, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export const gradleWrapperSha256 = '0336f591bc0ec9aa0c9988929b93ecc916b3c1d52aed202c7381db144aa0ef15';
-export const gradleDistributionSha256 = 'bb09982fdf52718e4c7b25023d10df6d35a5fff969860bdf5a5bd27a3ab27a9e';
+export const gradleDistributionSha256 = 'fba8464465835e74f7270bbf43d6d8a8d7709ab0a43ce1aa3323f73e9aa0c612';
 
 export function pngHeader(bytes) {
   if (bytes.length < 33 || bytes.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a'
@@ -38,13 +38,13 @@ export function checkNativeConfig({ root = process.cwd(), candidatePaths } = {})
     'mobile/ios/Flutter/Debug.xcconfig', 'mobile/ios/Flutter/Release.xcconfig']) read(path);
   const gradle = read('mobile/android/app/build.gradle');
   const settings = read('mobile/android/settings.gradle');
-  require(/id "com\.android\.application" version "8\.1\.0"/.test(settings)
-    && /id "org\.jetbrains\.kotlin\.android" version "1\.8\.22"/.test(settings), 'Android build plugins must retain reviewed AGP 8.1.0 / Kotlin 1.8.22');
+  require(/id "com\.android\.application" version "8\.13\.2"/.test(settings)
+    && /id "org\.jetbrains\.kotlin\.android" version "2\.3\.10"/.test(settings), 'Android build plugins must retain reviewed AGP 8.13.2 / Kotlin 2.3.10');
   require(/namespace\s*(?:=\s*)?["']com\.fidelkids\.app["']/.test(gradle), 'Android namespace must be com.fidelkids.app');
   require(/applicationId\s*(?:=\s*)?["']com\.fidelkids\.app["']/.test(gradle), 'Android applicationId must be com.fidelkids.app');
   require(/minSdk\s*(?:=\s*)?21\b/.test(gradle), 'Android minimum SDK must be 21');
-  require(/compileSdk\s*(?:=\s*)?flutter\.compileSdkVersion/.test(gradle)
-    && /targetSdk\s*(?:=\s*)?flutter\.targetSdkVersion/.test(gradle), 'Android compile/target SDK must follow pinned Flutter');
+  require(/compileSdk\s*(?:=\s*)?36\b/.test(gradle)
+    && /targetSdk\s*(?:=\s*)?36\b/.test(gradle), 'Android compile/target SDK must be reviewed API 36');
   require(!/signingConfig\s*(?:=\s*)?signingConfigs\.debug/.test(gradle), 'Release must not reuse Android debug signing');
   require(/package com\.fidelkids\.app\b/.test(read('mobile/android/app/src/main/kotlin/com/fidelkids/app/MainActivity.kt')), 'MainActivity package must match the approved ID');
   const android = read('mobile/android/app/src/main/AndroidManifest.xml');
@@ -58,7 +58,7 @@ export function checkNativeConfig({ root = process.cwd(), candidatePaths } = {})
   require(/android:configChanges="[^"]*orientation[^"]*"/.test(android), 'Android must handle orientation changes');
   require(!/android\.permission\.INTERNET/.test(android), 'Production Android manifest must not introduce Internet permission');
   const wrapper = read('mobile/android/gradle/wrapper/gradle-wrapper.properties');
-  require(/distributionUrl=https\\:\/\/services\.gradle\.org\/distributions\/gradle-8\.3-all\.zip/.test(wrapper), 'Gradle distribution must remain 8.3-all');
+  require(/distributionUrl=https\\:\/\/services\.gradle\.org\/distributions\/gradle-8\.13-all\.zip/.test(wrapper), 'Gradle distribution must remain 8.13-all');
   require(wrapper.includes(`distributionSha256Sum=${gradleDistributionSha256}`), 'Gradle distribution SHA-256 must match the reviewed official checksum');
   const jarPath = join(root, 'mobile/android/gradle/wrapper/gradle-wrapper.jar');
   const jarHash = existsSync(jarPath) ? createHash('sha256').update(readFileSync(jarPath)).digest('hex') : null;

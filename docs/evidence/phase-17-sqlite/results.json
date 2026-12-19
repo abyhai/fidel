@@ -1,0 +1,22 @@
+{
+  "base": "888232c57aafa260cc88dd44f2b429aa059a0197",
+  "focused": 18,
+  "formatted": 236,
+  "sourceFindings": 0,
+  "nativePatchUpgrade": false,
+  "native": 669,
+  "nativeArtifactCompileOptionFunctionBytes": {
+    "iOS": true,
+    "android": true
+  },
+  "newSafetyCases": 6,
+  "schemaVersions": {
+    "learning": 4,
+    "content": 1
+  },
+  "browser": "unchanged; inherits PR55 zero-egress/offline behavior; hosted exact-head checks pending",
+  "limitations": [
+    "Native patch-line review still required",
+    "Physical-device/native runtime integration still pending"
+  ]
+}

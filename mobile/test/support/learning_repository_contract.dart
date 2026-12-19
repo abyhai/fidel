@@ -1,7 +1,11 @@
 import 'dart:async';
+
 import 'package:fidel_kids/core/profiles/child_profile.dart';
 import 'package:fidel_kids/core/profiles/learning_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+typedef ContractTestRegistrar = void
+    Function(String description, FutureOr<void> Function() body, {bool? skip});
 
 /// Each contract test receives fresh synthetic storage. The fixture owns the
 /// current connection, including any replacement opened by [reopen].
@@ -49,7 +53,10 @@ void registerLearningRepositoryContract({
   required String backend,
   required Future<LearningRepositoryFixture> Function() createFixture,
   bool supportsReopen = false,
+  ContractTestRegistrar? testRegistrar,
 }) {
+  final ContractTestRegistrar testCase = testRegistrar ??
+      (description, body, {skip}) => test(description, body, skip: skip);
   group('$backend learning repository contract', () {
     LearningRepositoryFixture? fixture;
     final now = DateTime.utc(2026, 1, 1, 12);
@@ -62,7 +69,7 @@ void registerLearningRepositoryContract({
       fixture = null;
     });
 
-    test('new learners have no fabricated matching evidence', () async {
+    testCase('new learners have no fabricated matching evidence', () async {
       final repository = fixture!.repository;
       expect(await repository.load(), isEmpty);
       await repository.replaceAll([learner('one')]);
@@ -80,7 +87,7 @@ void registerLearningRepositoryContract({
       expect(await repository.dueGlyphs('one', now), isEmpty);
     });
 
-    test('profiles and saved evidence remain isolated', () async {
+    testCase('profiles and saved evidence remain isolated', () async {
       final repository = fixture!.repository;
       await repository.replaceAll([
         learner('one', AgeBand.toddler),
@@ -107,7 +114,8 @@ void registerLearningRepositoryContract({
       expect((await repository.loadMastery('two', 'ለ')).attempts, 0);
     });
 
-    test('reordering and changing age preserve retained evidence', () async {
+    testCase('reordering and changing age preserve retained evidence',
+        () async {
       final repository = fixture!.repository;
       await repository.replaceAll([learner('one'), learner('two')]);
       await repository.recordAttempt('one', 'ሙ',
@@ -124,7 +132,7 @@ void registerLearningRepositoryContract({
       expect((await repository.learningReport('two', now)).attempts, 0);
     });
 
-    test('deletion cascades and a reused id starts without old progress',
+    testCase('deletion cascades and a reused id starts without old progress',
         () async {
       var repository = fixture!.repository;
       await repository.replaceAll([learner('one'), learner('two')]);
@@ -150,7 +158,7 @@ void registerLearningRepositoryContract({
       expect((await repository.loadMastery('two', 'ለ')).attempts, 1);
     });
 
-    test(
+    testCase(
         'wrong and assisted retries remain evidence without independent streak',
         () async {
       final repository = fixture!.repository;
@@ -183,7 +191,7 @@ void registerLearningRepositoryContract({
       expect(report.accuracy, .75);
     });
 
-    test('due review uses the boundary and sorts by due time then glyph',
+    testCase('due review uses the boundary and sorts by due time then glyph',
         () async {
       final repository = fixture!.repository;
       await repository.replaceAll([learner('one')]);
@@ -208,7 +216,7 @@ void registerLearningRepositoryContract({
           ['ለ', 'መ', 'ሀ']);
     });
 
-    test('invalid replacement collections preserve profiles and progress',
+    testCase('invalid replacement collections preserve profiles and progress',
         () async {
       final repository = fixture!.repository;
       await repository.replaceAll([learner('one')]);
@@ -224,7 +232,7 @@ void registerLearningRepositoryContract({
       expect((await repository.loadMastery('one', 'ሀ')).attempts, 1);
     });
 
-    test('invalid targets fail without creating learners or progress',
+    testCase('invalid targets fail without creating learners or progress',
         () async {
       final repository = fixture!.repository;
       await repository.replaceAll([learner('one')]);
@@ -248,7 +256,8 @@ void registerLearningRepositoryContract({
       expect((await repository.learningReport('one', now)).attempts, 0);
     });
 
-    test('concurrent distinct attempts atomically update aggregates', () async {
+    testCase('concurrent distinct attempts atomically update aggregates',
+        () async {
       final repository = fixture!.repository;
       await repository.replaceAll([learner('one')]);
       // These are distinct calls, not duplicate event IDs. Event idempotency is
@@ -267,7 +276,8 @@ void registerLearningRepositoryContract({
       expect(report.correct, 9);
     });
 
-    test('closing and reopening preserves profile order and aggregate values',
+    testCase(
+        'closing and reopening preserves profile order and aggregate values',
         () async {
       var repository = fixture!.repository;
       await repository.replaceAll([

@@ -1,17 +1,48 @@
 name: Native build validation
 on:
   pull_request:
-    paths: ['mobile/**', 'tool/check-native-config*', '.github/workflows/native-build.yml']
+    paths: ['mobile/**', 'tool/check-native-config*', 'tool/audit_native_artifacts.py', 'tool/test_audit_native_artifacts.py', 'tool/__init__.py', '.github/workflows/native-build.yml']
   push:
     branches: [main]
-    paths: ['mobile/**', 'tool/check-native-config*', '.github/workflows/native-build.yml']
+    paths: ['mobile/**', 'tool/check-native-config*', 'tool/audit_native_artifacts.py', 'tool/test_audit_native_artifacts.py', 'tool/__init__.py', '.github/workflows/native-build.yml']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  ios-lock-preview:
+    # Review artifact only: normal validation still requires --deployment.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: macos-15
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+      COCOAPODS_DISABLE_STATS: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.27.4'
+          channel: stable
+      - name: Generate a reviewable SQLite dependency lock
+        working-directory: mobile
+        shell: bash
+        run: |
+          set -euo pipefail
+          flutter pub get --enforce-lockfile
+          (cd ios && pod update sqlite3 sqlite3_flutter_libs)
+          mkdir -p build/lock-preview
+          cp ios/Podfile.lock build/lock-preview/Podfile.lock
+          git diff -- ios/Podfile.lock > build/lock-preview/review.patch
+          git rev-parse HEAD > build/lock-preview/source-sha.txt
+          shasum -a 256 ios/Podfile.lock > build/lock-preview/sha256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reviewed-sdk-lock-${{ github.sha }}
+          path: mobile/build/lock-preview/
+          if-no-files-found: error
+          retention-days: 7
   android:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     defaults:
       run:
         working-directory: mobile
@@ -39,7 +70,24 @@ jobs:
           bash android/gradlew --version | tee build/native-validation/android/gradle-version.txt
           git rev-parse HEAD > build/native-validation/android/source-sha.txt
           flutter build apk --debug 2>&1 | tee build/native-validation/android/build.log
+          (cd .. && python3 -m unittest tool.test_audit_native_artifacts)
+          python3 ../tool/audit_native_artifacts.py --android=build/app/outputs/flutter-apk/app-debug.apk > build/native-validation/android/artifact-audit.json
+          aapt="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n 1)"
+          test -n "$aapt"
+          "$aapt" dump badging build/app/outputs/flutter-apk/app-debug.apk > build/native-validation/android/apk-badging.txt
+          grep -Fx "targetSdkVersion:'36'" build/native-validation/android/apk-badging.txt
+          "$aapt" dump permissions build/app/outputs/flutter-apk/app-debug.apk > build/native-validation/android/apk-permissions.txt
+          (cd android && bash gradlew :app:dependencies --configuration debugRuntimeClasspath --console=plain) > build/native-validation/android/runtime-dependencies.txt
           git diff -- android pubspec.lock > build/native-validation/android/source-diff.patch
+          git diff --exit-code -- android pubspec.lock
+      - name: Build an unsigned release bundle for review
+        shell: bash
+        run: |
+          set -euo pipefail
+          flutter build appbundle --release 2>&1 | tee build/native-validation/android/release-bundle.log
+          sha256sum build/app/outputs/bundle/release/app-release.aab > build/native-validation/android/release-bundle.sha256.txt
+          python3 ../tool/audit_native_artifacts.py --android-bundle=build/app/outputs/bundle/release/app-release.aab > build/native-validation/android/release-artifact-audit.json
+          python3 -c 'import json; report=json.load(open("build/native-validation/android/release-artifact-audit.json"))["androidBundle"]; assert report["allObserved64BitLoadSegmentsAligned16KiB"] is True; assert not report["jarSignatureEntries"]'
           git diff --exit-code -- android pubspec.lock
       - uses: actions/upload-artifact@v4
         if: always()
@@ -47,14 +95,15 @@ jobs:
           name: fidel-kids-debug-apk-${{ github.sha }}
           path: |
             mobile/build/app/outputs/flutter-apk/app-debug.apk
+            mobile/build/app/outputs/bundle/release/app-release.aab
             mobile/build/native-validation/android/
           if-no-files-found: error
           retention-days: 7
   ios:
     runs-on: macos-15
-    timeout-minutes: 40
+    timeout-minutes: 60
     env:
-      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
       COCOAPODS_DISABLE_STATS: 'true'
     defaults:
       run:
@@ -77,7 +126,9 @@ jobs:
           git rev-parse HEAD > build/native-validation/ios/source-sha.txt
           flutter --version --machine > build/native-validation/ios/flutter-version.json
           xcodebuild -version | tee build/native-validation/ios/xcode-version.txt
-          xcodebuild -version | grep -Fx 'Xcode 16.4'
+          xcodebuild -version | grep -Fx 'Xcode 26.3'
+          xcrun --sdk iphoneos --show-sdk-version | tee build/native-validation/ios/device-sdk-version.txt
+          grep -E '^26\.' build/native-validation/ios/device-sdk-version.txt
           pod --version | tee build/native-validation/ios/cocoapods-version.txt
           test "$(pod --version)" = '1.17.0'
           ruby --version > build/native-validation/ios/ruby-version.txt
@@ -95,14 +146,41 @@ jobs:
           set -euo pipefail
           flutter build ios --simulator --debug --no-codesign 2>&1 | tee build/native-validation/ios/build.log
           tar -czf build/native-validation/ios/simulator-app.tar.gz -C build/ios/iphonesimulator Runner.app
-      - name: Test native identity and orientations on iOS 18.5 simulator
+          (cd .. && python3 -m unittest tool.test_audit_native_artifacts)
+          python3 ../tool/audit_native_artifacts.py --ios=build/native-validation/ios/simulator-app.tar.gz > build/native-validation/ios/artifact-audit.json
+      - name: Test native identity and orientations on iOS 26.2 simulator
         timeout-minutes: 15
         shell: bash
         run: |
           set -euo pipefail
-          device_id="$(node -e 'const fs=require("node:fs");const data=JSON.parse(fs.readFileSync("build/native-validation/ios/simulators.json","utf8"));const device=(data.devices["com.apple.CoreSimulator.SimRuntime.iOS-18-5"]??[]).find(device=>device.isAvailable&&device.name.startsWith("iPhone"));if(!device)throw new Error("Reviewed iOS 18.5 iPhone simulator unavailable");process.stdout.write(device.udid);')"
+          device_id="$(node -e 'const fs=require("node:fs");const data=JSON.parse(fs.readFileSync("build/native-validation/ios/simulators.json","utf8"));const device=(data.devices["com.apple.CoreSimulator.SimRuntime.iOS-26-2"]??[]).find(device=>device.isAvailable&&device.name.startsWith("iPhone"));if(!device)throw new Error("Reviewed iOS 26.2 iPhone simulator unavailable");process.stdout.write(device.udid);')"
           printf '%s\n' "$device_id" > build/native-validation/ios/test-device.txt
           xcodebuild test -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -destination "platform=iOS Simulator,id=$device_id" -resultBundlePath build/native-validation/ios/RunnerTests.xcresult CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/native-validation/ios/native-tests.log
+      - name: Test real SQLite contracts and assessed UI on the simulator
+        timeout-minutes: 15
+        shell: bash
+        run: |
+          set -euo pipefail
+          device_id="$(cat build/native-validation/ios/test-device.txt)"
+          state="$(xcrun simctl list devices available --json | node -e 'let text="";process.stdin.on("data",c=>text+=c);process.stdin.on("end",()=>{const d=Object.values(JSON.parse(text).devices).flat().find(d=>d.udid===process.argv[1]);if(!d)throw new Error("Selected simulator disappeared");process.stdout.write(d.state);});' "$device_id")"
+          case "$state" in
+            Shutdown) xcrun simctl boot "$device_id" ;;
+            Booted) ;;
+            *) echo "Selected simulator is not bootable: $state" >&2; exit 1 ;;
+          esac
+          xcrun simctl bootstatus "$device_id" -b
+          flutter devices --machine > build/native-validation/ios/flutter-test-devices.json
+          node -e 'const fs=require("node:fs");if(!JSON.parse(fs.readFileSync("build/native-validation/ios/flutter-test-devices.json","utf8")).some(d=>d.id===process.argv[1]&&d.isSupported))throw new Error("Selected simulator is not visible to Flutter");' "$device_id"
+          flutter test integration_test/native_learning_test.dart --device-id="$device_id" --no-pub --reporter expanded 2>&1 | tee build/native-validation/ios/learning-integration.log
+      - name: Build an unsigned release device app for review
+        shell: bash
+        run: |
+          set -euo pipefail
+          flutter build ios --release --no-codesign 2>&1 | tee build/native-validation/ios/release-device.log
+          tar -czf build/native-validation/ios/unsigned-device-app.tar.gz -C build/ios/iphoneos Runner.app
+          shasum -a 256 build/native-validation/ios/unsigned-device-app.tar.gz > build/native-validation/ios/release-device.sha256.txt
+          python3 ../tool/audit_native_artifacts.py --ios-device=build/native-validation/ios/unsigned-device-app.tar.gz > build/native-validation/ios/release-artifact-audit.json
+          python3 -c 'import json; report=json.load(open("build/native-validation/ios/release-artifact-audit.json"))["iosDevice"]; assert report["bundle"]["CFBundleIdentifier"] == "com.fidelkids.app"; assert report["bundle"]["DTSDKName"].startswith("iphoneos26.")'
       - name: Record structured native test results
         if: always()
         shell: bash

@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'package:fidel_kids/core/journey/journey_preferences.dart';
+import 'package:fidel_kids/core/profiles/learning_archive.dart';
 import 'package:fidel_kids/core/curriculum/curriculum_reference.dart';
 import 'package:fidel_kids/core/learning/durable_evidence.dart';
 import 'package:fidel_kids/core/learning/evidence_commit_contract.dart';
@@ -25,7 +28,10 @@ void registerDurableEvidenceRepositoryContract({
   required String backend,
   required Future<LearningRepositoryFixture> Function(EvidenceTestClock)
       createFixture,
+  ContractTestRegistrar? testRegistrar,
 }) {
+  final ContractTestRegistrar testCase = testRegistrar ??
+      (description, body, {skip}) => test(description, body, skip: skip);
   group('$backend durable evidence', () {
     late LearningRepositoryFixture fixture;
     late EvidenceTestClock clock;
@@ -72,7 +78,109 @@ void registerDurableEvidenceRepositoryContract({
     });
     tearDown(() async => fixture.dispose());
 
-    test(
+    testCase(
+        'summary restore is isolated, restart-safe and rejects old same-ID tickets',
+        () async {
+      var session = await prompt(await start());
+      await evidence().applyEvidenceCommand(answer(session, true));
+      expect(
+          (await (fixture.repository as LearningArchiveRepository)
+                  .retainedSessions(a.id))
+              .single
+              .attempts
+              .length,
+          1);
+      expect(
+          await (fixture.repository as LearningArchiveRepository)
+              .retainedSessions(b.id),
+          isEmpty);
+      final ticket = await evidence().prepareEvidenceSession(a.id);
+      final store = fixture.repository as LearningArchiveRepository;
+      final archive = await store.exportArchive();
+      final before = archive.encode();
+      expect(before, isNot(contains('learning_sessions')));
+      expect(before, isNot(contains('entitlement')));
+      await fixture.repository.recordAttempt(b.id, 'ሀ',
+          correctAnswer: false, assisted: false, now: clock.now);
+      await store.restoreArchive(archive);
+      expect(await store.retainedSessions(a.id), isEmpty);
+      expect((await fixture.repository.loadMastery(b.id, 'ሀ')).attempts, 0);
+      expect((await fixture.repository.loadMastery(a.id, 'ሀ')).correct, 1);
+      await expectLater(evidence().loadEvidenceSession(session.session.id),
+          throwsA(isA<EvidenceExpired>()));
+      await expectLater(
+          evidence().issueEvidenceSession(SessionIssueCommand(
+              ticket: ticket,
+              activity: practice,
+              curriculumVersion: 'fidel-core-1',
+              plannedItemCount: 1)),
+          throwsA(isA<EvidenceConflict>()));
+      await fixture.reopen();
+      expect(
+          (await (fixture.repository as LearningArchiveRepository)
+                  .exportArchive())
+              .encode(),
+          before);
+      final fresh = await evidence().prepareEvidenceSession(a.id);
+      expect(fresh.learnerGeneration, greaterThan(ticket.learnerGeneration));
+    });
+
+    testCase(
+        'invalid backup version, references, unknown fields and oversized input cannot alter storage',
+        () async {
+      await fixture.repository.recordAttempt(a.id, 'ሀ',
+          correctAnswer: true, assisted: false, now: clock.now);
+      final store = fixture.repository as LearningArchiveRepository;
+      final before = (await store.exportArchive()).encode();
+      final raw = jsonDecode(before) as Map<String, dynamic>;
+      for (final invalid in [
+        {...raw, 'version': '99'},
+        {...raw, 'entitlement': true},
+        {
+          ...raw,
+          'profiles': [
+            ...(raw['profiles'] as List),
+            (raw['profiles'] as List).first
+          ]
+        },
+        {
+          ...raw,
+          'preferences': {
+            ...(raw['preferences'] as Map),
+            'activeProfileId': 'missing'
+          }
+        },
+      ]) {
+        expect(() => LearningArchive.decode(jsonEncode(invalid)),
+            throwsFormatException);
+      }
+      expect(
+          () =>
+              LearningArchive.decode(' ' * (LearningArchive.maximumBytes + 1)),
+          throwsFormatException);
+      expect((await store.exportArchive()).encode(), before);
+    });
+
+    testCase(
+        'empty backup restores safely and does not retain removed learner evidence',
+        () async {
+      final archive = LearningArchive.create(
+          JourneySnapshot(
+              profiles: [],
+              preferences: const AppPreferences(),
+              learnerPreferences: {}),
+          {},
+          {});
+      await (fixture.repository as LearningArchiveRepository)
+          .restoreArchive(archive);
+      expect(await fixture.repository.load(), isEmpty);
+      expect((await fixture.repository.loadJourney()).preferences.setupComplete,
+          isFalse);
+      await expectLater(evidence().evidenceSummary(a.id),
+          throwsA(isA<EvidenceLearnerMissing>()));
+    });
+
+    testCase(
         'adventure rewards survive lost replies, restart, expiry and profile deletion',
         () async {
       var session = await prompt(await start());
@@ -112,7 +220,7 @@ void registerDurableEvidenceRepositoryContract({
       expect(summary.adventure.completed, isEmpty);
     });
 
-    test(
+    testCase(
         'a genuinely replayed activity earns a new star; a new day resets only daily goals',
         () async {
       for (var i = 0; i < 3; i++) {
@@ -131,7 +239,7 @@ void registerDurableEvidenceRepositoryContract({
       expect(AdventureRewards({practice.kind: 3}).collectibles.length, 2);
     });
 
-    test(
+    testCase(
         'retained target progress commits once, isolates learners and survives pruning',
         () async {
       var session = await prompt(await start());
@@ -163,7 +271,7 @@ void registerDurableEvidenceRepositoryContract({
           2);
     });
 
-    test(
+    testCase(
         'retained spacing requires due different sessions and preserves recovery history',
         () async {
       for (final day in [0, 1, 4]) {
@@ -192,7 +300,7 @@ void registerDurableEvidenceRepositoryContract({
       expect((await evidence().evidenceSummary(a.id)).progress, isEmpty);
     });
 
-    test('retained hints and sequencing cannot inflate matching confidence',
+    testCase('retained hints and sequencing cannot inflate matching confidence',
         () async {
       var session = await prompt(await start(
           activity: const LearningActivity(LearningActivityKind.familyTrain)));
@@ -210,14 +318,14 @@ void registerDurableEvidenceRepositoryContract({
       expect(summary.progress.values.single.state.reviewStage, 0);
     });
 
-    test('migration does not manufacture sessions or summary outcomes',
+    testCase('migration does not manufacture sessions or summary outcomes',
         () async {
       final summary = await evidence().evidenceSummary(a.id);
       expect(summary.activities, isEmpty);
       expect((await fixture.repository.loadMastery(a.id, 'ሀ')).attempts, 0);
     });
 
-    test('reservation, activation and exact issuance replay survive reopen',
+    testCase('reservation, activation and exact issuance replay survive reopen',
         () async {
       final ticket = await evidence().prepareEvidenceSession(a.id);
       final command = SessionIssueCommand(
@@ -234,7 +342,8 @@ void registerDurableEvidenceRepositoryContract({
       expect(session.expiresAt, clock.now.add(const Duration(days: 90)));
     });
 
-    test('wrong and assisted retry commit once with matching projection parity',
+    testCase(
+        'wrong and assisted retry commit once with matching projection parity',
         () async {
       var session = await prompt(await start());
       final wrong = answer(session, false);
@@ -265,7 +374,8 @@ void registerDurableEvidenceRepositoryContract({
       expect((await fixture.repository.loadMastery(b.id, 'ሀ')).attempts, 0);
     });
 
-    test('hints are sticky and stale alternate commands cannot erase support',
+    testCase(
+        'hints are sticky and stale alternate commands cannot erase support',
         () async {
       var session = await prompt(await start());
       final staleAnswer = answer(session, true);
@@ -282,7 +392,8 @@ void registerDurableEvidenceRepositoryContract({
       expect((await fixture.repository.loadMastery(a.id, 'ሀ')).streak, 0);
     });
 
-    test('conflicting replay and stale revision preserve committed evidence',
+    testCase(
+        'conflicting replay and stale revision preserve committed evidence',
         () async {
       final session = await prompt(await start());
       final command = answer(session, true);
@@ -295,7 +406,8 @@ void registerDurableEvidenceRepositoryContract({
       expect((await fixture.repository.loadMastery(a.id, 'ሀ')).attempts, 1);
     });
 
-    test('other observed skills never alter the existing practice projection',
+    testCase(
+        'other observed skills never alter the existing practice projection',
         () async {
       for (final activity in [
         detective,
@@ -312,7 +424,8 @@ void registerDurableEvidenceRepositoryContract({
           everyElement(1));
     });
 
-    test('pause, interruption and active learner switch never rebind a session',
+    testCase(
+        'pause, interruption and active learner switch never rebind a session',
         () async {
       var session = await prompt(await start());
       session = (await evidence().applyEvidenceCommand(
@@ -345,7 +458,7 @@ void registerDurableEvidenceRepositoryContract({
       expect((await fixture.repository.loadMastery(b.id, 'ሀ')).attempts, 0);
     });
 
-    test(
+    testCase(
         'completion counts are derived and exact terminal replay is idempotent',
         () async {
       var session = await prompt(await start());
@@ -374,7 +487,7 @@ void registerDurableEvidenceRepositoryContract({
           throwsStateError);
     });
 
-    test(
+    testCase(
         'deletion cascades evidence and summaries and readd changes incarnation',
         () async {
       final oldTicket = await evidence().prepareEvidenceSession(a.id);
@@ -397,7 +510,7 @@ void registerDurableEvidenceRepositoryContract({
           throwsStateError);
     });
 
-    test(
+    testCase(
         'expiry is absolute at ninety days and retains cumulative summaries only',
         () async {
       var session = await prompt(await start());
@@ -422,7 +535,7 @@ void registerDurableEvidenceRepositoryContract({
           throwsA(isA<EvidenceExpired>()));
     });
 
-    test(
+    testCase(
         'expired unactivated reservation and forged unknown tickets cannot issue',
         () async {
       final ticket = await evidence().prepareEvidenceSession(a.id);
@@ -450,7 +563,7 @@ void registerDurableEvidenceRepositoryContract({
           throwsA(isA<EvidenceExpired>()));
     });
 
-    test(
+    testCase(
         'legacy aggregates survive new outcomes and detail pruning without double count',
         () async {
       await fixture.repository.recordAttempt(a.id, 'ሀ',

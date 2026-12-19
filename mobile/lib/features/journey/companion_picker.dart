@@ -1,3 +1,4 @@
+import 'package:fidel_kids/core/localization/fidel_strings.dart';
 import 'package:flutter/material.dart';
 import '../../core/design/fidel_icon.dart';
 import '../../core/design/fidel_theme.dart';
@@ -9,9 +10,10 @@ FidelMascot mascotFor(JourneyCompanion companion) =>
 
 String companionName(JourneyCompanion companion, bool amharic) =>
     switch (companion) {
-      JourneyCompanion.buna => amharic ? 'ቡና' : 'Buna',
-      JourneyCompanion.tera => amharic ? 'ቴራ' : 'Tera',
-      JourneyCompanion.anbessa => amharic ? 'አንበሳ' : 'Anbessa',
+      JourneyCompanion.buna => FidelStrings(amharic).message('s_ce08e5b34c2b'),
+      JourneyCompanion.tera => FidelStrings(amharic).message('s_b6f0443f1d91'),
+      JourneyCompanion.anbessa =>
+        FidelStrings(amharic).message('s_7659962eadeb'),
     };
 
 class CompanionPicker extends StatelessWidget {

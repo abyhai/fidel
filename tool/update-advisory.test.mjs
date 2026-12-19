@@ -4,7 +4,15 @@ import { readFileSync } from 'node:fs';
 import { createServer, get } from 'node:http';
 import test from 'node:test';
 import { createUpdateNotice, observeWaitingUpdate, startUpdateAdvisory } from '../mobile/web/update_advisory.mjs';
-import { observeFixtureResponse } from './browser-update-fixture.mjs';
+import { observeFixtureResponse, failedInstallSettled } from './browser-update-fixture.mjs';
+
+test('historical redundant events cannot finish an active replacement install', () => {
+  assert.equal(failedInstallSettled({ observed:'redundant', installing:'installing', waiting:null }), false);
+  assert.equal(failedInstallSettled({ observed:'installing', installing:null, waiting:null }), false);
+  assert.equal(failedInstallSettled({ observed:null, installing:null, waiting:null }), false);
+  assert.equal(failedInstallSettled({ observed:'redundant', installing:null, waiting:'installed' }), false);
+  assert.equal(failedInstallSettled({ observed:'redundant', installing:null, waiting:null }), true);
+});
 
 const scope = 'https://example.test/fidel/';
 const flush = async () => { await Promise.resolve(); await Promise.resolve(); await Promise.resolve(); };

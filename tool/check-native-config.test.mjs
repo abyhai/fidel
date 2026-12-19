@@ -52,6 +52,19 @@ test('reviewed native wrappers and brand manifest validate from an isolated chec
   assert.deepEqual(check().errors, []);
 }));
 
+test('Android target and compiler cannot regress below the reviewed store API', () => fixture(({ mutate, check }) => {
+  const path = 'mobile/android/app/build.gradle';
+  let approved;
+  mutate(path, text => { approved = text; return text; });
+  for (const invalid of [approved.replace('targetSdk = 36', 'targetSdk = 35'),
+    approved.replace('compileSdk = 36', 'compileSdk = flutter.compileSdkVersion')]) {
+    mutate(path, () => invalid);
+    assert.match(check().errors.join('\n'), /reviewed API 36/);
+  }
+  mutate(path, () => approved);
+  assert.deepEqual(check().errors, []);
+}));
+
 test('Android OS-managed backup eligibility must be explicit on the application', () => fixture(({ mutate, check }) => {
   const path = 'mobile/android/app/src/main/AndroidManifest.xml';
   let approved;

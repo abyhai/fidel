@@ -1,0 +1,28 @@
+{
+  "browser": "chrome",
+  "browserVersion": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.108",
+    "revision": "@5ff9b21a37fbc784561076fb23670ae4694bb605",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.84"
+  },
+  "basePath": "/fidel/",
+  "fixtureOnly": true,
+  "flutterEngineTested": false,
+  "twoScopedTabs": true,
+  "failedInstallPreservesA": true,
+  "waitingPreservesActiveRound": true,
+  "adviceDismissal": true,
+  "narrow320ReducedMotion": true,
+  "noFocusSteal": true,
+  "lastTabNaturalActivation": true,
+  "schemaMigration": "synthetic IndexedDB 1 -> 2",
+  "savedDataPreserved": true,
+  "originStoppedOfflineReload": true,
+  "revisions": {
+    "A": "28c10668984e0169b19199caddc2fd47708ec2b7612eb4c4ce1f6d4fafaca1bd",
+    "B": "5f85c1cc161ae62d34a5b61836cb4b9d54a0d174369807dab193e265ff02c6e3",
+    "failed": "f092943ea670f4b5a694ba69e82c369c7c8b75c4fa2d7d4bef503509c3db1125"
+  }
+}

@@ -1,0 +1,27 @@
+AssertionError [ERR_ASSERTION]: Observed app targets cannot send requests to unapproved origins.
++ actual - expected
+
++ [
++   {
++     external: true,
++     method: 'GET',
++     origin: 'https://fonts.gstatic.com',
++     write: false
++   },
++   {
++     external: true,
++     method: 'GET',
++     origin: 'https://fonts.gstatic.com',
++     write: false
++   }
++ ]
+- []
+
+    at file:///J:/fidel/fidel/tool/run-web-smoke.mjs:706:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [Array],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}

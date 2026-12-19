@@ -1,21 +1,30 @@
+import 'package:fidel_kids/core/localization/fidel_strings.dart';
 import 'package:flutter/material.dart';
+import 'dart:math';
+import 'grown_up_challenge.dart';
 import '../design/fidel_icon.dart';
 import '../design/fidel_theme.dart';
 
-/// A shared grown-up interaction, not identity authentication. Phase 13 owns
-/// future challenge variation; retain the existing reviewed interaction here.
+/// A varied grown-up interaction, not identity authentication.
 class GrownUpGate extends StatefulWidget {
   const GrownUpGate(
-      {super.key, required this.onUnlocked, this.amharic = false});
+      {super.key,
+      required this.onUnlocked,
+      this.amharic = false,
+      this.createChallenge});
   final VoidCallback onUnlocked;
   final bool amharic;
+  final GrownUpChallenge Function()? createChallenge;
   @override
   State<GrownUpGate> createState() => _GrownUpGateState();
 }
 
 class _GrownUpGateState extends State<GrownUpGate> {
   bool incorrect = false;
-  String tr(String en, String am) => widget.amharic ? am : en;
+  late final challenge = widget.createChallenge?.call() ??
+      GrownUpChallenge.generate(Random.secure());
+  String tr(String key, [List<Object?> args = const []]) =>
+      FidelStrings(widget.amharic).message(key, args);
   @override
   Widget build(BuildContext context) => Container(
       padding: const EdgeInsets.all(20),
@@ -27,22 +36,22 @@ class _GrownUpGateState extends State<GrownUpGate> {
               size: 22, color: FidelColors.primary),
           const SizedBox(width: 10),
           Expanded(
-              child: Text(tr('A moment for grown-ups', 'ለወላጆች ትንሽ ጊዜ'),
+              child: Text(tr('s_2bb15e6fdec1'),
                   style: const TextStyle(
                       fontWeight: FontWeight.w800,
                       color: FidelColors.primary))),
         ]),
         const SizedBox(height: 12),
-        Text(tr('Grown-ups: what is 7 + 5?', 'ወላጆች፦ 7 + 5 ስንት ነው?')),
+        Text(tr('s_97ecfa0cfee0', [challenge.left, challenge.right])),
         const SizedBox(height: 14),
         Wrap(spacing: 10, runSpacing: 10, children: [
-          for (final answer in [10, 12, 14])
+          for (final answer in challenge.answers)
             OutlinedButton(
                 style: OutlinedButton.styleFrom(
                     minimumSize: const Size(64, 52),
                     backgroundColor: FidelColors.paper),
                 onPressed: () {
-                  if (answer == 12) {
+                  if (answer == challenge.solution) {
                     widget.onUnlocked();
                   } else {
                     setState(() => incorrect = true);
@@ -54,7 +63,6 @@ class _GrownUpGateState extends State<GrownUpGate> {
           Padding(
               padding: const EdgeInsets.only(top: 12),
               child: Semantics(
-                  liveRegion: true,
-                  child: Text(tr('Please try again.', 'እንደገና ይሞክሩ።')))),
+                  liveRegion: true, child: Text(tr('s_06c632b58224')))),
       ]));
 }

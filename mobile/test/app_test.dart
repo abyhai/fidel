@@ -8,6 +8,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Explore Fidel'));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('ሀ'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('ሀ'));
     await tester.pumpAndSettle();
     expect(find.text('ሁ'), findsOneWidget);

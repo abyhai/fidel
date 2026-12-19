@@ -80,8 +80,8 @@ Future<void> _answer(WidgetTester tester, GameRound round,
           : find.widgetWithText(OutlinedButton, choice.glyph));
 }
 
-Future<void> _family(WidgetTester tester) =>
-    _tap(tester, find.byTooltip('Family profiles'));
+Future<void> _family(WidgetTester tester, {bool amharic = false}) =>
+    _tap(tester, find.byTooltip(amharic ? 'የቤተሰብ መለያዎች' : 'Family profiles'));
 
 Future<void> _owner(
     WidgetTester tester, LifecycleWidgetFixture fixture, String kind) async {
@@ -956,8 +956,8 @@ void main() {
                 ]);
         await _app(tester, fixture);
         await _detective(tester, fixture);
-        await _family(tester);
-        await _choose(tester, 8);
+        await _family(tester, amharic: amharic);
+        await _tap(tester, find.text(amharic ? 'ተጫዋች 8' : 'Explorer 8'));
         expect(_active(fixture), 'learnerA');
         expect(_key('learner-switch-notice').hitTestable(), findsOneWidget);
         expect(find.byType(AlertDialog), findsNothing);

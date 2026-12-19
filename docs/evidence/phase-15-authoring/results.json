@@ -1,0 +1,51 @@
+{
+  "sources": [
+    {
+      "path": "mobile/lib/core/content/content_editor.dart",
+      "sha256": "3e0863780073b81243c2eac489dafe7d28cb15e380e84fcda4fd8cd915004e47"
+    },
+    {
+      "path": "mobile/lib/core/content/content_entry.dart",
+      "sha256": "3d1ff959a21a5c470382d2ad430fbdb09fabaaea437e1fda0573bca4cd583c3d"
+    },
+    {
+      "path": "mobile/lib/core/content/content_json.dart",
+      "sha256": "a9c0ed321b64a3737e886699ef33c4fd98f65a77b3042ae63b57ef9a9726a2bf"
+    },
+    {
+      "path": "mobile/lib/core/content/content_package.dart",
+      "sha256": "dbeebd26eae78f47dedf4edd3e990258fca8a53c5847b56d2218992e0db29f2e"
+    },
+    {
+      "path": "mobile/lib/core/content/content_review.dart",
+      "sha256": "c266ae9ad1e704f4ca888386997994d1e93df2bce05c0b7d6ed5037533f90dab"
+    },
+    {
+      "path": "mobile/tool/content_tool.dart",
+      "sha256": "481b8069a773246d50d0a88aa79abe63394b21a99b3427bfeb16653b8e504fdc"
+    },
+    {
+      "path": "mobile/test/content_package_test.dart",
+      "sha256": "974ee90f6d7affe8fc2fb769866bd8e14f963c094f8bf94818a3c92d7dc17e98"
+    },
+    {
+      "path": "mobile/test/browser_repository_test.dart",
+      "sha256": "64c3bb7f75301d5d9d40eb5bfebd29fb8ac4c94f978d845a638aa13786a823bd"
+    },
+    {
+      "path": "mobile/pubspec.yaml",
+      "sha256": "cad18596de4c580d1b1fc6e4df7ec31b021ea8f01c29e8c0869c6d56c2c9dbc0"
+    },
+    {
+      "path": "mobile/pubspec.lock",
+      "sha256": "789168609a0e406ff023c948c3728726ce5858d24568d1e5193b0a37fd04c6bb"
+    }
+  ],
+  "node": 78,
+  "base": "d8df301c541aa6d3d1ba87b011f724671c869302",
+  "finalFocusedContent": 14,
+  "note": "Full suite before final table-driven schema test; final focused 14 passed. Hosted final suite pending.",
+  "nativeRegression": 631,
+  "chrome": 357,
+  "edge": 357
+}

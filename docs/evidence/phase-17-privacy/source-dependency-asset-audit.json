@@ -1,0 +1,1180 @@
+{
+  "schemaVersion": "1",
+  "auditedAt": "2026-12-18T19:17:36.333Z",
+  "scope": "source-and-locked-public-packages",
+  "sources": [
+    {
+      "path": "mobile/android/app/src/debug/AndroidManifest.xml",
+      "sha256": "b01a4541a8144c15bc617bab7eb267c99fa1476368fbbda5a12cdbf4e316a34c"
+    },
+    {
+      "path": "mobile/android/app/src/main/AndroidManifest.xml",
+      "sha256": "002a7ce22ef9638d889e7335b465f8cc004ab25b77710efe8b555cb7c0efe8be"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java",
+      "sha256": "5718bec36819b6cbb5b7c3cc3b93d3cba16c4b84320b376f1caf811ca0f4503d"
+    },
+    {
+      "path": "mobile/android/app/src/main/kotlin/com/fidelkids/app/MainActivity.kt",
+      "sha256": "ed09a1061e8ce751a87d9900e9aa1c058a0fcd36b6929a8720fa6834b9d25704"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable-v21/launch_background.xml",
+      "sha256": "edf0da4508fb07be62a6c4caab6fc582b858c393a0b0f6a132cab0a1c3deec5f"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable/launch_background.xml",
+      "sha256": "edf0da4508fb07be62a6c4caab6fc582b858c393a0b0f6a132cab0a1c3deec5f"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml",
+      "sha256": "96a891e748d3c65518f01366453b45e3d64d728f9159d7749c105a5db823c156"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+      "sha256": "96a891e748d3c65518f01366453b45e3d64d728f9159d7749c105a5db823c156"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/mipmap-anydpi/ic_launcher_round.xml",
+      "sha256": "1a0f43550fe7f8d08c710d1a91962d1acb5750be056b1c0e6a0128b175a817b0"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/values-night-v31/styles.xml",
+      "sha256": "8b219402fafa0a0e7d78251caa436ce3e1e68b19770331321b62709d05642da7"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/values-night/styles.xml",
+      "sha256": "fd62dde66de9da434e896847fc8bfb21a1494e7a2bc352d5755db88abd8c0f18"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/values-v31/styles.xml",
+      "sha256": "85ef315d50ce355b0ddedc21916a6c51fdfe8200eabc018dcd58a63e1409212f"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/values/colors.xml",
+      "sha256": "fdff3bc5e8e19fc4b7a9ede5e14d951457a393e6af8cd1a6ae9050c7fd435b9c"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/values/styles.xml",
+      "sha256": "eeaabcd4628a2859ebf104e7424992c8ee7654f65649c40f7b0bc6c51dc4cc70"
+    },
+    {
+      "path": "mobile/android/app/src/profile/AndroidManifest.xml",
+      "sha256": "b01a4541a8144c15bc617bab7eb267c99fa1476368fbbda5a12cdbf4e316a34c"
+    },
+    {
+      "path": "mobile/ios/Runner/AppDelegate.swift",
+      "sha256": "5806eea2f9d712932d486d4dbb39797e16ff4e91c8687e6d0954f57ea6341531"
+    },
+    {
+      "path": "mobile/ios/Runner/Info.plist",
+      "sha256": "f1823582bc2e20f4aa539f4f51318d4befeaae5681e22f3c605c85133f34bd5e"
+    },
+    {
+      "path": "mobile/lib/app.dart",
+      "sha256": "811c01eeacd2e8e125e2dfe0ce6b0993ddd89a5dc02c6fd29d3e2661414992fd"
+    },
+    {
+      "path": "mobile/lib/core/audio/audio_manifest.dart",
+      "sha256": "de9db2c18116a0c297cdd7228be4853ee4b003515ae01185118e93ec51cdbf9c"
+    },
+    {
+      "path": "mobile/lib/core/audio/audio_preference_scope.dart",
+      "sha256": "53c1913cfeb7b91a80f27777c255d866aa867240a16654c79b2cb1115f1fbd26"
+    },
+    {
+      "path": "mobile/lib/core/audio/audio_providers.dart",
+      "sha256": "2950cfc016c46baab025bd0955f5cacea80b6ba9c1a20d7894deb3796495a4ed"
+    },
+    {
+      "path": "mobile/lib/core/audio/just_audio_transport.dart",
+      "sha256": "fc2affa8c6ea3b174729298cf07faeccebdabf6493e1bd5c265554235ce7030f"
+    },
+    {
+      "path": "mobile/lib/core/audio/offline_audio_service.dart",
+      "sha256": "9e084a7116bebc974a9b1a8f55cc1f327414e0b9608fd6544c0d343b241bfea3"
+    },
+    {
+      "path": "mobile/lib/core/audio/pronunciation_button.dart",
+      "sha256": "d9de17ca9e59653397bb1b4836fe2e98432f374fccd018622dfe136780e678e7"
+    },
+    {
+      "path": "mobile/lib/core/audio/pronunciation_catalog.dart",
+      "sha256": "768459ecefb955ef801c7940bf31691b45e5127b9f0ac1762f2e7820b2991178"
+    },
+    {
+      "path": "mobile/lib/core/content/content_editor.dart",
+      "sha256": "a629962b306a6bd7d7fbc7056239a9eb6e83c3dc96aee8905175fbe5a88ba973"
+    },
+    {
+      "path": "mobile/lib/core/content/content_entry.dart",
+      "sha256": "3d1ff959a21a5c470382d2ad430fbdb09fabaaea437e1fda0573bca4cd583c3d"
+    },
+    {
+      "path": "mobile/lib/core/content/content_json.dart",
+      "sha256": "a9c0ed321b64a3737e886699ef33c4fd98f65a77b3042ae63b57ef9a9726a2bf"
+    },
+    {
+      "path": "mobile/lib/core/content/content_package.dart",
+      "sha256": "b476bc92d1fcf00205a115740ff48cc262a18e65d9dd04973d7379fe6a26fc3d"
+    },
+    {
+      "path": "mobile/lib/core/content/content_providers.dart",
+      "sha256": "1c44027c78cb0e635e9cd00ef70a7b3d5fbed1c3042cab79cdd963575eb1541f"
+    },
+    {
+      "path": "mobile/lib/core/content/content_repository.dart",
+      "sha256": "638c944eaa538425c01c80a659abd0c9e82d08ab18857dc673122513f5d59cc9"
+    },
+    {
+      "path": "mobile/lib/core/content/content_review.dart",
+      "sha256": "c266ae9ad1e704f4ca888386997994d1e93df2bce05c0b7d6ed5037533f90dab"
+    },
+    {
+      "path": "mobile/lib/core/content/content_storage_native.dart",
+      "sha256": "a997e4008339d9924ef0bc0785769af9f7518608a7a2ebecc23311c4b141b77c"
+    },
+    {
+      "path": "mobile/lib/core/content/content_storage_unsupported.dart",
+      "sha256": "f11a05ab22c4db4ea60a6bb48226086e42d30b1091d69e3e322d7a319f5b5701"
+    },
+    {
+      "path": "mobile/lib/core/content/content_storage_web.dart",
+      "sha256": "9ecd71bca28d662ef55e8f4437211ed4c5b280af499bae1175978d66a6da10cb"
+    },
+    {
+      "path": "mobile/lib/core/content/content_storage.dart",
+      "sha256": "4be4e0eb2fe8ee16bc6f13e16ea56f245f32007fb091db6f121618a83368e1ce"
+    },
+    {
+      "path": "mobile/lib/core/content/lesson_matching.dart",
+      "sha256": "f7577f5daddaf792f6b1fb3d8be4eeece87646cc77c41283437770fc57995606"
+    },
+    {
+      "path": "mobile/lib/core/curriculum/curriculum_metadata.dart",
+      "sha256": "6d3e745b98c85fb2b670bb452bc0f99959fe7d783526d375e969341fba8e5b87"
+    },
+    {
+      "path": "mobile/lib/core/curriculum/curriculum_reference.dart",
+      "sha256": "2038055166e6159a1b4230de5ddefbfdf6632a53b83446196471c49d300bda46"
+    },
+    {
+      "path": "mobile/lib/core/curriculum/fidel_catalog.dart",
+      "sha256": "e890e315f46b397caead6747ccb47b536a9d5b4134f2c336d59e89c9fcade58f"
+    },
+    {
+      "path": "mobile/lib/core/curriculum/versioned_fidel_catalog.dart",
+      "sha256": "f9771eee5b640935673e7d88cd9c3a0052f4a1ec89a8063f1c4b0f3266f92162"
+    },
+    {
+      "path": "mobile/lib/core/design/adventure_card.dart",
+      "sha256": "916e2dc518029a815b177a3edacafa44d85f40e1a9f46dcdbb2d5df533cf2651"
+    },
+    {
+      "path": "mobile/lib/core/design/celebration_frame.dart",
+      "sha256": "b572dad8a567f56e7650130e0e75ed7e4cecb81e9323b969538c1b9232928bb4"
+    },
+    {
+      "path": "mobile/lib/core/design/fidel_brand.dart",
+      "sha256": "a84b304e470b719766d100d6fe41d5e1ec22160a7a52fe1e9299041d99bf6eb9"
+    },
+    {
+      "path": "mobile/lib/core/design/fidel_choice_chip.dart",
+      "sha256": "a490410313a817ab679dbc542304c3cc75e5d48feb795e7b614390e51e309c35"
+    },
+    {
+      "path": "mobile/lib/core/design/fidel_icon.dart",
+      "sha256": "82bc1539cac0f991cd014d00240446c23086c3321c8009335545feff1fb3e86a"
+    },
+    {
+      "path": "mobile/lib/core/design/fidel_scene.dart",
+      "sha256": "92c7e99c64ca3e67800890b01dd4d4cb97bcc4713feadf4b6224788c386dfe5f"
+    },
+    {
+      "path": "mobile/lib/core/design/fidel_status_panel.dart",
+      "sha256": "69db5929b6df29f3bff7ebcd0667df9cd7ae31a162025002418e4433960c0a67"
+    },
+    {
+      "path": "mobile/lib/core/design/fidel_theme.dart",
+      "sha256": "6eefa0172d757bf0b34e1a4fc551c2d42a666ed127e4f4d20b546446592ab491"
+    },
+    {
+      "path": "mobile/lib/core/design/mascot.dart",
+      "sha256": "393b774d71e13bfb7075b0fbb5ef3e9bfb6f7b5a32537c1654a414e7aaa0053c"
+    },
+    {
+      "path": "mobile/lib/core/documents/local_document_export_native.dart",
+      "sha256": "d6aebe5ff0dd8f97158c564c84b195caa396f57d1facadedf7c82cfe8a24f93a"
+    },
+    {
+      "path": "mobile/lib/core/documents/local_document_export_web.dart",
+      "sha256": "d07739d185a2ea0e8d4bd9dd015862a02e006dc19577b0e90c1324739e74ed13"
+    },
+    {
+      "path": "mobile/lib/core/documents/local_document_export.dart",
+      "sha256": "02ea3c6bf2f34260469b0856d832752d14aa1d8c8e343fda777927d7fbd3618c"
+    },
+    {
+      "path": "mobile/lib/core/entitlements/lifetime_entitlement.dart",
+      "sha256": "ed48f01d6721370c1ba70fc02553984555c7f03efaf29fae50c6497fa9158ed2"
+    },
+    {
+      "path": "mobile/lib/core/entitlements/lifetime_purchase_controller.dart",
+      "sha256": "58e366191fe18c7d645d4642c78988a78647416ceb7da4ff460650bab15f2889"
+    },
+    {
+      "path": "mobile/lib/core/entitlements/purchase_gateway.dart",
+      "sha256": "a3445a4bcf95f1549d79e8f5aef4ec27766bb6017be7bdde3c20c3deada41a2e"
+    },
+    {
+      "path": "mobile/lib/core/entitlements/purchase_providers.dart",
+      "sha256": "21a523828f18c2ca405dbfc6d815e6582a949e36bd12894ce047973596d89eb1"
+    },
+    {
+      "path": "mobile/lib/core/games/balloon_visual_plan.dart",
+      "sha256": "d178d00522be5be0655a54a0e67ffe9f4f1929f1487a6af92d479fbc7f9da2ce"
+    },
+    {
+      "path": "mobile/lib/core/games/family_train.dart",
+      "sha256": "89bc540b4fef97293b2600efd4a8378dd6fdb16739e0edfade22b28ea5e3be3d"
+    },
+    {
+      "path": "mobile/lib/core/games/framework/game_configuration.dart",
+      "sha256": "f89dc4226382ca963f03fe9914a7c0146e357c220ce1152166e2b5f0bfd41fed"
+    },
+    {
+      "path": "mobile/lib/core/games/framework/game_registry.dart",
+      "sha256": "6cdc27cea3d69604c13beb96779e0bdffd5de2759392ebc0c8a4b147396bc321"
+    },
+    {
+      "path": "mobile/lib/core/games/framework/game_round.dart",
+      "sha256": "ec1df2b355c48578944bb0ebf9a6657837ba7854f5fae6b7e32ee2295c5d8d7d"
+    },
+    {
+      "path": "mobile/lib/core/games/framework/seeded_game_random.dart",
+      "sha256": "ab4e10a826a87eaa4aae1bffe7559ad36b9f7bb89c948aa64ab422310e4c406b"
+    },
+    {
+      "path": "mobile/lib/core/games/matching_game.dart",
+      "sha256": "6223a937e25d44376d411cc89ebede9f7cf01dc96bcb6adfabbee476c8debe02"
+    },
+    {
+      "path": "mobile/lib/core/grownups/grown_up_challenge.dart",
+      "sha256": "a81da145dde783d04b8c4214904eef7625413fa2f1e299b62088017186d3ab7a"
+    },
+    {
+      "path": "mobile/lib/core/grownups/grown_up_gate.dart",
+      "sha256": "461bf4c0321f49be2b5700f036e1ad8e77b6314a28fcc2283207b5daa13ef6a8"
+    },
+    {
+      "path": "mobile/lib/core/journey/journey_controller.dart",
+      "sha256": "69c9f978f3913572b70e43719e7df2d9d58ff0f5ee272802612dce7ade3ba96b"
+    },
+    {
+      "path": "mobile/lib/core/journey/journey_preferences_repository.dart",
+      "sha256": "c37091dc1a96c8ea8ef9be371b91bf7d5b4c079a05549ac88ed41e717efa1091"
+    },
+    {
+      "path": "mobile/lib/core/journey/journey_preferences.dart",
+      "sha256": "975beb177ce54ab4069bd658ec487a70ecd999f22a5418f663b55f60984ec112"
+    },
+    {
+      "path": "mobile/lib/core/learning/durable_evidence.dart",
+      "sha256": "9fb032cb152dd009d772465af5a677cde608887ed1413b920fac14f2ee31c884"
+    },
+    {
+      "path": "mobile/lib/core/learning/evidence_commit_contract.dart",
+      "sha256": "2e38a4901374cbff6f519f73d5c4ea83b88eca813049273420fc79595ef6c386"
+    },
+    {
+      "path": "mobile/lib/core/learning/evidence_game_driver.dart",
+      "sha256": "c20fc24ef192923bfadca18d1f56341e4439f39787cf1af8fe1ed7915e8ac3ed"
+    },
+    {
+      "path": "mobile/lib/core/learning/evidence_providers.dart",
+      "sha256": "c4fea1c902c528d270267247f369601fea8d9de02786be7dfd1aee9aa0707e82"
+    },
+    {
+      "path": "mobile/lib/core/learning/evidence_write_lock.dart",
+      "sha256": "13d893d8912b85e58c2aa1d80aa9d343c139cadee36b76f6678d289a25f1a1b8"
+    },
+    {
+      "path": "mobile/lib/core/learning/learning_evidence_repository.dart",
+      "sha256": "a61ce661377103ed9d86e0a3e449e61aa42970655d66b311f0fe533a30d2688f"
+    },
+    {
+      "path": "mobile/lib/core/learning/learning_evidence.dart",
+      "sha256": "9a3a8d4ae5c9c133486202746f5555ffdc0cdeadb0b84ab2bfca4a79021eafe7"
+    },
+    {
+      "path": "mobile/lib/core/learning/learning_lifecycle.dart",
+      "sha256": "d42620a73b91c90b92eff3876790e68a7939f04a767ca00842d9ec66a07fd91c"
+    },
+    {
+      "path": "mobile/lib/core/localization/fidel_language_scope.dart",
+      "sha256": "e402b1b8abfb6e7c20b86794d73254c049c2fab98475c0c381867eff73542cc3"
+    },
+    {
+      "path": "mobile/lib/core/localization/fidel_strings.dart",
+      "sha256": "3c2df836f1843952a2cbc4d3727fa47962392ff7db95a3f1ab9d11b57762f245"
+    },
+    {
+      "path": "mobile/lib/core/localization/messages.g.dart",
+      "sha256": "a64df0f87b31548c4706c6095e8447ec59df0db4147653e5b5c0db6f79793221"
+    },
+    {
+      "path": "mobile/lib/core/profiles/child_profile.dart",
+      "sha256": "a73514da87170aababa8ca157800d73a547eb53b4133e17165d1d0950644e966"
+    },
+    {
+      "path": "mobile/lib/core/profiles/learning_archive.dart",
+      "sha256": "a66b2a8080ffe331a0877852d5851b5d2e9f2c91fa5ae6c24e56b9a0544875fe"
+    },
+    {
+      "path": "mobile/lib/core/profiles/learning_repository.dart",
+      "sha256": "a6a418d4a9da28d032f45ada37aa93970b51bfdabaea33bba065b1655b52027a"
+    },
+    {
+      "path": "mobile/lib/core/profiles/profile_repository.dart",
+      "sha256": "67ec79cfe8548caecf7b90232f957fbfbc5e325742076fff4e7fad639de63456"
+    },
+    {
+      "path": "mobile/lib/core/progress/adaptive_plan.dart",
+      "sha256": "755b75f090c832bcafa4f81873a236b3ba1ad62e0e0f92a1492e4465cc3046a0"
+    },
+    {
+      "path": "mobile/lib/core/progress/adaptive_policy.dart",
+      "sha256": "4c8bcd2c50cfa6935720a48b8ae4ea483a8789263a21976b3f0663eb619eba94"
+    },
+    {
+      "path": "mobile/lib/core/progress/adventure_progress.dart",
+      "sha256": "2403dbbc5647e1cdd43f4db22b5d9dc2a699094d99f95b87ff75a62a79ee0a35"
+    },
+    {
+      "path": "mobile/lib/core/progress/learning_report.dart",
+      "sha256": "5bbc17ccc7ac80a2dacb9f2c8e45b74639c77bdad4f599f3478745c2a958fb95"
+    },
+    {
+      "path": "mobile/lib/core/progress/mastery.dart",
+      "sha256": "7624ce34a0c8e94c718a8be6a5c94cc02ef8ff589a81ad9e0cd55a0bd6d8854b"
+    },
+    {
+      "path": "mobile/lib/core/progress/matching_recommendations.dart",
+      "sha256": "e26dfe326a72e0963e0d500621640f7ff7e722f1392f3eedf3ea00d782e10e70"
+    },
+    {
+      "path": "mobile/lib/core/progress/practice_plan.dart",
+      "sha256": "a1889447fccafdcabcb92ca10739be8bd368c86c3a6446a2826960585243d6bc"
+    },
+    {
+      "path": "mobile/lib/core/progress/retained_skill_progress.dart",
+      "sha256": "e0e70489589c781d43ec4ad4d4929213143601599edf812a6fceb97840fee970"
+    },
+    {
+      "path": "mobile/lib/core/progress/skill_mastery.dart",
+      "sha256": "b4bcc13b485219e8c24ed62523d0421d3b471118ab907ca78c5c78229b67665a"
+    },
+    {
+      "path": "mobile/lib/core/progress/weekly_learning.dart",
+      "sha256": "c862ef1af56613c4ccfabf1235d7549d7c42534289aa9cc17c640fbd53eb93e2"
+    },
+    {
+      "path": "mobile/lib/core/reading/reading_catalog.dart",
+      "sha256": "bd2b29f759b27a77d18ad18b8c2d34154b32de174b53139948e4ca0505a7535b"
+    },
+    {
+      "path": "mobile/lib/core/reading/vocabulary.dart",
+      "sha256": "970af7a7c4c52e9aa4187049f7917d2e1e698eca58358f7c3ea682d26f0941aa"
+    },
+    {
+      "path": "mobile/lib/core/reading/word_builder.dart",
+      "sha256": "c8ca3dce5d98afb604741a3f523ad77699697a9a14fb095cd6de04faa2bbe412"
+    },
+    {
+      "path": "mobile/lib/core/storage/indexeddb_learning_repository.dart",
+      "sha256": "37854b34d26901f41c8655bd22f944f086d716bf3dd57b8ae66f1a5aa31304fa"
+    },
+    {
+      "path": "mobile/lib/core/storage/learning_repository_factory_native.dart",
+      "sha256": "b1e7c63314ba5e99a1f05a34ad44c039799f1964c342f34e6805e59f39ac22e4"
+    },
+    {
+      "path": "mobile/lib/core/storage/learning_repository_factory_unsupported.dart",
+      "sha256": "c8d8bb07dcc499dc8366d93c6cc95528ca566456acc372524c9a98f2ab297b4a"
+    },
+    {
+      "path": "mobile/lib/core/storage/learning_repository_factory_web.dart",
+      "sha256": "eba8d5165491e0d0231e7edb63da2dfc0309184a8aa6f681ca0b8720fce168e7"
+    },
+    {
+      "path": "mobile/lib/core/storage/learning_repository_factory.dart",
+      "sha256": "ca4b2f325069b7060302bf7723f47d2d14944ee6a10e03f486d4886ab88903a8"
+    },
+    {
+      "path": "mobile/lib/core/storage/profile_database.dart",
+      "sha256": "ae5e5f4764be49b63464aa043f8571312a33bf486d65f03dc3fa9caacd6ac487"
+    },
+    {
+      "path": "mobile/lib/core/storage/profile_providers.dart",
+      "sha256": "0d6a1130eaeda7d732f5c2f72fb8c3a030907344ff31c33d14c3cca9523d2bbd"
+    },
+    {
+      "path": "mobile/lib/core/storage/sqlite_learning_evidence.dart",
+      "sha256": "2a17e4c2ee3faa4b2f050b66fa3f79826605fcc6dfb24bb6a970975afe0025fa"
+    },
+    {
+      "path": "mobile/lib/features/adventure/adventure_providers.dart",
+      "sha256": "fe993a67ef2c92e396dacbac8bd6900ed582613dd4ffb627e4c0516d6b481569"
+    },
+    {
+      "path": "mobile/lib/features/adventure/adventure_screen.dart",
+      "sha256": "8fac8e110478744eb99a2d796237ef50fb178ae6f8239e1354316cb66ed0522a"
+    },
+    {
+      "path": "mobile/lib/features/games/family_train_screen.dart",
+      "sha256": "da3bc20b4896f8f64dd42a269815cfe6401423e7d16559934d222dd85b307063"
+    },
+    {
+      "path": "mobile/lib/features/games/game_evidence_status.dart",
+      "sha256": "020bd01d6082235e7fd87849cb591abf1f62705b867753c09bc70030b09001e6"
+    },
+    {
+      "path": "mobile/lib/features/games/game_lifecycle_controls.dart",
+      "sha256": "b7d91f2a27818d66736db72380bc2ee7ff19cf424c12fb9398fd495949263617"
+    },
+    {
+      "path": "mobile/lib/features/games/game_screen.dart",
+      "sha256": "7984532f611fcd68518eb59afb7e876726c4fd8e1fa919c5ab928c70b693c0d1"
+    },
+    {
+      "path": "mobile/lib/features/games/learner_switch_coordinator.dart",
+      "sha256": "22bbf7e2d2732323098413c13287c389105e69aad0656395af89c35299fc27e5"
+    },
+    {
+      "path": "mobile/lib/features/games/learner_switch_notice.dart",
+      "sha256": "b7f2c19c876a302d4bd41cd10feeb1b5c39fc2e795736a26c7c179ff30231ec4"
+    },
+    {
+      "path": "mobile/lib/features/games/learner_switch_providers.dart",
+      "sha256": "b6b731e0ba8d09b56f56e2106decf188c050fc9aa80e8d51ecd05d8dd191fc30"
+    },
+    {
+      "path": "mobile/lib/features/games/matching_framework_providers.dart",
+      "sha256": "25908c4ba4bbcc02f84e5a07f14af558333c3dad63163c2fb05990f2dedcc1b3"
+    },
+    {
+      "path": "mobile/lib/features/games/personalized_practice.dart",
+      "sha256": "c08e0a10ffa1ab07a78030e900aed3fb91ab96d76b882431b419e9a09a0cb3b4"
+    },
+    {
+      "path": "mobile/lib/features/games/presentation/game_adventure_grid.dart",
+      "sha256": "c96304de027d95b5e2e2f1436c9c61d45f4d83e26d110e2746944d9e2bbefef0"
+    },
+    {
+      "path": "mobile/lib/features/games/presentation/game_presentation_catalog.dart",
+      "sha256": "a89e7c75846614f73117da17f8d94c2d7699d20f10da938e68df5bae4ccd16b3"
+    },
+    {
+      "path": "mobile/lib/features/games/presentation/game_presentation_providers.dart",
+      "sha256": "61128092ef0831ce129ebcf5b7f4073dfb313e3fdc35b7a1af1c000a656a4cf8"
+    },
+    {
+      "path": "mobile/lib/features/home/adventure_home.dart",
+      "sha256": "0ada2f30fa6417df04219dda8850a526c00f83cef7374d6effb5b50ed7d26e94"
+    },
+    {
+      "path": "mobile/lib/features/journey/companion_picker.dart",
+      "sha256": "d7956297d69c96d8ab5c4dbae76b851e6f27329d2f4014c95e3f44b64e77d6a4"
+    },
+    {
+      "path": "mobile/lib/features/journey/journey_landing.dart",
+      "sha256": "ece119c04711621360e1f5970e0e3d2ab90b6d621430f8f6b4c09e4f4a1728f0"
+    },
+    {
+      "path": "mobile/lib/features/library/fidel_library.dart",
+      "sha256": "0d2a7727628dd8fb8baa725302bf474ac44256dbb5b184de4b0668ba823aacb0"
+    },
+    {
+      "path": "mobile/lib/features/profiles/backup_screen.dart",
+      "sha256": "84d97ac8842cd936718828bc9fb4dafd7ddbd3be1d4f50e1675731dd58b69c70"
+    },
+    {
+      "path": "mobile/lib/features/profiles/learning_report_screen.dart",
+      "sha256": "6922f80bd4ab09b99fa070e216e1026c6bb9486e2ba6fcba6aa237d2fabda510"
+    },
+    {
+      "path": "mobile/lib/features/profiles/lifetime_access_screen.dart",
+      "sha256": "106b6b2dd3451cb307345b490be1c1ae02fb7cf452eba58d692ccc00abe5f11a"
+    },
+    {
+      "path": "mobile/lib/features/profiles/local_data_screen.dart",
+      "sha256": "ac2d1c4bf05fce6a1c3247df6ecdd03c141c512258f391897385d62118139417"
+    },
+    {
+      "path": "mobile/lib/features/profiles/profile_screen.dart",
+      "sha256": "010f8975acbd3bc80292ddb41c3a6d39de965446099862778ea11902fc7eb05c"
+    },
+    {
+      "path": "mobile/lib/features/reading/reading_library_controls.dart",
+      "sha256": "facb128d9513fd21c220f21286dba03b8b30ac1f567ad2a1d2c49a4d82cccd86"
+    },
+    {
+      "path": "mobile/lib/features/reading/reading_screen.dart",
+      "sha256": "213374f722db87a00e82cb8f3d162579c9ccd140ec088cc1dfe6c0df2d47eb52"
+    },
+    {
+      "path": "mobile/lib/features/reading/story_forest_screen.dart",
+      "sha256": "4e59ec5587f37ac38371d7c306bee45fb438d03ff1cfe932353f157f9359c44f"
+    },
+    {
+      "path": "mobile/lib/features/reading/word_illustration.dart",
+      "sha256": "376876a4aaa1b1cc11de209f236cb78a9cb410048861d35bb387d6aac6147145"
+    },
+    {
+      "path": "mobile/lib/features/teacher/content_package_screen.dart",
+      "sha256": "9fe87df386f300d76d5986cc47f61987ece85357652743598e97df1802aecb54"
+    },
+    {
+      "path": "mobile/lib/features/teacher/fidel_worksheet.dart",
+      "sha256": "6a99a7e8a4a114364e9ba0907da8f386048e9f2a504bff28ebd7f49e9095198b"
+    },
+    {
+      "path": "mobile/lib/features/teacher/teacher_screen.dart",
+      "sha256": "142575b226dd8048832faf3e75fb2bb793f40f05c9663f2c2f50e0cd913173e3"
+    },
+    {
+      "path": "mobile/lib/main.dart",
+      "sha256": "40c4e8f6f92ea1703c8fb9a89129c418c9250f7e614d0912604623a5bd793ee5"
+    },
+    {
+      "path": "mobile/web/flutter_bootstrap.js",
+      "sha256": "54bc4ea7fc81a944c169ec1a45eede84f91cdc67a4885b76b5c45a3f9d058033"
+    },
+    {
+      "path": "mobile/web/index.html",
+      "sha256": "3d89ba0aecedb09c01ca90e7489f3937dafa18227c6889efb34b6a85f66cba4e"
+    },
+    {
+      "path": "mobile/web/update_advisory.css",
+      "sha256": "5540fef43c36f3de181325e37f60f94af1770c012db258bdc20871b0989fcaef"
+    },
+    {
+      "path": "mobile/web/update_advisory.mjs",
+      "sha256": "4595b114bb9e3fc31aa93b67a448e270bc65e5d242168e7c3858f3a260839a39"
+    }
+  ],
+  "lockSha256": "789168609a0e406ff023c948c3728726ce5858d24568d1e5193b0a37fd04c6bb",
+  "packages": [
+    {
+      "name": "archive",
+      "version": "4.0.9",
+      "archiveSha256": "a96e8b390886ee8abb49b7bd3ac8df6f451c621619f52a26e815fdcf568959ff",
+      "licenseSha256": "32f97d332eae7453ec4079858e6f1d74be85beeb6d3881068b47d02a379cccea",
+      "licenseHeader": "The MIT License\n\nCopyright (c) 2013-2021 Brendan Duncan.\nAll rights reserved.\n",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "async",
+      "version": "2.11.0",
+      "archiveSha256": "947bfcf187f74dbc5e146c9eb9c0f10c9f8b30743e341481c1e2ed3ecc18c20c",
+      "licenseSha256": "ff15faa32a2e638107b7789592b14426162a75ba620044ee2340a20ec6ce5e73",
+      "licenseHeader": "Copyright 2015, the Dart project authors. \n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "audio_session",
+      "version": "0.1.25",
+      "archiveSha256": "2b7fff16a552486d078bfc09a8cde19f426dc6d6329262b684182597bec5b1ac",
+      "licenseSha256": "2568490c678ba27cc8a405238637c4ba76adc632232f05dc1c36cbf59381dba4",
+      "licenseHeader": "MIT License\n\nCopyright (c) 2020 Ryan Heise and the project contributors.\n\nPermission is hereby granted, free of charge, to any person obtaining a copy",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "barcode",
+      "version": "2.2.9",
+      "archiveSha256": "7b6729c37e3b7f34233e2318d866e8c48ddb46c1f7ad01ff7bb2a8de1da2b9f4",
+      "licenseSha256": "cc4d4de0920b0d3912203b5d9aa76728ac4a11087f55da9ea00576db7d1e34e2",
+      "licenseHeader": "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "bidi",
+      "version": "2.0.13",
+      "archiveSha256": "77f475165e94b261745cf1032c751e2032b8ed92ccb2bf5716036db79320637d",
+      "licenseSha256": "55a7db11d87de5d70e7de04e41abec1d25f4f7dc12d67261ed747403a2280d3e",
+      "licenseHeader": "MIT License\n\nCopyright (c) 2020 Mahdi K. Fard\n\nPermission is hereby granted, free of charge, to any person obtaining a copy",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "boolean_selector",
+      "version": "2.1.1",
+      "archiveSha256": "6cfb5af12253eaf2b368f07bacc5a80d1301a071c73360d746b7f2e32d762c66",
+      "licenseSha256": "b71519245009a3b8f126196a5408ec031e216e8e0d985085958c6543f82a8a2a",
+      "licenseHeader": "Copyright 2016, the Dart project authors.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "characters",
+      "version": "1.3.0",
+      "archiveSha256": "04a925763edad70e8443c99234dc3328f442e811f1d8fd1a72f1c8ad0f69a605",
+      "licenseSha256": "0371d1da6a57fb791db29d29b95333429205f51f3cb2eb3a0c12d91838a38744",
+      "licenseHeader": "Copyright 2019, the Dart project authors. \n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "clock",
+      "version": "1.1.1",
+      "archiveSha256": "cb6d7f03e1de671e34607e909a7213e31d7752be4fb66a86d29fe1eb14bfb5cf",
+      "licenseSha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "licenseHeader": "\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "collection",
+      "version": "1.19.0",
+      "archiveSha256": "a1ace0a119f20aabc852d165077c036cd864315bd99b7eaa10a60100341941bf",
+      "licenseSha256": "ff15faa32a2e638107b7789592b14426162a75ba620044ee2340a20ec6ce5e73",
+      "licenseHeader": "Copyright 2015, the Dart project authors. \n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "convert",
+      "version": "3.1.2",
+      "archiveSha256": "b30acd5944035672bc15c6b7a8b47d773e41e2f17de064350988c5d02adb1c68",
+      "licenseSha256": "ad6a71997da90924b2cfb1fb47ec46537f70faf469efe016168794ae45ed6888",
+      "licenseHeader": "Copyright 2015, the Dart project authors.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "crypto",
+      "version": "3.0.8",
+      "archiveSha256": "e3626ae6270383c9e3a549f34c9e4cd26c09ae6a9adaab2bf4737a00340efdc4",
+      "licenseSha256": "ad6a71997da90924b2cfb1fb47ec46537f70faf469efe016168794ae45ed6888",
+      "licenseHeader": "Copyright 2015, the Dart project authors.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "cupertino_icons",
+      "version": "1.0.8",
+      "archiveSha256": "ba631d1c7f7bef6b729a622b7b752645a2d076dba9976925b8f25725a30e1ee6",
+      "licenseSha256": "310d6ab6483280280c9db122bded0a63c09558bc5743720f61dbcbb494db370a",
+      "licenseHeader": "The MIT License (MIT)\n\nCopyright (c) 2016 Vladimir Kharlampidi\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "drift",
+      "version": "2.24.0",
+      "archiveSha256": "76f23535e19a9f2be92f954e74d8802e96f526e5195d7408c1a20f6659043941",
+      "licenseSha256": "31f84e4edff98f0238a5bef1c2ce754e401fbab149782f0ff4dc9b68fd086f75",
+      "licenseHeader": "MIT License\n\nCopyright (c) 2021 Simon Binder\n\nPermission is hereby granted, free of charge, to any person obtaining a copy",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "fake_async",
+      "version": "1.3.1",
+      "archiveSha256": "511392330127add0b769b75a987850d136345d9227c6b94c96a04cf4a391bf78",
+      "licenseSha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "licenseHeader": "\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "ffi",
+      "version": "2.1.3",
+      "archiveSha256": "16ed7b077ef01ad6170a3d0c57caa4a112a38d7a2ed5602e0aca9ca6f3d98da6",
+      "licenseSha256": "0371d1da6a57fb791db29d29b95333429205f51f3cb2eb3a0c12d91838a38744",
+      "licenseHeader": "Copyright 2019, the Dart project authors. \n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "fixnum",
+      "version": "1.1.1",
+      "archiveSha256": "b6dc7065e46c974bc7c5f143080a6764ec7a4be6da1285ececdc37be96de53be",
+      "licenseSha256": "ff0b91d4f3c32b25cb6ec84985e8da89b0ba2a2b2f7eef353cda5e5423a20390",
+      "licenseHeader": "Copyright 2014, the Dart project authors.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "flutter_lints",
+      "version": "5.0.0",
+      "archiveSha256": "5398f14efa795ffb7a33e9b6a08798b26a180edac4ad7db3f231e40f82ce11e1",
+      "licenseSha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9",
+      "licenseHeader": "Copyright 2013 The Flutter Authors. All rights reserved.\n\nRedistribution and use in source and binary forms, with or without modification,\nare permitted provided that the following conditions are met:\n",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "flutter_riverpod",
+      "version": "2.6.1",
+      "archiveSha256": "9532ee6db4a943a1ed8383072a2e3eeda041db5657cdf6d2acecf3c21ecbe7e1",
+      "licenseSha256": "757d9c09a9a2a701144328c0fd596234ea287ff62952b39cd22f9ad4caed1171",
+      "licenseHeader": "MIT License\n\nCopyright (c) 2020 Remi Rousselet\n\nPermission is hereby granted, free of charge, to any person obtaining a copy",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "image",
+      "version": "4.5.4",
+      "archiveSha256": "4e973fcf4caae1a4be2fa0a13157aa38a8f9cb049db6529aa00b4d71abc4d928",
+      "licenseSha256": "f3c17da84e0780e1c334325c73098257c32221d62498ed55ef3c1361904925aa",
+      "licenseHeader": "The MIT License\n\nCopyright (c) 2013-2022 Brendan Duncan.\nAll rights reserved.\n",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "intl",
+      "version": "0.19.0",
+      "archiveSha256": "d6f56758b7d3014a48af9701c085700aac781a92a87a62b1333b46d8879661cf",
+      "licenseSha256": "7e124af6a556f045cb3a20cafbdaa31602ac2c82cbcb3c3b15faaaf514b06028",
+      "licenseHeader": "Copyright 2013, the Dart project authors.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "just_audio",
+      "version": "0.9.46",
+      "archiveSha256": "f978d5b4ccea08f267dae0232ec5405c1b05d3f3cd63f82097ea46c015d5c09e",
+      "licenseSha256": "63ce4443e916b27424700d7fe970003add9f54944daf732f2dbcc1d8caf1bbad",
+      "licenseHeader": "MIT License\n\nCopyright (c) 2019-2020 Ryan Heise and the project contributors.\n\nPermission is hereby granted, free of charge, to any person obtaining a copy",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "just_audio_platform_interface",
+      "version": "4.6.0",
+      "archiveSha256": "2532c8d6702528824445921c5ff10548b518b13f808c2e34c2fd54793b999a6a",
+      "licenseSha256": "2568490c678ba27cc8a405238637c4ba76adc632232f05dc1c36cbf59381dba4",
+      "licenseHeader": "MIT License\n\nCopyright (c) 2020 Ryan Heise and the project contributors.\n\nPermission is hereby granted, free of charge, to any person obtaining a copy",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "just_audio_web",
+      "version": "0.4.16",
+      "archiveSha256": "6ba8a2a7e87d57d32f0f7b42856ade3d6a9fbe0f1a11fabae0a4f00bb73f0663",
+      "licenseSha256": "2568490c678ba27cc8a405238637c4ba76adc632232f05dc1c36cbf59381dba4",
+      "licenseHeader": "MIT License\n\nCopyright (c) 2020 Ryan Heise and the project contributors.\n\nPermission is hereby granted, free of charge, to any person obtaining a copy",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "leak_tracker",
+      "version": "10.0.7",
+      "archiveSha256": "7bb2830ebd849694d1ec25bf1f44582d6ac531a57a365a803a6034ff751d2d06",
+      "licenseSha256": "08a004aa8956c3cf3b24f7f69c966247233953e18e6afaa61191ea47b7eb70f6",
+      "licenseHeader": "Copyright 2022, the Dart project authors.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "leak_tracker_flutter_testing",
+      "version": "3.0.8",
+      "archiveSha256": "9491a714cca3667b60b5c420da8217e6de0d1ba7a5ec322fab01758f6998f379",
+      "licenseSha256": "08a004aa8956c3cf3b24f7f69c966247233953e18e6afaa61191ea47b7eb70f6",
+      "licenseHeader": "Copyright 2022, the Dart project authors.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "leak_tracker_testing",
+      "version": "3.0.1",
+      "archiveSha256": "6ba465d5d76e67ddf503e1161d1f4a6bc42306f9d66ca1e8f079a47290fb06d3",
+      "licenseSha256": "08a004aa8956c3cf3b24f7f69c966247233953e18e6afaa61191ea47b7eb70f6",
+      "licenseHeader": "Copyright 2022, the Dart project authors.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "lints",
+      "version": "5.1.1",
+      "archiveSha256": "c35bb79562d980e9a453fc715854e1ed39e24e7d0297a880ef54e17f9874a9d7",
+      "licenseSha256": "421fe78c3b5df297f8b4ab2c74f2450a274ee6d245a113091f6b9f90570af193",
+      "licenseHeader": "Copyright 2021, the Dart project authors.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "matcher",
+      "version": "0.12.16+1",
+      "archiveSha256": "d2323aa2060500f906aa31a895b4030b6da3ebdcc5619d14ce1aada65cd161cb",
+      "licenseSha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16",
+      "licenseHeader": "Copyright 2014, the Dart project authors. \n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "material_color_utilities",
+      "version": "0.11.1",
+      "archiveSha256": "f7142bb1154231d7ea5f96bc7bde4bda2a0945d2806bb11670e30b850d56bdec",
+      "licenseSha256": "d103f246ef4c18dab8af0c1dcf6a8af884e5cff554da7261a48ac43c17d98f2e",
+      "licenseHeader": "\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "meta",
+      "version": "1.15.0",
+      "archiveSha256": "bdb68674043280c3428e9ec998512fb681678676b3c54e773629ffe74419f8c7",
+      "licenseSha256": "b71519245009a3b8f126196a5408ec031e216e8e0d985085958c6543f82a8a2a",
+      "licenseHeader": "Copyright 2016, the Dart project authors.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "path",
+      "version": "1.9.0",
+      "archiveSha256": "087ce49c3f0dc39180befefc60fdb4acd8f8620e5682fe2476afd0b3688bb4af",
+      "licenseSha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16",
+      "licenseHeader": "Copyright 2014, the Dart project authors. \n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "path_parsing",
+      "version": "1.1.0",
+      "archiveSha256": "883402936929eac138ee0a45da5b0f2c80f89913e6dc3bf77eb65b84b409c6ca",
+      "licenseSha256": "f4fc0fe1e273823b06540b3b948640ff81f3a5c5dc7088972eef662fe450ad77",
+      "licenseHeader": "Copyright (c) 2018 Dan Field\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "path_provider",
+      "version": "2.1.5",
+      "archiveSha256": "50c5dd5b6e1aaf6fb3a78b33f6aa3afca52bf903a8a5298f53101fdaee55bbcd",
+      "licenseSha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9",
+      "licenseHeader": "Copyright 2013 The Flutter Authors. All rights reserved.\n\nRedistribution and use in source and binary forms, with or without modification,\nare permitted provided that the following conditions are met:\n",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "path_provider_android",
+      "version": "2.2.17",
+      "archiveSha256": "d0d310befe2c8ab9e7f393288ccbb11b60c019c6b5afc21973eeee4dda2b35e9",
+      "licenseSha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9",
+      "licenseHeader": "Copyright 2013 The Flutter Authors. All rights reserved.\n\nRedistribution and use in source and binary forms, with or without modification,\nare permitted provided that the following conditions are met:\n",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "path_provider_foundation",
+      "version": "2.4.1",
+      "archiveSha256": "4843174df4d288f5e29185bd6e72a6fbdf5a4a4602717eed565497429f179942",
+      "licenseSha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9",
+      "licenseHeader": "Copyright 2013 The Flutter Authors. All rights reserved.\n\nRedistribution and use in source and binary forms, with or without modification,\nare permitted provided that the following conditions are met:\n",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "path_provider_linux",
+      "version": "2.2.1",
+      "archiveSha256": "f7a1fe3a634fe7734c8d3f2766ad746ae2a2884abe22e241a8b301bf5cac3279",
+      "licenseSha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9",
+      "licenseHeader": "Copyright 2013 The Flutter Authors. All rights reserved.\n\nRedistribution and use in source and binary forms, with or without modification,\nare permitted provided that the following conditions are met:\n",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "path_provider_platform_interface",
+      "version": "2.1.2",
+      "archiveSha256": "88f5779f72ba699763fa3a3b06aa4bf6de76c8e5de842cf6f29e2e06476c2334",
+      "licenseSha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9",
+      "licenseHeader": "Copyright 2013 The Flutter Authors. All rights reserved.\n\nRedistribution and use in source and binary forms, with or without modification,\nare permitted provided that the following conditions are met:\n",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "path_provider_windows",
+      "version": "2.3.0",
+      "archiveSha256": "bd6f00dbd873bfb70d0761682da2b3a2c2fccc2b9e84c495821639601d81afe7",
+      "licenseSha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9",
+      "licenseHeader": "Copyright 2013 The Flutter Authors. All rights reserved.\n\nRedistribution and use in source and binary forms, with or without modification,\nare permitted provided that the following conditions are met:\n",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "pdf",
+      "version": "3.11.3",
+      "archiveSha256": "28eacad99bffcce2e05bba24e50153890ad0255294f4dd78a17075a2ba5c8416",
+      "licenseSha256": "cc4d4de0920b0d3912203b5d9aa76728ac4a11087f55da9ea00576db7d1e34e2",
+      "licenseHeader": "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "petitparser",
+      "version": "6.0.2",
+      "archiveSha256": "c15605cd28af66339f8eb6fbe0e541bfe2d1b72d5825efc6598f3e0a31b9ad27",
+      "licenseSha256": "5fcf06da398e047a219dfbe7f4b39e83720003c971cc8e9ee40d057f979bdd6d",
+      "licenseHeader": "The MIT License\n\nCopyright (c) 2006-2023 Lukas Renggli.\nAll rights reserved.\n",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "platform",
+      "version": "3.1.6",
+      "archiveSha256": "5d6b1b0036a5f331ebc77c850ebc8506cbc1e9416c27e59b439f917a902a4984",
+      "licenseSha256": "143839f62c9b7f88143ea9f688361c27050888acde7696b34e04414bd254fafc",
+      "licenseHeader": "Copyright 2017, the Dart project authors. All rights reserved.\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:\n",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "plugin_platform_interface",
+      "version": "2.1.8",
+      "archiveSha256": "4820fbfdb9478b1ebae27888254d445073732dae3d6ea81f0b7e06d5dedc3f02",
+      "licenseSha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9",
+      "licenseHeader": "Copyright 2013 The Flutter Authors. All rights reserved.\n\nRedistribution and use in source and binary forms, with or without modification,\nare permitted provided that the following conditions are met:\n",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "posix",
+      "version": "6.5.4",
+      "archiveSha256": "613646d076944f3acc125830af935b48d4b8a57a388691547bbfd25b434f4d63",
+      "licenseSha256": "aaf6271abd048deb3125828613f1797b7556472de6c7acd7103bd43e9cb6a84b",
+      "licenseHeader": "MIT License\n\nCopyright (c) 2020 Brett Sutton\n\nPermission is hereby granted, free of charge, to any person obtaining a copy",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "qr",
+      "version": "3.0.3",
+      "archiveSha256": "2c0189dca64a3ab08dda7acd7911c89af2374f08eb4eaded3e8ef4609f3b9c8b",
+      "licenseSha256": "1d6c0bc8208cd835577eeb9195dc646f092728b62803abd60c404d984524abf7",
+      "licenseHeader": "Copyright 2014, the Dart QR project authors. All rights reserved.\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:\n",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "riverpod",
+      "version": "2.6.1",
+      "archiveSha256": "59062512288d3056b2321804332a13ffdd1bf16df70dcc8e506e411280a72959",
+      "licenseSha256": "757d9c09a9a2a701144328c0fd596234ea287ff62952b39cd22f9ad4caed1171",
+      "licenseHeader": "MIT License\n\nCopyright (c) 2020 Remi Rousselet\n\nPermission is hereby granted, free of charge, to any person obtaining a copy",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "rxdart",
+      "version": "0.28.0",
+      "archiveSha256": "5c3004a4a8dbb94bd4bf5412a4def4acdaa12e12f269737a5751369e12d1a962",
+      "licenseSha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "licenseHeader": "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "source_span",
+      "version": "1.10.0",
+      "archiveSha256": "53e943d4206a5e30df338fd4c6e7a077e02254531b138a15aec3bd143c1a8b3c",
+      "licenseSha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16",
+      "licenseHeader": "Copyright 2014, the Dart project authors. \n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "sqlite3",
+      "version": "2.7.4",
+      "archiveSha256": "32b632dda27d664f85520093ed6f735ae5c49b5b75345afb8b19411bc59bb53d",
+      "licenseSha256": "67e5d73a3a0c6e41f33d688a672b1161bf7f16e04da9ae48a7a14f1ba7436a4d",
+      "licenseHeader": "MIT License\n\nCopyright (c) 2020 Simon Binder\n\nPermission is hereby granted, free of charge, to any person obtaining a copy",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "sqlite3_flutter_libs",
+      "version": "0.5.30",
+      "archiveSha256": "57fafacd815c981735406215966ff7caaa8eab984b094f52e692accefcbd9233",
+      "licenseSha256": "67e5d73a3a0c6e41f33d688a672b1161bf7f16e04da9ae48a7a14f1ba7436a4d",
+      "licenseHeader": "MIT License\n\nCopyright (c) 2020 Simon Binder\n\nPermission is hereby granted, free of charge, to any person obtaining a copy",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "stack_trace",
+      "version": "1.12.0",
+      "archiveSha256": "9f47fd3630d76be3ab26f0ee06d213679aa425996925ff3feffdec504931c377",
+      "licenseSha256": "ff0b91d4f3c32b25cb6ec84985e8da89b0ba2a2b2f7eef353cda5e5423a20390",
+      "licenseHeader": "Copyright 2014, the Dart project authors.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "state_notifier",
+      "version": "1.0.0",
+      "archiveSha256": "b8677376aa54f2d7c58280d5a007f9e8774f1968d1fb1c096adcb4792fba29bb",
+      "licenseSha256": "757d9c09a9a2a701144328c0fd596234ea287ff62952b39cd22f9ad4caed1171",
+      "licenseHeader": "MIT License\n\nCopyright (c) 2020 Remi Rousselet\n\nPermission is hereby granted, free of charge, to any person obtaining a copy",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "stream_channel",
+      "version": "2.1.2",
+      "archiveSha256": "ba2aa5d8cc609d96bbb2899c28934f9e1af5cddbd60a827822ea467161eb54e7",
+      "licenseSha256": "ff15faa32a2e638107b7789592b14426162a75ba620044ee2340a20ec6ce5e73",
+      "licenseHeader": "Copyright 2015, the Dart project authors. \n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "string_scanner",
+      "version": "1.3.0",
+      "archiveSha256": "688af5ed3402a4bde5b3a6c15fd768dbf2621a614950b17f04626c431ab3c4c3",
+      "licenseSha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16",
+      "licenseHeader": "Copyright 2014, the Dart project authors. \n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "synchronized",
+      "version": "3.3.0+3",
+      "archiveSha256": "69fe30f3a8b04a0be0c15ae6490fc859a78ef4c43ae2dd5e8a623d45bfcf9225",
+      "licenseSha256": "6d07c6bb60afb906049d507e19fcc4c6b59e35c0dd0f8a7302e87b3fb0576900",
+      "licenseHeader": "MIT License\n\nCopyright (c) 2016, Alexandre Roux Tekartik.\n\nPermission is hereby granted, free of charge, to any person obtaining a copy",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "term_glyph",
+      "version": "1.2.1",
+      "archiveSha256": "a29248a84fbb7c79282b40b8c72a1209db169a2e0542bce341da992fe1bc7e84",
+      "licenseSha256": "ea97a7558a7bd7cee4e2355f7529e3cbebb0dcbb546ddb9a90f10c9eb6b08da5",
+      "licenseHeader": "Copyright 2017, the Dart project authors. \n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "test_api",
+      "version": "0.7.3",
+      "archiveSha256": "664d3a9a64782fcdeb83ce9c6b39e78fd2971d4e37827b9b06c3aa1edc5e760c",
+      "licenseSha256": "ff1b9f0df9036c04be424b1e3ce12789bea880ad5ffc3a48e069ae2d40a087a4",
+      "licenseHeader": "Copyright 2018, the Dart project authors. \n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "typed_data",
+      "version": "1.4.0",
+      "archiveSha256": "f9049c039ebfeb4cf7a7104a675823cd72dba8297f264b6637062516699fa006",
+      "licenseSha256": "ff15faa32a2e638107b7789592b14426162a75ba620044ee2340a20ec6ce5e73",
+      "licenseHeader": "Copyright 2015, the Dart project authors. \n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "uuid",
+      "version": "4.7.0",
+      "archiveSha256": "83dbef912bd344d484f1fabbde8e38e83c81b1a78d77f15d22017325e12ba013",
+      "licenseSha256": "ad3e5523e51004e94ba9ce728805b1b4242dbccdb65e62b523800e35a8a7cfdc",
+      "licenseHeader": "Copyright (c) 2021 Yulian Kuncheff\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "vector_math",
+      "version": "2.1.4",
+      "archiveSha256": "80b3257d1492ce4d091729e3a67a60407d227c27241d6927be0130c98e741803",
+      "licenseSha256": "b5d856a1e27e9ebea4957fc3526f1c65782a04894b113c6b3b0fb1321dbdec55",
+      "licenseHeader": "Copyright 2015, Google Inc. All rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "vm_service",
+      "version": "14.3.0",
+      "archiveSha256": "f6be3ed8bd01289b34d679c2b62226f63c0e69f9fd2e50a6b3c1c729a961041b",
+      "licenseSha256": "ad6a71997da90924b2cfb1fb47ec46537f70faf469efe016168794ae45ed6888",
+      "licenseHeader": "Copyright 2015, the Dart project authors.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "web",
+      "version": "1.1.1",
+      "archiveSha256": "868d88a33d8a87b18ffc05f9f030ba328ffefba92d6c127917a2ba740f9cfe4a",
+      "licenseSha256": "aa913ff50d7542eb8cc35b9f48a80928ac6819ba9057f85d424655e3e8dc271c",
+      "licenseHeader": "Copyright 2023, the Dart project authors.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "xdg_directories",
+      "version": "1.1.0",
+      "archiveSha256": "7a3f37b05d989967cdddcbb571f1ea834867ae2faa29725fd085180e0883aa15",
+      "licenseSha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9",
+      "licenseHeader": "Copyright 2013 The Flutter Authors. All rights reserved.\n\nRedistribution and use in source and binary forms, with or without modification,\nare permitted provided that the following conditions are met:\n",
+      "review": "manual-review-required"
+    },
+    {
+      "name": "xml",
+      "version": "6.5.0",
+      "archiveSha256": "b015a8ad1c488f66851d762d3090a21c600e479dc75e68328c52774040cf9226",
+      "licenseSha256": "5fcf06da398e047a219dfbe7f4b39e83720003c971cc8e9ee40d057f979bdd6d",
+      "licenseHeader": "The MIT License\n\nCopyright (c) 2006-2023 Lukas Renggli.\nAll rights reserved.\n",
+      "review": "manual-review-required"
+    }
+  ],
+  "assets": [
+    {
+      "path": "mobile/assets/fonts/CupertinoIcons-MIT.txt",
+      "bytes": 1086,
+      "sha256": "310d6ab6483280280c9db122bded0a63c09558bc5743720f61dbcbb494db370a",
+      "review": "provenance-and-license-review-required"
+    },
+    {
+      "path": "mobile/assets/fonts/NotoSansEthiopic-700.ttf",
+      "bytes": 365316,
+      "sha256": "dcd2194308a22136f931c3665bbba652bd4d71b1bc33be9c7aabddaddc8ce05d",
+      "review": "provenance-and-license-review-required"
+    },
+    {
+      "path": "mobile/assets/fonts/NotoSansEthiopic-OFL.txt",
+      "bytes": 4383,
+      "sha256": "08aab522c9ac9c757a15fcbf6c37b9ff808d6732cae4832778adf707ffe89891",
+      "review": "provenance-and-license-review-required"
+    },
+    {
+      "path": "mobile/assets/fonts/NotoSansEthiopic.ttf",
+      "bytes": 365364,
+      "sha256": "6d66ffc7a4a33f95d56df3c02417083d14f2bfd1f7b4c50ebcdcda3d3f89ea9c",
+      "review": "provenance-and-license-review-required"
+    },
+    {
+      "path": "mobile/assets/fonts/Nunito-600.ttf",
+      "bytes": 125536,
+      "sha256": "1506fc96971e84d1a4ca89f0d1157a881b9ce217bbfa05d2b3c9e3c8f6723091",
+      "review": "provenance-and-license-review-required"
+    },
+    {
+      "path": "mobile/assets/fonts/Nunito-700.ttf",
+      "bytes": 125464,
+      "sha256": "1a025dfce6e6e03bbe31ba82277ec5ed96df8b8dd58b3df6267269490b90b1dc",
+      "review": "provenance-and-license-review-required"
+    },
+    {
+      "path": "mobile/assets/fonts/Nunito-800.ttf",
+      "bytes": 125416,
+      "sha256": "c5776505c7b3df3c3ca763477b795d6bbc6517760bede0462ab77d1fb44954a6",
+      "review": "provenance-and-license-review-required"
+    },
+    {
+      "path": "mobile/assets/fonts/Nunito-900.ttf",
+      "bytes": 125376,
+      "sha256": "9caa6d5464d4438c3092a05d47952099e208862cacd5f655acb64012a1a15e78",
+      "review": "provenance-and-license-review-required"
+    },
+    {
+      "path": "mobile/assets/fonts/Nunito-OFL.txt",
+      "bytes": 4384,
+      "sha256": "ee9491ad3ea5d390878695bd6cce49beb3cacd5c4312f8ab574b541e9f7afa21",
+      "review": "provenance-and-license-review-required"
+    },
+    {
+      "path": "mobile/assets/fonts/Nunito.ttf",
+      "bytes": 125528,
+      "sha256": "9ecbdba35fa74f10a1a916c31649b802a12deb9e66c7b1fe4650afcfd4d16971",
+      "review": "provenance-and-license-review-required"
+    },
+    {
+      "path": "mobile/assets/fonts/SOURCES.md",
+      "bytes": 2239,
+      "sha256": "1a20fe47b4c21a23667849ff18da237432e3a964bd608745e2223c8fa8e536bd",
+      "review": "provenance-and-license-review-required"
+    },
+    {
+      "path": "mobile/assets/mascots/anbessa.webp",
+      "bytes": 37994,
+      "sha256": "2a789415e4f770e234cd351247c4711a9ab43f40945787d00b6f233d0a3147ae",
+      "review": "provenance-and-license-review-required"
+    },
+    {
+      "path": "mobile/assets/mascots/buna.webp",
+      "bytes": 44014,
+      "sha256": "48dd203a6ea31865fdc3b31d7cfbe4d597abf066161a9177128bc837966046a9",
+      "review": "provenance-and-license-review-required"
+    },
+    {
+      "path": "mobile/assets/mascots/tera.webp",
+      "bytes": 31554,
+      "sha256": "a31ddeb2538ac8327310cebfc9f7f6eb37306b864a30d03bbfb20dc5ccdd6735",
+      "review": "provenance-and-license-review-required"
+    },
+    {
+      "path": "mobile/assets/README.md",
+      "bytes": 861,
+      "sha256": "5d38585b4291dec201cfc1c05c2d8a28d47e3dad30fa6565e4d3b9cef5e52b05",
+      "review": "provenance-and-license-review-required"
+    }
+  ],
+  "findings": [],
+  "observations": {
+    "androidOsBackupAllowed": true,
+    "iosBackupPolicy": "Application Support normally eligible; owner approval and device validation recorded separately",
+    "debugNetworkPermission": true,
+    "productionPurchaseGateway": "See source evidence; default unavailable is not store verification"
+  },
+  "limits": [
+    "Tripwires do not prove absence of all network behavior or embedded secrets",
+    "Dart/native tripwires and web source hashes; loader policy and runtime requests have separate checks",
+    "Native/Flutter/OS dependencies and actual release binaries require separate review",
+    "License headers/hashes are inventory, not license approval",
+    "No legal compliance or store-readiness determination"
+  ]
+}

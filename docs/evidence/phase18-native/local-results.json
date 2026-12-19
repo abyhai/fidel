@@ -1,0 +1,15 @@
+{
+  "sourceCandidate": "9f2e905a5bd61b71819cfc44a4b00f35020488f0",
+  "analysis": "passed",
+  "vmTestsPassed": 669,
+  "chromeTestsPassed": 377,
+  "edgeTestsPassed": 377,
+  "nodeTestsPassed": 90,
+  "formattedDartFiles": 238,
+  "nativeIntegration": "pending actual simulator execution",
+  "physicalDevices": "not run",
+  "educatorReview": "not supplied",
+  "familyBeta": "not run",
+  "lockArtifactId": 17261748920,
+  "lockProducerRun": 50378899527
+}

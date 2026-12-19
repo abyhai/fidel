@@ -1,3 +1,4 @@
+import 'package:fidel_kids/core/localization/fidel_strings.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -144,19 +145,17 @@ class _PronunciationButtonState extends ConsumerState<PronunciationButton> {
                   : () => _play(asset, capturedOwner, generation, glyph),
           icon: FidelIcon(playing ? FidelIconType.close : FidelIconType.sound),
           label: Text(loading
-              ? (am ? 'በመጫን ላይ…' : 'Loading…')
+              ? (FidelStrings(am).message('s_cf6006bcaad8'))
               : playing
-                  ? (am ? 'አቁም' : 'Stop')
-                  : (am ? 'አዳምጥ' : 'Listen')),
+                  ? (FidelStrings(am).message('s_b21946a46378'))
+                  : (FidelStrings(am).message('s_96c0329304b4'))),
         ),
-        if (asset == null) Text(am ? 'ድምፅ በቅርቡ' : 'Recording coming soon'),
-        if (!enabled) Text(am ? 'ድምፅ ጠፍቷል' : 'Sound is off'),
+        if (asset == null) Text(FidelStrings(am).message('s_75ed02b8176d')),
+        if (!enabled) Text(FidelStrings(am).message('s_a80e75638c16')),
         if (failed)
           Text(state.failure == OfflineAudioFailure.stopFailed
-              ? (am
-                  ? 'ድምፅ አይገኝም። እንደገና ለመሞከር መተግበሪያውን እንደገና ክፈት።'
-                  : 'Audio is unavailable. Reopen the app to try again.')
-              : (am ? 'እንደገና ሞክር' : 'Audio unavailable. Try again.')),
+              ? (FidelStrings(am).message('s_5caf9b5a4f7d'))
+              : (FidelStrings(am).message('s_293772a60392'))),
       ]),
     );
   }
