@@ -99,8 +99,7 @@ class _FoodPainter extends CustomPainter {
         for (var i = 0; i < 12; i++) {
           final width = item == LifeItem.beans ? 10.0 : 6.0;
           final height = item == LifeItem.rice ? 9.0 : 5.0;
-          oval(12 + (i % 4) * 10.0, 19 + (i ~/ 4) * 7.0, width, height,
-              color);
+          oval(12 + (i % 4) * 10.0, 19 + (i ~/ 4) * 7.0, width, height, color);
         }
     }
     canvas.restore();

@@ -58,9 +58,8 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
     final profile = ref.watch(journeyProvider).snapshot?.activeProfile;
     final busy = ref.watch(learningStorageBusyProvider);
     final view = ref.watch(adventureViewProvider).asData?.value;
-    final savedStars = view?.profile.id == widget.profile.id
-        ? view!.rewards.stars
-        : 0;
+    final savedStars =
+        view?.profile.id == widget.profile.id ? view!.rewards.stars : 0;
     final unavailable = retired ||
         profile?.id != widget.profile.id ||
         profile?.ageBand != widget.profile.ageBand;
@@ -76,11 +75,8 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
                     child: Text(tr('life.learner_changed')),
                   )
                 : ListView(
-                    key: ValueKey((
-                      play.mission?.id,
-                      play.stepIndex,
-                      play.finished
-                    )),
+                    key: ValueKey(
+                        (play.mission?.id, play.stepIndex, play.finished)),
                     padding: const EdgeInsets.all(20),
                     children: [
                       _rewards(
@@ -119,9 +115,8 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
               Text(tr('life.reward_rule')),
               const SizedBox(height: 8),
               LinearProgressIndicator(
-                value: ((play.stars + savedStars) / 6)
-                    .clamp(0.0, 1.0)
-                    .toDouble(),
+                value:
+                    ((play.stars + savedStars) / 6).clamp(0.0, 1.0).toDouble(),
               ),
             ],
           ),

@@ -72,13 +72,14 @@ void main() {
               child: child!,
             ),
             home: LifePlayScreen(
-              profile: ChildProfile(
-                  id: 'test-explorer', ageBand: AgeBand.preschool),
+              profile:
+                  ChildProfile(id: 'test-explorer', ageBand: AgeBand.preschool),
               amharic: amharic,
             ),
           )));
       await tester.pumpAndSettle();
-      await tapLife(tester, find.byKey(const ValueKey('life-mission-breakfast')));
+      await tapLife(
+          tester, find.byKey(const ValueKey('life-mission-breakfast')));
       await tapLife(tester, find.byKey(const ValueKey('life-choice-rice')));
       await tapLife(tester, find.byKey(const ValueKey('life-choice-oats')));
       expect(tester.takeException(), isNull);

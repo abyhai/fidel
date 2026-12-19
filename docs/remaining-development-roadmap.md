@@ -29,3 +29,7 @@ Phases 00–04 are accepted through [PR #30](https://github.com/abyhai/fidel/pul
 
 ## Reusable prompts
 See [agent workflow prompts](prompts/agent-workflows.md). Update implementation-status.md with exact commits, evidence, blockers and next phase after every milestone.
+
+## Owner-directed life-skills play expansion
+
+The [Little Life Adventures roadmap](little-life-adventures.md) extends the existing Fidel literacy program with age-appropriate cooking, manners, technology, creative play, STEM and reward-based exploration. Its initial playable slice and separate durable reward milestone must preserve existing learner data, assessed mastery and release gates. Follow the ordered, individually reviewed slices in that document alongside the original incomplete phases.
