@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-18 — Responsive adventure map and authorized integration
+
+- Centered wide map content, restored original scene proportions and rounded clipping, and made quests/collectibles adapt to width and text size.
+- Added wide/landscape bilingual regressions and actual desktop/phone captures. Recorded the owner's authorization to integrate PRs47–64 with the layout fix; commercial/device/human release gates remain open.
+
 ## 2026-12-18 — Native maintenance assessment
 
 - Verified published SQLite/Drift SDK constraints and documented the coordinated migration scope, data-preservation checks and remaining exact-binary/security review.

@@ -1,6 +1,10 @@
 # Implementation status
 
-Current accepted main is `a87b85e10beb5e491395b6397dcba88513657130`. Post-Phase11 engineering remains in the reviewable PR stack; [exact SHAs, actual validation and blockers](phases-12-19-handoff.md) distinguish it from merged main and release acceptance.
+The owner authorized integrating the post-Phase11 review stack with the
+[responsive adventure layout](adventure-map-layout.md). The earlier accepted
+main baseline was `a87b85e10beb5e491395b6397dcba88513657130`.
+[Exact source SHAs, validation and blockers](phases-12-19-handoff.md) preserve
+the distinction between engineering integration and release acceptance.
 
 Phases 00–04 are accepted through PRs #23/#24/#25/#26/#28/#29/[#30](https://github.com/abyhai/fidel/pull/30). The earlier framework foundation was `a9acee69fa1d79a7f3c185b78dd4d34ef83617c5`, including audio #32, framework #31, all four consumers #33/#36, explicit lifecycle API #35, browser guidance #34, visible controls #37 and live registry discovery #38. The Phase 05 reference foundation merged in #27; educational approval remains separate. OS-managed backups and 90-day detailed history followed by summaries are [owner-approved](privacy-decisions.md). Accepted in [PR #40](https://github.com/abyhai/fidel/pull/40), merged as `2ffc20609d4aedca48ec45df28446c55cc36661b`, after all six exact-head checks: 531 native tests, 277 each in Chrome/Edge with full activity/switch/offline walkthroughs, Android build and 3/3 iOS tests. Premium UI and existing local data are preserved. HTML ChoiceChip selected-state ARIA and physical-device/human accessibility QA remain documented limitations. Completion records acceptance, not a release-readiness percentage.
 

@@ -1,8 +1,9 @@
 # Phases 12–19 engineering and acceptance handoff
 
-Accepted main remains `a87b85e10beb5e491395b6397dcba88513657130`. The following
-work is in reviewable, stacked PRs and has not been merged. Review in the order
-shown; PR59 precedes PR58, followed by the compatible-library PR61. Exact check snapshots are in
+The earlier main baseline was `a87b85e10beb5e491395b6397dcba88513657130`.
+The owner authorized [integrating the reviewed stack and responsive layout](adventure-map-layout.md).
+The following table preserves original review sources; PR59 precedes PR58,
+followed by compatible-library PR61 and documentation PR60. Exact check snapshots are in
 [engineering evidence](evidence/phases12-19/engineering-pr-checks.json).
 
 | Phase / PR | Source SHA | Delivered engineering |

@@ -13,7 +13,7 @@ and daily suggestions. [Adventure quests](docs/adventure-quests.md) add optional
 daily goals and deterministic keepsakes earned only from completed activities.
 Educational review and physical-device/release gates remain separate.
 
-The [Phases12–19 handoff](docs/phases-12-19-handoff.md) records the unmerged
+The [Phases12–19 handoff](docs/phases-12-19-handoff.md) records the phased
 review stack, exact source SHAs, actual native/browser results and remaining
 commercial/content/device approvals. Draft legal materials name the
 owner-supplied operator, Kids Technology Inc.; they remain unpublished.

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fidel_kids/core/design/fidel_theme.dart';
+import 'package:fidel_kids/core/design/fidel_scene.dart';
 import 'package:fidel_kids/core/journey/journey_controller.dart';
 import 'package:fidel_kids/core/learning/evidence_providers.dart';
 import 'package:fidel_kids/core/profiles/child_profile.dart';
@@ -12,11 +13,96 @@ import 'package:fidel_kids/core/storage/profile_providers.dart';
 import 'package:fidel_kids/features/adventure/adventure_screen.dart';
 import 'package:fidel_kids/features/adventure/adventure_providers.dart';
 import 'package:fidel_kids/features/games/personalized_practice.dart';
+import 'package:fidel_kids/features/games/family_train_screen.dart';
 import 'support/journey_app_fixture.dart';
 import 'support/adventure_fixture.dart';
 import 'support/fault_learning_repository.dart';
 
 void main() {
+  for (final amharic in [false, true]) {
+    for (final textScale in [1.0, 2.0]) {
+      testWidgets(
+          'wide map keeps readable cards and original scenery proportions, Amharic $amharic, scale $textScale',
+          (tester) async {
+        await tester.binding.setSurfaceSize(const Size(2560, 1440));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        final repository = await readyJourneyRepository(amharic: amharic);
+        final before = (await repository.exportArchive()).encode();
+        await tester.pumpWidget(journeyApp(repository,
+            child: MaterialApp(
+                theme: fidelTheme(),
+                builder: (context, child) => MediaQuery(
+                    data: MediaQuery.of(context).copyWith(
+                        textScaler: TextScaler.linear(textScale),
+                        disableAnimations: true),
+                    child: child!),
+                home: AdventureScreen(amharic: amharic))));
+        await tester.pumpAndSettle();
+        final mountain = find.byKey(const ValueKey('adventure-world-mountain'));
+        await tester.scrollUntilVisible(mountain, 240);
+        expect(
+            tester
+                .getSize(find.byKey(const PageStorageKey('adventure-map')))
+                .width,
+            lessThanOrEqualTo(1200));
+        for (final world in FidelWorld.values) {
+          final card = find.byKey(ValueKey('adventure-world-${world.name}'));
+          final bounds = tester.getRect(card);
+          expect(bounds.left, greaterThanOrEqualTo(680));
+          expect(bounds.right, lessThanOrEqualTo(1880));
+          expect(bounds.width, lessThan(600));
+          final scene =
+              find.descendant(of: card, matching: find.byType(FidelScene));
+          final size = tester.getSize(scene);
+          expect(size.width / size.height, closeTo(440 / 290, .001));
+          expect(tester.widget<Card>(card).clipBehavior, Clip.antiAlias);
+        }
+        if (textScale == 1) {
+          expect(
+              tester.getSize(mountain).height,
+              tester
+                  .getSize(find.byKey(const ValueKey('adventure-world-island')))
+                  .height);
+        }
+        expect(tester.takeException(), isNull);
+        expect((await repository.exportArchive()).encode(), before);
+        await tester.pumpWidget(const SizedBox.shrink());
+      });
+    }
+
+    testWidgets(
+        'short landscape map keeps Explore reachable at 200%, Amharic $amharic',
+        (tester) async {
+      await tester.binding.setSurfaceSize(const Size(800, 360));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final repository = await readyJourneyRepository(amharic: amharic);
+      await tester.pumpWidget(journeyApp(repository,
+          child: MaterialApp(
+              theme: fidelTheme(),
+              builder: (context, child) => MediaQuery(
+                  data: MediaQuery.of(context).copyWith(
+                      textScaler: const TextScaler.linear(2),
+                      disableAnimations: true),
+                  child: child!),
+              home: AdventureScreen(amharic: amharic))));
+      await tester.pumpAndSettle();
+      final mountain = find.byKey(const ValueKey('adventure-world-mountain'));
+      await tester.scrollUntilVisible(mountain, 200);
+      final explore = find.descendant(
+          of: mountain,
+          matching:
+              find.widgetWithText(TextButton, amharic ? 'ተጫወት' : 'Explore'));
+      await tester.ensureVisible(explore);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(tester.getRect(explore).bottom, lessThanOrEqualTo(360));
+      await tester.tap(explore);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.byType(FamilyTrainScreen), findsOneWidget);
+      await tester.pumpWidget(const SizedBox.shrink());
+    });
+  }
   testWidgets(
       'storage failure shows retry without fake zero rewards; explicit retry recovers',
       (tester) async {

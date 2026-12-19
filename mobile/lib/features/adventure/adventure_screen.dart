@@ -100,65 +100,84 @@ class AdventureScreen extends ConsumerWidget {
                           },
                     child: Text(tr('s_517826a5aef0'))),
               ),
-          data: (data) =>
-              data == null || data.profile.id != ref.watch(activeChildProvider)
-                  ? FidelStatusPanel(message: tr('s_12bc4b270eaa'))
-                  : ListView(
-                      key: const PageStorageKey('adventure-map'),
-                      padding: const EdgeInsets.all(20),
-                      children: [
-                          Text(
-                              tr('s_6d0b3c9c51f2', [
-                                ref
-                                        .watch(journeyProvider)
-                                        .snapshot!
-                                        .profiles
-                                        .indexWhere(
-                                            (p) => p.id == data.profile.id) +
-                                    1
-                              ]),
-                              style: Theme.of(context).textTheme.titleMedium),
-                          const SizedBox(height: 12),
-                          _companion(context, ref, data),
-                          const SizedBox(height: 20),
-                          Text(tr('s_569d94912892'),
-                              style: Theme.of(context).textTheme.titleLarge),
-                          Text(tr('s_2b919afc1167')),
-                          const SizedBox(height: 12),
-                          for (final quest in data.quests)
-                            _quest(context, ref, data, quest),
-                          const SizedBox(height: 20),
-                          Text(
-                              tr('s_08d4e388170b',
-                                  [data.rewards.collectibles.length]),
-                              style: Theme.of(context).textTheme.titleLarge),
-                          Text(tr('s_3c36fb3457a5')),
-                          const SizedBox(height: 12),
-                          _worlds(context, ref, data),
-                          const SizedBox(height: 24),
-                          Text(tr('s_c5a0e2fd0eef'),
-                              style: Theme.of(context).textTheme.titleLarge),
-                          const SizedBox(height: 12),
-                          _collectibles(context, data),
-                          const SizedBox(height: 24),
-                          Text(tr('s_d0e0b59dd1d3'),
-                              style: Theme.of(context).textTheme.titleLarge),
-                          for (final badge in [
-                            ('first-adventure', tr('s_f87c53cec15a')),
-                            ('three-world-explorer', tr('s_3b3ccb44431f')),
-                            ('returning-explorer', tr('s_17477335aec2'))
-                          ])
-                            ListTile(
-                                leading: FidelIcon(
-                                    data.rewards.badges.contains(badge.$1)
-                                        ? FidelIconType.check
-                                        : FidelIconType.spark),
-                                title: Text(badge.$2),
-                                subtitle: Text(
-                                    data.rewards.badges.contains(badge.$1)
-                                        ? tr('s_c32db65a888e')
-                                        : tr('s_d487c6b26639'))),
-                        ])),
+          data: (data) => data == null ||
+                  data.profile.id != ref.watch(activeChildProvider)
+              ? FidelStatusPanel(message: tr('s_12bc4b270eaa'))
+              : SafeArea(
+                  child: Center(
+                      child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 1160),
+                          child: ListView(
+                              key: const PageStorageKey('adventure-map'),
+                              padding: const EdgeInsets.all(20),
+                              children: [
+                                Text(
+                                    tr('s_6d0b3c9c51f2', [
+                                      ref
+                                              .watch(journeyProvider)
+                                              .snapshot!
+                                              .profiles
+                                              .indexWhere((p) =>
+                                                  p.id == data.profile.id) +
+                                          1
+                                    ]),
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleMedium),
+                                const SizedBox(height: 12),
+                                _companion(context, ref, data),
+                                const SizedBox(height: 20),
+                                Text(tr('s_569d94912892'),
+                                    style:
+                                        Theme.of(context).textTheme.titleLarge),
+                                Text(tr('s_2b919afc1167')),
+                                const SizedBox(height: 12),
+                                _AdventureGrid(
+                                  minTileWidth: 320,
+                                  maxColumns: 3,
+                                  children: [
+                                    for (final quest in data.quests)
+                                      _quest(context, ref, data, quest),
+                                  ],
+                                ),
+                                const SizedBox(height: 20),
+                                Text(
+                                    tr('s_08d4e388170b',
+                                        [data.rewards.collectibles.length]),
+                                    style:
+                                        Theme.of(context).textTheme.titleLarge),
+                                Text(tr('s_3c36fb3457a5')),
+                                const SizedBox(height: 12),
+                                _worlds(context, ref, data),
+                                const SizedBox(height: 24),
+                                Text(tr('s_c5a0e2fd0eef'),
+                                    style:
+                                        Theme.of(context).textTheme.titleLarge),
+                                const SizedBox(height: 12),
+                                _collectibles(context, data),
+                                const SizedBox(height: 24),
+                                Text(tr('s_d0e0b59dd1d3'),
+                                    style:
+                                        Theme.of(context).textTheme.titleLarge),
+                                for (final badge in [
+                                  ('first-adventure', tr('s_f87c53cec15a')),
+                                  (
+                                    'three-world-explorer',
+                                    tr('s_3b3ccb44431f')
+                                  ),
+                                  ('returning-explorer', tr('s_17477335aec2'))
+                                ])
+                                  ListTile(
+                                      leading: FidelIcon(
+                                          data.rewards.badges.contains(badge.$1)
+                                              ? FidelIconType.check
+                                              : FidelIconType.spark),
+                                      title: Text(badge.$2),
+                                      subtitle: Text(
+                                          data.rewards.badges.contains(badge.$1)
+                                              ? tr('s_c32db65a888e')
+                                              : tr('s_d487c6b26639'))),
+                              ]))))),
     );
   }
 
@@ -237,112 +256,136 @@ class AdventureScreen extends ConsumerWidget {
             ])));
   }
 
-  Widget _worlds(BuildContext context, WidgetRef ref, AdventureViewData data) =>
-      LayoutBuilder(builder: (context, box) {
-        int completedWorld(LearningActivityKind kind) =>
-            (data.rewards.completions[kind] ?? 0) +
-            (kind == LearningActivityKind.personalizedPractice
-                ? data.rewards.completions[LearningActivityKind.detective] ?? 0
-                : 0);
-        final width =
-            box.maxWidth >= 700 ? (box.maxWidth - 14) / 2 : box.maxWidth;
-        return Wrap(spacing: 14, runSpacing: 14, children: [
-          for (final world in [
-            (
-              FidelWorld.mountain,
-              tr('s_31c8e8df06e5'),
-              LearningActivityKind.familyTrain
+  Widget _worlds(BuildContext context, WidgetRef ref, AdventureViewData data) {
+    int completedWorld(LearningActivityKind kind) =>
+        (data.rewards.completions[kind] ?? 0) +
+        (kind == LearningActivityKind.personalizedPractice
+            ? data.rewards.completions[LearningActivityKind.detective] ?? 0
+            : 0);
+    return _AdventureGrid(minTileWidth: 320, maxColumns: 2, children: [
+      for (final world in [
+        (
+          FidelWorld.mountain,
+          tr('s_31c8e8df06e5'),
+          LearningActivityKind.familyTrain
+        ),
+        (
+          FidelWorld.market,
+          tr('s_90a83720e891'),
+          LearningActivityKind.personalizedPractice
+        ),
+        (
+          FidelWorld.forest,
+          tr('s_80cfddcbc917'),
+          LearningActivityKind.wordBuilder
+        )
+      ])
+        _worldCard(context,
+            world: world.$1,
+            title: world.$2,
+            caption: tr('s_408015895b5a', [completedWorld(world.$3)]),
+            onExplore: ref.watch(learningStorageBusyProvider)
+                ? null
+                : () => open(context, ref, data, world.$3)),
+      _worldCard(context,
+          world: FidelWorld.island,
+          title: tr('s_6e8bb117b1b1'),
+          caption: tr('s_05f90fb8a5ee', [data.rewards.collectibles.length]),
+          showExplore: false),
+    ]);
+  }
+
+  Widget _worldCard(BuildContext context,
+          {required FidelWorld world,
+          required String title,
+          required String caption,
+          bool showExplore = true,
+          VoidCallback? onExplore}) =>
+      Card(
+        key: ValueKey('adventure-world-${world.name}'),
+        clipBehavior: Clip.antiAlias,
+        child:
+            Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          AspectRatio(aspectRatio: 440 / 290, child: FidelScene(world: world)),
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 132),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                Text(title,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.titleLarge),
+                Text(caption, textAlign: TextAlign.center),
+                if (showExplore)
+                  TextButton(
+                      onPressed: onExplore, child: Text(tr('s_82eed9b42694'))),
+              ]),
             ),
-            (
-              FidelWorld.market,
-              tr('s_90a83720e891'),
-              LearningActivityKind.personalizedPractice
-            ),
-            (
-              FidelWorld.forest,
-              tr('s_80cfddcbc917'),
-              LearningActivityKind.wordBuilder
-            )
-          ])
-            SizedBox(
-                width: width,
-                child: Card(
-                    child: Column(children: [
-                  SizedBox(height: 140, child: FidelScene(world: world.$1)),
-                  Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Column(children: [
-                        Text(world.$2,
-                            style: Theme.of(context).textTheme.titleLarge),
-                        Text(tr('s_408015895b5a', [completedWorld(world.$3)])),
-                        TextButton(
-                            onPressed: ref.watch(learningStorageBusyProvider)
-                                ? null
-                                : () => open(context, ref, data, world.$3),
-                            child: Text(tr('s_82eed9b42694'))),
-                      ])),
-                ]))),
-          SizedBox(
-              width: width,
-              child: Card(
-                  child: Column(children: [
-                const SizedBox(
-                    height: 140, child: FidelScene(world: FidelWorld.island)),
-                Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(children: [
-                      Text(tr('s_6e8bb117b1b1'),
-                          style: Theme.of(context).textTheme.titleLarge),
-                      Text(tr(
-                          's_05f90fb8a5ee', [data.rewards.collectibles.length]))
-                    ])),
-              ]))),
-        ]);
-      });
+          ),
+        ]),
+      );
 
   Widget _collectibles(BuildContext context, AdventureViewData data) =>
-      LayoutBuilder(builder: (context, box) {
-        final width = box.maxWidth >= 600
-            ? (box.maxWidth - 36) / 4
-            : (box.maxWidth - 12) / 2;
-        return Wrap(spacing: 12, runSpacing: 12, children: [
-          for (var i = 0; i < 4; i++)
-            SizedBox(
-                width: width,
-                child: Container(
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                        color:
-                            data.rewards.stars >= AdventureRewards.thresholds[i]
-                                ? FidelColors.lavender
-                                : FidelColors.paper,
-                        borderRadius: BorderRadius.circular(24),
-                        border: Border.all(color: FidelColors.border)),
-                    child: Column(children: [
-                      FidelIcon(
-                          [
-                            FidelIconType.leaf,
-                            FidelIconType.sun,
-                            FidelIconType.read,
-                            FidelIconType.spark
-                          ][i],
-                          size: 48),
-                      const SizedBox(height: 12),
-                      Text(
-                          [
-                            tr('s_8b10eab650f4'),
-                            tr('s_6146ee033da2'),
-                            tr('s_9d447512dfaf'),
-                            tr('s_d243cf1d85ae'),
-                          ][i],
-                          textAlign: TextAlign.center),
-                      Text(
-                          data.rewards.stars >= AdventureRewards.thresholds[i]
-                              ? tr('s_c32db65a888e')
-                              : tr('s_67fd921ee247',
-                                  [AdventureRewards.thresholds[i]]),
-                          textAlign: TextAlign.center),
-                    ]))),
+      _AdventureGrid(minTileWidth: 200, maxColumns: 4, gap: 12, children: [
+        for (var i = 0; i < 4; i++)
+          Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                  color: data.rewards.stars >= AdventureRewards.thresholds[i]
+                      ? FidelColors.lavender
+                      : FidelColors.paper,
+                  borderRadius: BorderRadius.circular(24),
+                  border: Border.all(color: FidelColors.border)),
+              child: Column(children: [
+                FidelIcon(
+                    [
+                      FidelIconType.leaf,
+                      FidelIconType.sun,
+                      FidelIconType.read,
+                      FidelIconType.spark
+                    ][i],
+                    size: 48),
+                const SizedBox(height: 12),
+                Text(
+                    [
+                      tr('s_8b10eab650f4'),
+                      tr('s_6146ee033da2'),
+                      tr('s_9d447512dfaf'),
+                      tr('s_d243cf1d85ae'),
+                    ][i],
+                    textAlign: TextAlign.center),
+                Text(
+                    data.rewards.stars >= AdventureRewards.thresholds[i]
+                        ? tr('s_c32db65a888e')
+                        : tr(
+                            's_67fd921ee247', [AdventureRewards.thresholds[i]]),
+                    textAlign: TextAlign.center),
+              ])),
+      ]);
+}
+
+/// Content-sized cards reduce columns for large text without fixed heights.
+class _AdventureGrid extends StatelessWidget {
+  const _AdventureGrid(
+      {required this.children,
+      required this.minTileWidth,
+      required this.maxColumns,
+      this.gap = 14});
+  final List<Widget> children;
+  final double minTileWidth, gap;
+  final int maxColumns;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(builder: (context, box) {
+        final textScale =
+            (MediaQuery.textScalerOf(context).scale(16) / 16).clamp(1.0, 1.5);
+        final columns =
+            ((box.maxWidth + gap) / (minTileWidth * textScale + gap))
+                .floor()
+                .clamp(1, maxColumns);
+        final width = (box.maxWidth - gap * (columns - 1)) / columns;
+        return Wrap(spacing: gap, runSpacing: gap, children: [
+          for (final child in children) SizedBox(width: width, child: child),
         ]);
       });
 }
