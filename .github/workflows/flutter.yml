@@ -43,3 +43,11 @@ jobs:
       - run: dart format --output=none --set-exit-if-changed lib test tool integration_test
       - run: flutter analyze
       - run: flutter test
+      - name: Capture kitchen academy review screens
+        run: flutter test tool/capture_kitchen_test.dart
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kitchen-preview-${{ github.sha }}
+          path: mobile/build/kitchen-captures/*.png
+          if-no-files-found: error
+          retention-days: 14

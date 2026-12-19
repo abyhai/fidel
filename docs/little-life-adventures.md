@@ -42,10 +42,50 @@ actual computing certification, native-speaker-reviewed lessons or recipes
 approved for a particular child's allergies/needs. All new translations remain
 `draft`; no recorded audio is added. Parent meal ideas require adult preparation.
 
+## Kitchen academy expansion
+
+Reviewed main `b662d9ff49b1fa2b80507044a695faad331a261d` (merged PR #67).
+The previous three kitchen dishes and six kindness/technology missions,
+learner-bound reward transaction and reviewed release gates remain. The kitchen
+now has a dedicated world selector and three dishes in each meal collection.
+
+| Level | Meal | Existing dish | Two added dishes |
+| --- | --- | --- | --- |
+| 1 | Breakfast | Banana porridge | Fruit and yogurt bowl; avocado toast |
+| 2 | Lunch | Injera with lentils and carrots | Pasta with tomato and peas; injera, chickpeas and greens |
+| 3 | Dinner | Rice and bean bowl | Potato, carrot and pea plate; lentil, rice and tomato bowl |
+
+- Ages 2–3: three picture-led ingredient matches with two choices and a model.
+- Ages 4–5: five staged prompts with three choices; wash hands, add the three
+  virtual ingredients, and serve. Optional hints remain.
+- Ages 6–7: six prompts with four choices, including a visual addition
+  challenge with small ingredient-piece counts (2–5 total). These are pretend
+  counting tasks, not recipe measurements or assessed math.
+- The growing plate uses original local ingredient illustrations. All 9 dishes
+  have bilingual names, result text and adult meal ideas revealed only after
+  completion and the existing grown-up interaction. The interaction is not
+  authentication. Parents handle heat, knives, allergies and child-appropriate
+  texture; no child is directed to cook or use real tools. Content remains
+  draft pending Amharic and human recipe/age review.
+- Chef milestones at 3, 6 and 9 unique completed recipes derive only from saved
+  flags. No extra currency, rewards for repeat play, timed pressure or penalties.
+  Level thresholds remain 3 and 6 combined Fidel and life-play stars.
+- All existing mission IDs stay stable. Nested life-play payload version 1 still
+  accepts exactly the original nine IDs; version 2 accepts the fifteen stable
+  IDs. Old-only flags serialize as version 1. Nonempty summaries retain outer
+  version 4 and use existing transactions and backup formats. A previous app
+  cannot read new version 2 flags; do not downgrade after earning a new recipe.
+  No new persistence store, dependency, attempt history or assessed evidence.
+
+Test scope: all fifteen missions at each age, bilingual catalog, recipe count
+and ordering, valid/invalid v1/v2 flags, unlock thresholds/replay, SQLite and
+IndexedDB reopen/backup restore, gated recipe UI, and large-text narrow layout.
+Exact-head CI, screenshots/device and family playtest remain acceptance gates.
+
 ### Rewards and boundaries
 
 One unique mission completion earns one durable, learner-specific play star
-(maximum nine for this initial pack). The repository acknowledges the save
+(maximum fifteen across the original and kitchen packs). The repository acknowledges the save
 before the UI celebrates or increments the balance. A failed save is visible
 and retryable; retries and replay cannot grant duplicates. Levels 2 and 3
 open at combined saved Fidel adventure and play totals of 3 and 6. Previously
@@ -64,8 +104,7 @@ deletion include the new flag set. No raw answers, timestamps, new dependency,
 new database, assessed mastery or external transmission. Visit-local stars from
 the initial release cannot be recovered because they were never persisted.
 
-The next content slices should reuse stable mission IDs and advance the ledger
-content/version policy before adding a new pack; do not rename saved IDs.
+Future slices must keep IDs stable and advance the ledger version before adding a new pack; do not rename saved IDs.
 
 ## Follow-on work, in ordered reviewable PRs
 
@@ -78,14 +117,14 @@ content/version policy before adding a new pack; do not rename saved IDs.
 | Math & science | Colors, shapes, sizes, counts 1–5 | Match quantities, sort/classify, patterns, compare | Addition/subtraction, measurements, puzzles, cause and effect, simple plant/weather exploration |
 | Creativity & culture | Decorate a basket, choose colors, match animals | Garden planting, Ethiopian market, clothing and music rhythm play | Design a market stall, build a bridge, solve themed quests and create a picture story |
 
-1. **Durable reward foundation (implemented; CI and device acceptance pending):** add a separate versioned non-assessed
+1. **Durable reward foundation (merged PR #67; device acceptance pending):** add a separate versioned non-assessed
    completion ledger (only learner-scoped stable mission ID/content version,
    completed flag, capped summary; no raw selections or personal text). Extend
    SQLite and IndexedDB together, validate migration, atomic uniqueness,
    backup/restore, deletion, learner switching, offline recovery, and report
    distinctions. Derive unlocks from persisted completion IDs, never fake
    `LearningAttempt` glyph evidence. Keep old data and current stars intact.
-2. **Kitchen expansion:** reusable illustrated ingredient assembly and sequencing
+2. **Kitchen expansion (implemented; exact-head CI and human acceptance pending):** reusable illustrated ingredient assembly and sequencing
    engine, actual dish illustrations, breakfast/lunch/dinner collections with
    parent-only recipe details, adult supervision and allergy review. No nutrition
    prescriptions or unsafe cookware tasks. Add reviewed bilingual vocabulary.

@@ -140,9 +140,12 @@ const fidelMessages = <String, (String, String, int)>{
   ),
   "life.hint": ("Show a picture hint", "የምስል ፍንጭ አሳይ", 0),
   "life.item.askadult": ("Ask a trusted grown-up", "የምታምነውን አዋቂ ጠይቅ", 0),
+  "life.item.avocado": ("Avocado", "አቮካዶ", 0),
   "life.item.banana": ("Banana", "ሙዝ", 0),
   "life.item.beans": ("Beans", "ባቄላ", 0),
+  "life.item.bread": ("Bread", "ዳቦ", 0),
   "life.item.carrot": ("Carrot", "ካሮት", 0),
+  "life.item.chickpeas": ("Chickpeas", "ሽምብራ", 0),
   "life.item.click": ("Open it", "ክፈተው", 0),
   "life.item.close": ("Close it", "ዝጋው", 0),
   "life.item.down": ("Down", "ወደ ታች", 0),
@@ -155,22 +158,155 @@ const fidelMessages = <String, (String, String, int)>{
   "life.item.left": ("Left", "ወደ ግራ", 0),
   "life.item.lentils": ("Lentils", "ምስር", 0),
   "life.item.listen": ("Listen", "አዳምጥ", 0),
+  "life.item.mix": ("Mix", "መቀላቀል", 0),
   "life.item.mouse": ("Mouse", "ማውስ", 0),
+  "life.item.number1": ("1", "1", 0),
+  "life.item.number2": ("2", "2", 0),
+  "life.item.number3": ("3", "3", 0),
+  "life.item.number4": ("4", "4", 0),
+  "life.item.number5": ("5", "5", 0),
   "life.item.oats": ("Oats", "አጃ", 0),
+  "life.item.pasta": ("Pasta", "ፓስታ", 0),
+  "life.item.peas": ("Peas", "አተር", 0),
   "life.item.please": ("Say please", "እባክህ በል", 0),
+  "life.item.potato": ("Potato", "ድንች", 0),
   "life.item.rice": ("Rice", "ሩዝ", 0),
   "life.item.right": ("Right", "ወደ ቀኝ", 0),
   "life.item.screen": ("Screen", "ስክሪን", 0),
+  "life.item.serve": ("Serve", "ማቅረብ", 0),
+  "life.item.settable": ("Set the table", "ገበታ ማዘጋጀት", 0),
   "life.item.share": ("Share a toy", "መጫወቻ አካፍል", 0),
   "life.item.shout": ("Shout", "ጩኽ", 0),
   "life.item.sorry": ("Say sorry", "ይቅርታ በል", 0),
   "life.item.speaker": ("Speaker", "ድምፅ ማጉያ", 0),
+  "life.item.strawberry": ("Strawberry", "እንጆሪ", 0),
   "life.item.tellname": ("Share your name", "ስምህን ንገር", 0),
   "life.item.thanks": ("Say thank you", "አመሰግናለሁ በል", 0),
+  "life.item.tomato": ("Tomato", "ቲማቲም", 0),
   "life.item.up": ("Up", "ወደ ላይ", 0),
   "life.item.vegetables": ("Vegetables", "አትክልቶች", 0),
   "life.item.wait": ("Wait your turn", "ተራህን ጠብቅ", 0),
+  "life.item.washhands": ("Wash hands", "እጅ መታጠብ", 0),
   "life.item.water": ("Water", "ውሃ", 0),
+  "life.item.yogurt": ("Yogurt", "እርጎ", 0),
+  "life.kitchen.chef.builder": ("Recipe builder", "የምግብ አዘጋጅ", 0),
+  "life.kitchen.chef.explorer": ("Kitchen explorer", "የወጥ ቤት አሳሽ", 0),
+  "life.kitchen.chef.master": ("Buna’s kitchen champion", "የቡና ወጥ ቤት ሻምፒዮን", 0),
+  "life.kitchen.chef.start": ("Buna’s little chef", "የቡና ትንሽ ምግብ አዘጋጅ", 0),
+  "life.kitchen.count": (
+    "Count {p0} pieces and {p1} more. How many altogether?",
+    "{p0} ቁራጮችና {p1} ተጨማሪ ቁራጮችን ቁጠር። በጠቅላላ ስንት ናቸው?",
+    2
+  ),
+  "life.kitchen.count_pieces": (
+    "{p0} pieces plus {p1} more pieces of {p2}",
+    "{p0} ቁራጮች እና {p1} ተጨማሪ የ{p2} ቁራጮች",
+    3
+  ),
+  "life.kitchen.meal.breakfast": ("Breakfast", "ቁርስ", 0),
+  "life.kitchen.meal.dinner": ("Dinner", "እራት", 0),
+  "life.kitchen.meal.lunch": ("Lunch", "ምሳ", 0),
+  "life.kitchen.milestones": (
+    "Earn chef badges at 3, 6 and 9 different recipes.",
+    "3፣ 6 እና 9 የተለያዩ ምግቦችን ሲያጠናቅቁ የምግብ አዘጋጅ ምልክት ያገኛሉ።",
+    0
+  ),
+  "life.kitchen.parent_button": (
+    "Recipe for grown-ups",
+    "የምግብ አዘገጃጀት ለአዋቂዎች",
+    0
+  ),
+  "life.kitchen.parent_title": (
+    "Recipe idea for grown-ups",
+    "የምግብ ሐሳብ ለአዋቂዎች",
+    0
+  ),
+  "life.kitchen.recipe.avocadotoast": (
+    "Spread mashed avocado on suitable bread and add washed tomato prepared for the child.",
+    "የተፈጨ አቮካዶን ተስማሚ ዳቦ ላይ ይቀቡ፣ ታጥቦ ለልጁ የተዘጋጀ ቲማቲምም ይጨምሩ።",
+    0
+  ),
+  "life.kitchen.recipe.breakfast": (
+    "A grown-up cooks oats in water until soft, then stirs in mashed banana.",
+    "አዋቂ አጃን በውሃ እስኪለሰልስ ያብስል፣ የተፈጨ ሙዝም ይጨምር።",
+    0
+  ),
+  "life.kitchen.recipe.chickpealunch": (
+    "Serve injera with thoroughly cooked, mashed chickpeas and soft cooked greens.",
+    "እንጀራን በደንብ ከበሰለና ከተፈጨ ሽምብራ እና ለስላሳ ከበሰለ አትክልት ጋር ያቅርቡ።",
+    0
+  ),
+  "life.kitchen.recipe.dinner": (
+    "Combine cooked rice, thoroughly cooked beans, and soft cooked vegetables.",
+    "የበሰለ ሩዝን፣ በደንብ የበሰለ ባቄላንና ለስላሳ የበሰሉ አትክልቶችን ያዋህዱ።",
+    0
+  ),
+  "life.kitchen.recipe.lentilrice": (
+    "Combine cooked rice and thoroughly cooked lentils with cooked tomato.",
+    "የበሰለ ሩዝንና በደንብ የበሰለ ምስርን ከበሰለ ቲማቲም ጋር ያዋህዱ።",
+    0
+  ),
+  "life.kitchen.recipe.lunch": (
+    "Serve injera with thoroughly cooked lentils and soft cooked carrots.",
+    "እንጀራን በደንብ ከበሰለ ምስርና ለስላሳ ከበሰለ ካሮት ጋር ያቅርቡ።",
+    0
+  ),
+  "life.kitchen.recipe.pastalunch": (
+    "Combine soft cooked pasta with cooked tomato and peas, prepared to a suitable texture.",
+    "ለስላሳ የበሰለ ፓስታን ከበሰለ ቲማቲምና አተር ጋር ለልጁ ተስማሚ አድርገው ያዘጋጁ።",
+    0
+  ),
+  "life.kitchen.recipe.potatopeas": (
+    "Serve soft cooked potatoes, carrots and peas in a texture suitable for the child.",
+    "ለስላሳ የበሰሉ ድንች፣ ካሮትና አተርን ለልጁ ተስማሚ በሆነ መልክ ያቅርቡ።",
+    0
+  ),
+  "life.kitchen.recipe.yogurtbowl": (
+    "Combine plain yogurt with ripe banana and washed strawberries prepared in an age-appropriate texture.",
+    "ተራ እርጎን ከበሰለ ሙዝና ከታጠበ፣ ለልጁ ተስማሚ በሆነ መልክ ከተዘጋጀ እንጆሪ ጋር ያዋህዱ።",
+    0
+  ),
+  "life.kitchen.recipes_done": (
+    "Recipes completed: {p0} of {p1}",
+    "የተጠናቀቁ ምግቦች፦ {p0} ከ{p1}",
+    2
+  ),
+  "life.kitchen.serve": (
+    "Our pretend meal is ready. What comes next?",
+    "የጨዋታ ምግባችን ተዘጋጅቷል። ቀጥሎ ምን እናድርግ?",
+    0
+  ),
+  "life.kitchen.step.avocadotoast1": ("Choose bread.", "ዳቦ ምረጥ።", 0),
+  "life.kitchen.step.avocadotoast2": ("Add avocado.", "አቮካዶ ጨምር።", 0),
+  "life.kitchen.step.avocadotoast3": ("Add tomato.", "ቲማቲም ጨምር።", 0),
+  "life.kitchen.step.chickpealunch1": ("Choose injera.", "እንጀራ ምረጥ።", 0),
+  "life.kitchen.step.chickpealunch2": ("Add chickpeas.", "ሽምብራ ጨምር።", 0),
+  "life.kitchen.step.chickpealunch3": ("Add greens.", "አትክልት ጨምር።", 0),
+  "life.kitchen.step.lentilrice1": ("Choose rice.", "ሩዝ ምረጥ።", 0),
+  "life.kitchen.step.lentilrice2": ("Add lentils.", "ምስር ጨምር።", 0),
+  "life.kitchen.step.lentilrice3": ("Add tomato.", "ቲማቲም ጨምር።", 0),
+  "life.kitchen.step.pastalunch1": ("Choose pasta.", "ፓስታ ምረጥ።", 0),
+  "life.kitchen.step.pastalunch2": ("Add tomato.", "ቲማቲም ጨምር።", 0),
+  "life.kitchen.step.pastalunch3": ("Finish with peas.", "አተር ጨምረህ ጨርስ።", 0),
+  "life.kitchen.step.potatopeas1": ("Choose potato.", "ድንች ምረጥ።", 0),
+  "life.kitchen.step.potatopeas2": ("Add carrot.", "ካሮት ጨምር።", 0),
+  "life.kitchen.step.potatopeas3": ("Add peas.", "አተር ጨምር።", 0),
+  "life.kitchen.step.yogurtbowl1": (
+    "Choose yogurt for the bowl.",
+    "ለሳህኑ እርጎ ምረጥ።",
+    0
+  ),
+  "life.kitchen.step.yogurtbowl2": ("Add banana.", "ሙዝ ጨምር።", 0),
+  "life.kitchen.step.yogurtbowl3": (
+    "Finish with strawberries.",
+    "እንጆሪ ጨምረህ ጨርስ።",
+    0
+  ),
+  "life.kitchen.wash": (
+    "What comes first before preparing food?",
+    "ምግብ ከማዘጋጀት በፊት መጀመሪያ ምን እናድርግ?",
+    0
+  ),
   "life.learner_changed": (
     "The learner has changed. Return to Play to start again.",
     "ተማሪው ተቀይሯል። እንደገና ለመጀመር ወደ ጨዋታ ተመለስ።",
@@ -179,19 +315,41 @@ const fidelMessages = <String, (String, String, int)>{
   "life.level": ("Level {p0}", "ደረጃ {p0}", 1),
   "life.locked": ("Opens at {p0} stars", "በ{p0} ኮከቦች ይከፈታል", 1),
   "life.map": ("Back to worlds", "ወደ ዓለማት ተመለስ", 0),
-  "life.mission.breakfast": (
-    "Breakfast: Banana porridge",
-    "ቁርስ፦ የአጃና ሙዝ ገንፎ",
+  "life.mission.avocadotoast": ("Avocado toast", "ዳቦ ከአቮካዶ ጋር", 0),
+  "life.mission.breakfast": ("Banana porridge", "የአጃና ሙዝ ገንፎ", 0),
+  "life.mission.chickpealunch": (
+    "Injera, chickpeas and greens",
+    "እንጀራ፣ ሽምብራና አትክልት",
     0
   ),
   "life.mission.devices": ("Meet the computer", "ኮምፒውተሩን እወቅ", 0),
-  "life.mission.dinner": ("Dinner: Rice and bean bowl", "እራት፦ ሩዝና ባቄላ", 0),
+  "life.mission.dinner": ("Rice and bean bowl", "የሩዝና ባቄላ ምግብ", 0),
   "life.mission.empathy": ("Be a helping friend", "ረዳት ጓደኛ ሁን", 0),
   "life.mission.greetings": ("Hello, little friend", "ሰላም ትንሽ ጓደኛ", 0),
-  "life.mission.lunch": ("Lunch: Injera and lentils", "ምሳ፦ እንጀራና ምስር", 0),
+  "life.mission.lentilrice": (
+    "Lentil, rice and tomato bowl",
+    "ምስር፣ ሩዝና ቲማቲም",
+    0
+  ),
+  "life.mission.lunch": (
+    "Injera with lentils and carrots",
+    "እንጀራ ከምስርና ካሮት ጋር",
+    0
+  ),
+  "life.mission.pastalunch": (
+    "Pasta with tomato and peas",
+    "ፓስታ ከቲማቲምና አተር ጋር",
+    0
+  ),
+  "life.mission.potatopeas": (
+    "Potato, carrot and pea plate",
+    "ድንች፣ ካሮትና አተር",
+    0
+  ),
   "life.mission.robot": ("Robot flower delivery", "ሮቦቱ አበባ ያድርስ", 0),
   "life.mission.safety": ("Safe screen explorer", "በደህና ቴክኖሎጂ ተጠቀም", 0),
   "life.mission.sharing": ("Share and take turns", "አካፍል፣ ተራህን ጠብቅ", 0),
+  "life.mission.yogurtbowl": ("Fruit and yogurt bowl", "እርጎ ከፍራፍሬ ጋር", 0),
   "life.next": ("Next step", "ቀጣይ ደረጃ", 0),
   "life.open": ("Explore life adventures", "የሕይወት ጀብዱዎችን አስስ", 0),
   "life.parent_note": (
@@ -201,9 +359,19 @@ const fidelMessages = <String, (String, String, int)>{
   ),
   "life.pick": ("Choose one.", "አንዱን ምረጥ።", 0),
   "life.play_stars": ("Saved play stars: {p0}", "የተቀመጡ የጨዋታ ኮከቦች፦ {p0}", 1),
+  "life.result.avocadotoast": (
+    "You made avocado toast!",
+    "በጣም ጎበዝ፦ ዳቦ ከአቮካዶ ጋር አዘጋጅተሃል!",
+    0
+  ),
   "life.result.breakfast": (
-    "Banana porridge! Meal idea: a grown-up cooks oats in water until soft, then stirs in mashed banana.",
-    "የሙዝ ገንፎ! የምግብ ሐሳብ፦ አዋቂ አጃን በውሃ እስኪለሰልስ ያብስል፣ የተፈጨ ሙዝም ይጨምር።",
+    "You made banana porridge!",
+    "በጣም ጎበዝ፦ የአጃና ሙዝ ገንፎ አዘጋጅተሃል!",
+    0
+  ),
+  "life.result.chickpealunch": (
+    "You made injera, chickpeas and greens!",
+    "በጣም ጎበዝ፦ እንጀራ፣ ሽምብራና አትክልት አዘጋጅተሃል!",
     0
   ),
   "life.result.devices": (
@@ -212,8 +380,8 @@ const fidelMessages = <String, (String, String, int)>{
     0
   ),
   "life.result.dinner": (
-    "Rice and bean bowl! Meal idea: combine cooked rice, thoroughly cooked beans, and soft cooked vegetables.",
-    "የሩዝና ባቄላ ምግብ! የምግብ ሐሳብ፦ የበሰለ ሩዝን፣ በደንብ የበሰለ ባቄላንና ለስላሳ የበሰሉ አትክልቶችን ያዋህዱ።",
+    "You made rice and bean bowl!",
+    "በጣም ጎበዝ፦ የሩዝና ባቄላ ምግብ አዘጋጅተሃል!",
     0
   ),
   "life.result.empathy": (
@@ -226,9 +394,24 @@ const fidelMessages = <String, (String, String, int)>{
     "ሰላም፣ እባክህ እና አመሰግናለሁ ማለት ጓደኞችን ያስደስታል።",
     0
   ),
+  "life.result.lentilrice": (
+    "You made lentil, rice and tomato bowl!",
+    "በጣም ጎበዝ፦ ምስር፣ ሩዝና ቲማቲም አዘጋጅተሃል!",
+    0
+  ),
   "life.result.lunch": (
-    "Injera lunch! Meal idea: serve injera with thoroughly cooked lentils and soft cooked carrots.",
-    "የእንጀራ ምሳ! የምግብ ሐሳብ፦ እንጀራን በደንብ ከበሰለ ምስርና ለስላሳ ከበሰለ ካሮት ጋር ያቅርቡ።",
+    "You made injera with lentils and carrots!",
+    "በጣም ጎበዝ፦ እንጀራ ከምስርና ካሮት ጋር አዘጋጅተሃል!",
+    0
+  ),
+  "life.result.pastalunch": (
+    "You made pasta with tomato and peas!",
+    "በጣም ጎበዝ፦ ፓስታ ከቲማቲምና አተር ጋር አዘጋጅተሃል!",
+    0
+  ),
+  "life.result.potatopeas": (
+    "You made potato, carrot and pea plate!",
+    "በጣም ጎበዝ፦ ድንች፣ ካሮትና አተር አዘጋጅተሃል!",
     0
   ),
   "life.result.robot": (
@@ -244,6 +427,11 @@ const fidelMessages = <String, (String, String, int)>{
   "life.result.sharing": (
     "Sharing, waiting and listening help everyone enjoy playing together.",
     "ማካፈል፣ ተራ መጠበቅና ማዳመጥ ሁሉም በጋራ እንዲጫወቱ ይረዳል።",
+    0
+  ),
+  "life.result.yogurtbowl": (
+    "You made fruit and yogurt bowl!",
+    "በጣም ጎበዝ፦ እርጎ ከፍራፍሬ ጋር አዘጋጅተሃል!",
     0
   ),
   "life.retry": ("Good try! Look again.", "ጥሩ ሙከራ! እንደገና ተመልከት።", 0),

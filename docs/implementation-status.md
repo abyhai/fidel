@@ -49,11 +49,14 @@ Phases 00–04 are accepted through PRs #23/#24/#25/#26/#28/#29/[#30](https://gi
 
 The [Little Life Adventures requirements and initial slice](little-life-adventures.md)
 cover informal kitchen, kindness and technology play alongside existing Fidel
-literacy. The reward foundation now saves unique, learner-specific play stars
+literacy. The merged reward foundation saves unique, learner-specific play stars
 in a separate bounded field of the existing summary alongside (not as) assessed
 Fidel evidence. Saved stars unlock tiers, survive route exit, and participate
-in existing backup/deletion transactions. Exact-head CI, device/family playtest,
-reviewed content and further age-specific worlds remain follow-ups.
+in existing backup/deletion transactions. The kitchen expansion adds six dishes
+(nine total), age-specific three/five/six step play, visual counting, chef
+milestones and grown-up meal ideas without collecting new child data.
+Exact-head CI, device/family playtest, reviewed bilingual content and further
+worlds remain follow-ups.
 
 ## Next milestone and decisions
 

@@ -13,6 +13,12 @@ enum LifeMissionId {
   devices,
   robot,
   safety,
+  yogurtbowl,
+  avocadotoast,
+  pastalunch,
+  chickpealunch,
+  potatopeas,
+  lentilrice,
 }
 
 enum LifeItem {
@@ -48,6 +54,24 @@ enum LifeItem {
   close,
   click,
   tellname,
+  yogurt,
+  strawberry,
+  bread,
+  avocado,
+  tomato,
+  pasta,
+  peas,
+  chickpeas,
+  potato,
+  washhands,
+  mix,
+  serve,
+  settable,
+  number1,
+  number2,
+  number3,
+  number4,
+  number5,
 }
 
 final class LifeStep {
@@ -58,38 +82,99 @@ final class LifeStep {
   LifeItem get correct => options.first;
 }
 
+enum KitchenMeal { breakfast, lunch, dinner }
+
+/// A count of pretend ingredient pieces, not a real recipe measurement.
+final class KitchenQuantity {
+  const KitchenQuantity(this.item, this.first, this.more);
+  final LifeItem item;
+  final int first;
+  final int more;
+  int get total => first + more;
+
+  LifeStep get step {
+    const numbers = [
+      LifeItem.number1,
+      LifeItem.number2,
+      LifeItem.number3,
+      LifeItem.number4,
+      LifeItem.number5,
+    ];
+    final answer = numbers[total - 1];
+    return LifeStep('life.kitchen.count', [
+      answer,
+      ...numbers.where((number) => number != answer).take(3),
+    ]);
+  }
+}
+
+const kitchenWashStep = LifeStep('life.kitchen.wash', [
+  LifeItem.washhands,
+  LifeItem.serve,
+  LifeItem.mix,
+  LifeItem.settable,
+]);
+const kitchenServeStep = LifeStep('life.kitchen.serve', [
+  LifeItem.serve,
+  LifeItem.washhands,
+  LifeItem.mix,
+  LifeItem.settable,
+]);
+
 final class LifeMission {
-  const LifeMission(this.id, this.world, this.level, this.steps);
+  const LifeMission(this.id, this.world, this.level, this.steps,
+      {this.meal, this.quantity});
   final LifeMissionId id;
   final LifeWorld world;
   final int level;
+
+  /// The three ingredient choices (kitchen) or original activity steps.
   final List<LifeStep> steps;
+  final KitchenMeal? meal;
+  final KitchenQuantity? quantity;
+
+  List<LifeStep> stepsFor(AgeBand age) => meal == null || age == AgeBand.toddler
+      ? steps
+      : List.unmodifiable([
+          kitchenWashStep,
+          ...steps,
+          if (age == AgeBand.earlyReader) quantity!.step,
+          kitchenServeStep,
+        ]);
+
+  String get parentRecipeKey => 'life.kitchen.recipe.${id.name}';
   int get requiredStars => (level - 1) * 3;
   String get titleKey => 'life.mission.${id.name}';
   String get resultKey => 'life.result.${id.name}';
 }
 
 const lifeMissions = [
-  LifeMission(LifeMissionId.breakfast, LifeWorld.kitchen, 1, [
-    LifeStep('life.step.oats', [
-      LifeItem.oats,
-      LifeItem.rice,
-      LifeItem.beans,
-      LifeItem.carrot,
-    ]),
-    LifeStep('life.step.water', [
-      LifeItem.water,
-      LifeItem.injera,
-      LifeItem.banana,
-      LifeItem.lentils,
-    ]),
-    LifeStep('life.step.banana', [
-      LifeItem.banana,
-      LifeItem.carrot,
-      LifeItem.beans,
-      LifeItem.rice,
-    ]),
-  ]),
+  LifeMission(
+      LifeMissionId.breakfast,
+      LifeWorld.kitchen,
+      1,
+      [
+        LifeStep('life.step.oats', [
+          LifeItem.oats,
+          LifeItem.rice,
+          LifeItem.beans,
+          LifeItem.carrot,
+        ]),
+        LifeStep('life.step.water', [
+          LifeItem.water,
+          LifeItem.injera,
+          LifeItem.banana,
+          LifeItem.lentils,
+        ]),
+        LifeStep('life.step.banana', [
+          LifeItem.banana,
+          LifeItem.carrot,
+          LifeItem.beans,
+          LifeItem.rice,
+        ]),
+      ],
+      meal: KitchenMeal.breakfast,
+      quantity: KitchenQuantity(LifeItem.banana, 1, 2)),
   LifeMission(LifeMissionId.greetings, LifeWorld.kindness, 1, [
     LifeStep('life.step.hello', [
       LifeItem.hello,
@@ -130,26 +215,32 @@ const lifeMissions = [
       LifeItem.screen,
     ]),
   ]),
-  LifeMission(LifeMissionId.lunch, LifeWorld.kitchen, 2, [
-    LifeStep('life.step.injera', [
-      LifeItem.injera,
-      LifeItem.oats,
-      LifeItem.banana,
-      LifeItem.rice,
-    ]),
-    LifeStep('life.step.lentils', [
-      LifeItem.lentils,
-      LifeItem.water,
-      LifeItem.banana,
-      LifeItem.oats,
-    ]),
-    LifeStep('life.step.carrot', [
-      LifeItem.carrot,
-      LifeItem.banana,
-      LifeItem.injera,
-      LifeItem.rice,
-    ]),
-  ]),
+  LifeMission(
+      LifeMissionId.lunch,
+      LifeWorld.kitchen,
+      2,
+      [
+        LifeStep('life.step.injera', [
+          LifeItem.injera,
+          LifeItem.oats,
+          LifeItem.banana,
+          LifeItem.rice,
+        ]),
+        LifeStep('life.step.lentils', [
+          LifeItem.lentils,
+          LifeItem.water,
+          LifeItem.banana,
+          LifeItem.oats,
+        ]),
+        LifeStep('life.step.carrot', [
+          LifeItem.carrot,
+          LifeItem.banana,
+          LifeItem.injera,
+          LifeItem.rice,
+        ]),
+      ],
+      meal: KitchenMeal.lunch,
+      quantity: KitchenQuantity(LifeItem.carrot, 2, 2)),
   LifeMission(LifeMissionId.sharing, LifeWorld.kindness, 2, [
     LifeStep('life.step.share', [
       LifeItem.share,
@@ -190,26 +281,32 @@ const lifeMissions = [
       LifeItem.down,
     ]),
   ]),
-  LifeMission(LifeMissionId.dinner, LifeWorld.kitchen, 3, [
-    LifeStep('life.step.rice', [
-      LifeItem.rice,
-      LifeItem.oats,
-      LifeItem.banana,
-      LifeItem.injera,
-    ]),
-    LifeStep('life.step.beans', [
-      LifeItem.beans,
-      LifeItem.banana,
-      LifeItem.water,
-      LifeItem.oats,
-    ]),
-    LifeStep('life.step.vegetables', [
-      LifeItem.vegetables,
-      LifeItem.banana,
-      LifeItem.oats,
-      LifeItem.injera,
-    ]),
-  ]),
+  LifeMission(
+      LifeMissionId.dinner,
+      LifeWorld.kitchen,
+      3,
+      [
+        LifeStep('life.step.rice', [
+          LifeItem.rice,
+          LifeItem.oats,
+          LifeItem.banana,
+          LifeItem.injera,
+        ]),
+        LifeStep('life.step.beans', [
+          LifeItem.beans,
+          LifeItem.banana,
+          LifeItem.water,
+          LifeItem.oats,
+        ]),
+        LifeStep('life.step.vegetables', [
+          LifeItem.vegetables,
+          LifeItem.banana,
+          LifeItem.oats,
+          LifeItem.injera,
+        ]),
+      ],
+      meal: KitchenMeal.dinner,
+      quantity: KitchenQuantity(LifeItem.beans, 3, 2)),
   LifeMission(LifeMissionId.empathy, LifeWorld.kindness, 3, [
     LifeStep('life.step.help', [
       LifeItem.help,
@@ -250,6 +347,162 @@ const lifeMissions = [
       LifeItem.ignore,
     ]),
   ]),
+  LifeMission(
+      LifeMissionId.yogurtbowl,
+      LifeWorld.kitchen,
+      1,
+      [
+        LifeStep('life.kitchen.step.yogurtbowl1', [
+          LifeItem.yogurt,
+          LifeItem.rice,
+          LifeItem.water,
+          LifeItem.lentils,
+        ]),
+        LifeStep('life.kitchen.step.yogurtbowl2', [
+          LifeItem.banana,
+          LifeItem.carrot,
+          LifeItem.beans,
+          LifeItem.tomato,
+        ]),
+        LifeStep('life.kitchen.step.yogurtbowl3', [
+          LifeItem.strawberry,
+          LifeItem.potato,
+          LifeItem.peas,
+          LifeItem.injera,
+        ]),
+      ],
+      meal: KitchenMeal.breakfast,
+      quantity: KitchenQuantity(LifeItem.strawberry, 1, 1)),
+  LifeMission(
+      LifeMissionId.avocadotoast,
+      LifeWorld.kitchen,
+      1,
+      [
+        LifeStep('life.kitchen.step.avocadotoast1', [
+          LifeItem.bread,
+          LifeItem.rice,
+          LifeItem.oats,
+          LifeItem.lentils,
+        ]),
+        LifeStep('life.kitchen.step.avocadotoast2', [
+          LifeItem.avocado,
+          LifeItem.banana,
+          LifeItem.carrot,
+          LifeItem.peas,
+        ]),
+        LifeStep('life.kitchen.step.avocadotoast3', [
+          LifeItem.tomato,
+          LifeItem.strawberry,
+          LifeItem.beans,
+          LifeItem.potato,
+        ]),
+      ],
+      meal: KitchenMeal.breakfast,
+      quantity: KitchenQuantity(LifeItem.tomato, 2, 1)),
+  LifeMission(
+      LifeMissionId.pastalunch,
+      LifeWorld.kitchen,
+      2,
+      [
+        LifeStep('life.kitchen.step.pastalunch1', [
+          LifeItem.pasta,
+          LifeItem.injera,
+          LifeItem.rice,
+          LifeItem.bread,
+        ]),
+        LifeStep('life.kitchen.step.pastalunch2', [
+          LifeItem.tomato,
+          LifeItem.banana,
+          LifeItem.yogurt,
+          LifeItem.potato,
+        ]),
+        LifeStep('life.kitchen.step.pastalunch3', [
+          LifeItem.peas,
+          LifeItem.strawberry,
+          LifeItem.carrot,
+          LifeItem.oats,
+        ]),
+      ],
+      meal: KitchenMeal.lunch,
+      quantity: KitchenQuantity(LifeItem.peas, 1, 3)),
+  LifeMission(
+      LifeMissionId.chickpealunch,
+      LifeWorld.kitchen,
+      2,
+      [
+        LifeStep('life.kitchen.step.chickpealunch1', [
+          LifeItem.injera,
+          LifeItem.pasta,
+          LifeItem.bread,
+          LifeItem.banana,
+        ]),
+        LifeStep('life.kitchen.step.chickpealunch2', [
+          LifeItem.chickpeas,
+          LifeItem.rice,
+          LifeItem.oats,
+          LifeItem.strawberry,
+        ]),
+        LifeStep('life.kitchen.step.chickpealunch3', [
+          LifeItem.vegetables,
+          LifeItem.yogurt,
+          LifeItem.banana,
+          LifeItem.bread,
+        ]),
+      ],
+      meal: KitchenMeal.lunch,
+      quantity: KitchenQuantity(LifeItem.chickpeas, 2, 3)),
+  LifeMission(
+      LifeMissionId.potatopeas,
+      LifeWorld.kitchen,
+      3,
+      [
+        LifeStep('life.kitchen.step.potatopeas1', [
+          LifeItem.potato,
+          LifeItem.banana,
+          LifeItem.rice,
+          LifeItem.bread,
+        ]),
+        LifeStep('life.kitchen.step.potatopeas2', [
+          LifeItem.carrot,
+          LifeItem.strawberry,
+          LifeItem.yogurt,
+          LifeItem.oats,
+        ]),
+        LifeStep('life.kitchen.step.potatopeas3', [
+          LifeItem.peas,
+          LifeItem.banana,
+          LifeItem.tomato,
+          LifeItem.bread,
+        ]),
+      ],
+      meal: KitchenMeal.dinner,
+      quantity: KitchenQuantity(LifeItem.potato, 2, 2)),
+  LifeMission(
+      LifeMissionId.lentilrice,
+      LifeWorld.kitchen,
+      3,
+      [
+        LifeStep('life.kitchen.step.lentilrice1', [
+          LifeItem.rice,
+          LifeItem.oats,
+          LifeItem.bread,
+          LifeItem.pasta,
+        ]),
+        LifeStep('life.kitchen.step.lentilrice2', [
+          LifeItem.lentils,
+          LifeItem.banana,
+          LifeItem.strawberry,
+          LifeItem.yogurt,
+        ]),
+        LifeStep('life.kitchen.step.lentilrice3', [
+          LifeItem.tomato,
+          LifeItem.carrot,
+          LifeItem.potato,
+          LifeItem.bread,
+        ]),
+      ],
+      meal: KitchenMeal.dinner,
+      quantity: KitchenQuantity(LifeItem.tomato, 1, 2)),
 ];
 
 enum LifeFeedback { ready, retry, correct }
@@ -261,6 +514,11 @@ final class LifePlaySession {
   final AgeBand ageBand;
   final Set<LifeMissionId> _completed = {};
   LifeMission? mission;
+  List<LifeStep> _steps = const [];
+  List<LifeStep> get steps => _steps;
+  int get kitchenRecipes => lifeMissions
+      .where((entry) => entry.meal != null && _completed.contains(entry.id))
+      .length;
   int stepIndex = 0;
   LifeFeedback feedback = LifeFeedback.ready;
   bool hinted = false;
@@ -272,7 +530,7 @@ final class LifePlaySession {
         AgeBand.preschool => 3,
         AgeBand.earlyReader => 4,
       };
-  LifeStep? get step => mission?.steps[stepIndex];
+  LifeStep? get step => mission == null ? null : steps[stepIndex];
   bool unlocked(LifeMission entry, int savedStars) =>
       _completed.contains(entry.id) ||
       stars + savedStars >= entry.requiredStars;
@@ -286,6 +544,7 @@ final class LifePlaySession {
   bool begin(LifeMission entry, int savedStars) {
     if (!unlocked(entry, savedStars)) return false;
     mission = entry;
+    _steps = entry.stepsFor(ageBand);
     stepIndex = 0;
     feedback = LifeFeedback.ready;
     hinted = false;
@@ -314,8 +573,7 @@ final class LifePlaySession {
     }
     feedback =
         item == step!.correct ? LifeFeedback.correct : LifeFeedback.retry;
-    if (feedback == LifeFeedback.correct &&
-        stepIndex + 1 == mission!.steps.length) {
+    if (feedback == LifeFeedback.correct && stepIndex + 1 == steps.length) {
       finished = true;
     }
     return true;
@@ -330,6 +588,7 @@ final class LifePlaySession {
 
   void backToMap() {
     mission = null;
+    _steps = const [];
     stepIndex = 0;
     feedback = LifeFeedback.ready;
     hinted = false;
