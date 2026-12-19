@@ -373,8 +373,9 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
               : GrownUpGate(
                   amharic: amharic,
                   onUnlocked: () {
-                    if (mounted && current && acknowledged)
+                    if (mounted && current && acknowledged) {
                       update(() => unlocked = true);
+                    }
                   },
                 ),
           actions: [
