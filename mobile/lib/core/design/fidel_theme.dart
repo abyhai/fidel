@@ -147,6 +147,7 @@ ThemeData fidelTheme() {
       height: 78,
       labelTextStyle: WidgetStateProperty.resolveWith((states) => TextStyle(
             fontFamily: 'Nunito',
+            fontFamilyFallback: const ['NotoSansEthiopic'],
             fontSize: 12,
             fontWeight: states.contains(WidgetState.selected)
                 ? FontWeight.w800
@@ -161,10 +162,12 @@ ThemeData fidelTheme() {
       indicatorColor: FidelColors.lavender,
       selectedLabelTextStyle: TextStyle(
           fontFamily: 'Nunito',
+          fontFamilyFallback: ['NotoSansEthiopic'],
           fontWeight: FontWeight.w800,
           color: FidelColors.primary),
       unselectedLabelTextStyle: TextStyle(
           fontFamily: 'Nunito',
+          fontFamilyFallback: ['NotoSansEthiopic'],
           fontWeight: FontWeight.w700,
           color: FidelColors.muted),
     ),

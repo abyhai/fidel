@@ -5,6 +5,8 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:fidel_kids/core/games/life_play.dart';
+import 'package:fidel_kids/core/design/mascot.dart';
+import 'package:fidel_kids/features/games/life_world_shortcuts.dart';
 import 'package:fidel_kids/core/journey/journey_preferences.dart';
 import 'package:fidel_kids/core/profiles/child_profile.dart';
 import 'package:fidel_kids/core/storage/profile_database.dart';
@@ -92,6 +94,19 @@ void main() {
         await tester.pumpAndSettle();
       }
 
+      final context = tester.element(find.byType(LifeWorldShortcuts));
+      await tester.runAsync(() async {
+        await Future.wait([
+          for (final mascot in FidelMascot.values)
+            precacheImage(
+                AssetImage('assets/mascots/${mascot.name}.webp'), context),
+        ]);
+      });
+      await tester.pumpAndSettle();
+      final shortcutImages = tester.widgetList<RawImage>(find.descendant(
+          of: find.byType(LifeWorldShortcuts), matching: find.byType(RawImage)));
+      expect(shortcutImages, hasLength(3));
+      expect(shortcutImages.every((image) => image.image != null), isTrue);
       final suffix = amharic ? 'am-tablet' : 'en-phone';
       await save('life-home-$suffix');
       await tap('life-shortcut-technology');

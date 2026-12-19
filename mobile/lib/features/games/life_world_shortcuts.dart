@@ -88,7 +88,10 @@ class _WorldShortcut extends StatelessWidget {
     final art = Stack(
       alignment: Alignment.bottomRight,
       children: [
-        MascotImage(mascot: mascot, size: 52),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(14),
+          child: MascotImage(mascot: mascot, size: 68),
+        ),
         DecoratedBox(
           decoration:
               const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
