@@ -1,6 +1,7 @@
 import '../profiles/child_profile.dart';
 
 part 'life_kindness.dart';
+part 'life_technology.dart';
 
 /// Informal, picture-led play. These are not assessed curriculum items.
 enum LifeWorld { kitchen, kindness, technology }
@@ -27,6 +28,12 @@ enum LifeMissionId {
   boundaries,
   inclusion,
   repair,
+  computerbuilder,
+  inputoutput,
+  patternlab,
+  robotroute,
+  debugrobot,
+  smartchoices,
 }
 
 enum LifeItem {
@@ -100,6 +107,12 @@ enum LifeItem {
   floor,
   shelf,
   basket,
+  storage,
+  processor,
+  circle,
+  square,
+  triangle,
+  diamond,
 }
 
 final class LifeStep {
@@ -160,7 +173,7 @@ const kitchenServeStep = LifeStep('life.kitchen.serve', [
 
 final class LifeMission {
   const LifeMission(this.id, this.world, this.level, this.steps,
-      {this.meal, this.quantity, this.garden, this.olderStep});
+      {this.meal, this.quantity, this.garden, this.olderStep, this.technology});
   final LifeMissionId id;
   final LifeWorld world;
   final int level;
@@ -171,9 +184,12 @@ final class LifeMission {
   final KitchenQuantity? quantity;
   final KindnessTheme? garden;
   final LifeStep? olderStep;
+  final TechnologyTheme? technology;
+  bool get isProgram => technology == TechnologyTheme.route || technology == TechnologyTheme.debug;
 
   List<LifeStep> stepsFor(AgeBand age) {
-    if (garden != null) {
+    if (isProgram) return TechRoutePlan.forAge(age, debug: technology == TechnologyTheme.debug).steps;
+    if (garden != null || technology != null) {
       return List.unmodifiable([
         ...steps.take(age == AgeBand.toddler ? 2 : 3),
         if (age == AgeBand.earlyReader) olderStep!,
@@ -550,6 +566,7 @@ const lifeMissions = [
       meal: KitchenMeal.dinner,
       quantity: KitchenQuantity(LifeItem.tomato, 1, 2)),
   ...kindnessMissions,
+  ...technologyMissions,
 ];
 
 enum LifeFeedback { ready, retry, correct }
@@ -570,6 +587,9 @@ final class LifePlaySession {
       .where((entry) =>
           entry.world == LifeWorld.kindness && _completed.contains(entry.id))
       .length;
+  int get technologyProjects => lifeMissions.where((entry) => entry.world == LifeWorld.technology && _completed.contains(entry.id)).length;
+  TechRouteSession? _program;
+  TechRouteSession? get program => _program;
   LifeItem? lastChoice;
   int stepIndex = 0;
   LifeFeedback feedback = LifeFeedback.ready;
@@ -597,6 +617,7 @@ final class LifePlaySession {
     if (!unlocked(entry, savedStars)) return false;
     mission = entry;
     _steps = entry.stepsFor(ageBand);
+    _program = entry.isProgram ? TechRouteSession(TechRoutePlan.forAge(ageBand, debug: entry.technology == TechnologyTheme.debug)) : null;
     stepIndex = 0;
     feedback = LifeFeedback.ready;
     hinted = false;
@@ -617,7 +638,7 @@ final class LifePlaySession {
   }
 
   bool choose(LifeMissionId expected, int index, LifeItem item) {
-    if (mission?.id != expected ||
+    if (_program != null || mission?.id != expected ||
         stepIndex != index ||
         finished ||
         feedback == LifeFeedback.correct ||
@@ -643,6 +664,15 @@ final class LifePlaySession {
     return true;
   }
 
+  bool runProgram(LifeMissionId expected) {
+    final route = _program;
+    if (mission?.id != expected || route == null || finished) return false;
+    if (!route.run()) return false;
+    finished = true;
+    feedback = LifeFeedback.correct;
+    return true;
+  }
+
   void next() {
     if (finished || feedback != LifeFeedback.correct) return;
     stepIndex++;
@@ -653,6 +683,7 @@ final class LifePlaySession {
 
   void backToMap() {
     mission = null;
+    _program = null;
     _steps = const [];
     stepIndex = 0;
     feedback = LifeFeedback.ready;

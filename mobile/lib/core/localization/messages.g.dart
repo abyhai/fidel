@@ -6,646 +6,158 @@ const fidelMessages = <String, (String, String, int)>{
   "brand.wordmark": ("fidel", "fidel", 0),
   "close": ("Close", "ዝጋ", 0),
   "content.activate": ("Use this reviewed package", "ይህን የተገመገመ ጥቅል ተጠቀም", 0),
-  "content.active": (
-    "Active package: {p0}, version {p1}",
-    "በአገልግሎት ላይ ያለ ጥቅል፦ {p0}፣ እትም {p1}",
-    2
-  ),
-  "content.active_learner": (
-    "Lessons use the current learner. To practice with another learner, select them in Family first.",
-    "ትምህርቶች የአሁኑን ተማሪ ይጠቀማሉ። ከሌላ ተማሪ ጋር ለመለማመድ መጀመሪያ በቤተሰብ ውስጥ ይምረጡት።",
-    0
-  ),
-  "content.boundary": (
-    "For grown-ups: import a package from a trusted maintainer. Review records are supplied by its author. This version supports reviewed visual matching lessons. Packages contain curriculum and reviewer references, not learner history. Exports use your chosen device destination.",
-    "ለአዋቂዎች፦ ከሚታመን አዘጋጅ የትምህርት ጥቅል ያስገቡ። የግምገማ መረጃውን አዘጋጁ ያቀርባል። ይህ እትም የተገመገሙ የምስል ማዛመድ ትምህርቶችን ይደግፋል። ጥቅሎች የትምህርትና የገምጋሚ ማጣቀሻዎችን ይይዛሉ፤ የተማሪ ታሪክ አይይዙም። የሚላኩ ቅጂዎች የመረጡትን የመሣሪያ መድረሻ ይጠቀማሉ።",
-    0
-  ),
-  "content.bundled": (
-    "Using bundled reference content.",
-    "የመተግበሪያውን የማጣቀሻ ይዘት እየተጠቀመ ነው።",
-    0
-  ),
+  "content.active": ("Active package: {p0}, version {p1}", "በአገልግሎት ላይ ያለ ጥቅል፦ {p0}፣ እትም {p1}", 2),
+  "content.active_learner": ("Lessons use the current learner. To practice with another learner, select them in Family first.", "ትምህርቶች የአሁኑን ተማሪ ይጠቀማሉ። ከሌላ ተማሪ ጋር ለመለማመድ መጀመሪያ በቤተሰብ ውስጥ ይምረጡት።", 0),
+  "content.boundary": ("For grown-ups: import a package from a trusted maintainer. Review records are supplied by its author. This version supports reviewed visual matching lessons. Packages contain curriculum and reviewer references, not learner history. Exports use your chosen device destination.", "ለአዋቂዎች፦ ከሚታመን አዘጋጅ የትምህርት ጥቅል ያስገቡ። የግምገማ መረጃውን አዘጋጁ ያቀርባል። ይህ እትም የተገመገሙ የምስል ማዛመድ ትምህርቶችን ይደግፋል። ጥቅሎች የትምህርትና የገምጋሚ ማጣቀሻዎችን ይይዛሉ፤ የተማሪ ታሪክ አይይዙም። የሚላኩ ቅጂዎች የመረጡትን የመሣሪያ መድረሻ ይጠቀማሉ።", 0),
+  "content.bundled": ("Using bundled reference content.", "የመተግበሪያውን የማጣቀሻ ይዘት እየተጠቀመ ነው።", 0),
   "content.cancel": ("Cancel", "ይቅር", 0),
   "content.confirm": ("Confirm", "አረጋግጥ", 0),
-  "content.confirm_body": (
-    "Change the lesson package on this device? Learner history stays saved. An activity already running keeps its current targets.",
-    "በዚህ መሣሪያ ላይ ያለውን የትምህርት ጥቅል ይቀይሩ? የተማሪ ታሪክ ተቀምጦ ይቆያል። እየተካሄደ ያለ እንቅስቃሴ የአሁኑን ግቦች ይጠብቃል።",
-    0
-  ),
+  "content.confirm_body": ("Change the lesson package on this device? Learner history stays saved. An activity already running keeps its current targets.", "በዚህ መሣሪያ ላይ ያለውን የትምህርት ጥቅል ይቀይሩ? የተማሪ ታሪክ ተቀምጦ ይቆያል። እየተካሄደ ያለ እንቅስቃሴ የአሁኑን ግቦች ይጠብቃል።", 0),
   "content.export": ("Export package", "ጥቅል ላክ", 0),
-  "content.export_cancelled": (
-    "Package export was cancelled or unavailable.",
-    "ጥቅሉን መላክ ተሰርዟል ወይም አልተቻለም።",
-    0
-  ),
+  "content.export_cancelled": ("Package export was cancelled or unavailable.", "ጥቅሉን መላክ ተሰርዟል ወይም አልተቻለም።", 0),
   "content.exported": ("Package exported.", "ጥቅሉ ተልኳል።", 0),
-  "content.failed": (
-    "The package could not be loaded or changed. The saved content was preserved. Check the package review, version and supported lesson type, then retry.",
-    "ጥቅሉን መክፈት ወይም መቀየር አልተቻለም። የተቀመጠው ይዘት ተጠብቋል። ግምገማውን፣ እትሙንና የሚደገፈውን የትምህርት ዓይነት አረጋግጠው ደግመው ይሞክሩ።",
-    0
-  ),
+  "content.failed": ("The package could not be loaded or changed. The saved content was preserved. Check the package review, version and supported lesson type, then retry.", "ጥቅሉን መክፈት ወይም መቀየር አልተቻለም። የተቀመጠው ይዘት ተጠብቋል። ግምገማውን፣ እትሙንና የሚደገፈውን የትምህርት ዓይነት አረጋግጠው ደግመው ይሞክሩ።", 0),
   "content.input": ("Package text", "የጥቅል ጽሑፍ", 0),
-  "content.invalid": (
-    "This is not a valid lesson package. Nothing was installed.",
-    "ይህ ትክክለኛ የትምህርት ጥቅል አይደለም። ምንም አልተጫነም።",
-    0
-  ),
+  "content.invalid": ("This is not a valid lesson package. Nothing was installed.", "ይህ ትክክለኛ የትምህርት ጥቅል አይደለም። ምንም አልተጫነም።", 0),
   "content.lesson_start": ("Practice lesson: {p0}", "ትምህርቱን ተለማመድ፦ {p0}", 1),
   "content.paste": ("Paste package from clipboard", "ጥቅል ከቅንጥብ ሰሌዳ ለጥፍ", 0),
   "content.preview": ("Preview package", "ጥቅሉን ቀድመህ ተመልከት", 0),
-  "content.preview_summary": (
-    "{p0}, version {p1}: {p2} records",
-    "{p0}፣ እትም {p1}፦ {p2} መዝገቦች",
-    3
-  ),
-  "content.recovered": (
-    "A saved package needs attention. A valid previous package or bundled content is being used.",
-    "የተቀመጠ ጥቅል ማስተካከያ ይፈልጋል። ትክክለኛው የቀድሞ ጥቅል ወይም የመተግበሪያው ይዘት እየተጠቀመ ነው።",
-    0
-  ),
+  "content.preview_summary": ("{p0}, version {p1}: {p2} records", "{p0}፣ እትም {p1}፦ {p2} መዝገቦች", 3),
+  "content.recovered": ("A saved package needs attention. A valid previous package or bundled content is being used.", "የተቀመጠ ጥቅል ማስተካከያ ይፈልጋል። ትክክለኛው የቀድሞ ጥቅል ወይም የመተግበሪያው ይዘት እየተጠቀመ ነው።", 0),
   "content.retry": ("Retry package storage", "የጥቅል ማከማቻውን እንደገና ሞክር", 0),
-  "content.review_approved": (
-    "The author supplied review evidence. Check its source before use.",
-    "አዘጋጁ የግምገማ ማስረጃ አቅርቧል። ከመጠቀምዎ በፊት ምንጩን ያረጋግጡ።",
-    0
-  ),
-  "content.review_draft": (
-    "Draft: review is still needed.",
-    "ረቂቅ፦ ግምገማ ገና ያስፈልጋል።",
-    0
-  ),
-  "content.review_evidence": (
-    "Reviewer: {p0}\nEvidence: {p1}\nReview date: {p2}",
-    "ገምጋሚ፦ {p0}\nማስረጃ፦ {p1}\nየግምገማ ቀን፦ {p2}",
-    3
-  ),
-  "content.review_rejected": (
-    "Rejected: this package cannot be used.",
-    "ውድቅ፦ ይህን ጥቅል መጠቀም አይቻልም።",
-    0
-  ),
+  "content.review_approved": ("The author supplied review evidence. Check its source before use.", "አዘጋጁ የግምገማ ማስረጃ አቅርቧል። ከመጠቀምዎ በፊት ምንጩን ያረጋግጡ።", 0),
+  "content.review_draft": ("Draft: review is still needed.", "ረቂቅ፦ ግምገማ ገና ያስፈልጋል።", 0),
+  "content.review_evidence": ("Reviewer: {p0}\nEvidence: {p1}\nReview date: {p2}", "ገምጋሚ፦ {p0}\nማስረጃ፦ {p1}\nየግምገማ ቀን፦ {p2}", 3),
+  "content.review_rejected": ("Rejected: this package cannot be used.", "ውድቅ፦ ይህን ጥቅል መጠቀም አይቻልም።", 0),
   "content.rollback": ("Return to previous package", "ወደ ቀድሞው ጥቅል ተመለስ", 0),
-  "content.saved": (
-    "Lesson package saved on this device.",
-    "የትምህርት ጥቅሉ በዚህ መሣሪያ ተቀምጧል።",
-    0
-  ),
+  "content.saved": ("Lesson package saved on this device.", "የትምህርት ጥቅሉ በዚህ መሣሪያ ተቀምጧል።", 0),
   "content.title": ("Lesson packages", "የትምህርት ጥቅሎች", 0),
-  "count.due_letters.one": (
-    "{p0} letter due for review",
-    "{p0} ለክለሳ የደረሰ ፊደል",
-    1
-  ),
-  "count.due_letters.other": (
-    "{p0} letters due for review",
-    "{p0} ለክለሳ የደረሱ ፊደሎች",
-    1
-  ),
+  "count.due_letters.one": ("{p0} letter due for review", "{p0} ለክለሳ የደረሰ ፊደል", 1),
+  "count.due_letters.other": ("{p0} letters due for review", "{p0} ለክለሳ የደረሱ ፊደሎች", 1),
   "count.earned_stars.one": ("{p0} earned star", "{p0} የተገኘ ኮከብ", 1),
   "count.earned_stars.other": ("{p0} earned stars", "{p0} የተገኙ ኮከቦች", 1),
   "count.families.one": ("{p0} Fidel family", "{p0} የፊደል ቤተሰብ", 1),
   "count.families.other": ("{p0} Fidel families", "{p0} የፊደል ቤተሰቦች", 1),
-  "count.matching_answers.one": (
-    "{p0} saved matching answer",
-    "{p0} የተቀመጠ መልስ",
-    1
-  ),
-  "count.matching_answers.other": (
-    "{p0} saved matching answers",
-    "{p0} የተቀመጡ መልሶች",
-    1
-  ),
+  "count.matching_answers.one": ("{p0} saved matching answer", "{p0} የተቀመጠ መልስ", 1),
+  "count.matching_answers.other": ("{p0} saved matching answers", "{p0} የተቀመጡ መልሶች", 1),
   "count.treasures.one": ("{p0} treasure", "{p0} ስጦታ", 1),
   "count.treasures.other": ("{p0} treasures", "{p0} ስጦታዎች", 1),
   "explore": ("Explore Fidel", "ፊደል እንማር", 0),
   "language.amharic": ("አማርኛ", "አማርኛ", 0),
   "language.english": ("English", "English", 0),
-  "library.reference_note": (
-    "Amharic UI, Ethiopic script, draft Latin transliteration. This is not a Ge’ez language course; the Latin symbols are not approved pronunciation.",
-    "የአማርኛ በይነገጽ፣ የኢትዮጵያ ፊደልና ረቂቅ የላቲን ማጣቀሻ። ይህ የግዕዝ ቋንቋ ትምህርት አይደለም፤ የላቲን ምልክቶች የጸደቀ አጠራር አይደሉም።",
-    0
-  ),
-  "life.bowl": (
-    "Ingredients in your dish: {p0}/{p1}",
-    "በምግብህ ውስጥ ያሉ ቅመሞች፦ {p0}/{p1}",
-    2
-  ),
+  "library.reference_note": ("Amharic UI, Ethiopic script, draft Latin transliteration. This is not a Ge’ez language course; the Latin symbols are not approved pronunciation.", "የአማርኛ በይነገጽ፣ የኢትዮጵያ ፊደልና ረቂቅ የላቲን ማጣቀሻ። ይህ የግዕዝ ቋንቋ ትምህርት አይደለም፤ የላቲን ምልክቶች የጸደቀ አጠራር አይደሉም።", 0),
+  "life.bowl": ("Ingredients in your dish: {p0}/{p1}", "በምግብህ ውስጥ ያሉ ቅመሞች፦ {p0}/{p1}", 2),
   "life.completed": ("Mission complete!", "ተልዕኮው ተጠናቋል!", 0),
   "life.correct": ("You did it!", "ተሳክቶልሃል!", 0),
-  "life.entry": (
-    "Cook with Buna, practice kindness with Tera, and explore technology with Anbessa.",
-    "ከቡና ጋር ምግብ አዘጋጅ፣ ከቴራ ጋር ደግነትን ተለማመድ፣ ከአንበሳ ጋር ቴክኖሎጂን አስስ።",
-    0
-  ),
+  "life.entry": ("Cook with Buna, practice kindness with Tera, and explore technology with Anbessa.", "ከቡና ጋር ምግብ አዘጋጅ፣ ከቴራ ጋር ደግነትን ተለማመድ፣ ከአንበሳ ጋር ቴክኖሎጂን አስስ።", 0),
   "life.garden.bloom": ("Garden helper", "የአበባ ስፍራ ረዳት", 0),
-  "life.garden.boundaries1": (
-    "You want to borrow a friend’s special toy. What comes first?",
-    "የጓደኛህን ልዩ አሻንጉሊት መዋስ ትፈልጋለህ። መጀመሪያ ምን ታደርጋለህ?",
-    0
-  ),
-  "life.garden.boundaries1.retry": (
-    "It belongs to your friend. Ask before taking it.",
-    "የጓደኛህ ነው። ከመውሰድ በፊት ጠይቅ።",
-    0
-  ),
-  "life.garden.boundaries1.why": (
-    "Asking first respects your friend’s belongings.",
-    "መጀመሪያ መጠየቅ የጓደኛህን ንብረት ማክበር ነው።",
-    0
-  ),
-  "life.garden.boundaries2": (
-    "Your friend says no. What can you do?",
-    "ጓደኛህ አይ አለ። ምን ታደርጋለህ?",
-    0
-  ),
-  "life.garden.boundaries2.alternate": (
-    "Giving space respects your friend’s choice.",
-    "ቦታ መስጠት የጓደኛህን ምርጫ ያከብራል።",
-    0
-  ),
-  "life.garden.boundaries2.retry": (
-    "No means stop asking for that toy. Find another choice.",
-    "አይ ማለት ለዚያ አሻንጉሊት መጠየቅን አቁም ማለት ነው። ሌላ ምርጫ ፈልግ።",
-    0
-  ),
-  "life.garden.boundaries2.why": (
-    "You can choose another toy and respect no.",
-    "ሌላ አሻንጉሊት መምረጥና አይ የሚለውን ማክበር ትችላለህ።",
-    0
-  ),
-  "life.garden.boundaries3": (
-    "Someone wants a hug and you do not want one. What can you say?",
-    "አንድ ሰው ሊያቅፍህ ይፈልጋል፤ አንተ ግን አትፈልግም። ምን ትላለህ?",
-    0
-  ),
-  "life.garden.boundaries3.alternate": (
-    "A trusted grown-up can help you feel safe.",
-    "የምታምነው ትልቅ ሰው ደኅንነትህን ለመጠበቅ ይረዳሃል።",
-    0
-  ),
-  "life.garden.boundaries3.retry": (
-    "You may say no or ask a trusted grown-up for help.",
-    "አይ ማለት ወይም የምታምነውን ትልቅ ሰው እርዳታ መጠየቅ ትችላለህ።",
-    0
-  ),
-  "life.garden.boundaries3.why": (
-    "You can say no. You do not owe anyone a hug.",
-    "አይ ማለት ትችላለህ። ማንንም ማቀፍ ግዴታህ አይደለም።",
-    0
-  ),
-  "life.garden.boundaries4": (
-    "A friend keeps taking your toy after you say no. What helps?",
-    "ጓደኛህ አይ ካልክ በኋላም አሻንጉሊትህን ይወስዳል። ምን ይረዳል?",
-    0
-  ),
-  "life.garden.boundaries4.alternate": (
-    "Move somewhere safe and ask a grown-up for help.",
-    "ወደ ደኅንነቱ የተጠበቀ ቦታ ሂድና ትልቅ ሰውን እርዳታ ጠይቅ።",
-    0
-  ),
-  "life.garden.boundaries4.retry": (
-    "You can move away and get help. You do not need to fight.",
-    "መራቅና እርዳታ መጠየቅ ትችላለህ። መጣላት አያስፈልግም።",
-    0
-  ),
-  "life.garden.boundaries4.why": (
-    "A trusted grown-up can help when someone ignores your boundary.",
-    "አንድ ሰው ገደብህን ካላከበረ የምታምነው ትልቅ ሰው ሊረዳህ ይችላል።",
-    0
-  ),
-  "life.garden.feelings1": (
-    "Tera says, “I feel happy!” Find happy.",
-    "ቴራ «ደስ ብሎኛል!» አለ። ደስታን ምረጥ።",
-    0
-  ),
-  "life.garden.feelings1.retry": (
-    "Listen to Tera’s words: happy.",
-    "የቴራን ቃል አዳምጥ፤ ደስታ።",
-    0
-  ),
-  "life.garden.feelings1.why": (
-    "Happy is a wonderful feeling to name.",
-    "ደስታ ልንሰይመው የምንችለው ስሜት ነው።",
-    0
-  ),
-  "life.garden.feelings2": (
-    "Tera misses a friend and says, “I feel sad.” Find sad.",
-    "ቴራ ጓደኛውን ናፍቆ «አዝኛለሁ» አለ። ሀዘንን ምረጥ።",
-    0
-  ),
-  "life.garden.feelings2.retry": (
-    "Tera told us how he feels. Listen again.",
-    "ቴራ ስሜቱን ነግሮናል። እንደገና አዳምጥ።",
-    0
-  ),
-  "life.garden.feelings2.why": (
-    "It is okay to feel sad.",
-    "ማዘን የተለመደ ስሜት ነው።",
-    0
-  ),
-  "life.garden.feelings3": (
-    "Your tower falls. What can help you feel calmer?",
-    "ያሠራኸው ግንብ ወደቀ። ለመረጋጋት ምን ማድረግ ትችላለህ?",
-    0
-  ),
-  "life.garden.feelings3.alternate": (
-    "A break gives you time to settle.",
-    "እረፍት ለመረጋጋት ጊዜ ይሰጥሃል።",
-    0
-  ),
-  "life.garden.feelings3.retry": (
-    "Let us try something that helps us pause without hurting anyone.",
-    "ማንንም ሳንጎዳ የሚያረጋጋንን እንሞክር።",
-    0
-  ),
-  "life.garden.feelings3.why": (
-    "A slow breath can help you pause.",
-    "ቀስ ብለህ መተንፈስ ለመረጋጋት ይረዳሃል።",
-    0
-  ),
-  "life.garden.feelings4": (
-    "A friend looks quiet. You do not know their feeling. What could you do?",
-    "ጓደኛህ ዝም ብሏል። ስሜቱን አታውቅም። ምን ታደርጋለህ?",
-    0
-  ),
-  "life.garden.feelings4.alternate": (
-    "Space is kind too; they can talk when ready.",
-    "ቦታ መስጠትም ደግነት ነው፤ ሲዘጋጁ ማውራት ይችላሉ።",
-    0
-  ),
-  "life.garden.feelings4.retry": (
-    "A quiet face does not tell us everything. Try asking or giving space.",
-    "ዝምታ ሁሉን አይነግረንም። ጠይቅ ወይም ቦታ ስጥ።",
-    0
-  ),
-  "life.garden.feelings4.why": (
-    "Asking gently lets your friend tell you, if they want.",
-    "በትህትና መጠየቅ ጓደኛህ ከፈለገ ስሜቱን እንዲነግርህ ይረዳል።",
-    0
-  ),
-  "life.garden.flowers": (
-    "Flowers planted: {p0} of {p1}",
-    "የተተከሉ አበቦች፦ {p0} ከ {p1}",
-    2
-  ),
+  "life.garden.boundaries1": ("You want to borrow a friend’s special toy. What comes first?", "የጓደኛህን ልዩ አሻንጉሊት መዋስ ትፈልጋለህ። መጀመሪያ ምን ታደርጋለህ?", 0),
+  "life.garden.boundaries1.retry": ("It belongs to your friend. Ask before taking it.", "የጓደኛህ ነው። ከመውሰድ በፊት ጠይቅ።", 0),
+  "life.garden.boundaries1.why": ("Asking first respects your friend’s belongings.", "መጀመሪያ መጠየቅ የጓደኛህን ንብረት ማክበር ነው።", 0),
+  "life.garden.boundaries2": ("Your friend says no. What can you do?", "ጓደኛህ አይ አለ። ምን ታደርጋለህ?", 0),
+  "life.garden.boundaries2.alternate": ("Giving space respects your friend’s choice.", "ቦታ መስጠት የጓደኛህን ምርጫ ያከብራል።", 0),
+  "life.garden.boundaries2.retry": ("No means stop asking for that toy. Find another choice.", "አይ ማለት ለዚያ አሻንጉሊት መጠየቅን አቁም ማለት ነው። ሌላ ምርጫ ፈልግ።", 0),
+  "life.garden.boundaries2.why": ("You can choose another toy and respect no.", "ሌላ አሻንጉሊት መምረጥና አይ የሚለውን ማክበር ትችላለህ።", 0),
+  "life.garden.boundaries3": ("Someone wants a hug and you do not want one. What can you say?", "አንድ ሰው ሊያቅፍህ ይፈልጋል፤ አንተ ግን አትፈልግም። ምን ትላለህ?", 0),
+  "life.garden.boundaries3.alternate": ("A trusted grown-up can help you feel safe.", "የምታምነው ትልቅ ሰው ደኅንነትህን ለመጠበቅ ይረዳሃል።", 0),
+  "life.garden.boundaries3.retry": ("You may say no or ask a trusted grown-up for help.", "አይ ማለት ወይም የምታምነውን ትልቅ ሰው እርዳታ መጠየቅ ትችላለህ።", 0),
+  "life.garden.boundaries3.why": ("You can say no. You do not owe anyone a hug.", "አይ ማለት ትችላለህ። ማንንም ማቀፍ ግዴታህ አይደለም።", 0),
+  "life.garden.boundaries4": ("A friend keeps taking your toy after you say no. What helps?", "ጓደኛህ አይ ካልክ በኋላም አሻንጉሊትህን ይወስዳል። ምን ይረዳል?", 0),
+  "life.garden.boundaries4.alternate": ("Move somewhere safe and ask a grown-up for help.", "ወደ ደኅንነቱ የተጠበቀ ቦታ ሂድና ትልቅ ሰውን እርዳታ ጠይቅ።", 0),
+  "life.garden.boundaries4.retry": ("You can move away and get help. You do not need to fight.", "መራቅና እርዳታ መጠየቅ ትችላለህ። መጣላት አያስፈልግም።", 0),
+  "life.garden.boundaries4.why": ("A trusted grown-up can help when someone ignores your boundary.", "አንድ ሰው ገደብህን ካላከበረ የምታምነው ትልቅ ሰው ሊረዳህ ይችላል።", 0),
+  "life.garden.feelings1": ("Tera says, “I feel happy!” Find happy.", "ቴራ «ደስ ብሎኛል!» አለ። ደስታን ምረጥ።", 0),
+  "life.garden.feelings1.retry": ("Listen to Tera’s words: happy.", "የቴራን ቃል አዳምጥ፤ ደስታ።", 0),
+  "life.garden.feelings1.why": ("Happy is a wonderful feeling to name.", "ደስታ ልንሰይመው የምንችለው ስሜት ነው።", 0),
+  "life.garden.feelings2": ("Tera misses a friend and says, “I feel sad.” Find sad.", "ቴራ ጓደኛውን ናፍቆ «አዝኛለሁ» አለ። ሀዘንን ምረጥ።", 0),
+  "life.garden.feelings2.retry": ("Tera told us how he feels. Listen again.", "ቴራ ስሜቱን ነግሮናል። እንደገና አዳምጥ።", 0),
+  "life.garden.feelings2.why": ("It is okay to feel sad.", "ማዘን የተለመደ ስሜት ነው።", 0),
+  "life.garden.feelings3": ("Your tower falls. What can help you feel calmer?", "ያሠራኸው ግንብ ወደቀ። ለመረጋጋት ምን ማድረግ ትችላለህ?", 0),
+  "life.garden.feelings3.alternate": ("A break gives you time to settle.", "እረፍት ለመረጋጋት ጊዜ ይሰጥሃል።", 0),
+  "life.garden.feelings3.retry": ("Let us try something that helps us pause without hurting anyone.", "ማንንም ሳንጎዳ የሚያረጋጋንን እንሞክር።", 0),
+  "life.garden.feelings3.why": ("A slow breath can help you pause.", "ቀስ ብለህ መተንፈስ ለመረጋጋት ይረዳሃል።", 0),
+  "life.garden.feelings4": ("A friend looks quiet. You do not know their feeling. What could you do?", "ጓደኛህ ዝም ብሏል። ስሜቱን አታውቅም። ምን ታደርጋለህ?", 0),
+  "life.garden.feelings4.alternate": ("Space is kind too; they can talk when ready.", "ቦታ መስጠትም ደግነት ነው፤ ሲዘጋጁ ማውራት ይችላሉ።", 0),
+  "life.garden.feelings4.retry": ("A quiet face does not tell us everything. Try asking or giving space.", "ዝምታ ሁሉን አይነግረንም። ጠይቅ ወይም ቦታ ስጥ።", 0),
+  "life.garden.feelings4.why": ("Asking gently lets your friend tell you, if they want.", "በትህትና መጠየቅ ጓደኛህ ከፈለገ ስሜቱን እንዲነግርህ ይረዳል።", 0),
+  "life.garden.flowers": ("Flowers planted: {p0} of {p1}", "የተተከሉ አበቦች፦ {p0} ከ {p1}", 2),
   "life.garden.full": ("Garden full of flowers", "በአበባ የሞላ ስፍራ", 0),
   "life.garden.grove": ("Garden explorer", "የአበባ ስፍራ አሳሽ", 0),
-  "life.garden.inclusion.branch": (
-    "They want a little time alone. What could you do?",
-    "ትንሽ ጊዜ ብቻቸውን መሆን ይፈልጋሉ። ምን ታደርጋለህ?",
-    0
-  ),
-  "life.garden.inclusion.branch.alternate": (
-    "Playing nearby quietly also respects their choice.",
-    "በአቅራቢያ በጸጥታ መጫወትም ምርጫቸውን ያከብራል።",
-    0
-  ),
-  "life.garden.inclusion.branch.retry": (
-    "They asked for time. Give them space; they can join later.",
-    "ጊዜ ጠይቀዋል። ቦታ ስጣቸው፤ በኋላ መቀላቀል ይችላሉ።",
-    0
-  ),
-  "life.garden.inclusion.branch.why": (
-    "Giving space lets your new friend decide when to join.",
-    "ቦታ መስጠት አዲሱ ጓደኛህ መቼ እንደሚቀላቀል እንዲወስን ይረዳል።",
-    0
-  ),
-  "life.garden.inclusion1": (
-    "A new child stands beside your game. How could you welcome them?",
-    "አዲስ ልጅ በጨዋታችሁ አጠገብ ቆሟል። እንዴት ትቀበለዋለህ?",
-    0
-  ),
-  "life.garden.inclusion1.alternate": (
-    "You checked in. They say they want a little time.",
-    "ስሜታቸውን ጠየቅክ። ትንሽ ጊዜ ፈለጉ።",
-    0
-  ),
-  "life.garden.inclusion1.retry": (
-    "You can welcome someone without forcing them to join.",
-    "እንዲጫወት ሳታስገድድ ልትቀበለው ትችላለህ።",
-    0
-  ),
-  "life.garden.inclusion1.why": (
-    "You invited them. They say yes!",
-    "ጋበዝካቸው። እሺ አሉ!",
-    0
-  ),
-  "life.garden.inclusion2": (
-    "They join your game. How can everyone choose what to play?",
-    "ወደ ጨዋታችሁ ተቀላቀሉ። ሁሉም የሚጫወተውን እንዴት ሊመርጥ ይችላል?",
-    0
-  ),
-  "life.garden.inclusion2.alternate": (
-    "Listening lets you learn what your new friend likes.",
-    "ማዳመጥ አዲሱ ጓደኛህ የሚወደውን እንድታውቅ ይረዳል።",
-    0
-  ),
-  "life.garden.inclusion2.retry": (
-    "Listen and make room for their ideas.",
-    "አዳምጥና ለሐሳባቸው ቦታ ስጥ።",
-    0
-  ),
-  "life.garden.inclusion2.why": (
-    "Sharing ideas gives everyone a voice.",
-    "ሐሳብ መጋራት ሁሉም ድምፅ እንዲኖረው ያደርጋል።",
-    0
-  ),
-  "life.garden.inclusion3": (
-    "A friend says, “I do not want to play that game.” What now?",
-    "ጓደኛህ «ያንን ጨዋታ አልፈልግም» አለ። ምን ታደርጋለህ?",
-    0
-  ),
-  "life.garden.inclusion3.alternate": (
-    "They can choose to play or rest.",
-    "መጫወት ወይም ማረፍ መምረጥ ይችላሉ።",
-    0
-  ),
-  "life.garden.inclusion3.retry": (
-    "Friends can like different games. No one has to join.",
-    "ጓደኞች የተለያየ ጨዋታ ሊወዱ ይችላሉ። መሳተፍ ግዴታ አይደለም።",
-    0
-  ),
-  "life.garden.inclusion3.why": (
-    "Another idea may be fun for both of you.",
-    "ሌላ ሐሳብ ሁለታችሁንም ሊያስደስት ይችላል።",
-    0
-  ),
-  "life.garden.inclusion4": (
-    "A friend says you must leave someone out to stay friends. What can you do?",
-    "ጓደኛህ ጓደኝነታችሁ እንዲቀጥል ሌላ ልጅን ማግለል አለብህ አለ። ምን ታደርጋለህ?",
-    0
-  ),
-  "life.garden.inclusion4.alternate": (
-    "A trusted grown-up can help if you feel pressured.",
-    "ጫና ከተሰማህ የምታምነው ትልቅ ሰው ሊረዳህ ይችላል።",
-    0
-  ),
-  "life.garden.inclusion4.retry": (
-    "You do not have to exclude someone to keep a friendship.",
-    "ጓደኝነትን ለመጠበቅ ሌላውን ማግለል የለብህም።",
-    0
-  ),
-  "life.garden.inclusion4.why": (
-    "You can kindly say no and make your own choice.",
-    "በትህትና አይ ማለትና የራስህን ምርጫ ማድረግ ትችላለህ።",
-    0
-  ),
-  "life.garden.level1": (
-    "Feelings and everyday routines",
-    "ስሜቶችና የዕለት ተዕለት ልማዶች",
-    0
-  ),
+  "life.garden.inclusion.branch": ("They want a little time alone. What could you do?", "ትንሽ ጊዜ ብቻቸውን መሆን ይፈልጋሉ። ምን ታደርጋለህ?", 0),
+  "life.garden.inclusion.branch.alternate": ("Playing nearby quietly also respects their choice.", "በአቅራቢያ በጸጥታ መጫወትም ምርጫቸውን ያከብራል።", 0),
+  "life.garden.inclusion.branch.retry": ("They asked for time. Give them space; they can join later.", "ጊዜ ጠይቀዋል። ቦታ ስጣቸው፤ በኋላ መቀላቀል ይችላሉ።", 0),
+  "life.garden.inclusion.branch.why": ("Giving space lets your new friend decide when to join.", "ቦታ መስጠት አዲሱ ጓደኛህ መቼ እንደሚቀላቀል እንዲወስን ይረዳል።", 0),
+  "life.garden.inclusion1": ("A new child stands beside your game. How could you welcome them?", "አዲስ ልጅ በጨዋታችሁ አጠገብ ቆሟል። እንዴት ትቀበለዋለህ?", 0),
+  "life.garden.inclusion1.alternate": ("You checked in. They say they want a little time.", "ስሜታቸውን ጠየቅክ። ትንሽ ጊዜ ፈለጉ።", 0),
+  "life.garden.inclusion1.retry": ("You can welcome someone without forcing them to join.", "እንዲጫወት ሳታስገድድ ልትቀበለው ትችላለህ።", 0),
+  "life.garden.inclusion1.why": ("You invited them. They say yes!", "ጋበዝካቸው። እሺ አሉ!", 0),
+  "life.garden.inclusion2": ("They join your game. How can everyone choose what to play?", "ወደ ጨዋታችሁ ተቀላቀሉ። ሁሉም የሚጫወተውን እንዴት ሊመርጥ ይችላል?", 0),
+  "life.garden.inclusion2.alternate": ("Listening lets you learn what your new friend likes.", "ማዳመጥ አዲሱ ጓደኛህ የሚወደውን እንድታውቅ ይረዳል።", 0),
+  "life.garden.inclusion2.retry": ("Listen and make room for their ideas.", "አዳምጥና ለሐሳባቸው ቦታ ስጥ።", 0),
+  "life.garden.inclusion2.why": ("Sharing ideas gives everyone a voice.", "ሐሳብ መጋራት ሁሉም ድምፅ እንዲኖረው ያደርጋል።", 0),
+  "life.garden.inclusion3": ("A friend says, “I do not want to play that game.” What now?", "ጓደኛህ «ያንን ጨዋታ አልፈልግም» አለ። ምን ታደርጋለህ?", 0),
+  "life.garden.inclusion3.alternate": ("They can choose to play or rest.", "መጫወት ወይም ማረፍ መምረጥ ይችላሉ።", 0),
+  "life.garden.inclusion3.retry": ("Friends can like different games. No one has to join.", "ጓደኞች የተለያየ ጨዋታ ሊወዱ ይችላሉ። መሳተፍ ግዴታ አይደለም።", 0),
+  "life.garden.inclusion3.why": ("Another idea may be fun for both of you.", "ሌላ ሐሳብ ሁለታችሁንም ሊያስደስት ይችላል።", 0),
+  "life.garden.inclusion4": ("A friend says you must leave someone out to stay friends. What can you do?", "ጓደኛህ ጓደኝነታችሁ እንዲቀጥል ሌላ ልጅን ማግለል አለብህ አለ። ምን ታደርጋለህ?", 0),
+  "life.garden.inclusion4.alternate": ("A trusted grown-up can help if you feel pressured.", "ጫና ከተሰማህ የምታምነው ትልቅ ሰው ሊረዳህ ይችላል።", 0),
+  "life.garden.inclusion4.retry": ("You do not have to exclude someone to keep a friendship.", "ጓደኝነትን ለመጠበቅ ሌላውን ማግለል የለብህም።", 0),
+  "life.garden.inclusion4.why": ("You can kindly say no and make your own choice.", "በትህትና አይ ማለትና የራስህን ምርጫ ማድረግ ትችላለህ።", 0),
+  "life.garden.level1": ("Feelings and everyday routines", "ስሜቶችና የዕለት ተዕለት ልማዶች", 0),
   "life.garden.level2": ("Play and respect", "ጨዋታና መከባበር", 0),
   "life.garden.level3": ("Friendship and repair", "ጓደኝነትና ስህተትን ማረም", 0),
-  "life.garden.milestones": (
-    "Collect a flower for each different mission. Celebrate at 3, 6 and 9.",
-    "ለእያንዳንዱ የተለየ ተልዕኮ አንድ አበባ። በ3፣ 6 እና 9 አክብር።",
-    0
-  ),
+  "life.garden.milestones": ("Collect a flower for each different mission. Celebrate at 3, 6 and 9.", "ለእያንዳንዱ የተለየ ተልዕኮ አንድ አበባ። በ3፣ 6 እና 9 አክብር።", 0),
   "life.garden.model": ("Try this idea", "ይህን ሐሳብ ሞክር", 0),
-  "life.garden.repair1": (
-    "You accidentally knock down a friend’s block tower. What can you say?",
-    "በድንገት የጓደኛህን ግንብ አፈረስክ። ምን ትላለህ?",
-    0
-  ),
-  "life.garden.repair1.alternate": (
-    "Checking in shows care. You can also say sorry.",
-    "ስሜታቸውን መጠየቅ እንደምታስብላቸው ያሳያል። ይቅርታም መጠየቅ ትችላለህ።",
-    0
-  ),
-  "life.garden.repair1.retry": (
-    "Accidents happen. Try saying sorry, not blaming your friend.",
-    "ድንገተኛ ስህተት ይፈጠራል። ጓደኛህን ከመውቀስ ይልቅ ይቅርታ ጠይቅ።",
-    0
-  ),
-  "life.garden.repair1.why": (
-    "A sincere sorry acknowledges what happened.",
-    "ከልብ የሆነ ይቅርታ የተፈጠረውን ይቀበላል።",
-    0
-  ),
-  "life.garden.repair2": (
-    "Your friend wants help fixing the tower. What could you offer?",
-    "ጓደኛህ ግንቡን ለመሥራት እርዳታ ይፈልጋል። ምን ታደርጋለህ?",
-    0
-  ),
-  "life.garden.repair2.alternate": (
-    "Offering help lets your friend choose how to repair it.",
-    "እርዳታ ማቅረብ ጓደኛህ እንዴት ማረም እንደሚፈልግ እንዲመርጥ ይረዳል።",
-    0
-  ),
-  "life.garden.repair2.retry": (
-    "Try an action that helps fix what happened.",
-    "የተፈጠረውን ለማረም የሚረዳ ተግባር ሞክር።",
-    0
-  ),
-  "life.garden.repair2.why": (
-    "Helping rebuild can repair the accident.",
-    "ግንቡን መልሶ ለመሥራት መርዳት ስህተቱን ያርማል።",
-    0
-  ),
-  "life.garden.repair3": (
-    "Your friend says they need quiet time. What can you do?",
-    "ጓደኛህ የረጋ ጊዜ እንደሚፈልግ ነገረህ። ምን ታደርጋለህ?",
-    0
-  ),
-  "life.garden.repair3.alternate": (
-    "You can play quietly nearby while they take time.",
-    "እነሱ ጊዜ ሲወስዱ አንተ በጸጥታ በአቅራቢያ መጫወት ትችላለህ።",
-    0
-  ),
-  "life.garden.repair3.retry": (
-    "An apology does not mean someone must feel better right away.",
-    "ይቅርታ መጠየቅ ሌላው ወዲያው መደሰት አለበት ማለት አይደለም።",
-    0
-  ),
-  "life.garden.repair3.why": (
-    "Giving space respects their feelings.",
-    "ቦታ መስጠት ስሜታቸውን ያከብራል።",
-    0
-  ),
-  "life.garden.repair4": (
-    "Two friends disagree about what happened. How can you help?",
-    "ሁለት ጓደኞች በተፈጠረው ነገር አልተስማሙም። እንዴት ትረዳለህ?",
-    0
-  ),
-  "life.garden.repair4.alternate": (
-    "A trusted grown-up can help people resolve a disagreement.",
-    "የምታምነው ትልቅ ሰው አለመስማማትን ለመፍታት ሊረዳ ይችላል።",
-    0
-  ),
-  "life.garden.repair4.retry": (
-    "You do not need to pick sides. Listen or get trusted help.",
-    "ወገን መምረጥ አያስፈልግም። አዳምጥ ወይም የምታምነውን ሰው እርዳታ ጠይቅ።",
-    0
-  ),
-  "life.garden.repair4.why": (
-    "Listening to each person gives everyone a chance to speak.",
-    "እያንዳንዱን ማዳመጥ ሁሉም እንዲናገር ዕድል ይሰጣል።",
-    0
-  ),
+  "life.garden.repair1": ("You accidentally knock down a friend’s block tower. What can you say?", "በድንገት የጓደኛህን ግንብ አፈረስክ። ምን ትላለህ?", 0),
+  "life.garden.repair1.alternate": ("Checking in shows care. You can also say sorry.", "ስሜታቸውን መጠየቅ እንደምታስብላቸው ያሳያል። ይቅርታም መጠየቅ ትችላለህ።", 0),
+  "life.garden.repair1.retry": ("Accidents happen. Try saying sorry, not blaming your friend.", "ድንገተኛ ስህተት ይፈጠራል። ጓደኛህን ከመውቀስ ይልቅ ይቅርታ ጠይቅ።", 0),
+  "life.garden.repair1.why": ("A sincere sorry acknowledges what happened.", "ከልብ የሆነ ይቅርታ የተፈጠረውን ይቀበላል።", 0),
+  "life.garden.repair2": ("Your friend wants help fixing the tower. What could you offer?", "ጓደኛህ ግንቡን ለመሥራት እርዳታ ይፈልጋል። ምን ታደርጋለህ?", 0),
+  "life.garden.repair2.alternate": ("Offering help lets your friend choose how to repair it.", "እርዳታ ማቅረብ ጓደኛህ እንዴት ማረም እንደሚፈልግ እንዲመርጥ ይረዳል።", 0),
+  "life.garden.repair2.retry": ("Try an action that helps fix what happened.", "የተፈጠረውን ለማረም የሚረዳ ተግባር ሞክር።", 0),
+  "life.garden.repair2.why": ("Helping rebuild can repair the accident.", "ግንቡን መልሶ ለመሥራት መርዳት ስህተቱን ያርማል።", 0),
+  "life.garden.repair3": ("Your friend says they need quiet time. What can you do?", "ጓደኛህ የረጋ ጊዜ እንደሚፈልግ ነገረህ። ምን ታደርጋለህ?", 0),
+  "life.garden.repair3.alternate": ("You can play quietly nearby while they take time.", "እነሱ ጊዜ ሲወስዱ አንተ በጸጥታ በአቅራቢያ መጫወት ትችላለህ።", 0),
+  "life.garden.repair3.retry": ("An apology does not mean someone must feel better right away.", "ይቅርታ መጠየቅ ሌላው ወዲያው መደሰት አለበት ማለት አይደለም።", 0),
+  "life.garden.repair3.why": ("Giving space respects their feelings.", "ቦታ መስጠት ስሜታቸውን ያከብራል።", 0),
+  "life.garden.repair4": ("Two friends disagree about what happened. How can you help?", "ሁለት ጓደኞች በተፈጠረው ነገር አልተስማሙም። እንዴት ትረዳለህ?", 0),
+  "life.garden.repair4.alternate": ("A trusted grown-up can help people resolve a disagreement.", "የምታምነው ትልቅ ሰው አለመስማማትን ለመፍታት ሊረዳ ይችላል።", 0),
+  "life.garden.repair4.retry": ("You do not need to pick sides. Listen or get trusted help.", "ወገን መምረጥ አያስፈልግም። አዳምጥ ወይም የምታምነውን ሰው እርዳታ ጠይቅ።", 0),
+  "life.garden.repair4.why": ("Listening to each person gives everyone a chance to speak.", "እያንዳንዱን ማዳመጥ ሁሉም እንዲናገር ዕድል ይሰጣል።", 0),
   "life.garden.seedling": ("Little gardener", "ትንሽ አትክልተኛ", 0),
-  "life.garden.tidy1": (
-    "Playtime is done. Where do the toy blocks go?",
-    "ጨዋታ አለቀ። የመገንቢያ አሻንጉሊቶች ወዴት ይገባሉ?",
-    0
-  ),
-  "life.garden.tidy1.retry": (
-    "Look for the toy basket instead of leaving blocks on the ground.",
-    "አሻንጉሊቶቹን መሬት ላይ ከመተው ቅርጫቱን ፈልግ።",
-    0
-  ),
-  "life.garden.tidy1.why": (
-    "The toy basket keeps the path clear.",
-    "የአሻንጉሊት ቅርጫቱ መንገዱን ክፍት ያደርጋል።",
-    0
-  ),
-  "life.garden.tidy2": (
-    "The books are finished. Put them on the book shelf.",
-    "መጻሕፍቱን አንብበን ጨርሰናል። በመጻሕፍት መደርደሪያ ላይ አስቀምጥ።",
-    0
-  ),
-  "life.garden.tidy2.retry": (
-    "Let us find the place made for books.",
-    "ለመጻሕፍት የተዘጋጀውን ቦታ እንፈልግ።",
-    0
-  ),
-  "life.garden.tidy2.why": (
-    "Books are easy to find on their shelf.",
-    "መጻሕፍት በመደርደሪያቸው ላይ በቀላሉ ይገኛሉ።",
-    0
-  ),
-  "life.garden.tidy3": (
-    "It is snack time. What comes before eating?",
-    "የመክሰስ ጊዜ ደርሷል። ከመብላት በፊት ምን እናደርጋለን?",
-    0
-  ),
-  "life.garden.tidy3.retry": (
-    "Start by washing your hands.",
-    "እጅህን በመታጠብ ጀምር።",
-    0
-  ),
-  "life.garden.tidy3.why": (
-    "Clean hands are a good way to get ready.",
-    "ንጹሕ እጆች ለመብላት መዘጋጃ ናቸው።",
-    0
-  ),
-  "life.garden.tidy4": (
-    "A heavy toy needs moving. You cannot lift it easily. What now?",
-    "ከባድ አሻንጉሊት ማንሳት ያስፈልጋል። በቀላሉ ማንሳት አትችልም። ምን ታደርጋለህ?",
-    0
-  ),
-  "life.garden.tidy4.alternate": (
-    "Asking for help is a useful skill.",
-    "እርዳታ መጠየቅ ጠቃሚ ክህሎት ነው።",
-    0
-  ),
-  "life.garden.tidy4.retry": (
-    "You do not need to lift a heavy thing by yourself.",
-    "ከባድ ነገርን ብቻህን ማንሳት አያስፈልግም።",
-    0
-  ),
-  "life.garden.tidy4.why": (
-    "A grown-up can help you move it safely.",
-    "ትልቅ ሰው በጥንቃቄ ለማንሳት ይረዳሃል።",
-    0
-  ),
+  "life.garden.tidy1": ("Playtime is done. Where do the toy blocks go?", "ጨዋታ አለቀ። የመገንቢያ አሻንጉሊቶች ወዴት ይገባሉ?", 0),
+  "life.garden.tidy1.retry": ("Look for the toy basket instead of leaving blocks on the ground.", "አሻንጉሊቶቹን መሬት ላይ ከመተው ቅርጫቱን ፈልግ።", 0),
+  "life.garden.tidy1.why": ("The toy basket keeps the path clear.", "የአሻንጉሊት ቅርጫቱ መንገዱን ክፍት ያደርጋል።", 0),
+  "life.garden.tidy2": ("The books are finished. Put them on the book shelf.", "መጻሕፍቱን አንብበን ጨርሰናል። በመጻሕፍት መደርደሪያ ላይ አስቀምጥ።", 0),
+  "life.garden.tidy2.retry": ("Let us find the place made for books.", "ለመጻሕፍት የተዘጋጀውን ቦታ እንፈልግ።", 0),
+  "life.garden.tidy2.why": ("Books are easy to find on their shelf.", "መጻሕፍት በመደርደሪያቸው ላይ በቀላሉ ይገኛሉ።", 0),
+  "life.garden.tidy3": ("It is snack time. What comes before eating?", "የመክሰስ ጊዜ ደርሷል። ከመብላት በፊት ምን እናደርጋለን?", 0),
+  "life.garden.tidy3.retry": ("Start by washing your hands.", "እጅህን በመታጠብ ጀምር።", 0),
+  "life.garden.tidy3.why": ("Clean hands are a good way to get ready.", "ንጹሕ እጆች ለመብላት መዘጋጃ ናቸው።", 0),
+  "life.garden.tidy4": ("A heavy toy needs moving. You cannot lift it easily. What now?", "ከባድ አሻንጉሊት ማንሳት ያስፈልጋል። በቀላሉ ማንሳት አትችልም። ምን ታደርጋለህ?", 0),
+  "life.garden.tidy4.alternate": ("Asking for help is a useful skill.", "እርዳታ መጠየቅ ጠቃሚ ክህሎት ነው።", 0),
+  "life.garden.tidy4.retry": ("You do not need to lift a heavy thing by yourself.", "ከባድ ነገርን ብቻህን ማንሳት አያስፈልግም።", 0),
+  "life.garden.tidy4.why": ("A grown-up can help you move it safely.", "ትልቅ ሰው በጥንቃቄ ለማንሳት ይረዳሃል።", 0),
   "life.garden.title": ("Tera’s growing garden", "የቴራ እያደገ ያለ የአበባ ስፍራ", 0),
-  "life.garden.turntaking1": (
-    "A friend is on the swing. You want a turn. What can you do?",
-    "ጓደኛህ ዥዋዥዌ ላይ ነው። መጫወት ትፈልጋለህ። ምን ታደርጋለህ?",
-    0
-  ),
-  "life.garden.turntaking1.alternate": (
-    "Another toy lets you enjoy play while waiting.",
-    "ሌላ አሻንጉሊት እየጠበቅክ እንድትደሰት ይረዳሃል።",
-    0
-  ),
-  "life.garden.turntaking1.retry": (
-    "Pushing or grabbing can hurt. Try a turn request or another toy.",
-    "መግፋት ወይም መንጠቅ ሊጎዳ ይችላል። ተራ ጠይቅ ወይም ሌላ አሻንጉሊት ምረጥ።",
-    0
-  ),
-  "life.garden.turntaking1.why": (
-    "Asking lets your friend know you want a turn.",
-    "መጠየቅ ተራ እንደምትፈልግ ለጓደኛህ ያሳውቃል።",
-    0
-  ),
-  "life.garden.turntaking2": (
-    "Your friend says, “After my turn.” What next?",
-    "ጓደኛህ «ተራዬን ስጨርስ» አለ። ቀጥሎ ምን ታደርጋለህ?",
-    0
-  ),
-  "life.garden.turntaking2.alternate": (
-    "You can have fun with something else until your turn.",
-    "ተራህ እስኪደርስ በሌላ ነገር መዝናናት ትችላለህ።",
-    0
-  ),
-  "life.garden.turntaking2.retry": (
-    "Your friend is still using it. Let them finish.",
-    "ጓደኛህ ገና እየተጫወተ ነው። እንዲጨርስ ጠብቅ።",
-    0
-  ),
-  "life.garden.turntaking2.why": (
-    "Waiting gives everyone a turn.",
-    "መጠበቅ ሁሉም ተራ እንዲያገኝ ይረዳል።",
-    0
-  ),
-  "life.garden.turntaking3": (
-    "It is your turn now. What can you say to your friend?",
-    "አሁን ተራህ ደርሷል። ጓደኛህን ምን ትለዋለህ?",
-    0
-  ),
-  "life.garden.turntaking3.retry": (
-    "Try a friendly thank you.",
-    "በደስታ አመስግን።",
-    0
-  ),
-  "life.garden.turntaking3.why": (
-    "Thanking a friend recognizes their kindness.",
-    "ጓደኛን ማመስገን ደግነቱን ያከብራል።",
-    0
-  ),
-  "life.garden.turntaking4": (
-    "Two friends both want the last turn and cannot agree. What helps?",
-    "ሁለት ጓደኞች የመጨረሻውን ተራ ይፈልጋሉ፣ መስማማት አልቻሉም። ምን ይረዳል?",
-    0
-  ),
-  "life.garden.turntaking4.alternate": (
-    "A grown-up can help everyone agree on a plan.",
-    "ትልቅ ሰው ሁሉም በዕቅድ እንዲስማሙ ይረዳል።",
-    0
-  ),
-  "life.garden.turntaking4.retry": (
-    "Try to find a fair plan or ask for help instead of grabbing.",
-    "ፍትሐዊ ዕቅድ ፈልግ ወይም እርዳታ ጠይቅ።",
-    0
-  ),
-  "life.garden.turntaking4.why": (
-    "An idea for fair turns helps both friends.",
-    "ፍትሐዊ የተራ ሐሳብ ሁለቱንም ይረዳል።",
-    0
-  ),
-  "life.garden.turntakingbranch": (
-    "You found another toy. The swing is still busy. What can you do?",
-    "ሌላ አሻንጉሊት አገኘህ። ዥዋዥዌው ገና ነፃ አልሆነም። ምን ታደርጋለህ?",
-    0
-  ),
-  "life.garden.turntakingbranch.alternate": (
-    "Playing nearby gives everyone space to play.",
-    "በአቅራቢያ መጫወት ሁሉም የመጫወቻ ቦታ እንዲኖረው ይረዳል።",
-    0
-  ),
-  "life.garden.turntakingbranch.retry": (
-    "Let your friend finish. Keep playing or wait.",
-    "ጓደኛህ እንዲጨርስ ጠብቅ። ተጫወት ወይም ጠብቅ።",
-    0
-  ),
-  "life.garden.turntakingbranch.why": (
-    "Waiting lets your friend finish their turn.",
-    "መጠበቅ ጓደኛህ ተራውን እንዲጨርስ ያደርጋል።",
-    0
-  ),
+  "life.garden.turntaking1": ("A friend is on the swing. You want a turn. What can you do?", "ጓደኛህ ዥዋዥዌ ላይ ነው። መጫወት ትፈልጋለህ። ምን ታደርጋለህ?", 0),
+  "life.garden.turntaking1.alternate": ("Another toy lets you enjoy play while waiting.", "ሌላ አሻንጉሊት እየጠበቅክ እንድትደሰት ይረዳሃል።", 0),
+  "life.garden.turntaking1.retry": ("Pushing or grabbing can hurt. Try a turn request or another toy.", "መግፋት ወይም መንጠቅ ሊጎዳ ይችላል። ተራ ጠይቅ ወይም ሌላ አሻንጉሊት ምረጥ።", 0),
+  "life.garden.turntaking1.why": ("Asking lets your friend know you want a turn.", "መጠየቅ ተራ እንደምትፈልግ ለጓደኛህ ያሳውቃል።", 0),
+  "life.garden.turntaking2": ("Your friend says, “After my turn.” What next?", "ጓደኛህ «ተራዬን ስጨርስ» አለ። ቀጥሎ ምን ታደርጋለህ?", 0),
+  "life.garden.turntaking2.alternate": ("You can have fun with something else until your turn.", "ተራህ እስኪደርስ በሌላ ነገር መዝናናት ትችላለህ።", 0),
+  "life.garden.turntaking2.retry": ("Your friend is still using it. Let them finish.", "ጓደኛህ ገና እየተጫወተ ነው። እንዲጨርስ ጠብቅ።", 0),
+  "life.garden.turntaking2.why": ("Waiting gives everyone a turn.", "መጠበቅ ሁሉም ተራ እንዲያገኝ ይረዳል።", 0),
+  "life.garden.turntaking3": ("It is your turn now. What can you say to your friend?", "አሁን ተራህ ደርሷል። ጓደኛህን ምን ትለዋለህ?", 0),
+  "life.garden.turntaking3.retry": ("Try a friendly thank you.", "በደስታ አመስግን።", 0),
+  "life.garden.turntaking3.why": ("Thanking a friend recognizes their kindness.", "ጓደኛን ማመስገን ደግነቱን ያከብራል።", 0),
+  "life.garden.turntaking4": ("Two friends both want the last turn and cannot agree. What helps?", "ሁለት ጓደኞች የመጨረሻውን ተራ ይፈልጋሉ፣ መስማማት አልቻሉም። ምን ይረዳል?", 0),
+  "life.garden.turntaking4.alternate": ("A grown-up can help everyone agree on a plan.", "ትልቅ ሰው ሁሉም በዕቅድ እንዲስማሙ ይረዳል።", 0),
+  "life.garden.turntaking4.retry": ("Try to find a fair plan or ask for help instead of grabbing.", "ፍትሐዊ ዕቅድ ፈልግ ወይም እርዳታ ጠይቅ።", 0),
+  "life.garden.turntaking4.why": ("An idea for fair turns helps both friends.", "ፍትሐዊ የተራ ሐሳብ ሁለቱንም ይረዳል።", 0),
+  "life.garden.turntakingbranch": ("You found another toy. The swing is still busy. What can you do?", "ሌላ አሻንጉሊት አገኘህ። ዥዋዥዌው ገና ነፃ አልሆነም። ምን ታደርጋለህ?", 0),
+  "life.garden.turntakingbranch.alternate": ("Playing nearby gives everyone space to play.", "በአቅራቢያ መጫወት ሁሉም የመጫወቻ ቦታ እንዲኖረው ይረዳል።", 0),
+  "life.garden.turntakingbranch.retry": ("Let your friend finish. Keep playing or wait.", "ጓደኛህ እንዲጨርስ ጠብቅ። ተጫወት ወይም ጠብቅ።", 0),
+  "life.garden.turntakingbranch.why": ("Waiting lets your friend finish their turn.", "መጠበቅ ጓደኛህ ተራውን እንዲጨርስ ያደርጋል።", 0),
   "life.hint": ("Show a picture hint", "የምስል ፍንጭ አሳይ", 0),
   "life.item.angry": ("Angry", "ቁጣ", 0),
   "life.item.askadult": ("Ask a trusted grown-up", "የምታምነውን አዋቂ ጠይቅ", 0),
@@ -662,8 +174,10 @@ const fidelMessages = <String, (String, String, int)>{
   "life.item.checkin": ("Ask how they feel", "ስሜታቸውን ጠይቅ", 0),
   "life.item.chickpeas": ("Chickpeas", "ሽምብራ", 0),
   "life.item.choosetoy": ("Choose another toy", "ሌላ አሻንጉሊት ምረጥ", 0),
+  "life.item.circle": ("Circle", "ክብ", 0),
   "life.item.click": ("Open it", "ክፈተው", 0),
   "life.item.close": ("Close it", "ዝጋው", 0),
+  "life.item.diamond": ("Diamond", "ሮምበስ", 0),
   "life.item.down": ("Down", "ወደ ታች", 0),
   "life.item.floor": ("Floor", "ወለል", 0),
   "life.item.givespace": ("Give them space", "ቦታ ስጣቸው", 0),
@@ -691,6 +205,7 @@ const fidelMessages = <String, (String, String, int)>{
   "life.item.playnearby": ("Play nearby", "በአቅራቢያ ተጫወት", 0),
   "life.item.please": ("Say please", "እባክህ በል", 0),
   "life.item.potato": ("Potato", "ድንች", 0),
+  "life.item.processor": ("Processor", "ፕሮሰሰር", 0),
   "life.item.rebuild": ("Help rebuild it", "መልሶ ለመሥራት እርዳ", 0),
   "life.item.rice": ("Rice", "ሩዝ", 0),
   "life.item.right": ("Right", "ወደ ቀኝ", 0),
@@ -705,11 +220,14 @@ const fidelMessages = <String, (String, String, int)>{
   "life.item.shout": ("Shout", "ጩኽ", 0),
   "life.item.sorry": ("Say sorry", "ይቅርታ በል", 0),
   "life.item.speaker": ("Speaker", "ድምፅ ማጉያ", 0),
+  "life.item.square": ("Square", "ካሬ", 0),
+  "life.item.storage": ("Storage", "ማከማቻ", 0),
   "life.item.strawberry": ("Strawberry", "እንጆሪ", 0),
   "life.item.takebreak": ("Take a little break", "ትንሽ እረፍት ውሰድ", 0),
   "life.item.tellname": ("Share your name", "ስምህን ንገር", 0),
   "life.item.thanks": ("Say thank you", "አመሰግናለሁ በል", 0),
   "life.item.tomato": ("Tomato", "ቲማቲም", 0),
+  "life.item.triangle": ("Triangle", "ሦስት ማዕዘን", 0),
   "life.item.up": ("Up", "ወደ ላይ", 0),
   "life.item.vegetables": ("Vegetables", "አትክልቶች", 0),
   "life.item.wait": ("Wait your turn", "ተራህን ጠብቅ", 0),
@@ -721,89 +239,25 @@ const fidelMessages = <String, (String, String, int)>{
   "life.kitchen.chef.explorer": ("Kitchen explorer", "የወጥ ቤት አሳሽ", 0),
   "life.kitchen.chef.master": ("Buna’s kitchen champion", "የቡና ወጥ ቤት ሻምፒዮን", 0),
   "life.kitchen.chef.start": ("Buna’s little chef", "የቡና ትንሽ ምግብ አዘጋጅ", 0),
-  "life.kitchen.count": (
-    "Count {p0}, then {p1} more. How many altogether?",
-    "{p0} ቁራጮችና {p1} ተጨማሪ ቁራጮችን ቁጠር። በጠቅላላ ስንት ናቸው?",
-    2
-  ),
-  "life.kitchen.count_pieces": (
-    "{p0} pieces plus {p1} more pieces of {p2}",
-    "{p0} ቁራጮች እና {p1} ተጨማሪ የ{p2} ቁራጮች",
-    3
-  ),
+  "life.kitchen.count": ("Count {p0}, then {p1} more. How many altogether?", "{p0} ቁራጮችና {p1} ተጨማሪ ቁራጮችን ቁጠር። በጠቅላላ ስንት ናቸው?", 2),
+  "life.kitchen.count_pieces": ("{p0} pieces plus {p1} more pieces of {p2}", "{p0} ቁራጮች እና {p1} ተጨማሪ የ{p2} ቁራጮች", 3),
   "life.kitchen.meal.breakfast": ("Breakfast", "ቁርስ", 0),
   "life.kitchen.meal.dinner": ("Dinner", "እራት", 0),
   "life.kitchen.meal.lunch": ("Lunch", "ምሳ", 0),
-  "life.kitchen.milestones": (
-    "Earn chef badges at 3, 6 and 9 different recipes.",
-    "3፣ 6 እና 9 የተለያዩ ምግቦችን ሲያጠናቅቁ የምግብ አዘጋጅ ምልክት ያገኛሉ።",
-    0
-  ),
-  "life.kitchen.parent_button": (
-    "Recipe for grown-ups",
-    "የምግብ አዘገጃጀት ለአዋቂዎች",
-    0
-  ),
-  "life.kitchen.parent_title": (
-    "Recipe idea for grown-ups",
-    "የምግብ ሐሳብ ለአዋቂዎች",
-    0
-  ),
-  "life.kitchen.recipe.avocadotoast": (
-    "Spread mashed avocado on suitable bread and add washed tomato prepared for the child.",
-    "የተፈጨ አቮካዶን ተስማሚ ዳቦ ላይ ይቀቡ፣ ታጥቦ ለልጁ የተዘጋጀ ቲማቲምም ይጨምሩ።",
-    0
-  ),
-  "life.kitchen.recipe.breakfast": (
-    "A grown-up cooks oats in water until soft, then stirs in mashed banana.",
-    "አዋቂ አጃን በውሃ እስኪለሰልስ ያብስል፣ የተፈጨ ሙዝም ይጨምር።",
-    0
-  ),
-  "life.kitchen.recipe.chickpealunch": (
-    "Serve injera with thoroughly cooked, mashed chickpeas and soft cooked greens.",
-    "እንጀራን በደንብ ከበሰለና ከተፈጨ ሽምብራ እና ለስላሳ ከበሰለ አትክልት ጋር ያቅርቡ።",
-    0
-  ),
-  "life.kitchen.recipe.dinner": (
-    "Combine cooked rice, thoroughly cooked beans, and soft cooked vegetables.",
-    "የበሰለ ሩዝን፣ በደንብ የበሰለ ባቄላንና ለስላሳ የበሰሉ አትክልቶችን ያዋህዱ።",
-    0
-  ),
-  "life.kitchen.recipe.lentilrice": (
-    "Combine cooked rice and thoroughly cooked lentils with cooked tomato.",
-    "የበሰለ ሩዝንና በደንብ የበሰለ ምስርን ከበሰለ ቲማቲም ጋር ያዋህዱ።",
-    0
-  ),
-  "life.kitchen.recipe.lunch": (
-    "Serve injera with thoroughly cooked lentils and soft cooked carrots.",
-    "እንጀራን በደንብ ከበሰለ ምስርና ለስላሳ ከበሰለ ካሮት ጋር ያቅርቡ።",
-    0
-  ),
-  "life.kitchen.recipe.pastalunch": (
-    "Combine soft cooked pasta with cooked tomato and peas, prepared to a suitable texture.",
-    "ለስላሳ የበሰለ ፓስታን ከበሰለ ቲማቲምና አተር ጋር ለልጁ ተስማሚ አድርገው ያዘጋጁ።",
-    0
-  ),
-  "life.kitchen.recipe.potatopeas": (
-    "Serve soft cooked potatoes, carrots and peas in a texture suitable for the child.",
-    "ለስላሳ የበሰሉ ድንች፣ ካሮትና አተርን ለልጁ ተስማሚ በሆነ መልክ ያቅርቡ።",
-    0
-  ),
-  "life.kitchen.recipe.yogurtbowl": (
-    "Combine plain yogurt with ripe banana and washed strawberries prepared in an age-appropriate texture.",
-    "ተራ እርጎን ከበሰለ ሙዝና ከታጠበ፣ ለልጁ ተስማሚ በሆነ መልክ ከተዘጋጀ እንጆሪ ጋር ያዋህዱ።",
-    0
-  ),
-  "life.kitchen.recipes_done": (
-    "Recipes completed: {p0} of {p1}",
-    "የተጠናቀቁ ምግቦች፦ {p0} ከ{p1}",
-    2
-  ),
-  "life.kitchen.serve": (
-    "Our pretend meal is ready. What comes next?",
-    "የጨዋታ ምግባችን ተዘጋጅቷል። ቀጥሎ ምን እናድርግ?",
-    0
-  ),
+  "life.kitchen.milestones": ("Earn chef badges at 3, 6 and 9 different recipes.", "3፣ 6 እና 9 የተለያዩ ምግቦችን ሲያጠናቅቁ የምግብ አዘጋጅ ምልክት ያገኛሉ።", 0),
+  "life.kitchen.parent_button": ("Recipe for grown-ups", "የምግብ አዘገጃጀት ለአዋቂዎች", 0),
+  "life.kitchen.parent_title": ("Recipe idea for grown-ups", "የምግብ ሐሳብ ለአዋቂዎች", 0),
+  "life.kitchen.recipe.avocadotoast": ("Spread mashed avocado on suitable bread and add washed tomato prepared for the child.", "የተፈጨ አቮካዶን ተስማሚ ዳቦ ላይ ይቀቡ፣ ታጥቦ ለልጁ የተዘጋጀ ቲማቲምም ይጨምሩ።", 0),
+  "life.kitchen.recipe.breakfast": ("A grown-up cooks oats in water until soft, then stirs in mashed banana.", "አዋቂ አጃን በውሃ እስኪለሰልስ ያብስል፣ የተፈጨ ሙዝም ይጨምር።", 0),
+  "life.kitchen.recipe.chickpealunch": ("Serve injera with thoroughly cooked, mashed chickpeas and soft cooked greens.", "እንጀራን በደንብ ከበሰለና ከተፈጨ ሽምብራ እና ለስላሳ ከበሰለ አትክልት ጋር ያቅርቡ።", 0),
+  "life.kitchen.recipe.dinner": ("Combine cooked rice, thoroughly cooked beans, and soft cooked vegetables.", "የበሰለ ሩዝን፣ በደንብ የበሰለ ባቄላንና ለስላሳ የበሰሉ አትክልቶችን ያዋህዱ።", 0),
+  "life.kitchen.recipe.lentilrice": ("Combine cooked rice and thoroughly cooked lentils with cooked tomato.", "የበሰለ ሩዝንና በደንብ የበሰለ ምስርን ከበሰለ ቲማቲም ጋር ያዋህዱ።", 0),
+  "life.kitchen.recipe.lunch": ("Serve injera with thoroughly cooked lentils and soft cooked carrots.", "እንጀራን በደንብ ከበሰለ ምስርና ለስላሳ ከበሰለ ካሮት ጋር ያቅርቡ።", 0),
+  "life.kitchen.recipe.pastalunch": ("Combine soft cooked pasta with cooked tomato and peas, prepared to a suitable texture.", "ለስላሳ የበሰለ ፓስታን ከበሰለ ቲማቲምና አተር ጋር ለልጁ ተስማሚ አድርገው ያዘጋጁ።", 0),
+  "life.kitchen.recipe.potatopeas": ("Serve soft cooked potatoes, carrots and peas in a texture suitable for the child.", "ለስላሳ የበሰሉ ድንች፣ ካሮትና አተርን ለልጁ ተስማሚ በሆነ መልክ ያቅርቡ።", 0),
+  "life.kitchen.recipe.yogurtbowl": ("Combine plain yogurt with ripe banana and washed strawberries prepared in an age-appropriate texture.", "ተራ እርጎን ከበሰለ ሙዝና ከታጠበ፣ ለልጁ ተስማሚ በሆነ መልክ ከተዘጋጀ እንጆሪ ጋር ያዋህዱ።", 0),
+  "life.kitchen.recipes_done": ("Recipes completed: {p0} of {p1}", "የተጠናቀቁ ምግቦች፦ {p0} ከ{p1}", 2),
+  "life.kitchen.serve": ("Our pretend meal is ready. What comes next?", "የጨዋታ ምግባችን ተዘጋጅቷል። ቀጥሎ ምን እናድርግ?", 0),
   "life.kitchen.step.avocadotoast1": ("Choose bread.", "ዳቦ ምረጥ።", 0),
   "life.kitchen.step.avocadotoast2": ("Add avocado.", "አቮካዶ ጨምር።", 0),
   "life.kitchen.step.avocadotoast3": ("Add tomato.", "ቲማቲም ጨምር።", 0),
@@ -819,354 +273,159 @@ const fidelMessages = <String, (String, String, int)>{
   "life.kitchen.step.potatopeas1": ("Choose potato.", "ድንች ምረጥ።", 0),
   "life.kitchen.step.potatopeas2": ("Add carrot.", "ካሮት ጨምር።", 0),
   "life.kitchen.step.potatopeas3": ("Add peas.", "አተር ጨምር።", 0),
-  "life.kitchen.step.yogurtbowl1": (
-    "Choose yogurt for the bowl.",
-    "ለሳህኑ እርጎ ምረጥ።",
-    0
-  ),
+  "life.kitchen.step.yogurtbowl1": ("Choose yogurt for the bowl.", "ለሳህኑ እርጎ ምረጥ።", 0),
   "life.kitchen.step.yogurtbowl2": ("Add banana.", "ሙዝ ጨምር።", 0),
-  "life.kitchen.step.yogurtbowl3": (
-    "Finish with strawberries.",
-    "እንጆሪ ጨምረህ ጨርስ።",
-    0
-  ),
-  "life.kitchen.wash": (
-    "What comes first before preparing food?",
-    "ምግብ ከማዘጋጀት በፊት መጀመሪያ ምን እናድርግ?",
-    0
-  ),
-  "life.learner_changed": (
-    "The learner has changed. Return to Play to start again.",
-    "ተማሪው ተቀይሯል። እንደገና ለመጀመር ወደ ጨዋታ ተመለስ።",
-    0
-  ),
+  "life.kitchen.step.yogurtbowl3": ("Finish with strawberries.", "እንጆሪ ጨምረህ ጨርስ።", 0),
+  "life.kitchen.wash": ("What comes first before preparing food?", "ምግብ ከማዘጋጀት በፊት መጀመሪያ ምን እናድርግ?", 0),
+  "life.learner_changed": ("The learner has changed. Return to Play to start again.", "ተማሪው ተቀይሯል። እንደገና ለመጀመር ወደ ጨዋታ ተመለስ።", 0),
   "life.level": ("Level {p0}", "ደረጃ {p0}", 1),
   "life.locked": ("Opens at {p0} stars", "በ{p0} ኮከቦች ይከፈታል", 1),
   "life.map": ("Back to worlds", "ወደ ዓለማት ተመለስ", 0),
   "life.mission.avocadotoast": ("Avocado toast", "ዳቦ ከአቮካዶ ጋር", 0),
   "life.mission.boundaries": ("My space, your space", "የእኔ ቦታ የአንተ ቦታ", 0),
   "life.mission.breakfast": ("Banana porridge", "የአጃና ሙዝ ገንፎ", 0),
-  "life.mission.chickpealunch": (
-    "Injera, chickpeas and greens",
-    "እንጀራ፣ ሽምብራና አትክልት",
-    0
-  ),
+  "life.mission.chickpealunch": ("Injera, chickpeas and greens", "እንጀራ፣ ሽምብራና አትክልት", 0),
+  "life.mission.computerbuilder": ("Build a computer", "ኮምፒውተር እንሥራ", 0),
+  "life.mission.debugrobot": ("Fix the robot code", "የሮቦቱን ኮድ እናስተካክል", 0),
   "life.mission.devices": ("Meet the computer", "ኮምፒውተሩን እወቅ", 0),
   "life.mission.dinner": ("Rice and bean bowl", "የሩዝና ባቄላ ምግብ", 0),
   "life.mission.empathy": ("Be a helping friend", "ረዳት ጓደኛ ሁን", 0),
   "life.mission.feelings": ("Feelings flowers", "የስሜት አበቦች", 0),
   "life.mission.greetings": ("Hello, little friend", "ሰላም ትንሽ ጓደኛ", 0),
   "life.mission.inclusion": ("Room for a new friend", "ለአዲስ ጓደኛ ቦታ", 0),
-  "life.mission.lentilrice": (
-    "Lentil, rice and tomato bowl",
-    "ምስር፣ ሩዝና ቲማቲም",
-    0
-  ),
-  "life.mission.lunch": (
-    "Injera with lentils and carrots",
-    "እንጀራ ከምስርና ካሮት ጋር",
-    0
-  ),
-  "life.mission.pastalunch": (
-    "Pasta with tomato and peas",
-    "ፓስታ ከቲማቲምና አተር ጋር",
-    0
-  ),
-  "life.mission.potatopeas": (
-    "Potato, carrot and pea plate",
-    "ድንች፣ ካሮትና አተር",
-    0
-  ),
+  "life.mission.inputoutput": ("What does it do?", "ምን ይሠራል?", 0),
+  "life.mission.lentilrice": ("Lentil, rice and tomato bowl", "ምስር፣ ሩዝና ቲማቲም", 0),
+  "life.mission.lunch": ("Injera with lentils and carrots", "እንጀራ ከምስርና ካሮት ጋር", 0),
+  "life.mission.pastalunch": ("Pasta with tomato and peas", "ፓስታ ከቲማቲምና አተር ጋር", 0),
+  "life.mission.patternlab": ("Pattern factory", "የቅርጽ ንድፎች", 0),
+  "life.mission.potatopeas": ("Potato, carrot and pea plate", "ድንች፣ ካሮትና አተር", 0),
   "life.mission.repair": ("Make it right", "ስህተትን ማረም", 0),
   "life.mission.robot": ("Robot flower delivery", "ሮቦቱ አበባ ያድርስ", 0),
+  "life.mission.robotroute": ("Robot delivery", "የሮቦት ጉዞ", 0),
   "life.mission.safety": ("Safe screen explorer", "በደህና ቴክኖሎጂ ተጠቀም", 0),
   "life.mission.sharing": ("Share and take turns", "አካፍል፣ ተራህን ጠብቅ", 0),
+  "life.mission.smartchoices": ("Smart screen choices", "ጥንቃቄ በስክሪን", 0),
   "life.mission.tidy": ("Tidy-up picnic", "የንጽሕና ጨዋታ", 0),
   "life.mission.turntaking": ("One swing, two friends", "አንድ ዥዋዥዌ ሁለት ጓደኞች", 0),
   "life.mission.yogurtbowl": ("Fruit and yogurt bowl", "እርጎ ከፍራፍሬ ጋር", 0),
   "life.next": ("Next step", "ቀጣይ ደረጃ", 0),
   "life.open": ("Explore life adventures", "የሕይወት ጀብዱዎችን አስስ", 0),
-  "life.parent_note": (
-    "For grown-ups: this is an idea for a meal, not a cooking task for a child. An adult handles heat and knives, checks allergies, and prepares food in a form suitable for the child.",
-    "ለአዋቂዎች፦ ይህ የምግብ ሐሳብ እንጂ የልጅ የማብሰል ሥራ አይደለም። እሳትና ቢላዋ አዋቂ ብቻ ይጠቀም፣ አለርጂንም ያረጋግጥ፣ ለልጁ ተስማሚ በሆነ መልክ ምግቡን ያዘጋጅ።",
-    0
-  ),
+  "life.parent_note": ("For grown-ups: this is an idea for a meal, not a cooking task for a child. An adult handles heat and knives, checks allergies, and prepares food in a form suitable for the child.", "ለአዋቂዎች፦ ይህ የምግብ ሐሳብ እንጂ የልጅ የማብሰል ሥራ አይደለም። እሳትና ቢላዋ አዋቂ ብቻ ይጠቀም፣ አለርጂንም ያረጋግጥ፣ ለልጁ ተስማሚ በሆነ መልክ ምግቡን ያዘጋጅ።", 0),
   "life.pick": ("Choose one.", "አንዱን ምረጥ።", 0),
   "life.play_stars": ("Saved play stars: {p0}", "የተቀመጡ የጨዋታ ኮከቦች፦ {p0}", 1),
-  "life.result.avocadotoast": (
-    "You made avocado toast!",
-    "በጣም ጎበዝ፦ ዳቦ ከአቮካዶ ጋር አዘጋጅተሃል!",
-    0
-  ),
-  "life.result.boundaries": (
-    "You practiced asking permission and respecting no.",
-    "ፈቃድ መጠየቅና አይ የሚለውን ማክበር ተለማመድክ።",
-    0
-  ),
-  "life.result.breakfast": (
-    "You made banana porridge!",
-    "በጣም ጎበዝ፦ የአጃና ሙዝ ገንፎ አዘጋጅተሃል!",
-    0
-  ),
-  "life.result.chickpealunch": (
-    "You made injera, chickpeas and greens!",
-    "በጣም ጎበዝ፦ እንጀራ፣ ሽምብራና አትክልት አዘጋጅተሃል!",
-    0
-  ),
-  "life.result.devices": (
-    "The screen shows pictures, the keyboard types, and the speakers play sound.",
-    "ስክሪኑ ምስል ያሳያል፣ ኪቦርዱ ለመጻፍ ይረዳል፣ ድምፅ ማጉያው ድምፅ ያሰማል።",
-    0
-  ),
-  "life.result.dinner": (
-    "You made rice and bean bowl!",
-    "በጣም ጎበዝ፦ የሩዝና ባቄላ ምግብ አዘጋጅተሃል!",
-    0
-  ),
-  "life.result.empathy": (
-    "You can help a friend, apologize when you make a mistake, and listen to their feelings.",
-    "ጓደኛህን መርዳት፣ ስትሳሳት ይቅርታ መጠየቅና ስሜቱን ማዳመጥ ትችላለህ።",
-    0
-  ),
-  "life.result.feelings": (
-    "You practiced naming feelings and finding calm.",
-    "ስሜቶችን መሰየምና መረጋጋትን ተለማመድክ።",
-    0
-  ),
-  "life.result.greetings": (
-    "Hello, please, and thank you help friends feel welcome.",
-    "ሰላም፣ እባክህ እና አመሰግናለሁ ማለት ጓደኞችን ያስደስታል።",
-    0
-  ),
-  "life.result.inclusion": (
-    "You welcomed others while respecting their choices.",
-    "የሌሎችን ምርጫ በማክበር ተቀበልካቸው።",
-    0
-  ),
-  "life.result.lentilrice": (
-    "You made lentil, rice and tomato bowl!",
-    "በጣም ጎበዝ፦ ምስር፣ ሩዝና ቲማቲም አዘጋጅተሃል!",
-    0
-  ),
-  "life.result.lunch": (
-    "You made injera with lentils and carrots!",
-    "በጣም ጎበዝ፦ እንጀራ ከምስርና ካሮት ጋር አዘጋጅተሃል!",
-    0
-  ),
-  "life.result.pastalunch": (
-    "You made pasta with tomato and peas!",
-    "በጣም ጎበዝ፦ ፓስታ ከቲማቲምና አተር ጋር አዘጋጅተሃል!",
-    0
-  ),
-  "life.result.potatopeas": (
-    "You made potato, carrot and pea plate!",
-    "በጣም ጎበዝ፦ ድንች፣ ካሮትና አተር አዘጋጅተሃል!",
-    0
-  ),
-  "life.result.repair": (
-    "You practiced saying sorry and making a repair.",
-    "ይቅርታ መጠየቅና ስህተትን ማረም ተለማመድክ።",
-    0
-  ),
-  "life.result.robot": (
-    "Up, right, right! Your robot reached the flower. Commands in order make a simple program.",
-    "ወደ ላይ፣ ወደ ቀኝ፣ ወደ ቀኝ! ሮቦትህ አበባው ጋር ደረሰ። ትዕዛዞችን በቅደም ተከተል ማስቀመጥ ቀላል ፕሮግራም ይፈጥራል።",
-    0
-  ),
-  "life.result.safety": (
-    "Ask a trusted grown-up before sharing information or opening something unfamiliar.",
-    "መረጃ ከማካፈልህ ወይም የማታውቀውን ነገር ከመክፈትህ በፊት የምታምነውን አዋቂ ጠይቅ።",
-    0
-  ),
-  "life.result.sharing": (
-    "Sharing, waiting and listening help everyone enjoy playing together.",
-    "ማካፈል፣ ተራ መጠበቅና ማዳመጥ ሁሉም በጋራ እንዲጫወቱ ይረዳል።",
-    0
-  ),
-  "life.result.tidy": (
-    "You helped keep the play space tidy and welcoming.",
-    "የመጫወቻ ቦታውን ንጹሕና ምቹ አደረግክ።",
-    0
-  ),
-  "life.result.turntaking": (
-    "You found fair ways to take turns.",
-    "ተራ በተራ ለመጫወት ፍትሐዊ መንገዶችን አገኘህ።",
-    0
-  ),
-  "life.result.yogurtbowl": (
-    "You made fruit and yogurt bowl!",
-    "በጣም ጎበዝ፦ እርጎ ከፍራፍሬ ጋር አዘጋጅተሃል!",
-    0
-  ),
+  "life.result.avocadotoast": ("You made avocado toast!", "በጣም ጎበዝ፦ ዳቦ ከአቮካዶ ጋር አዘጋጅተሃል!", 0),
+  "life.result.boundaries": ("You practiced asking permission and respecting no.", "ፈቃድ መጠየቅና አይ የሚለውን ማክበር ተለማመድክ።", 0),
+  "life.result.breakfast": ("You made banana porridge!", "በጣም ጎበዝ፦ የአጃና ሙዝ ገንፎ አዘጋጅተሃል!", 0),
+  "life.result.chickpealunch": ("You made injera, chickpeas and greens!", "በጣም ጎበዝ፦ እንጀራ፣ ሽምብራና አትክልት አዘጋጅተሃል!", 0),
+  "life.result.computerbuilder": ("You put computer parts together!", "የኮምፒውተር ክፍሎችን አገናኘህ!", 0),
+  "life.result.debugrobot": ("You fixed the commands and reached the star. That is debugging!", "ትዕዛዞቹን አስተካክለህ ኮከቡ ጋር ደረስክ።", 0),
+  "life.result.devices": ("The screen shows pictures, the keyboard types, and the speakers play sound.", "ስክሪኑ ምስል ያሳያል፣ ኪቦርዱ ለመጻፍ ይረዳል፣ ድምፅ ማጉያው ድምፅ ያሰማል።", 0),
+  "life.result.dinner": ("You made rice and bean bowl!", "በጣም ጎበዝ፦ የሩዝና ባቄላ ምግብ አዘጋጅተሃል!", 0),
+  "life.result.empathy": ("You can help a friend, apologize when you make a mistake, and listen to their feelings.", "ጓደኛህን መርዳት፣ ስትሳሳት ይቅርታ መጠየቅና ስሜቱን ማዳመጥ ትችላለህ።", 0),
+  "life.result.feelings": ("You practiced naming feelings and finding calm.", "ስሜቶችን መሰየምና መረጋጋትን ተለማመድክ።", 0),
+  "life.result.greetings": ("Hello, please, and thank you help friends feel welcome.", "ሰላም፣ እባክህ እና አመሰግናለሁ ማለት ጓደኞችን ያስደስታል።", 0),
+  "life.result.inclusion": ("You welcomed others while respecting their choices.", "የሌሎችን ምርጫ በማክበር ተቀበልካቸው።", 0),
+  "life.result.inputoutput": ("Parts have different jobs. Together they help a computer work.", "ክፍሎቹ የተለያየ ሥራ አላቸው። በጋራ ኮምፒውተሩን ያሠራሉ።", 0),
+  "life.result.lentilrice": ("You made lentil, rice and tomato bowl!", "በጣም ጎበዝ፦ ምስር፣ ሩዝና ቲማቲም አዘጋጅተሃል!", 0),
+  "life.result.lunch": ("You made injera with lentils and carrots!", "በጣም ጎበዝ፦ እንጀራ ከምስርና ካሮት ጋር አዘጋጅተሃል!", 0),
+  "life.result.pastalunch": ("You made pasta with tomato and peas!", "በጣም ጎበዝ፦ ፓስታ ከቲማቲምና አተር ጋር አዘጋጅተሃል!", 0),
+  "life.result.patternlab": ("You found the rule in a repeating pattern!", "የሚደጋገመውን የቅርጽ ሕግ አገኘህ!", 0),
+  "life.result.potatopeas": ("You made potato, carrot and pea plate!", "በጣም ጎበዝ፦ ድንች፣ ካሮትና አተር አዘጋጅተሃል!", 0),
+  "life.result.repair": ("You practiced saying sorry and making a repair.", "ይቅርታ መጠየቅና ስህተትን ማረም ተለማመድክ።", 0),
+  "life.result.robot": ("Up, right, right! Your robot reached the flower. Commands in order make a simple program.", "ወደ ላይ፣ ወደ ቀኝ፣ ወደ ቀኝ! ሮቦትህ አበባው ጋር ደረሰ። ትዕዛዞችን በቅደም ተከተል ማስቀመጥ ቀላል ፕሮግራም ይፈጥራል።", 0),
+  "life.result.robotroute": ("Your commands brought the robot to its star!", "ትዕዛዞችህ ሮቦቱን ወደ ኮከቡ አደረሱት!", 0),
+  "life.result.safety": ("Ask a trusted grown-up before sharing information or opening something unfamiliar.", "መረጃ ከማካፈልህ ወይም የማታውቀውን ነገር ከመክፈትህ በፊት የምታምነውን አዋቂ ጠይቅ።", 0),
+  "life.result.sharing": ("Sharing, waiting and listening help everyone enjoy playing together.", "ማካፈል፣ ተራ መጠበቅና ማዳመጥ ሁሉም በጋራ እንዲጫወቱ ይረዳል።", 0),
+  "life.result.smartchoices": ("You practiced asking for help, privacy and screen breaks.", "እርዳታ መጠየቅ፣ ግላዊነትን መጠበቅና ዕረፍት ማድረግ ተለማመድክ።", 0),
+  "life.result.tidy": ("You helped keep the play space tidy and welcoming.", "የመጫወቻ ቦታውን ንጹሕና ምቹ አደረግክ።", 0),
+  "life.result.turntaking": ("You found fair ways to take turns.", "ተራ በተራ ለመጫወት ፍትሐዊ መንገዶችን አገኘህ።", 0),
+  "life.result.yogurtbowl": ("You made fruit and yogurt bowl!", "በጣም ጎበዝ፦ እርጎ ከፍራፍሬ ጋር አዘጋጅተሃል!", 0),
   "life.retry": ("Good try! Look again.", "ጥሩ ሙከራ! እንደገና ተመልከት።", 0),
   "life.retry_storage": ("Try again", "እንደገና ሞክር", 0),
-  "life.reward_rule": (
-    "One saved play star per mission. Together with saved Fidel stars, 3 open level 2 and 6 open level 3.",
-    "በእያንዳንዱ ተልዕኮ አንድ የተቀመጠ የጨዋታ ኮከብ። ከተቀመጡ የፊደል ኮከቦች ጋር 3 ደረጃ 2ን፣ 6 ደረጃ 3ን ይከፍታሉ።",
-    0
-  ),
-  "life.save_failed": (
-    "Your mission is finished, but the star has not been saved. Try again.",
-    "ተልዕኮህ ተጠናቋል፣ ግን ኮከብህ ገና አልተቀመጠም። እንደገና ሞክር።",
-    0
-  ),
-  "life.saved_stars": (
-    "Saved Fidel adventure stars: {p0}",
-    "የተቀመጡ የፊደል ጀብዱ ኮከቦች፦ {p0}",
-    1
-  ),
+  "life.reward_rule": ("One saved play star per mission. Together with saved Fidel stars, 3 open level 2 and 6 open level 3.", "በእያንዳንዱ ተልዕኮ አንድ የተቀመጠ የጨዋታ ኮከብ። ከተቀመጡ የፊደል ኮከቦች ጋር 3 ደረጃ 2ን፣ 6 ደረጃ 3ን ይከፍታሉ።", 0),
+  "life.save_failed": ("Your mission is finished, but the star has not been saved. Try again.", "ተልዕኮህ ተጠናቋል፣ ግን ኮከብህ ገና አልተቀመጠም። እንደገና ሞክር።", 0),
+  "life.saved_stars": ("Saved Fidel adventure stars: {p0}", "የተቀመጡ የፊደል ጀብዱ ኮከቦች፦ {p0}", 1),
   "life.saving_star": ("Saving your star…", "ኮከብህን በማስቀመጥ ላይ…", 0),
-  "life.star_earned": (
-    "Star earned! Play again anytime.",
-    "ኮከብ አግኝተሃል! በማንኛውም ጊዜ እንደገና ተጫወት።",
-    0
-  ),
-  "life.stars_unavailable": (
-    "Saved stars could not be loaded. Try again.",
-    "የተቀመጡ ኮከቦች መጫን አልተቻለም። እንደገና ሞክር።",
-    0
-  ),
+  "life.shortcut.kindness": ("Kindness", "ደግነት", 0),
+  "life.shortcut.kitchen": ("Kitchen", "ወጥ ቤት", 0),
+  "life.shortcut.technology": ("Tech Lab", "ቴክ ላብ", 0),
+  "life.star_earned": ("Star earned! Play again anytime.", "ኮከብ አግኝተሃል! በማንኛውም ጊዜ እንደገና ተጫወት።", 0),
+  "life.stars_unavailable": ("Saved stars could not be loaded. Try again.", "የተቀመጡ ኮከቦች መጫን አልተቻለም። እንደገና ሞክር።", 0),
   "life.step_count": ("Step {p0} of {p1}", "ደረጃ {p0} ከ{p1}", 2),
-  "life.step.askadult": (
-    "A game asks for your real name. What should you do first?",
-    "ጨዋታ እውነተኛ ስምህን ጠየቀህ። መጀመሪያ ምን ማድረግ አለብህ?",
-    0
-  ),
-  "life.step.banana": (
-    "Which fruit will we mash into the porridge?",
-    "ከገንፎው ጋር የምንፈጨው የትኛውን ፍራፍሬ ነው?",
-    0
-  ),
+  "life.step.askadult": ("A game asks for your real name. What should you do first?", "ጨዋታ እውነተኛ ስምህን ጠየቀህ። መጀመሪያ ምን ማድረግ አለብህ?", 0),
+  "life.step.banana": ("Which fruit will we mash into the porridge?", "ከገንፎው ጋር የምንፈጨው የትኛውን ፍራፍሬ ነው?", 0),
   "life.step.beans": ("Add beans to our rice.", "በሩዙ ላይ ባቄላ ጨምር።", 0),
   "life.step.carrot": ("Add the orange vegetable.", "ብርቱካናማውን አትክልት ጨምር።", 0),
-  "life.step.close": (
-    "A strange window appears. What can you do instead of opening it?",
-    "የማታውቀው መስኮት ተከፈተ። እሱን ከመክፈት ይልቅ ምን ማድረግ ትችላለህ?",
-    0
-  ),
-  "life.step.empathy": (
-    "A friend feels sad and wants to talk. What can you do?",
-    "ጓደኛህ አዝኖ ማውራት ይፈልጋል። ምን ማድረግ ትችላለህ?",
-    0
-  ),
-  "life.step.hello": (
-    "A friend arrives. What can you say?",
-    "ጓደኛ መጣ። ምን ማለት ትችላለህ?",
-    0
-  ),
-  "life.step.help": (
-    "A friend drops some blocks. What could you do?",
-    "ጓደኛህ የመጫወቻ ቁርጥራጮችን ጣለ። ምን ማድረግ ትችላለህ?",
-    0
-  ),
-  "life.step.injera": (
-    "Choose injera for our lunch plate.",
-    "ለምሳችን እንጀራ ምረጥ።",
-    0
-  ),
-  "life.step.keyboard": (
-    "Which part helps you type letters?",
-    "ፊደላትን ለመጻፍ የሚረዳው ክፍል የትኛው ነው?",
-    0
-  ),
+  "life.step.close": ("A strange window appears. What can you do instead of opening it?", "የማታውቀው መስኮት ተከፈተ። እሱን ከመክፈት ይልቅ ምን ማድረግ ትችላለህ?", 0),
+  "life.step.empathy": ("A friend feels sad and wants to talk. What can you do?", "ጓደኛህ አዝኖ ማውራት ይፈልጋል። ምን ማድረግ ትችላለህ?", 0),
+  "life.step.hello": ("A friend arrives. What can you say?", "ጓደኛ መጣ። ምን ማለት ትችላለህ?", 0),
+  "life.step.help": ("A friend drops some blocks. What could you do?", "ጓደኛህ የመጫወቻ ቁርጥራጮችን ጣለ። ምን ማድረግ ትችላለህ?", 0),
+  "life.step.injera": ("Choose injera for our lunch plate.", "ለምሳችን እንጀራ ምረጥ።", 0),
+  "life.step.keyboard": ("Which part helps you type letters?", "ፊደላትን ለመጻፍ የሚረዳው ክፍል የትኛው ነው?", 0),
   "life.step.lentils": ("Add lentils for our lunch.", "ለምሳችን ምስር ጨምር።", 0),
-  "life.step.listen": (
-    "Your friend is telling a story. What helps them feel heard?",
-    "ጓደኛህ ታሪክ እየነገረህ ነው። ምን ማድረግ ይረዳል?",
-    0
-  ),
+  "life.step.listen": ("Your friend is telling a story. What helps them feel heard?", "ጓደኛህ ታሪክ እየነገረህ ነው። ምን ማድረግ ይረዳል?", 0),
   "life.step.oats": ("Find oats for our porridge.", "ለገንፎአችን አጃ ፈልግ።", 0),
-  "life.step.please": (
-    "You would like a toy. How can you ask kindly?",
-    "መጫወቻ ትፈልጋለህ። በደግነት እንዴት ትጠይቃለህ?",
-    0
-  ),
+  "life.step.please": ("You would like a toy. How can you ask kindly?", "መጫወቻ ትፈልጋለህ። በደግነት እንዴት ትጠይቃለህ?", 0),
   "life.step.rice": ("Find rice for the dinner bowl.", "ለእራት ሩዝ ፈልግ።", 0),
-  "life.step.right": (
-    "Move the robot one square right.",
-    "ሮቦቱን አንድ ሳጥን ወደ ቀኝ አንቀሳቅስ።",
-    0
-  ),
-  "life.step.safety": (
-    "A picture makes you uncomfortable. Who can help?",
-    "አንድ ምስል አስጨንቆሃል። ማን ሊረዳህ ይችላል?",
-    0
-  ),
-  "life.step.screen": (
-    "Which part shows pictures and words?",
-    "ምስሎችና ቃላትን የሚያሳየው ክፍል የትኛው ነው?",
-    0
-  ),
-  "life.step.share": (
-    "You have two toys. Your friend has none. What could you do?",
-    "ሁለት መጫወቻዎች አሉህ። ጓደኛህ የለውም። ምን ማድረግ ትችላለህ?",
-    0
-  ),
-  "life.step.sorry": (
-    "You bump into a friend by mistake. What can you say?",
-    "በስህተት ጓደኛህን ገፋህ። ምን ማለት ትችላለህ?",
-    0
-  ),
-  "life.step.speaker": (
-    "Which part plays sound?",
-    "ድምፅ የሚያሰማው ክፍል የትኛው ነው?",
-    0
-  ),
-  "life.step.thanks": (
-    "A friend gives you a toy. What can you say?",
-    "ጓደኛህ መጫወቻ ሰጠህ። ምን ማለት ትችላለህ?",
-    0
-  ),
-  "life.step.up": (
-    "Move the robot one square up.",
-    "ሮቦቱን አንድ ሳጥን ወደ ላይ አንቀሳቅስ።",
-    0
-  ),
-  "life.step.vegetables": (
-    "What colorful vegetables can we add?",
-    "ምን ዓይነት ባለቀለም አትክልት እንጨምር?",
-    0
-  ),
-  "life.step.wait": (
-    "Your friend is taking a turn. What can you do?",
-    "ጓደኛህ በተራው እየተጫወተ ነው። ምን ማድረግ ትችላለህ?",
-    0
-  ),
-  "life.step.water": (
-    "What liquid will we add to the oats?",
-    "በአጃው ላይ ምን ፈሳሽ እንጨምር?",
-    0
-  ),
+  "life.step.right": ("Move the robot one square right.", "ሮቦቱን አንድ ሳጥን ወደ ቀኝ አንቀሳቅስ።", 0),
+  "life.step.safety": ("A picture makes you uncomfortable. Who can help?", "አንድ ምስል አስጨንቆሃል። ማን ሊረዳህ ይችላል?", 0),
+  "life.step.screen": ("Which part shows pictures and words?", "ምስሎችና ቃላትን የሚያሳየው ክፍል የትኛው ነው?", 0),
+  "life.step.share": ("You have two toys. Your friend has none. What could you do?", "ሁለት መጫወቻዎች አሉህ። ጓደኛህ የለውም። ምን ማድረግ ትችላለህ?", 0),
+  "life.step.sorry": ("You bump into a friend by mistake. What can you say?", "በስህተት ጓደኛህን ገፋህ። ምን ማለት ትችላለህ?", 0),
+  "life.step.speaker": ("Which part plays sound?", "ድምፅ የሚያሰማው ክፍል የትኛው ነው?", 0),
+  "life.step.thanks": ("A friend gives you a toy. What can you say?", "ጓደኛህ መጫወቻ ሰጠህ። ምን ማለት ትችላለህ?", 0),
+  "life.step.up": ("Move the robot one square up.", "ሮቦቱን አንድ ሳጥን ወደ ላይ አንቀሳቅስ።", 0),
+  "life.step.vegetables": ("What colorful vegetables can we add?", "ምን ዓይነት ባለቀለም አትክልት እንጨምር?", 0),
+  "life.step.wait": ("Your friend is taking a turn. What can you do?", "ጓደኛህ በተራው እየተጫወተ ነው። ምን ማድረግ ትችላለህ?", 0),
+  "life.step.water": ("What liquid will we add to the oats?", "በአጃው ላይ ምን ፈሳሽ እንጨምር?", 0),
+  "life.tech.arrived": ("Robot at the star", "ሮቦቱ ኮከቡ ጋር ደርሷል", 0),
+  "life.tech.badge0": ("Little maker", "ትንሽ ፈጣሪ", 0),
+  "life.tech.badge1": ("Tech explorer", "የቴክኖሎጂ አሳሽ", 0),
+  "life.tech.badge2": ("Robot engineer", "የሮቦት መሐንዲስ", 0),
+  "life.tech.badge3": ("Tech star", "የቴክኖሎጂ ኮከብ", 0),
+  "life.tech.build1": ("Tap the screen to put it on the desk.", "ስክሪኑን ወደ ጠረጴዛው ለማስገባት ንካ።", 0),
+  "life.tech.build2": ("Add the keyboard.", "የፊደል መተየቢያውን ጨምር።", 0),
+  "life.tech.build3": ("Add the mouse to point and click.", "ማውሱን ጨምር።", 0),
+  "life.tech.build4": ("Add a speaker to hear sound.", "ድምፅ ለመስማት ስፒከሩን ጨምር።", 0),
+  "life.tech.cell": ("Row {p0}, column {p1}: {p2}", "ረድፍ {p0}፣ ዓምድ {p1}፦ {p2}", 3),
+  "life.tech.clear": ("Clear", "አጽዳ", 0),
+  "life.tech.command": ("Command {p0}: {p1}", "ትዕዛዝ {p0}፦ {p1}", 2),
+  "life.tech.debug_instruction": ("These commands need fixing! Change them and run again.", "ትዕዛዞቹ ማስተካከያ ይፈልጋሉ! ቀይረህ እንደገና ሞክር።", 0),
+  "life.tech.empty": ("Empty", "ባዶ", 0),
+  "life.tech.goal": ("Star destination", "የኮከብ መድረሻ", 0),
+  "life.tech.model": ("Try:", "ሞክር፦", 0),
+  "life.tech.pattern": ("Which shape comes next?", "ቀጥሎ የሚመጣው ቅርጽ የትኛው ነው?", 0),
+  "life.tech.placed": ("Placed", "ተቀምጧል", 0),
+  "life.tech.program_count": ("Commands: {p0} of {p1}", "ትዕዛዞች፦ {p0} ከ {p1}", 2),
+  "life.tech.projects": ("Projects completed: {p0} of {p1}", "የተጠናቀቁ ሥራዎች፦ {p0} ከ {p1}", 2),
+  "life.tech.robot": ("Robot", "ሮቦት", 0),
+  "life.tech.role1": ("Which part sends letters into the computer?", "ፊደላትን ወደ ኮምፒውተር የሚያስገባው የትኛው ነው?", 0),
+  "life.tech.role2": ("Which part plays sound out loud?", "ድምፅን የሚያሰማው የትኛው ነው?", 0),
+  "life.tech.role3": ("Which part keeps your saved pictures?", "የተቀመጡ ስዕሎችን የሚያከማቸው የትኛው ነው?", 0),
+  "life.tech.role4": ("Which part follows instructions and processes information?", "ትዕዛዝን የሚፈጽመውና መረጃን የሚያቀናብረው የትኛው ነው?", 0),
+  "life.tech.route_instruction": ("Tap arrows, then run the robot to the star.", "ቀስቶቹን ንካ፤ ከዚያ ሮቦቱን ወደ ኮከቡ አስኪድ።", 0),
+  "life.tech.route.blocked": ("A wall stopped the robot. Change the commands.", "ግድግዳው ሮቦቱን አቆመው። ትዕዛዞቹን ቀይር።", 0),
+  "life.tech.route.incomplete": ("Not at the star yet. Try a different route.", "ገና ኮከቡ ጋር አልደረሰም። ሌላ መንገድ ሞክር።", 0),
+  "life.tech.route.outside": ("The robot reached the edge. Try another path.", "ሮቦቱ ጫፉ ላይ ደረሰ። ሌላ መንገድ ሞክር።", 0),
+  "life.tech.route.ready": ("Make your own route!", "የራስህን መንገድ ሥራ!", 0),
+  "life.tech.route.success": ("You reached the star!", "ኮከቡ ጋር ደረስክ!", 0),
+  "life.tech.run": ("Run robot", "ሮቦቱን አስኪድ", 0),
+  "life.tech.safe1": ("An unfamiliar button appears. What can you do?", "የማታውቀው ቁልፍ ታየ። ምን ታደርጋለህ?", 0),
+  "life.tech.safe2": ("A pretend message asks for your name. What can you do?", "አንድ መልእክት ስምህን ጠየቀ። ምን ታደርጋለህ?", 0),
+  "life.tech.safe3": ("Your eyes feel tired while playing. What helps?", "ስትጫወት ዓይኖችህ ደከሙ። ምን ይረዳል?", 0),
+  "life.tech.safe4": ("Before sharing someone’s photo, what should you do?", "የሌላ ሰውን ፎቶ ከማጋራትህ በፊት ምን ታደርጋለህ?", 0),
+  "life.tech.undo": ("Undo", "መልስ", 0),
+  "life.tech.wall": ("Blocked", "ተዘግቷል", 0),
   "life.title": ("Little Life Adventures", "የሕይወት ትናንሽ ጀብዱዎች", 0),
-  "life.wait_storage": (
-    "Please wait while the app updates.",
-    "መተግበሪያው እስኪዘምን እባክህ ጠብቅ።",
-    0
-  ),
+  "life.wait_storage": ("Please wait while the app updates.", "መተግበሪያው እስኪዘምን እባክህ ጠብቅ።", 0),
   "life.welcome": ("Choose a world to explore", "የምታስሰውን ዓለም ምረጥ", 0),
-  "life.welcome_detail": (
-    "Make meals, help friends, and guide a robot. Small children can match pictures with a grown-up.",
-    "ምግብ አዘጋጅ፣ ጓደኞችን እርዳ፣ ሮቦትን ምራ። ትናንሽ ልጆች ከአዋቂ ጋር ምስሎችን ማዛመድ ይችላሉ።",
-    0
-  ),
+  "life.welcome_detail": ("Make meals, help friends, and guide a robot. Small children can match pictures with a grown-up.", "ምግብ አዘጋጅ፣ ጓደኞችን እርዳ፣ ሮቦትን ምራ። ትናንሽ ልጆች ከአዋቂ ጋር ምስሎችን ማዛመድ ይችላሉ።", 0),
   "life.world.kindness": ("Tera's Kindness Garden", "የቴራ የደግነት አትክልት", 0),
   "life.world.kitchen": ("Buna's Magic Kitchen", "የቡና አስደሳች ወጥ ቤት", 0),
   "life.world.technology": ("Anbessa's Tech Lab", "የአንበሳ ቴክኖሎጂ ላብ", 0),
-  "loading.failure": (
-    "Learning data could not be opened. Your saved data has not been reset.",
-    "የመማር መረጃን መክፈት አልተቻለም። የተቀመጠው መረጃ አልተሰረዘም።",
-    0
-  ),
-  "loading.opening": (
-    "Buna is opening your adventure…",
-    "ቡና ጀብዱህን በመክፈት ላይ ነው…",
-    0
-  ),
-  "loading.preserved": (
-    "Your adventure is still here.",
-    "ጀብዱህ አሁንም እዚህ አለ።",
-    0
-  ),
+  "loading.failure": ("Learning data could not be opened. Your saved data has not been reset.", "የመማር መረጃን መክፈት አልተቻለም። የተቀመጠው መረጃ አልተሰረዘም።", 0),
+  "loading.opening": ("Buna is opening your adventure…", "ቡና ጀብዱህን በመክፈት ላይ ነው…", 0),
+  "loading.preserved": ("Your adventure is still here.", "ጀብዱህ አሁንም እዚህ አለ።", 0),
   "loading.retry": ("Retry opening Fidel", "ፊደልን እንደገና ክፈት", 0),
   "nav.family_profiles": ("Family profiles", "የቤተሰብ መለያዎች", 0),
   "nav.home": ("Home", "መነሻ", 0),
@@ -1174,199 +433,67 @@ const fidelMessages = <String, (String, String, int)>{
   "nav.play": ("Play", "ጨዋታ", 0),
   "nav.read": ("Read", "ንባብ", 0),
   "pending": ("Coming soon", "በቅርቡ", 0),
-  "privacy.backups": (
-    "Learning is saved locally. Native device backups may copy app data to the device owner’s account or cloud under operating-system settings. This app does not provide its own learning-sync service. Browser storage is managed by the browser and may be cleared or evicted.",
-    "የመማር መረጃ በመሣሪያው ይቀመጣል። የመሣሪያ ቅጂዎች በስርዓቱ ቅንብሮች መሠረት የመተግበሪያ መረጃን ወደ መሣሪያ ባለቤቱ መለያ ወይም ደመና ሊቀዱ ይችላሉ። መተግበሪያው የራሱ የመማር ማመሳሰል አገልግሎት አያቀርብም። የአሳሽ ማከማቻ በአሳሹ ይተዳደራል፤ ሊጸዳ ወይም ሊወገድ ይችላል።",
-    0
-  ),
-  "privacy.deletion": (
-    "Deleting a learner in Family removes that learner’s local detailed history, progress and achievements. Existing exported copies, clipboard history and operating-system backups must be managed separately. Local deletion cannot erase those older copies.",
-    "በቤተሰብ ውስጥ ተማሪን መሰረዝ የዚያን ተማሪ የመሣሪያ ዝርዝር ታሪክ፣ እድገትና ስኬቶች ያስወግዳል። አስቀድመው የተላኩ ቅጂዎች፣ የቅንጥብ ሰሌዳ ታሪክና የስርዓት ቅጂዎች ለየብቻ መተዳደር አለባቸው። የመሣሪያ ስረዛ እነዚያን የቆዩ ቅጂዎች አያጠፋም።",
-    0
-  ),
-  "privacy.exports": (
-    "Summary backups are unencrypted text copied only when you request it. Clipboard history or synchronization may retain copies. Restore replaces local learning data after confirmation and excludes purchases and detailed sessions. Worksheets and lesson-package exports contain public curriculum and reviewer references, not learner history. You choose the system export destination, which may be another app or cloud service.",
-    "የማጠቃለያ ቅጂዎች ያልተመሰጠሩ ጽሑፎች ናቸው፤ ሲጠይቁ ብቻ ይቀዳሉ። የቅንጥብ ሰሌዳ ታሪክ ወይም ማመሳሰል ቅጂዎችን ሊያቆይ ይችላል። መልሶ ማግኘት ከማረጋገጫ በኋላ የመሣሪያውን የመማር መረጃ ይተካል፤ ግዢዎችንና ዝርዝር ክፍለ ልምምዶችን አያካትትም። የሥራ ወረቀቶችና የትምህርት ጥቅል ላኪዎች የሕዝብ ሥርዓተ ትምህርትና የገምጋሚ ማጣቀሻዎችን ይይዛሉ፤ የተማሪ ታሪክ አይይዙም። ሌላ መተግበሪያ ወይም ደመና ሊሆን የሚችለውን የስርዓት የመላኪያ መድረሻ እርስዎ ይመርጣሉ።",
-    0
-  ),
-  "privacy.network": (
-    "No ads, analytics or app-operated learning server are configured in this preview. The browser downloads the app and assets from its host; the host, browser and operating system may keep their own request or diagnostic records. Store purchases are unavailable in this preview. Store-data handling will need another review before purchases are enabled.",
-    "በዚህ ቅድመ እይታ ማስታወቂያ፣ ትንታኔ ወይም በመተግበሪያው የሚተዳደር የመማር አገልጋይ አልተዋቀረም። አሳሹ መተግበሪያውንና ሀብቶቹን ከአስተናጋጁ ያወርዳል፤ አስተናጋጁ፣ አሳሹና ስርዓቱ የራሳቸውን የጥያቄ ወይም የምርመራ መዝገቦች ሊያቆዩ ይችላሉ። በዚህ ቅድመ እይታ የመደብር ግዢዎች አይገኙም። ግዢዎች ከመከፈታቸው በፊት የመደብር መረጃ አያያዝ ሌላ ግምገማ ይፈልጋል።",
-    0
-  ),
-  "privacy.records": (
-    "This preview saves a local learner identifier, age group, preferences, completed activities and learning evidence such as target letters, correctness, hints, retries and dates. It does not ask for a child’s name, contact details, birth date, photo or voice recording.",
-    "ይህ ቅድመ እይታ የመሣሪያ የተማሪ መለያ፣ የዕድሜ ቡድን፣ ምርጫዎች፣ የተጠናቀቁ እንቅስቃሴዎችና እንደ ግብ ፊደሎች፣ ትክክለኛነት፣ ፍንጮች፣ ዳግም ሙከራዎችና ቀኖች ያሉ የመማር መረጃዎችን ያስቀምጣል። የልጅ ስም፣ የመገናኛ መረጃ፣ የልደት ቀን፣ ፎቶ ወይም የድምፅ ቅጂ አይጠይቅም።",
-    0
-  ),
-  "privacy.retention": (
-    "Detailed sessions and answers expire after 90 days. The app checks expiry when it opens and works with learning records, including after a backup restore. Summary progress stays until you delete the learner; it does not reconstruct expired detailed history.",
-    "ዝርዝር ክፍለ ልምምዶችና መልሶች ከ90 ቀናት በኋላ ጊዜያቸው ያልፋል። መተግበሪያው ሲከፈትና ከመማር መዝገቦች ጋር ሲሠራ፣ ቅጂ ከተመለሰ በኋላም፣ ጊዜውን ያረጋግጣል። ተማሪውን እስኪሰርዙ ድረስ አጠቃላይ እድገት ይቆያል፤ ጊዜው ያለፈ ዝርዝር ታሪክን እንደገና አይፈጥርም።",
-    0
-  ),
-  "privacy.shared_device": (
-    "The grown-up challenge is not authentication or legal parental consent. Someone else using the device may solve it. Use device passcodes and account settings to manage shared-device access. This page describes the development preview; final privacy disclosures and translations still require professional review.",
-    "የአዋቂ ጥያቄ የማንነት ማረጋገጫ ወይም ሕጋዊ የወላጅ ፈቃድ አይደለም። መሣሪያውን የሚጠቀም ሌላ ሰው ሊፈታው ይችላል። የጋራ መሣሪያ አጠቃቀምን ለመቆጣጠር የመሣሪያ የይለፍ ቁጥሮችንና የመለያ ቅንብሮችን ይጠቀሙ። ይህ ገጽ የልማት ቅድመ እይታውን ይገልጻል፤ የመጨረሻ የግላዊነት መግለጫዎችና ትርጉሞች የባለሙያ ግምገማ ገና ይፈልጋሉ።",
-    0
-  ),
+  "privacy.backups": ("Learning is saved locally. Native device backups may copy app data to the device owner’s account or cloud under operating-system settings. This app does not provide its own learning-sync service. Browser storage is managed by the browser and may be cleared or evicted.", "የመማር መረጃ በመሣሪያው ይቀመጣል። የመሣሪያ ቅጂዎች በስርዓቱ ቅንብሮች መሠረት የመተግበሪያ መረጃን ወደ መሣሪያ ባለቤቱ መለያ ወይም ደመና ሊቀዱ ይችላሉ። መተግበሪያው የራሱ የመማር ማመሳሰል አገልግሎት አያቀርብም። የአሳሽ ማከማቻ በአሳሹ ይተዳደራል፤ ሊጸዳ ወይም ሊወገድ ይችላል።", 0),
+  "privacy.deletion": ("Deleting a learner in Family removes that learner’s local detailed history, progress and achievements. Existing exported copies, clipboard history and operating-system backups must be managed separately. Local deletion cannot erase those older copies.", "በቤተሰብ ውስጥ ተማሪን መሰረዝ የዚያን ተማሪ የመሣሪያ ዝርዝር ታሪክ፣ እድገትና ስኬቶች ያስወግዳል። አስቀድመው የተላኩ ቅጂዎች፣ የቅንጥብ ሰሌዳ ታሪክና የስርዓት ቅጂዎች ለየብቻ መተዳደር አለባቸው። የመሣሪያ ስረዛ እነዚያን የቆዩ ቅጂዎች አያጠፋም።", 0),
+  "privacy.exports": ("Summary backups are unencrypted text copied only when you request it. Clipboard history or synchronization may retain copies. Restore replaces local learning data after confirmation and excludes purchases and detailed sessions. Worksheets and lesson-package exports contain public curriculum and reviewer references, not learner history. You choose the system export destination, which may be another app or cloud service.", "የማጠቃለያ ቅጂዎች ያልተመሰጠሩ ጽሑፎች ናቸው፤ ሲጠይቁ ብቻ ይቀዳሉ። የቅንጥብ ሰሌዳ ታሪክ ወይም ማመሳሰል ቅጂዎችን ሊያቆይ ይችላል። መልሶ ማግኘት ከማረጋገጫ በኋላ የመሣሪያውን የመማር መረጃ ይተካል፤ ግዢዎችንና ዝርዝር ክፍለ ልምምዶችን አያካትትም። የሥራ ወረቀቶችና የትምህርት ጥቅል ላኪዎች የሕዝብ ሥርዓተ ትምህርትና የገምጋሚ ማጣቀሻዎችን ይይዛሉ፤ የተማሪ ታሪክ አይይዙም። ሌላ መተግበሪያ ወይም ደመና ሊሆን የሚችለውን የስርዓት የመላኪያ መድረሻ እርስዎ ይመርጣሉ።", 0),
+  "privacy.network": ("No ads, analytics or app-operated learning server are configured in this preview. The browser downloads the app and assets from its host; the host, browser and operating system may keep their own request or diagnostic records. Store purchases are unavailable in this preview. Store-data handling will need another review before purchases are enabled.", "በዚህ ቅድመ እይታ ማስታወቂያ፣ ትንታኔ ወይም በመተግበሪያው የሚተዳደር የመማር አገልጋይ አልተዋቀረም። አሳሹ መተግበሪያውንና ሀብቶቹን ከአስተናጋጁ ያወርዳል፤ አስተናጋጁ፣ አሳሹና ስርዓቱ የራሳቸውን የጥያቄ ወይም የምርመራ መዝገቦች ሊያቆዩ ይችላሉ። በዚህ ቅድመ እይታ የመደብር ግዢዎች አይገኙም። ግዢዎች ከመከፈታቸው በፊት የመደብር መረጃ አያያዝ ሌላ ግምገማ ይፈልጋል።", 0),
+  "privacy.records": ("This preview saves a local learner identifier, age group, preferences, completed activities and learning evidence such as target letters, correctness, hints, retries and dates. It does not ask for a child’s name, contact details, birth date, photo or voice recording.", "ይህ ቅድመ እይታ የመሣሪያ የተማሪ መለያ፣ የዕድሜ ቡድን፣ ምርጫዎች፣ የተጠናቀቁ እንቅስቃሴዎችና እንደ ግብ ፊደሎች፣ ትክክለኛነት፣ ፍንጮች፣ ዳግም ሙከራዎችና ቀኖች ያሉ የመማር መረጃዎችን ያስቀምጣል። የልጅ ስም፣ የመገናኛ መረጃ፣ የልደት ቀን፣ ፎቶ ወይም የድምፅ ቅጂ አይጠይቅም።", 0),
+  "privacy.retention": ("Detailed sessions and answers expire after 90 days. The app checks expiry when it opens and works with learning records, including after a backup restore. Summary progress stays until you delete the learner; it does not reconstruct expired detailed history.", "ዝርዝር ክፍለ ልምምዶችና መልሶች ከ90 ቀናት በኋላ ጊዜያቸው ያልፋል። መተግበሪያው ሲከፈትና ከመማር መዝገቦች ጋር ሲሠራ፣ ቅጂ ከተመለሰ በኋላም፣ ጊዜውን ያረጋግጣል። ተማሪውን እስኪሰርዙ ድረስ አጠቃላይ እድገት ይቆያል፤ ጊዜው ያለፈ ዝርዝር ታሪክን እንደገና አይፈጥርም።", 0),
+  "privacy.shared_device": ("The grown-up challenge is not authentication or legal parental consent. Someone else using the device may solve it. Use device passcodes and account settings to manage shared-device access. This page describes the development preview; final privacy disclosures and translations still require professional review.", "የአዋቂ ጥያቄ የማንነት ማረጋገጫ ወይም ሕጋዊ የወላጅ ፈቃድ አይደለም። መሣሪያውን የሚጠቀም ሌላ ሰው ሊፈታው ይችላል። የጋራ መሣሪያ አጠቃቀምን ለመቆጣጠር የመሣሪያ የይለፍ ቁጥሮችንና የመለያ ቅንብሮችን ይጠቀሙ። ይህ ገጽ የልማት ቅድመ እይታውን ይገልጻል፤ የመጨረሻ የግላዊነት መግለጫዎችና ትርጉሞች የባለሙያ ግምገማ ገና ይፈልጋሉ።", 0),
   "privacy.title": ("Local data and privacy", "የመሣሪያ መረጃና ግላዊነት", 0),
-  "purchase.boundary": (
-    "For grown-ups. No ads or subscriptions. A purchase uses your device’s store account. Restore with the same store account; purchases on different platforms are not automatically linked. Purchases do not move or erase learner history. You can keep using the sample while a purchase is pending or cannot be checked.",
-    "ለአዋቂዎች። ማስታወቂያ ወይም ምዝገባ የለም። ግዢ የመሣሪያዎን የመደብር መለያ ይጠቀማል። በዚያው የመደብር መለያ መልሰው ያግኙ፤ በተለያዩ መድረኮች ያሉ ግዢዎች በራስ ሰር አይገናኙም። ግዢዎች የተማሪ ታሪክን አያንቀሳቅሱም ወይም አያጠፉም። ግዢ በመጠባበቅ ላይ ሲሆን ወይም ማረጋገጥ ሳይቻል ናሙናውን መጠቀም ይችላሉ።",
-    0
-  ),
+  "purchase.boundary": ("For grown-ups. No ads or subscriptions. A purchase uses your device’s store account. Restore with the same store account; purchases on different platforms are not automatically linked. Purchases do not move or erase learner history. You can keep using the sample while a purchase is pending or cannot be checked.", "ለአዋቂዎች። ማስታወቂያ ወይም ምዝገባ የለም። ግዢ የመሣሪያዎን የመደብር መለያ ይጠቀማል። በዚያው የመደብር መለያ መልሰው ያግኙ፤ በተለያዩ መድረኮች ያሉ ግዢዎች በራስ ሰር አይገናኙም። ግዢዎች የተማሪ ታሪክን አያንቀሳቅሱም ወይም አያጠፉም። ግዢ በመጠባበቅ ላይ ሲሆን ወይም ማረጋገጥ ሳይቻል ናሙናውን መጠቀም ይችላሉ።", 0),
   "purchase.buy": ("Unlock once for {p0}", "ለአንድ ጊዜ በ{p0} ክፈት", 1),
-  "purchase.cancelled": (
-    "Purchase cancelled. Your learning history is unchanged.",
-    "ግዢው ተሰርዟል። የትምህርት ታሪክዎ አልተቀየረም።",
-    0
-  ),
+  "purchase.cancelled": ("Purchase cancelled. Your learning history is unchanged.", "ግዢው ተሰርዟል። የትምህርት ታሪክዎ አልተቀየረም።", 0),
   "purchase.checking": ("Checking the store", "መደብሩን በማረጋገጥ ላይ", 0),
-  "purchase.failed": (
-    "The purchase did not complete. Check the store and try again.",
-    "ግዢው አልተጠናቀቀም። መደብሩን አረጋግጠው እንደገና ይሞክሩ።",
-    0
-  ),
-  "purchase.model": (
-    "Free sample, one-time lifetime unlock",
-    "ነፃ ናሙና፣ አንድ ጊዜ የሚገዛ የዕድሜ ልክ አገልግሎት",
-    0
-  ),
-  "purchase.no_purchase": (
-    "The store confirmed no current lifetime purchase for this account.",
-    "መደብሩ ለዚህ መለያ የአሁኑ የዕድሜ ልክ ግዢ እንደሌለ አረጋግጧል።",
-    0
-  ),
-  "purchase.offer_unavailable": (
-    "No purchase offer is available right now. You can keep learning.",
-    "አሁን የግዢ አማራጭ የለም። መማርዎን መቀጠል ይችላሉ።",
-    0
-  ),
-  "purchase.pending": (
-    "Waiting for the store to confirm the purchase. You can return later and restore to check again.",
-    "መደብሩ ግዢውን እስኪያረጋግጥ እየተጠበቀ ነው። ቆይተው በመመለስ እንደገና ለማረጋገጥ መልሰው ማግኘት ይችላሉ።",
-    0
-  ),
+  "purchase.failed": ("The purchase did not complete. Check the store and try again.", "ግዢው አልተጠናቀቀም። መደብሩን አረጋግጠው እንደገና ይሞክሩ።", 0),
+  "purchase.model": ("Free sample, one-time lifetime unlock", "ነፃ ናሙና፣ አንድ ጊዜ የሚገዛ የዕድሜ ልክ አገልግሎት", 0),
+  "purchase.no_purchase": ("The store confirmed no current lifetime purchase for this account.", "መደብሩ ለዚህ መለያ የአሁኑ የዕድሜ ልክ ግዢ እንደሌለ አረጋግጧል።", 0),
+  "purchase.offer_unavailable": ("No purchase offer is available right now. You can keep learning.", "አሁን የግዢ አማራጭ የለም። መማርዎን መቀጠል ይችላሉ።", 0),
+  "purchase.pending": ("Waiting for the store to confirm the purchase. You can return later and restore to check again.", "መደብሩ ግዢውን እስኪያረጋግጥ እየተጠበቀ ነው። ቆይተው በመመለስ እንደገና ለማረጋገጥ መልሰው ማግኘት ይችላሉ።", 0),
   "purchase.refresh": ("Check available offer", "ያለውን የግዢ አማራጭ አረጋግጥ", 0),
   "purchase.restore": ("Restore lifetime purchase", "የዕድሜ ልክ ግዢን መልሰህ አግኝ", 0),
-  "purchase.status_free": (
-    "Sample access is available.",
-    "የናሙና አገልግሎት ይገኛል።",
-    0
-  ),
-  "purchase.status_lifetime": (
-    "Lifetime access is available.",
-    "የዕድሜ ልክ አገልግሎት ይገኛል።",
-    0
-  ),
-  "purchase.status_unknown": (
-    "Lifetime access has not been verified.",
-    "የዕድሜ ልክ አገልግሎት ገና አልተረጋገጠም።",
-    0
-  ),
+  "purchase.status_free": ("Sample access is available.", "የናሙና አገልግሎት ይገኛል።", 0),
+  "purchase.status_lifetime": ("Lifetime access is available.", "የዕድሜ ልክ አገልግሎት ይገኛል።", 0),
+  "purchase.status_unknown": ("Lifetime access has not been verified.", "የዕድሜ ልክ አገልግሎት ገና አልተረጋገጠም።", 0),
   "purchase.title": ("Lifetime access", "የዕድሜ ልክ አገልግሎት", 0),
-  "purchase.verification_unavailable": (
-    "Purchase access could not be verified. This does not mean that no purchase exists. This check does not change previously verified access. Try restoring again later.",
-    "የግዢ አገልግሎትን ማረጋገጥ አልተቻለም። ይህ ግዢ የለም ማለት አይደለም። ይህ ማረጋገጫ ቀድሞ የተረጋገጠውን አገልግሎት አይቀይርም። ቆይተው እንደገና መልሰው ለማግኘት ይሞክሩ።",
-    0
-  ),
-  "purchase.verified": (
-    "Lifetime access verified.",
-    "የዕድሜ ልክ አገልግሎት ተረጋግጧል።",
-    0
-  ),
+  "purchase.verification_unavailable": ("Purchase access could not be verified. This does not mean that no purchase exists. This check does not change previously verified access. Try restoring again later.", "የግዢ አገልግሎትን ማረጋገጥ አልተቻለም። ይህ ግዢ የለም ማለት አይደለም። ይህ ማረጋገጫ ቀድሞ የተረጋገጠውን አገልግሎት አይቀይርም። ቆይተው እንደገና መልሰው ለማግኘት ይሞክሩ።", 0),
+  "purchase.verified": ("Lifetime access verified.", "የዕድሜ ልክ አገልግሎት ተረጋግጧል።", 0),
   "s_004dd4982bca": ("Fewer animated movements.", "የምስሎች እንቅስቃሴ ይቀንሳል።", 0),
   "s_006e1d345c87": ("One family. Seven stops.", "ሰባቱን ፊደሎች እንማር።", 0),
-  "s_01efb466d429": (
-    "Put the seven orders in sequence",
-    "ሰባቱን ፊደሎች በቅደም ተከተል አስቀምጥ",
-    0
-  ),
-  "s_0228ca28e1d2": (
-    "Your saved answers stay. This round will end.",
-    "የተቀመጡ መልሶች ይቆያሉ። ይህ ዙር ያበቃል።",
-    0
-  ),
-  "s_02d5f22647be": (
-    "Choose an age group. The first matching activities start gently.",
-    "የዕድሜ ቡድን ይምረጡ። ልምምዱ ቀስ ብሎ ይጀምራል።",
-    0
-  ),
+  "s_01efb466d429": ("Put the seven orders in sequence", "ሰባቱን ፊደሎች በቅደም ተከተል አስቀምጥ", 0),
+  "s_0228ca28e1d2": ("Your saved answers stay. This round will end.", "የተቀመጡ መልሶች ይቆያሉ። ይህ ዙር ያበቃል።", 0),
+  "s_02d5f22647be": ("Choose an age group. The first matching activities start gently.", "የዕድሜ ቡድን ይምረጡ። ልምምዱ ቀስ ብሎ ይጀምራል።", 0),
   "s_03d908e2cf7c": ("Independent correct: {p0}", "ያለ እገዛ ትክክለኛ፦ {p0}", 1),
   "s_05f90fb8a5ee": ("{p0} / 4 treasures earned", "{p0} / 4 ስጦታዎች ተገኝተዋል", 1),
-  "s_065059b7437e": (
-    "Saved matching progress could not be opened.",
-    "የተቀመጠውን ልምምድ መክፈት አልተቻለም።",
-    0
-  ),
+  "s_065059b7437e": ("Saved matching progress could not be opened.", "የተቀመጠውን ልምምድ መክፈት አልተቻለም።", 0),
   "s_06c632b58224": ("Please try again.", "እንደገና ይሞክሩ።", 0),
   "s_07ab99780e0d": ("Well done!", "በጣም ጥሩ!", 0),
-  "s_08d4e388170b": (
-    "Your trail · {p0} / 4 treasures",
-    "የአንተ ጉዞ · {p0} / 4 ስጦታዎች",
-    1
-  ),
+  "s_08d4e388170b": ("Your trail · {p0} / 4 treasures", "የአንተ ጉዞ · {p0} / 4 ስጦታዎች", 1),
   "s_09b4c9df2627": ("A closer look", "በቅርበት እንመልከት", 0),
   "s_0bc2aa6d0cdb": ("Restart", "እንደገና ጀምር", 0),
   "s_0cea9e1e4ba0": ("Reference snapshot: {p0}", "የማጣቀሻ ስሪት፦ {p0}", 1),
-  "s_0cf52b60c64b": (
-    "Provisional matching milestone: {p0} / 231",
-    "ጊዜያዊ የማዛመድ ደረጃ፦ {p0} / 231",
-    1
-  ),
-  "s_0df189f6882e": (
-    "This round belongs to Explorer {p0}.",
-    "ይህ ዙር የአሳሽ {p0} ነው።",
-    1
-  ),
+  "s_0cf52b60c64b": ("Provisional matching milestone: {p0} / 231", "ጊዜያዊ የማዛመድ ደረጃ፦ {p0} / 231", 1),
+  "s_0df189f6882e": ("This round belongs to Explorer {p0}.", "ይህ ዙር የአሳሽ {p0} ነው።", 1),
   "s_0e8aba9a1286": ("Games", "ጨዋታ", 0),
   "s_0ea341994641": ("How many letters?", "ምርጫዎች", 0),
-  "s_10a8e3c02c68": (
-    "Tap a friend to come along. You can choose again later.",
-    "አብሮ የሚጓዝ ጓደኛ ንካ። በኋላ መቀየር ይቻላል።",
-    0
-  ),
+  "s_10a8e3c02c68": ("Tap a friend to come along. You can choose again later.", "አብሮ የሚጓዝ ጓደኛ ንካ። በኋላ መቀየር ይቻላል።", 0),
   "s_10d38372b9ce": ("{p0} of {p1} matches complete", "{p0} / {p1}", 2),
   "s_11bd1f7c90bf": ("Continue", "ቀጥል", 0),
-  "s_123e0d2b4a05": (
-    "Letters with submitted matching answers",
-    "የማዛመድ መልስ የተሰጠባቸው ፊደሎች",
-    0
-  ),
-  "s_12607b6f1012": (
-    "Unable to open this learner. Please retry.",
-    "መለያውን መክፈት አልተቻለም። እንደገና ይሞክሩ።",
-    0
-  ),
-  "s_12bc4b270eaa": (
-    "Choose an explorer in Family first.",
-    "መጀመሪያ ከቤተሰብ ውስጥ ተጫዋች ምረጥ።",
-    0
-  ),
+  "s_123e0d2b4a05": ("Letters with submitted matching answers", "የማዛመድ መልስ የተሰጠባቸው ፊደሎች", 0),
+  "s_12607b6f1012": ("Unable to open this learner. Please retry.", "መለያውን መክፈት አልተቻለም። እንደገና ይሞክሩ።", 0),
+  "s_12bc4b270eaa": ("Choose an explorer in Family first.", "መጀመሪያ ከቤተሰብ ውስጥ ተጫዋች ምረጥ።", 0),
   "s_14e49a38f4d0": ("Vowel guide: {p0}", "የድምፅ ምልክት: {p0}", 1),
   "s_15a94bf553c9": ("A challenge for their age", "ለዕድሜው የሚስማማ ልምምድ", 0),
   "s_164c9c71cca3": ("A little break", "ትንሽ እረፍት", 0),
   "s_170e89560201": ("Back", "ተመለስ", 0),
   "s_17477335aec2": ("Ten adventures", "አስር ጀብዱዎች", 0),
   "s_18f2cc1ca62b": ("Let’s play", "እንጫወት", 0),
-  "s_191acd891a71": (
-    "Detailed sessions expire after 90 days and are excluded from summary backups. No dated history is inferred from older totals. Specific confusion pairs are not measured; selected wrong answers are not collected.",
-    "ዝርዝር ታሪክ ከ90 ቀናት በኋላ ይወገዳል፤ በድምር ቅጂ ውስጥ አይካተትም። የተመረጡ የተሳሳቱ ፊደሎች አይሰበሰቡም።",
-    0
-  ),
+  "s_191acd891a71": ("Detailed sessions expire after 90 days and are excluded from summary backups. No dated history is inferred from older totals. Specific confusion pairs are not measured; selected wrong answers are not collected.", "ዝርዝር ታሪክ ከ90 ቀናት በኋላ ይወገዳል፤ በድምር ቅጂ ውስጥ አይካተትም። የተመረጡ የተሳሳቱ ፊደሎች አይሰበሰቡም።", 0),
   "s_1a2016cbdb4f": ("Words", "ቃላት", 0),
   "s_1ae082c4b356": ("Family", "ቤተሰብ", 0),
   "s_1b0c0b40d60a": ("Learner starting point", "የተማሪ መነሻ", 0),
-  "s_1cc918a0cf46": (
-    "Tap another letter. What changes?",
-    "የፊደሎቹን ቅርጽ አወዳድር።",
-    0
-  ),
-  "s_1cf6997a36dc": (
-    "This round ended. Start a new round.",
-    "ይህ ዙር አልቋል። አዲስ ዙር ጀምር።",
-    0
-  ),
+  "s_1cc918a0cf46": ("Tap another letter. What changes?", "የፊደሎቹን ቅርጽ አወዳድር።", 0),
+  "s_1cf6997a36dc": ("This round ended. Start a new round.", "ይህ ዙር አልቋል። አዲስ ዙር ጀምር።", 0),
   "s_1e5ca4c3e8ab": ("Next word", "ቀጣይ ቃል", 0),
   "s_1ec6bfd1006f": ("Delete Explorer {p0}", "ተጫዋች {p0} ሰርዝ", 1),
   "s_1f0fa3d8f005": ("Can you find the same letter?", "ተመሳሳይ ፊደል ፈልግ።", 0),
@@ -1380,17 +507,9 @@ const fidelMessages = <String, (String, String, int)>{
   "s_293772a60392": ("Audio unavailable. Try again.", "እንደገና ሞክር", 0),
   "s_2a00babd1935": ("Search Fidel", "ፊደል ፈልግ", 0),
   "s_2a2032031d2e": ("Compare the shapes carefully.", "የፊደሎቹን ቅርጽ አወዳድር።", 0),
-  "s_2b919afc1167": (
-    "One finished activity earns one star. Hints are welcome. Replay anytime.",
-    "አንድ የተጠናቀቀ ጨዋታ አንድ ኮከብ ያስገኛል። ፍንጭ መጠቀም ትችላለህ። እንደገና ተጫወት።",
-    0
-  ),
+  "s_2b919afc1167": ("One finished activity earns one star. Hints are welcome. Replay anytime.", "አንድ የተጠናቀቀ ጨዋታ አንድ ኮከብ ያስገኛል። ፍንጭ መጠቀም ትችላለህ። እንደገና ተጫወት።", 0),
   "s_2bb15e6fdec1": ("A moment for grown-ups", "ለወላጆች ትንሽ ጊዜ", 0),
-  "s_2cb972dbc1a4": (
-    "Backup copied. Save it somewhere private; your clipboard may be shared by your operating system.",
-    "ቅጂው ተቀድቷል። በግል ቦታ ያስቀምጡት፤ የመሣሪያው ቅንጥብ ሰሌዳ ሊጋራ ይችላል።",
-    0
-  ),
+  "s_2cb972dbc1a4": ("Backup copied. Save it somewhere private; your clipboard may be shared by your operating system.", "ቅጂው ተቀድቷል። በግል ቦታ ያስቀምጡት፤ የመሣሪያው ቅንጥብ ሰሌዳ ሊጋራ ይችላል።", 0),
   "s_2dd3aef06ef1": ("Supported practice", "በእገዛ ልምምድ", 0),
   "s_2e9970ae4100": ("Reload saved choices", "እንደገና ክፈት", 0),
   "s_2ee29de9dfb9": ("Reading Academy", "የንባብ ትምህርት", 0),
@@ -1408,278 +527,114 @@ const fidelMessages = <String, (String, String, int)>{
   "s_32a3402df2cf": ("Reviewed lessons", "የተገመገሙ ትምህርቶች", 0),
   "s_32e9f09f0141": ("Clear search", "ዝጋ", 0),
   "s_330e0ebb864a": ("Which letter comes next?", "ቀጣዩን ፊደል ምረጥ", 0),
-  "s_332b3b35b125": (
-    "Select a child in Family profiles first.",
-    "መጀመሪያ የልጅ መለያ ምረጥ።",
-    0
-  ),
+  "s_332b3b35b125": ("Select a child in Family profiles first.", "መጀመሪያ የልጅ መለያ ምረጥ።", 0),
   "s_34006da3fa9b": ("Explore words", "ቃላትን እንመልከት", 0),
   "s_34680ab1e7f6": ("Who’s coming along?", "የጉዞ ጓደኛ ምረጥ", 0),
-  "s_3559a38d0877": (
-    "Last seven days · retained observations",
-    "ያለፉት ሰባት ቀናት · የተቀመጡ ምልከታዎች",
-    0
-  ),
+  "s_3559a38d0877": ("Last seven days · retained observations", "ያለፉት ሰባት ቀናት · የተቀመጡ ምልከታዎች", 0),
   "s_36335276a9e6": ("Retries: {p0}", "ድጋሚ ሙከራ: {p0}", 1),
   "s_369479378712": ("Finish a tile-copy word", "የቃላት ማዛመድ ጨዋታ ጨርስ", 0),
-  "s_37ab4611d768": (
-    "We could not confirm the switch. Saved answers stay. Try again.",
-    "መቀየሩን ማረጋገጥ አልተቻለም። የተቀመጡ መልሶች ይቆያሉ። እንደገና ሞክር።",
-    0
-  ),
-  "s_37fc2a27a77e": (
-    "This learner was removed. Start a new round to continue.",
-    "ይህ ተማሪ ተወግዷል። ለመቀጠል አዲስ ዙር ጀምር።",
-    0
-  ),
+  "s_37ab4611d768": ("We could not confirm the switch. Saved answers stay. Try again.", "መቀየሩን ማረጋገጥ አልተቻለም። የተቀመጡ መልሶች ይቆያሉ። እንደገና ሞክር።", 0),
+  "s_37fc2a27a77e": ("This learner was removed. Start a new round to continue.", "ይህ ተማሪ ተወግዷል። ለመቀጠል አዲስ ዙር ጀምር።", 0),
   "s_381364c35623": ("Target letter: {p0}", "የሚፈለገው ፊደል፦ {p0}", 1),
   "s_384c84188800": ("Find this letter", "ይህን ፊደል ፈልግ", 0),
   "s_3b069a154712": ("Play again", "እንደገና ተጫወት", 0),
   "s_3b3ccb44431f": ("Three-world explorer", "የሶስት ቦታዎች ተጓዥ", 0),
   "s_3b64826e30d8": ("Next page", "ቀጣዩ ገጽ", 0),
-  "s_3c36fb3457a5": (
-    "All worlds are open. Your treasures celebrate completed activities.",
-    "ሁሉም ቦታዎች ክፍት ናቸው። ስጦታዎችህ የተጠናቀቁ ጨዋታዎችን ያከብራሉ።",
-    0
-  ),
-  "s_3d38bb23fd25": (
-    "Worksheet export requested. Check your chosen destination.",
-    "ወረቀቱ እንዲላክ ተጠይቋል። የመረጡትን ቦታ ይፈትሹ።",
-    0
-  ),
+  "s_3c36fb3457a5": ("All worlds are open. Your treasures celebrate completed activities.", "ሁሉም ቦታዎች ክፍት ናቸው። ስጦታዎችህ የተጠናቀቁ ጨዋታዎችን ያከብራሉ።", 0),
+  "s_3d38bb23fd25": ("Worksheet export requested. Check your chosen destination.", "ወረቀቱ እንዲላክ ተጠይቋል። የመረጡትን ቦታ ይፈትሹ።", 0),
   "s_3e8bffc22437": ("Due for review: {p0}", "ለክለሳ የደረሱ፦ {p0}", 1),
-  "s_3ebfbf26db64": (
-    "The inherited letter inventory is draft. Pronunciation, stroke order and beginner lesson sequences await educator review. Browsing and worksheets do not earn learning progress.",
-    "የፊደል ዝርዝሩ ረቂቅ ነው። አጠራር፣ የአጻጻፍ ቅደም ተከተልና የጀማሪ ትምህርቶች የአስተማሪ ግምገማ ይጠብቃሉ። ማሰስና ወረቀቶች የመማር እድገት አይጨምሩም።",
-    0
-  ),
+  "s_3ebfbf26db64": ("The inherited letter inventory is draft. Pronunciation, stroke order and beginner lesson sequences await educator review. Browsing and worksheets do not earn learning progress.", "የፊደል ዝርዝሩ ረቂቅ ነው። አጠራር፣ የአጻጻፍ ቅደም ተከተልና የጀማሪ ትምህርቶች የአስተማሪ ግምገማ ይጠብቃሉ። ማሰስና ወረቀቶች የመማር እድገት አይጨምሩም።", 0),
   "s_3f4a17e9f97c": ("Next letter: {p0}", "ቀጣይ ፊደል: {p0}", 1),
   "s_40442650cb19": ("Accuracy: No attempts yet", "ትክክለኛነት፦ እስካሁን መልስ የለም", 0),
   "s_408015895b5a": ("{p0} completed activities", "{p0} የተጠናቀቁ ጨዋታዎች", 1),
-  "s_4150ef4cd471": (
-    "A calm matching session, shaped around your child’s age and letters ready to revisit.",
-    "ለልጅዎ ዕድሜ የሚስማማ የፊደል ልምምድ።",
-    0
-  ),
+  "s_4150ef4cd471": ("A calm matching session, shaped around your child’s age and letters ready to revisit.", "ለልጅዎ ዕድሜ የሚስማማ የፊደል ልምምድ።", 0),
   "s_42908b8d10ce": ("Watch their confidence grow.", "እምነታቸው ሲያድግ ይመልከቱ።", 0),
-  "s_42e82f76ebac": (
-    "Unable to save your choice. Please retry.",
-    "ምርጫውን ማስቀመጥ አልተቻለም።",
-    0
-  ),
-  "s_455e6c09a15e": (
-    "Your learner choice was saved. Try again to return to the selected explorer.",
-    "የተጫዋች ምርጫህ ተቀምጧል። ወደ ተመረጠው ተጫዋች ለመመለስ እንደገና ሞክር።",
-    0
-  ),
-  "s_45dc8ca16be4": (
-    "Your learner choice was saved. Return to the selected explorer.",
-    "የተጫዋች ምርጫህ ተቀምጧል። ወደ ተመረጠው ተጫዋች ተመለስ።",
-    0
-  ),
-  "s_461ad2c89e50": (
-    "Learning report: Explorer {p0}",
-    "የመማር ሪፖርት፦ ተጫዋች {p0}",
-    1
-  ),
+  "s_42e82f76ebac": ("Unable to save your choice. Please retry.", "ምርጫውን ማስቀመጥ አልተቻለም።", 0),
+  "s_455e6c09a15e": ("Your learner choice was saved. Try again to return to the selected explorer.", "የተጫዋች ምርጫህ ተቀምጧል። ወደ ተመረጠው ተጫዋች ለመመለስ እንደገና ሞክር።", 0),
+  "s_45dc8ca16be4": ("Your learner choice was saved. Return to the selected explorer.", "የተጫዋች ምርጫህ ተቀምጧል። ወደ ተመረጠው ተጫዋች ተመለስ።", 0),
+  "s_461ad2c89e50": ("Learning report: Explorer {p0}", "የመማር ሪፖርት፦ ተጫዋች {p0}", 1),
   "s_469f0b3bc6f6": ("Start personalized practice", "የእኔን ልምምድ ጀምር", 0),
   "s_47e17697b31c": ("Home", "ቤት", 0),
   "s_47efac415794": ("Let’s play together!", "እየተጫወትን እንማር።", 0),
   "s_48c6fd72fb6c": ("{p0} choices", "{p0} ምርጫዎች", 1),
   "s_48db964a80e6": ("Pick another adventure", "ተጨማሪ ጨዋታዎች", 0),
   "s_48dfcbf337e1": ("Independent matches: {p0}", "ያለ እገዛ: {p0}", 1),
-  "s_49423aacbc5b": (
-    "A few choices for a comfortable start. No name or photo needed.",
-    "ለጥሩ ጅማሬ ጥቂት ምርጫዎች። ስም ወይም ፎቶ አያስፈልግም።",
-    0
-  ),
+  "s_49423aacbc5b": ("A few choices for a comfortable start. No name or photo needed.", "ለጥሩ ጅማሬ ጥቂት ምርጫዎች። ስም ወይም ፎቶ አያስፈልግም።", 0),
   "s_4979bc6b1dec": ("7 letters to explore", "7 ፊደላት", 0),
-  "s_497ffb627a1e": (
-    "The report could not be opened. Your saved progress has not been reset.",
-    "ሪፖርቱን መክፈት አልተቻለም። የተቀመጠው እድገት አልተሰረዘም።",
-    0
-  ),
-  "s_4b5f67ef009a": (
-    "{p0} choices per prompt; allow hints and stop whenever comfortable.",
-    "በእያንዳንዱ ጥያቄ {p0} ምርጫዎች፤ ፍንጭ ይፍቀዱ፣ ሲፈልጉ ያቁሙ።",
-    1
-  ),
+  "s_497ffb627a1e": ("The report could not be opened. Your saved progress has not been reset.", "ሪፖርቱን መክፈት አልተቻለም። የተቀመጠው እድገት አልተሰረዘም።", 0),
+  "s_4b5f67ef009a": ("{p0} choices per prompt; allow hints and stop whenever comfortable.", "በእያንዳንዱ ጥያቄ {p0} ምርጫዎች፤ ፍንጭ ይፍቀዱ፣ ሲፈልጉ ያቁሙ።", 1),
   "s_4dca2ab8e219": ("Your next little adventure", "የሚቀጥለው ትንሽ ጉዞ", 0),
-  "s_4e6cb8799168": (
-    "You changed explorers. This round still belongs to the learner who started it.",
-    "ተጫዋቹ ተቀይሯል። ይህ ዙር አሁንም ለጀመረው ተጫዋች ነው።",
-    0
-  ),
+  "s_4e6cb8799168": ("You changed explorers. This round still belongs to the learner who started it.", "ተጫዋቹ ተቀይሯል። ይህ ዙር አሁንም ለጀመረው ተጫዋች ነው።", 0),
   "s_50bcc596770a": ("A little more challenge", "ተጨማሪ ልምምድ", 0),
   "s_517826a5aef0": ("Retry", "እንደገና ሞክር", 0),
   "s_517ddb78f29d": ("Reload saved choices", "የተቀመጡ ምርጫዎችን እንደገና ክፈት", 0),
   "s_5313254aeb86": ("You’ve got this!", "በደስታ እንደግ።", 0),
-  "s_5327e4145974": (
-    "Learning is saved locally. Device backups and exported copies are managed separately.",
-    "የመማር መረጃ በመሣሪያው ይቀመጣል። የመሣሪያ ቅጂዎችና የተላኩ ቅጂዎች ለየብቻ ይተዳደራሉ።",
-    0
-  ),
+  "s_5327e4145974": ("Learning is saved locally. Device backups and exported copies are managed separately.", "የመማር መረጃ በመሣሪያው ይቀመጣል። የመሣሪያ ቅጂዎችና የተላኩ ቅጂዎች ለየብቻ ይተዳደራሉ።", 0),
   "s_547e1441e6b3": ("Export draft copy sheet", "ረቂቅ የመቅጃ ወረቀት ላክ", 0),
-  "s_548a00774bbb": (
-    "Draft reference - educator review pending. Use with a grown-up.",
-    "ረቂቅ ማጣቀሻ - የአስተማሪ ግምገማ ይጠብቃል። ከአዋቂ ጋር ይጠቀሙ።",
-    0
-  ),
+  "s_548a00774bbb": ("Draft reference - educator review pending. Use with a grown-up.", "ረቂቅ ማጣቀሻ - የአስተማሪ ግምገማ ይጠብቃል። ከአዋቂ ጋር ይጠቀሙ።", 0),
   "s_55c0689d52fc": ("Who’s coming to play?", "ማን ይጫወታል?", 0),
   "s_55c1d8d04737": ("ONE LITTLE STEP AT A TIME", "አንድ ትንሽ እርምጃ በአንድ ጊዜ", 0),
   "s_569d94912892": ("Today’s little quests", "የዛሬ ትንንሽ ጀብዱዎች", 0),
   "s_56a1e75a982f": ("Choose age group", "የዕድሜ ቡድን ይምረጡ", 0),
   "s_57403a0d754d": ("Getting your practice ready", "ልምምዱን በማዘጋጀት ላይ", 0),
-  "s_578f0412f68e": (
-    "Choose an explorer in Family first.",
-    "መጀመሪያ በቤተሰብ ውስጥ ተጫዋች ምረጥ።",
-    0
-  ),
-  "s_58b5d317adfb": (
-    "We couldn’t confirm your saved choices. Your choices are still here. Try again.",
-    "ምርጫዎቹን ማስቀመጥ አልተረጋገጠም። እንደገና ይሞክሩ።",
-    0
-  ),
-  "s_58dd94b84545": (
-    "Saved adventures could not be opened.",
-    "የተቀመጡ ጀብዱዎችን መክፈት አልተቻለም።",
-    0
-  ),
-  "s_592690f89655": (
-    "These totals cover activities played after this update. Earlier matching progress is preserved below.",
-    "እነዚህ ድምሮች ከዚህ ማሻሻያ በኋላ የተጫወቱ ልምምዶችን ያካትታሉ። የቀድሞው የማዛመድ እድገት ከታች ተጠብቋል።",
-    0
-  ),
+  "s_578f0412f68e": ("Choose an explorer in Family first.", "መጀመሪያ በቤተሰብ ውስጥ ተጫዋች ምረጥ።", 0),
+  "s_58b5d317adfb": ("We couldn’t confirm your saved choices. Your choices are still here. Try again.", "ምርጫዎቹን ማስቀመጥ አልተረጋገጠም። እንደገና ይሞክሩ።", 0),
+  "s_58dd94b84545": ("Saved adventures could not be opened.", "የተቀመጡ ጀብዱዎችን መክፈት አልተቻለም።", 0),
+  "s_592690f89655": ("These totals cover activities played after this update. Earlier matching progress is preserved below.", "እነዚህ ድምሮች ከዚህ ማሻሻያ በኋላ የተጫወቱ ልምምዶችን ያካትታሉ። የቀድሞው የማዛመድ እድገት ከታች ተጠብቋል።", 0),
   "s_5a038d059421": ("A little review, just for you.", "የፊደል ልምምድ።", 0),
   "s_5ac7a20b54af": ("Read with Buna", "የንባብ ትምህርት", 0),
   "s_5b78d809dd6c": ("Resume", "ቀጥል", 0),
-  "s_5bcad4884d3e": (
-    "Backup could not be copied. Saved learning is unchanged.",
-    "ቅጂውን መቅዳት አልተቻለም። የተቀመጠው መረጃ አልተቀየረም።",
-    0
-  ),
+  "s_5bcad4884d3e": ("Backup could not be copied. Saved learning is unchanged.", "ቅጂውን መቅዳት አልተቻለም። የተቀመጠው መረጃ አልተቀየረም።", 0),
   "s_5c940f0518bc": ("Add child profile", "የልጅ መለያ ጨምር", 0),
-  "s_5caf9b5a4f7d": (
-    "Audio is unavailable. Reopen the app to try again.",
-    "ድምፅ አይገኝም። እንደገና ለመሞከር መተግበሪያውን እንደገና ክፈት።",
-    0
-  ),
+  "s_5caf9b5a4f7d": ("Audio is unavailable. Reopen the app to try again.", "ድምፅ አይገኝም። እንደገና ለመሞከር መተግበሪያውን እንደገና ክፈት።", 0),
   "s_5d4127908ffd": ("Learning report", "የመማር ሪፖርት", 0),
   "s_5f03880003e8": ("Step {p0} of 4", "ደረጃ {p0} ከ 4", 1),
-  "s_603b1e8ee9f5": (
-    "Pronunciation recordings are coming later.",
-    "የአነባበብ ድምፆች በቅርቡ ይጨመራሉ።",
-    0
-  ),
-  "s_6089624a840b": (
-    "I’m {p0}. Tap me for a high-five!",
-    "{p0} ነኝ። ነካ አድርገኝ!",
-    1
-  ),
+  "s_603b1e8ee9f5": ("Pronunciation recordings are coming later.", "የአነባበብ ድምፆች በቅርቡ ይጨመራሉ።", 0),
+  "s_6089624a840b": ("I’m {p0}. Tap me for a high-five!", "{p0} ነኝ። ነካ አድርገኝ!", 1),
   "s_611c478c3096": ("{p0} matches · take your time", "{p0} ጥያቄዎች", 1),
   "s_6146ee033da2": ("Market sunshine", "የገበያ ፀሐይ", 0),
   "s_622dcd7de6a0": ("Saving your turn…", "ተራህን በማስቀመጥ ላይ…", 0),
   "s_62660d02b92e": ("You finished all {p0} matches.", "{p0} ማዛመዶች ጨርሰሃል።", 1),
   "s_62b62d03f8fa": ("Great work!", "በጣም ጥሩ!", 0),
-  "s_6341e2bb8e64": (
-    "Document export is unavailable on this device.",
-    "በዚህ መሣሪያ ሰነድ መላክ አይገኝም።",
-    0
-  ),
+  "s_6341e2bb8e64": ("Document export is unavailable on this device.", "በዚህ መሣሪያ ሰነድ መላክ አይገኝም።", 0),
   "s_63825adf921b": ("Ready, set, explore!", "ፊደል እንማር!", 0),
   "s_63a7bbc0abb5": ("Food", "ምግብ", 0),
   "s_6400d29b478c": ("Submitted answers: {p0}", "የተሰጡ መልሶች፦ {p0}", 1),
   "s_6454f6ef4208": ("Let’s explore together!", "አብረን እንጫወት!", 0),
   "s_6526a340c744": ("Completed rounds: {p0}", "የተጠናቀቁ ዙሮች፦ {p0}", 1),
   "s_659171fbbe49": ("Text size", "የፊደል መጠን", 0),
-  "s_65cf9ec3d699": (
-    "Look at each shown letter. Copy it in the empty boxes if you wish. This sheet does not teach stroke order or assess reading.",
-    "እያንዳንዱን ፊደል ተመልከት። ከፈለግህ በባዶ ሳጥኖቹ ቅዳ። ይህ ወረቀት የአጻጻፍ ቅደም ተከተልን አያስተምርም፤ ንባብንም አይገመግምም።",
-    0
-  ),
+  "s_65cf9ec3d699": ("Look at each shown letter. Copy it in the empty boxes if you wish. This sheet does not teach stroke order or assess reading.", "እያንዳንዱን ፊደል ተመልከት። ከፈለግህ በባዶ ሳጥኖቹ ቅዳ። ይህ ወረቀት የአጻጻፍ ቅደም ተከተልን አያስተምርም፤ ንባብንም አይገመግምም።", 0),
   "s_664eff481fa1": ("Pause", "ለአፍታ አቁም", 0),
-  "s_66d10b178d13": (
-    "Restore failed. Retry loading saved data before continuing.",
-    "መመለስ አልተቻለም። ከመቀጠልዎ በፊት የተቀመጠውን መረጃ እንደገና ይክፈቱ።",
-    0
-  ),
+  "s_66d10b178d13": ("Restore failed. Retry loading saved data before continuing.", "መመለስ አልተቻለም። ከመቀጠልዎ በፊት የተቀመጠውን መረጃ እንደገና ይክፈቱ።", 0),
   "s_673ab0b30a8f": ("Try again", "እንደገና ሞክር", 0),
-  "s_67fd921ee247": (
-    "After {p0} completed activities",
-    "ከ{p0} የተጠናቀቁ ጨዋታዎች በኋላ",
-    1
-  ),
-  "s_68c965dcc094": (
-    "Invalid or unsupported backup. Nothing was restored.",
-    "ቅጂው ትክክል አይደለም ወይም አይደገፍም። ምንም አልተመለሰም።",
-    0
-  ),
-  "s_69c784a06c55": (
-    "A fresh start awaits. Unlock the grown-up controls to add your first explorer.",
-    "አዲስ ጉዞ ይጠብቃል። የመጀመሪያውን መለያ ለመጨመር የአዋቂ ቁጥጥሮችን ይክፈቱ።",
-    0
-  ),
+  "s_67fd921ee247": ("After {p0} completed activities", "ከ{p0} የተጠናቀቁ ጨዋታዎች በኋላ", 1),
+  "s_68c965dcc094": ("Invalid or unsupported backup. Nothing was restored.", "ቅጂው ትክክል አይደለም ወይም አይደገፍም። ምንም አልተመለሰም።", 0),
+  "s_69c784a06c55": ("A fresh start awaits. Unlock the grown-up controls to add your first explorer.", "አዲስ ጉዞ ይጠብቃል። የመጀመሪያውን መለያ ለመጨመር የአዋቂ ቁጥጥሮችን ይክፈቱ።", 0),
   "s_6aaf961b4c2c": ("{p0} of 7 letters placed", "{p0} / 7", 1),
-  "s_6b920486289f": (
-    "Today: {p0} matching choices to explore · {p1} for review",
-    "ዛሬ፦ {p0} የማዛመድ ልምምዶች · {p1} ለክለሳ",
-    2
-  ),
-  "s_6c5a8a5b2e5e": (
-    "Buna says: “Let’s play with letters!”",
-    "ቡና፦ አብረን እንማር!",
-    0
-  ),
+  "s_6b920486289f": ("Today: {p0} matching choices to explore · {p1} for review", "ዛሬ፦ {p0} የማዛመድ ልምምዶች · {p1} ለክለሳ", 2),
+  "s_6c5a8a5b2e5e": ("Buna says: “Let’s play with letters!”", "ቡና፦ አብረን እንማር!", 0),
   "s_6d0b3c9c51f2": ("Explorer {p0}", "ተጫዋች {p0}", 1),
-  "s_6d7bbeea64a4": (
-    "Accuracy includes assisted correct answers.",
-    "ትክክለኛነት በእገዛ የተሰጡ ትክክለኛ መልሶችንም ያካትታል።",
-    0
-  ),
+  "s_6d7bbeea64a4": ("Accuracy includes assisted correct answers.", "ትክክለኛነት በእገዛ የተሰጡ ትክክለኛ መልሶችንም ያካትታል።", 0),
   "s_6e0e4ef05d3e": ("Replace and restore", "ተክተው ይመልሱ", 0),
   "s_6e8bb117b1b1": ("Treasure Island", "የስጦታ ደሴት", 0),
   "s_6ea67784d086": ("Cancel", "ይቅር", 0),
   "s_6f6cacce24ec": ("Detailed history is unavailable.", "ዝርዝር ታሪክ አይገኝም።", 0),
   "s_6f6ec9a01e47": ("Local learning backup", "የአካባቢ መረጃ ቅጂ", 0),
-  "s_70e22039616f": (
-    "Browser development preview. Profiles are saved in this browser, separately from the mobile app. Clearing site data can remove them. Use demonstration profiles here.",
-    "የአሳሽ ልማት ቅድመ ዕይታ። መለያዎች ከስልኩ መተግበሪያ ለየብቻ በዚህ አሳሽ ይቀመጣሉ። የድረ ገጽ መረጃን ማጽዳት ሊሰርዛቸው ይችላል። እዚህ የሙከራ መለያዎችን ይጠቀሙ።",
-    0
-  ),
+  "s_70e22039616f": ("Browser development preview. Profiles are saved in this browser, separately from the mobile app. Clearing site data can remove them. Use demonstration profiles here.", "የአሳሽ ልማት ቅድመ ዕይታ። መለያዎች ከስልኩ መተግበሪያ ለየብቻ በዚህ አሳሽ ይቀመጣሉ። የድረ ገጽ መረጃን ማጽዳት ሊሰርዛቸው ይችላል። እዚህ የሙከራ መለያዎችን ይጠቀሙ።", 0),
   "s_7237552ef697": ("Small steps. Lasting roots.", "በራስህ ፍጥነት ተማር።", 0),
   "s_72e8c6e0aaf3": ("One little discovery at a time.", "በራስህ ፍጥነት ተማር።", 0),
   "s_7449f65fd536": ("Try another Fidel, such as ሀ or ሙ.", "ፊደል ፈልግ", 0),
-  "s_75c218923a2d": (
-    "Learning data could not be opened. Your saved data has not been reset.",
-    "የመማር መረጃን መክፈት አልተቻለም። የተቀመጠው መረጃ አልተሰረዘም።",
-    0
-  ),
-  "s_75c41f9fc298": (
-    "Ready for your first letter game?",
-    "የመጀመሪያውን የፊደል ጨዋታ እንጀምር?",
-    0
-  ),
+  "s_75c218923a2d": ("Learning data could not be opened. Your saved data has not been reset.", "የመማር መረጃን መክፈት አልተቻለም። የተቀመጠው መረጃ አልተሰረዘም።", 0),
+  "s_75c41f9fc298": ("Ready for your first letter game?", "የመጀመሪያውን የፊደል ጨዋታ እንጀምር?", 0),
   "s_75ed02b8176d": ("Recording coming soon", "ድምፅ በቅርቡ", 0),
   "s_7659962eadeb": ("Anbessa", "አንበሳ", 0),
   "s_780be8f8f829": ("Page {p0} of {p1}", "ገጽ {p0} / {p1}", 2),
-  "s_789b0f099707": (
-    "Letter reference and copy sheets",
-    "የፊደል ማጣቀሻና የመቅጃ ወረቀቶች",
-    0
-  ),
+  "s_789b0f099707": ("Letter reference and copy sheets", "የፊደል ማጣቀሻና የመቅጃ ወረቀቶች", 0),
   "s_79c3ebdaba5d": ("Gentler motion", "እንቅስቃሴ ይቀንስ", 0),
-  "s_7c32c2466c93": (
-    "You can use a hint whenever you like.",
-    "በፈለግህ ጊዜ ፍንጭ መጠቀም ትችላለህ።",
-    0
-  ),
+  "s_7c32c2466c93": ("You can use a hint whenever you like.", "በፈለግህ ጊዜ ፍንጭ መጠቀም ትችላለህ።", 0),
   "s_7cb26c4f0313": ("For grown-ups", "ለወላጆች", 0),
   "s_7d30954b4d42": ("Choose a word", "ቃላት", 0),
-  "s_7ec4e18f1ad3": (
-    "Edit age group: Explorer {p0}",
-    "የዕድሜ ቡድን ቀይር፦ ተጫዋች {p0}",
-    1
-  ),
+  "s_7ec4e18f1ad3": ("Edit age group: Explorer {p0}", "የዕድሜ ቡድን ቀይር፦ ተጫዋች {p0}", 1),
   "s_7f607ef4875e": ("Opening saved profiles…", "የተቀመጡ መለያዎችን በመክፈት ላይ…", 0),
   "s_7f968ca4a8e6": ("Paste backup text to restore", "ለመመለስ የቅጂ ጽሑፍ ይለጥፉ", 0),
   "s_80510adb4a8c": ("Ages 6–7", "ዕድሜ 6–7", 0),
@@ -1688,139 +643,63 @@ const fidelMessages = <String, (String, String, int)>{
   "s_81029a0dfb99": ("Local backup and restore", "የአካባቢ ቅጂና መመለስ", 0),
   "s_81ce8b8da9aa": ("Assisted correct: {p0}", "በእገዛ ትክክለኛ፦ {p0}", 1),
   "s_81d7f9286060": ("Fidel Detective", "የፊደል መርማሪ", 0),
-  "s_82144f95d270": (
-    "Start a new round for the selected explorer",
-    "ለተመረጠው ተጫዋች አዲስ ዙር ጀምር",
-    0
-  ),
+  "s_82144f95d270": ("Start a new round for the selected explorer", "ለተመረጠው ተጫዋች አዲስ ዙር ጀምር", 0),
   "s_82eed9b42694": ("Explore", "ተጫወት", 0),
   "s_83315743ebe9": ("Growing curiosity · three choices", "ሦስት ምርጫዎች", 0),
   "s_83e0647b87c8": ("Practice complete!", "ተጠናቋል!", 0),
   "s_84b9e7cb2c5b": ("This round: Explorer {p0}", "ይህ ዙር፦ ተጫዋች {p0}", 1),
   "s_863de48bb894": ("Word {p0}: {p1}", "ቃል {p0}: {p1}", 2),
-  "s_86ed16e79787": (
-    "Finish the current save before switching.",
-    "ከመቀየርህ በፊት የአሁኑ ማስቀመጥ ያብቃ።",
-    0
-  ),
+  "s_86ed16e79787": ("Finish the current save before switching.", "ከመቀየርህ በፊት የአሁኑ ማስቀመጥ ያብቃ።", 0),
   "s_87c8ace3f90f": ("{p0} Fidel families", "{p0} የፊደል ቤተሰቦች", 1),
   "s_87e57683d70a": ("You kept going. Well done!", "ቀጥለሃል። በጣም ጥሩ!", 0),
   "s_8815b657db79": ("Open Family profiles", "የልጅ መለያዎች", 0),
   "s_883b6836ad04": ("Let’s find something fun.", "ፊደል ልጆች", 0),
   "s_88a644a1594a": ("Leave round", "ከዙሩ ውጣ", 0),
-  "s_88d33b2c20c1": (
-    "Unable to save profiles. Please retry.",
-    "መለያዎቹን ማስቀመጥ አልተቻለም። እንደገና ይሞክሩ።",
-    0
-  ),
+  "s_88d33b2c20c1": ("Unable to save profiles. Please retry.", "መለያዎቹን ማስቀመጥ አልተቻለም። እንደገና ይሞክሩ።", 0),
   "s_88fa68255d58": ("Retry switch", "መቀየርን እንደገና ሞክር", 0),
   "s_8a6360599e76": ("Fidel - look and copy", "ፊደል - ተመልከትና ቅዳ", 0),
   "s_8b10eab650f4": ("Highland leaf", "የተራራ ቅጠል", 0),
   "s_8b6b99c8bacc": ("Anbessa says: “You can do it!”", "አንበሳ፦ አብረን እንማር!", 0),
-  "s_8be783136fa3": (
-    "{p0} independent correct · {p1} assisted correct · {p2} incorrect · review stage {p3} (provisional)",
-    "{p0} ያለ እገዛ ትክክል · {p1} በእገዛ ትክክል · {p2} የተሳሳቱ · የክለሳ ደረጃ {p3} (ጊዜያዊ)",
-    4
-  ),
+  "s_8be783136fa3": ("{p0} independent correct · {p1} assisted correct · {p2} incorrect · review stage {p3} (provisional)", "{p0} ያለ እገዛ ትክክል · {p1} በእገዛ ትክክል · {p2} የተሳሳቱ · የክለሳ ደረጃ {p3} (ጊዜያዊ)", 4),
   "s_8c131fd18406": ("Completed today", "ዛሬ ተጠናቋል", 0),
-  "s_8d32fd4bd1e2": (
-    "Opening your saved matching practice…",
-    "የተቀመጠውን ልምምድ በመክፈት ላይ…",
-    0
-  ),
+  "s_8d32fd4bd1e2": ("Opening your saved matching practice…", "የተቀመጠውን ልምምድ በመክፈት ላይ…", 0),
   "s_8d8206e732c5": ("ALL ABOARD FOR A LITTLE DISCOVERY", "የፊደል ባቡር", 0),
   "s_8dcaae1f3785": ("Practice again", "እንደገና ተለማመድ", 0),
   "s_90a83720e891": ("Magic Market", "የጨዋታ ገበያ", 0),
   "s_91073a12e280": ("Ages 4–5", "ዕድሜ 4–5", 0),
-  "s_911d745d71ac": (
-    "Explore the curriculum with a grown-up",
-    "ከአዋቂ ጋር የትምህርት ይዘቱን ይመልከቱ",
-    0
-  ),
+  "s_911d745d71ac": ("Explore the curriculum with a grown-up", "ከአዋቂ ጋር የትምህርት ይዘቱን ይመልከቱ", 0),
   "s_932cc500fd4f": ("Copy summary backup", "የድምር ቅጂ ቅዳ", 0),
   "s_932d5fbc21db": ("Word Builder", "ቃል ገንቢ", 0),
   "s_939336cd8925": ("Ending the open rounds…", "ክፍት ዙሮችን በማብቃት ላይ…", 0),
-  "s_94a726cf22fd": (
-    "No letters are due right now. A lovely moment to explore something new.",
-    "አሁን ለክለሳ የደረሰ ፊደል የለም። አዲስ ነገር ለማሰስ ጥሩ ጊዜ ነው።",
-    0
-  ),
+  "s_94a726cf22fd": ("No letters are due right now. A lovely moment to explore something new.", "አሁን ለክለሳ የደረሰ ፊደል የለም። አዲስ ነገር ለማሰስ ጥሩ ጊዜ ነው።", 0),
   "s_94f7d2d057f5": ("Progress saved on this device", "እድገት በዚህ መሣሪያ ይቀመጣል", 0),
-  "s_95b91e9c14a6": (
-    "We couldn’t open that journey. Try again. Saved learning has not been reset.",
-    "ጉዞውን መክፈት አልተቻለም። እንደገና ሞክር።",
-    0
-  ),
-  "s_95c941e17b9c": (
-    "I’m Buna! Which language shall we explore together?",
-    "ቡና ነኝ! በየትኛው ቋንቋ እንጀምር?",
-    0
-  ),
+  "s_95b91e9c14a6": ("We couldn’t open that journey. Try again. Saved learning has not been reset.", "ጉዞውን መክፈት አልተቻለም። እንደገና ሞክር።", 0),
+  "s_95c941e17b9c": ("I’m Buna! Which language shall we explore together?", "ቡና ነኝ! በየትኛው ቋንቋ እንጀምር?", 0),
   "s_9618d03b92d1": ("Amharic", "አማርኛ", 0),
   "s_9622abd1bcbb": ("Keep playing", "መጫወት ቀጥል", 0),
-  "s_96765d8bcc81": (
-    "No educator-approved lessons are bundled yet.",
-    "እስካሁን በአስተማሪ የጸደቁ ትምህርቶች አልተካተቱም።",
-    0
-  ),
-  "s_967eec53ceb9": (
-    "Visual matching only - provisional suggestion, not a reading placement.",
-    "በእይታ ማዛመድ ብቻ - ጊዜያዊ ሀሳብ ነው፤ የንባብ ደረጃ አይደለም።",
-    0
-  ),
+  "s_96765d8bcc81": ("No educator-approved lessons are bundled yet.", "እስካሁን በአስተማሪ የጸደቁ ትምህርቶች አልተካተቱም።", 0),
+  "s_967eec53ceb9": ("Visual matching only - provisional suggestion, not a reading placement.", "በእይታ ማዛመድ ብቻ - ጊዜያዊ ሀሳብ ነው፤ የንባብ ደረጃ አይደለም።", 0),
   "s_969b40802cbf": ("Finish a Family Train", "የፊደል ባቡር ጨዋታ ጨርስ", 0),
   "s_96c0329304b4": ("Listen", "አዳምጥ", 0),
-  "s_97ecfa0cfee0": (
-    "Grown-ups: what is {p0} + {p1}?",
-    "ወላጆች፦ {p0} + {p1} ስንት ነው?",
-    2
-  ),
-  "s_997495b47fab": (
-    "Little roots.\nA wonderful adventure.",
-    "ትንሽ ጅማሬ።\nአስደሳች ጉዞ።",
-    0
-  ),
+  "s_97ecfa0cfee0": ("Grown-ups: what is {p0} + {p1}?", "ወላጆች፦ {p0} + {p1} ስንት ነው?", 2),
+  "s_997495b47fab": ("Little roots.\nA wonderful adventure.", "ትንሽ ጅማሬ።\nአስደሳች ጉዞ።", 0),
   "s_99e617971ac1": ("Recorded activities", "የተመዘገቡ ልምምዶች", 0),
   "s_99f7e8d4f5db": ("All words", "ሁሉም", 0),
   "s_9a342afa0cad": ("Reviewed", "የተገመገመ", 0),
   "s_9b755f4231e2": ("Every adventure needs a friend.", "ለጉዟችን ጓደኛ እንምረጥ።", 0),
   "s_9ca5d51db0b4": ("Story Forest", "የታሪክ ጫካ", 0),
-  "s_9cf9d252a43d": (
-    "Your device’s reduced motion setting is always respected.",
-    "የመሣሪያው የእንቅስቃሴ ቅንብር ሁልጊዜ ይከበራል።",
-    0
-  ),
+  "s_9cf9d252a43d": ("Your device’s reduced motion setting is always respected.", "የመሣሪያው የእንቅስቃሴ ቅንብር ሁልጊዜ ይከበራል።", 0),
   "s_9d447512dfaf": ("Forest book", "የደን መጽሐፍ", 0),
-  "s_9da3b5f9a0cb": (
-    "A turn is waiting to be saved. Save it before switching explorers.",
-    "አንድ ተራ ለመቀመጥ እየጠበቀ ነው። ተጫዋች ከመቀየር በፊት አስቀምጠው።",
-    0
-  ),
+  "s_9da3b5f9a0cb": ("A turn is waiting to be saved. Save it before switching explorers.", "አንድ ተራ ለመቀመጥ እየጠበቀ ነው። ተጫዋች ከመቀየር በፊት አስቀምጠው።", 0),
   "s_9df2eff5b43f": ("Export cancelled.", "መላክ ተሰርዟል።", 0),
-  "s_9e1ce0d970d5": (
-    "This learner was removed. Start a new round to continue.",
-    "ይህ መለያ ተሰርዟል። ለመቀጠል አዲስ ዙር ጀምር።",
-    0
-  ),
+  "s_9e1ce0d970d5": ("This learner was removed. Start a new round to continue.", "ይህ መለያ ተሰርዟል። ለመቀጠል አዲስ ዙር ጀምር።", 0),
   "s_9e78a6ae0b84": ("Hello, letters!", "ፊደል እንማር!", 0),
   "s_9f12fbd0fef5": ("Practiced: {p0} / 231", "የተለማመዱ፦ {p0} / 231", 1),
-  "s_9f894eaa6eec": (
-    "Saved adventures could not be opened. Please retry.",
-    "የተቀመጡ ጀብዱዎችን መክፈት አልተቻለም። እንደገና ሞክር።",
-    0
-  ),
+  "s_9f894eaa6eec": ("Saved adventures could not be opened. Please retry.", "የተቀመጡ ጀብዱዎችን መክፈት አልተቻለም። እንደገና ሞክር።", 0),
   "s_a0d0d42f8f3d": ("A comfortable adventure", "ምቹ ጉዞ", 0),
-  "s_a0e7d11bde12": (
-    "Choose a learner in Family before starting.",
-    "ከመጀመርህ በፊት በቤተሰብ ክፍል ተማሪ ምረጥ።",
-    0
-  ),
+  "s_a0e7d11bde12": ("Choose a learner in Family before starting.", "ከመጀመርህ በፊት በቤተሰብ ክፍል ተማሪ ምረጥ።", 0),
   "s_a18cc7484a09": ("Copying shown word tiles", "የታዩ የቃል ፊደሎችን መቅዳት", 0),
-  "s_a254dceceb48": (
-    "Independent correct means no hint or earlier incorrect answer for that prompt. Activity counts describe the tasks shown; copying word tiles does not establish reading comprehension, pronunciation or independent spelling.",
-    "ያለ እገዛ ትክክለኛ ማለት ለዚያ ጥያቄ ፍንጭ ወይም ቀደም ያለ የተሳሳተ መልስ አልነበረም ማለት ነው። የቃል ፊደሎችን መቅዳት የንባብ ግንዛቤን፣ አጠራርን ወይም ያለ እገዛ ፊደል ማስቀመጥን አያረጋግጥም።",
-    0
-  ),
+  "s_a254dceceb48": ("Independent correct means no hint or earlier incorrect answer for that prompt. Activity counts describe the tasks shown; copying word tiles does not establish reading comprehension, pronunciation or independent spelling.", "ያለ እገዛ ትክክለኛ ማለት ለዚያ ጥያቄ ፍንጭ ወይም ቀደም ያለ የተሳሳተ መልስ አልነበረም ማለት ነው። የቃል ፊደሎችን መቅዳት የንባብ ግንዛቤን፣ አጠራርን ወይም ያለ እገዛ ፊደል ማስቀመጥን አያረጋግጥም።", 0),
   "s_a68c83bf5611": ("YOUR LETTER TRAIN", "የፊደል ባቡር", 0),
   "s_a7c92101d3a7": ("Standard", "መደበኛ", 0),
   "s_a7e5d5ee8e0a": ("Fidel Detective", "ፊደል ፈልግ", 0),
@@ -1828,38 +707,18 @@ const fidelMessages = <String, (String, String, int)>{
   "s_a9992d6a5f30": ("Retry report", "ሪፖርቱን እንደገና ክፈት", 0),
   "s_aaf30a0cba1a": ("Matching practice totals", "የማዛመድ ልምምድ ድምሮች", 0),
   "s_ab27475f42de": ("Nature", "ተፈጥሮ", 0),
-  "s_ab3c57b01913": (
-    "Use My practice to review these letters. Matching progress does not establish reading or pronunciation proficiency.",
-    "እነዚህን ፊደሎች ለመከለስ የእኔ ልምምድን ይጠቀሙ። የማዛመድ እድገት የንባብ ወይም የአጠራር ችሎታን አያረጋግጥም።",
-    0
-  ),
+  "s_ab3c57b01913": ("Use My practice to review these letters. Matching progress does not establish reading or pronunciation proficiency.", "እነዚህን ፊደሎች ለመከለስ የእኔ ልምምድን ይጠቀሙ። የማዛመድ እድገት የንባብ ወይም የአጠራር ችሎታን አያረጋግጥም።", 0),
   "s_abb1f8d05a98": ("End rounds and switch", "ዙሮችን ጨርስና ቀይር", 0),
   "s_abd62312dc40": ("Observed skill targets", "የታዩ የክህሎት ግቦች", 0),
   "s_ac886f24892a": ("One moment…", "አንድ አፍታ…", 0),
   "s_acb3e0c354de": ("Treasures", "ስጦታዎች", 0),
-  "s_ace2caec89db": (
-    "Put the seven letters in order.",
-    "ፊደሎቹን በቅደም ተከተል ምረጥ።",
-    0
-  ),
-  "s_af1f961001b9": (
-    "Three consecutive independent matches; not confirmed mastery",
-    "ሦስት ተከታታይ ያለ እገዛ ትክክለኛ ማዛመዶች",
-    0
-  ),
+  "s_ace2caec89db": ("Put the seven letters in order.", "ፊደሎቹን በቅደም ተከተል ምረጥ።", 0),
+  "s_af1f961001b9": ("Three consecutive independent matches; not confirmed mastery", "ሦስት ተከታታይ ያለ እገዛ ትክክለኛ ማዛመዶች", 0),
   "s_afdf1209b640": ("Retry save", "እንደገና አስቀምጥ", 0),
   "s_b21946a46378": ("Stop", "አቁም", 0),
-  "s_b292b8532dff": (
-    "Compare each shape carefully with the big letter.",
-    "የፊደሎቹን ቅርጽ አወዳድር።",
-    0
-  ),
+  "s_b292b8532dff": ("Compare each shape carefully with the big letter.", "የፊደሎቹን ቅርጽ አወዳድር።", 0),
   "s_b2f4d503a677": ("Little steps · two choices", "ቀላል ጅማሬ · ሁለት ምርጫዎች", 0),
-  "s_b364a95255db": (
-    "Switch explorers? Your saved answers stay. Open rounds will end.",
-    "ተጫዋች ትቀይራለህ? የተቀመጡ መልሶች ይቆያሉ። ክፍት ዙሮች ያበቃሉ።",
-    0
-  ),
+  "s_b364a95255db": ("Switch explorers? Your saved answers stay. Open rounds will end.", "ተጫዋች ትቀይራለህ? የተቀመጡ መልሶች ይቆያሉ። ክፍት ዙሮች ያበቃሉ።", 0),
   "s_b3d009fb2bea": ("Retry starting point", "መነሻውን እንደገና ክፈት", 0),
   "s_b4503df74006": ("Delete this profile?", "ይህን መለያ ይሰርዙ?", 0),
   "s_b4e24946b651": ("Anbessa has a letter game for you.", "አብረን እንጫወት።", 0),
@@ -1867,55 +726,27 @@ const fidelMessages = <String, (String, String, int)>{
   "s_b74d08bcdcc8": ("Leave word", "ከቃሉ ውጣ", 0),
   "s_b835b627c448": ("Let’s get ready together.", "አብረን እንዘጋጅ።", 0),
   "s_b87dc11bc423": ("Retry loading profiles", "መለያዎችን እንደገና ክፈት", 0),
-  "s_b8af94a8fc81": (
-    "This removes the learner and their learning from this app on this device. Manage device backups separately in your device settings.",
-    "ይህ በዚህ መሣሪያ ያለውን መለያና የመማር መረጃ ይሰርዛል። የመሣሪያ ቅጂዎችን በመሣሪያዎ ቅንብሮች ለየብቻ ያስተዳድሩ።",
-    0
-  ),
+  "s_b8af94a8fc81": ("This removes the learner and their learning from this app on this device. Manage device backups separately in your device settings.", "ይህ በዚህ መሣሪያ ያለውን መለያና የመማር መረጃ ይሰርዛል። የመሣሪያ ቅጂዎችን በመሣሪያዎ ቅንብሮች ለየብቻ ያስተዳድሩ።", 0),
   "s_ba3a55be45a7": ("A little review, just for you", "ለአንተ ትንሽ ክለሳ", 0),
   "s_bb0786c2417b": ("Draft - review pending", "ረቂቅ - ግምገማ ይጠብቃል", 0),
   "s_bbb5da4a6e0a": ("Word complete!", "ተጠናቋል!", 0),
   "s_bcfbf4f173ae": ("Next", "ቀጣይ", 0),
   "s_bd2bcc06e589": ("Leave this round?", "ከዚህ ዙር ትወጣለህ?", 0),
   "s_bdbef8971a12": ("Visual matching progress", "የቅርጽ ማዛመድ እድገት", 0),
-  "s_bdf34f73a496": (
-    "Made for little explorers. Made with love.",
-    "አማርኛን በፍቅር እንማር።",
-    0
-  ),
+  "s_bdf34f73a496": ("Made for little explorers. Made with love.", "አማርኛን በፍቅር እንማር።", 0),
   "s_be427b43912b": ("Review", "ክለሳ", 0),
-  "s_bf594c2a0219": (
-    "Choose an explorer to open their saved journey.",
-    "የተቀመጠውን ጉዞ ለመክፈት ተጫዋች ምረጥ።",
-    0
-  ),
+  "s_bf594c2a0219": ("Choose an explorer to open their saved journey.", "የተቀመጠውን ጉዞ ለመክፈት ተጫዋች ምረጥ።", 0),
   "s_bfaebedd0d21": ("Finish a matching practice", "የማዛመድ ልምምድ ጨርስ", 0),
   "s_bfb79dd071b7": ("Family-order sequencing", "የፊደል ቤተሰብ ቅደም ተከተል", 0),
-  "s_c06c5514c6ee": (
-    "New stories are on the way. Explore the word pictures with Buna while we prepare them.",
-    "አዳዲስ ታሪኮች እየተዘጋጁ ነው። እስከዚያ ቃላትን እንመልከት።",
-    0
-  ),
+  "s_c06c5514c6ee": ("New stories are on the way. Explore the word pictures with Buna while we prepare them.", "አዳዲስ ታሪኮች እየተዘጋጁ ነው። እስከዚያ ቃላትን እንመልከት።", 0),
   "s_c0b7348987ba": ("Hello, little explorer!", "ሰላም ጀግና!", 0),
   "s_c13e76a55fab": ("Lock grown-up controls", "የአዋቂ ቁጥጥሮችን ዝጋ", 0),
   "s_c1d75c760f96": ("Explore", "ይመልከቱ", 0),
   "s_c32db65a888e": ("Earned", "ተገኝቷል", 0),
-  "s_c3bad6ea2b6e": (
-    "{p0} of {p1} letters placed. {p2}",
-    "{p0} ከ{p1} ፊደሎች ተቀምጠዋል። {p2}",
-    3
-  ),
+  "s_c3bad6ea2b6e": ("{p0} of {p1} letters placed. {p2}", "{p0} ከ{p1} ፊደሎች ተቀምጠዋል። {p2}", 3),
   "s_c5a0e2fd0eef": ("Treasure Island collection", "የስጦታ ደሴት ስብስብ", 0),
-  "s_c5def2789d79": (
-    "{p0} answers · {p1} independent correct · {p2} assisted correct · {p3} incorrect · {p4} completed activities",
-    "{p0} መልሶች · {p1} ያለ እገዛ ትክክል · {p2} በእገዛ ትክክል · {p3} የተሳሳቱ · {p4} የተጠናቀቁ ተግባራት",
-    5
-  ),
-  "s_c67167128256": (
-    "Your turn is waiting. Try saving again.",
-    "ተራህ እየጠበቀ ነው። እንደገና ለማስቀመጥ ሞክር።",
-    0
-  ),
+  "s_c5def2789d79": ("{p0} answers · {p1} independent correct · {p2} assisted correct · {p3} incorrect · {p4} completed activities", "{p0} መልሶች · {p1} ያለ እገዛ ትክክል · {p2} በእገዛ ትክክል · {p3} የተሳሳቱ · {p4} የተጠናቀቁ ተግባራት", 5),
+  "s_c67167128256": ("Your turn is waiting. Try saving again.", "ተራህ እየጠበቀ ነው። እንደገና ለማስቀመጥ ሞክር።", 0),
   "s_c6bc519b0e35": ("Start Family Train", "የፊደል ባቡርን ጀምር", 0),
   "s_caa61fbb459c": ("My adventure map", "የእኔ የጀብዱ ካርታ", 0),
   "s_cb0c6b5f9ce5": ("A LITTLE REVIEW, JUST FOR YOU", "የእኔ ልምምድ", 0),
@@ -1925,29 +756,13 @@ const fidelMessages = <String, (String, String, int)>{
   "s_cfa312857a98": ("Family Train", "የፊደል ባቡር", 0),
   "s_d065e8322862": ("Let’s explore", "እንጀምር", 0),
   "s_d0e0b59dd1d3": ("Adventure badges", "የጀብዱ ምልክቶች", 0),
-  "s_d1ca63454db7": (
-    "This restores {p0} learners and replaces current learning. Unfinished activities and detailed history will be removed. Keep a backup of this device first.",
-    "{p0} መለያዎችን ይመልሳል። ያልተጠናቀቁ ተግባራትና ዝርዝር ታሪክ ይወገዳሉ። መጀመሪያ የዚህን መሣሪያ ቅጂ ያስቀምጡ።",
-    1
-  ),
-  "s_d1da774c185a": (
-    "Opening the selected explorer…",
-    "የተመረጠውን ተጫዋች በመክፈት ላይ…",
-    0
-  ),
+  "s_d1ca63454db7": ("This restores {p0} learners and replaces current learning. Unfinished activities and detailed history will be removed. Keep a backup of this device first.", "{p0} መለያዎችን ይመልሳል። ያልተጠናቀቁ ተግባራትና ዝርዝር ታሪክ ይወገዳሉ። መጀመሪያ የዚህን መሣሪያ ቅጂ ያስቀምጡ።", 1),
+  "s_d1da774c185a": ("Opening the selected explorer…", "የተመረጠውን ተጫዋች በመክፈት ላይ…", 0),
   "s_d243cf1d85ae": ("Island sparkle", "የደሴት ብልጭታ", 0),
-  "s_d3f225304427": (
-    "Worksheet could not be exported. Please retry.",
-    "ወረቀቱን መላክ አልተቻለም። እንደገና ይሞክሩ።",
-    0
-  ),
+  "s_d3f225304427": ("Worksheet could not be exported. Please retry.", "ወረቀቱን መላክ አልተቻለም። እንደገና ይሞክሩ።", 0),
   "s_d487c6b26639": ("Keep exploring at your own pace", "በራስህ ፍጥነት ተጫወት", 0),
   "s_d55185fc1735": ("Start this round over?", "ይህን ዙር እንደገና ጀምር?", 0),
-  "s_d6d5564aa798": (
-    "Unable to load practice. Please retry.",
-    "ልምምዱን መክፈት አልተቻለም። እንደገና ሞክር።",
-    0
-  ),
+  "s_d6d5564aa798": ("Unable to load practice. Please retry.", "ልምምዱን መክፈት አልተቻለም። እንደገና ሞክር።", 0),
   "s_d6f2ce26504d": ("Your adventure trail", "የአንተ የጀብዱ ጉዞ", 0),
   "s_d9652d0b5098": ("አማርኛ", "English", 0),
   "s_da9e2e9f1091": ("Previous page", "ያለፈው ገጽ", 0),
@@ -1955,11 +770,7 @@ const fidelMessages = <String, (String, String, int)>{
   "s_dcd7b65448c5": ("Back to words", "ወደ ቃላት ተመለስ", 0),
   "s_dde42b70a3b4": ("Review restore", "መመለስን ይገምግሙ", 0),
   "s_de6fea46c092": ("Hello, explorer!", "ሰላም ጀግና!", 0),
-  "s_de8accfb65f6": (
-    "We couldn’t confirm your saved choices. Try again.",
-    "ምርጫዎቹን ማረጋገጥ አልተቻለም። እንደገና ይሞክሩ።",
-    0
-  ),
+  "s_de8accfb65f6": ("We couldn’t confirm your saved choices. Try again.", "ምርጫዎቹን ማረጋገጥ አልተቻለም። እንደገና ይሞክሩ።", 0),
   "s_df4d0a841c30": ("Pick a word", "ቃላት", 0),
   "s_df5f6cfe25b1": ("Pick your adventure!", "የት እንሂድ?", 0),
   "s_e0ff7d5aa278": ("Hint", "ፍንጭ", 0),
@@ -1968,94 +779,46 @@ const fidelMessages = <String, (String, String, int)>{
   "s_e258aa3c635c": ("Growing at their own pace.", "በራሳቸው ፍጥነት ያድጋሉ።", 0),
   "s_e373420ba77f": ("Saving…", "በማስቀመጥ ላይ…", 0),
   "s_e48512e41720": ("Opening saved adventures…", "የተቀመጡ ጀብዱዎችን በመክፈት ላይ…", 0),
-  "s_e5c4512072db": (
-    "Every little explorer,\ntheir own adventure.",
-    "እያንዳንዱ ትንሽ ተጓዥ፣\nየራሱ ጀብዱ።",
-    0
-  ),
+  "s_e5c4512072db": ("Every little explorer,\ntheir own adventure.", "እያንዳንዱ ትንሽ ተጓዥ፣\nየራሱ ጀብዱ።", 0),
   "s_e75ba1564ea7": ("Retry saved turn", "ተራውን እንደገና አስቀምጥ", 0),
-  "s_ea133aaad23e": (
-    "A little more confident, one letter at a time.",
-    "በጣም ጥሩ!",
-    0
-  ),
+  "s_ea133aaad23e": ("A little more confident, one letter at a time.", "በጣም ጥሩ!", 0),
   "s_eb94050acbd8": ("You did it! Buna is cheering for you.", "በጣም ጥሩ!", 0),
   "s_ec0e96306f64": ("Try again.", "እንደገና ሞክር።", 0),
   "s_ec42fb22e462": ("Close notice", "መልእክቱን ዝጋ", 0),
   "s_f1016715c34d": ("Stories are growing", "ታሪኮች በዝግጅት ላይ ናቸው", 0),
   "s_f1288fc9f1b5": ("Replace all local learners?", "ሁሉንም የአካባቢ መለያዎች ይተኩ?", 0),
   "s_f1cce2af3e21": ("Objects", "ዕቃዎች", 0),
-  "s_f2e582998568": (
-    "Seven letters, all together. Great exploring!",
-    "በጣም ጥሩ!",
-    0
-  ),
-  "s_f2ff4ff84b89": (
-    "Their first little adventure is still ahead.",
-    "የመጀመሪያው ትንሽ ጉዞ ገና ይጠብቃል።",
-    0
-  ),
-  "s_f321bca23fd6": (
-    "Tera says: “Let’s go on an adventure!”",
-    "ቴራ፦ አብረን እንማር!",
-    0
-  ),
+  "s_f2e582998568": ("Seven letters, all together. Great exploring!", "በጣም ጥሩ!", 0),
+  "s_f2ff4ff84b89": ("Their first little adventure is still ahead.", "የመጀመሪያው ትንሽ ጉዞ ገና ይጠብቃል።", 0),
+  "s_f321bca23fd6": ("Tera says: “Let’s go on an adventure!”", "ቴራ፦ አብረን እንማር!", 0),
   "s_f3806b851a10": ("Choose the letters in order", "ፊደሎቹን በቅደም ተከተል ምረጥ", 0),
-  "s_f3f1c185d38c": (
-    "This includes earlier matching progress and new My practice answers. New practice answers also appear above, so these sections must not be added together.",
-    "ይህ የቀድሞውን የማዛመድ እድገት እና አዲስ የእኔ ልምምድ መልሶችን ይዟል። አዲሶቹ መልሶች ከላይም ስለሚታዩ የክፍሎቹን ድምሮች አንድ ላይ አይደምሩ።",
-    0
-  ),
+  "s_f3f1c185d38c": ("This includes earlier matching progress and new My practice answers. New practice answers also appear above, so these sections must not be added together.", "ይህ የቀድሞውን የማዛመድ እድገት እና አዲስ የእኔ ልምምድ መልሶችን ይዟል። አዲሶቹ መልሶች ከላይም ስለሚታዩ የክፍሎቹን ድምሮች አንድ ላይ አይደምሩ።", 0),
   "s_f4d8b72639ac": ("Visual matching", "የፊደል ቅርጽ ማዛመድ", 0),
   "s_f5a82092aecd": ("Build it again", "እንደገና ሞክር", 0),
   "s_f682785c2ec4": ("Accuracy: {p0}%", "ትክክለኛነት፦ {p0}%", 1),
   "s_f7344787169f": ("No matching letters", "ፊደል አልተገኘም", 0),
   "s_f7e6408d8900": ("Cancel switch", "መቀየርን ተው", 0),
   "s_f87c53cec15a": ("First adventure", "የመጀመሪያ ጀብዱ", 0),
-  "s_f9081b73c1a7": (
-    "Opening saved observations…",
-    "የተቀመጡ ምልከታዎችን በመክፈት ላይ…",
-    0
-  ),
+  "s_f9081b73c1a7": ("Opening saved observations…", "የተቀመጡ ምልከታዎችን በመክፈት ላይ…", 0),
   "s_f9e830ee453a": ("Delete", "ሰርዝ", 0),
   "s_fa4ab421984b": ("Sound", "ድምፅ", 0),
   "s_fa4c7f33342e": ("No recorded answers yet.", "እስካሁን የተመዘገበ መልስ የለም።", 0),
   "s_fa594336dbd7": ("Previous", "ቀዳሚ", 0),
   "s_fa5a8f9a5add": ("Build this word", "ቃሉን ሥራ", 0),
-  "s_fa9129334fc6": (
-    "Choose who’s playing. Each child has a separate learning journey.",
-    "ማን እንደሚጫወት ይምረጡ። እያንዳንዱ ልጅ የራሱ የመማር ጉዞ አለው።",
-    0
-  ),
+  "s_fa9129334fc6": ("Choose who’s playing. Each child has a separate learning journey.", "ማን እንደሚጫወት ይምረጡ። እያንዳንዱ ልጅ የራሱ የመማር ጉዞ አለው።", 0),
   "s_fae2d32edd34": ("Teacher Academy", "የአስተማሪ አካዳሚ", 0),
   "s_fcc40b2fc4f2": ("Familiar letters to revisit", "የፊደል ክለሳ", 0),
-  "s_fcca6881d25b": (
-    "Pick a picture. Build its word!",
-    "ፊደሎቹን በቅደም ተከተል ምረጥ",
-    0
-  ),
+  "s_fcca6881d25b": ("Pick a picture. Build its word!", "ፊደሎቹን በቅደም ተከተል ምረጥ", 0),
   "s_fcfcbbe55338": ("Read again", "እንደገና አንብብ", 0),
   "s_fdb405a49ad3": ("Visual matching", "በእይታ ማዛመድ", 0),
   "s_ff1647e9d5b3": ("Copying visible word tiles", "የሚታዩ የቃል ፊደሎችን ማስቀመጥ", 0),
   "s_ff842f34e2c9": ("Let’s play\nwith Fidel!", "አብረን\nእንጫወት!", 0),
-  "s_ff980ff00bfc": (
-    "Summary backup includes all local learners, age groups, settings, cumulative learning and achievements. It excludes purchases and detailed sessions. It is unencrypted text; share only with someone you trust.",
-    "ቅጂው መለያዎችን፣ የዕድሜ ቡድኖችን፣ ቅንብሮችንና የመማር ድምሮችን ያካትታል። ግዢዎችንና ዝርዝር ታሪክን አያካትትም። ያልተመሰጠረ ጽሑፍ ነው፤ ለሚያምኑት ሰው ብቻ ያጋሩ።",
-    0
-  ),
+  "s_ff980ff00bfc": ("Summary backup includes all local learners, age groups, settings, cumulative learning and achievements. It excludes purchases and detailed sessions. It is unencrypted text; share only with someone you trust.", "ቅጂው መለያዎችን፣ የዕድሜ ቡድኖችን፣ ቅንብሮችንና የመማር ድምሮችን ያካትታል። ግዢዎችንና ዝርዝር ታሪክን አያካትትም። ያልተመሰጠረ ጽሑፍ ነው፤ ለሚያምኑት ሰው ብቻ ያጋሩ።", 0),
   "summary.adventure": ("{p0} · {p1}", "{p0} · {p1}", 2),
   "summary.matching": ("{p0} · {p1}", "{p0} · {p1}", 2),
   "train.order": ("Order {p0}, {p1}", "ቅደም {p0}: {p1}", 2),
   "train.waiting": ("waiting", "በመጠባበቅ ላይ", 0),
   "welcome": ("Welcome, explorer!", "እንኳን ደህና መጣህ!", 0),
-  "worksheet.document_title": (
-    "Fidel Kids - draft visual copy reference",
-    "ፊደል ልጆች - ረቂቅ የመቅጃ ማጣቀሻ",
-    0
-  ),
-  "worksheet.footer": (
-    "Fidel Kids | {p0} | {p1} | DRAFT",
-    "Fidel Kids | {p0} | {p1} | DRAFT",
-    2
-  ),
+  "worksheet.document_title": ("Fidel Kids - draft visual copy reference", "ፊደል ልጆች - ረቂቅ የመቅጃ ማጣቀሻ", 0),
+  "worksheet.footer": ("Fidel Kids | {p0} | {p1} | DRAFT", "Fidel Kids | {p0} | {p1} | DRAFT", 2),
 };

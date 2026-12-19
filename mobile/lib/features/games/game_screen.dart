@@ -16,6 +16,8 @@ import 'game_evidence_status.dart';
 import 'game_lifecycle_controls.dart';
 import 'learner_switch_providers.dart';
 import 'life_play_screen.dart';
+import 'life_world_shortcuts.dart';
+import '../../core/games/life_play.dart';
 import 'matching_framework_providers.dart';
 import 'presentation/game_adventure_grid.dart';
 import 'presentation/game_presentation_catalog.dart';
@@ -418,6 +420,14 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         Text(tr('s_b4e24946b651'),
             style: const TextStyle(color: FidelColors.muted)),
         const SizedBox(height: 20),
+        LifeWorldShortcuts(
+          amharic: amharic,
+          legacyKitchenKey: true,
+          onOpen: lifecycle.blocked || storageBusy ||
+              ref.watch(activeChildProvider) == null
+              ? null : (world) => _openLifePlay(view, world),
+        ),
+        const SizedBox(height: 20),
         Container(
           decoration: BoxDecoration(
               color: FidelColors.paper,
@@ -496,36 +506,12 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                 ? null
                 : (entry) => _openAdventure(entry, catalog, view)),
         const SizedBox(height: 24),
-        Card(
-          color: FidelColors.peach,
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(tr('life.title'),
-                    style: Theme.of(context).textTheme.titleLarge),
-                Text(tr('life.entry')),
-                const SizedBox(height: 8),
-                FilledButton.icon(
-                  key: const ValueKey('open-life-play'),
-                  onPressed: lifecycle.blocked ||
-                          storageBusy ||
-                          ref.watch(activeChildProvider) == null
-                      ? null
-                      : () => _openLifePlay(view),
-                  icon: const Icon(Icons.restaurant),
-                  label: Text(tr('life.open')),
-                ),
-              ],
-            ),
-          ),
-        ),
+
       ],
     );
   }
 
-  Future<void> _openLifePlay(GameViewStamp view) async {
+  Future<void> _openLifePlay(GameViewStamp view, LifeWorld world) async {
     if (!mounted ||
         !lifecycle.accepts(view) ||
         lifecycle.blocked ||
@@ -544,7 +530,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       final child = ref.read(journeyProvider).snapshot?.activeProfile;
       if (child == null) return;
       Navigator.of(context).push(MaterialPageRoute<void>(
-          builder: (_) => LifePlayScreen(profile: child, amharic: amharic)));
+          builder: (_) => LifePlayScreen(profile: child, amharic: amharic, initialWorld: world)));
     });
   }
 

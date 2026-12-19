@@ -12,6 +12,7 @@ import 'core/design/fidel_theme.dart';
 import 'core/localization/fidel_strings.dart';
 import 'core/localization/fidel_language_scope.dart';
 import 'features/games/game_screen.dart';
+import 'features/games/life_play_screen.dart';
 import 'features/games/learner_switch_providers.dart';
 import 'features/home/adventure_home.dart';
 import 'features/adventure/adventure_providers.dart';
@@ -146,6 +147,17 @@ class _FidelKidsAppState extends ConsumerState<FidelKidsApp>
                   child: AdventureHome(
                       strings: strings,
                       onSelect: select,
+                      lifeWorldsEnabled: activeJourney && !storageBusy,
+                      onOpenLifeWorld: (homeContext, world) {
+                        if (!mounted || selected != 0 ||
+                            ref.read(learningStorageBusyProvider)) return;
+                        final profile = ref.read(journeyProvider).snapshot?.activeProfile;
+                        if (profile == null) return;
+                        Navigator.of(homeContext).push(MaterialPageRoute<void>(
+                          builder: (_) => LifePlayScreen(profile: profile,
+                            amharic: amharic, initialWorld: world),
+                        ));
+                      },
                       companion: mascotFor(journey
                               .snapshot?.activeLearnerPreferences?.companion ??
                           JourneyCompanion.buna),

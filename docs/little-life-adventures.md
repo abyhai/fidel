@@ -19,7 +19,7 @@ new PR head; do not treat earlier successful checks as new acceptance.
 
 ## First playable slice
 
-In **Play → Little Life Adventures**, select one of three worlds. Each contains
+Originally accessed through **Play → Little Life Adventures**, the worlds now also have direct Home and Play shortcuts. Each contains
 three interactive missions with a friendly mascot, three prompts, gentle retry,
 picture clues, bilingual choice labels, a progress indicator and a finite
 reduced-motion-aware celebration. The kitchen has original, offline ingredient
@@ -120,10 +120,51 @@ v1/v2/v3 validation, backup/reopen, isolation, replay, real widget branch flow,
 large text, and bundled-font captures. Exact-head CI and device/human review
 remain acceptance gates.
 
+## Technology Lab and mobile-first discovery
+
+Reviewed merged main `de955dcbc6baa6872062a42776bbbf48a4f936ec` (PR #69).
+Home and Play show three large mascot-led shortcuts for Kitchen, Kindness and
+Tech Lab before the existing activities. Each opens its world in a single tap;
+the next tap selects an unlocked mission. Compact world selectors, short
+bilingual labels, generous tap targets, responsive stacked cards at large text,
+and a compact saved-star header reduce unnecessary scrolling. Existing Fidel
+learning, companion artwork, daily recommendation and adventure paths remain.
+The existing Play lifecycle guard, learner binding and save acknowledgement
+continue to govern entry and rewards.
+
+| Tier | New activities | Skills |
+| --- | --- | --- |
+| 1 | Build a computer; What does it do? | Tap to assemble components; identify input, output, storage and processing |
+| 2 | Pattern factory; Robot delivery | Recognize repeating shapes; arrange and run bounded directional programs |
+| 3 | Fix the robot code; Smart screen choices | Edit and debug an intentionally incorrect program; ask permission, protect information, take breaks |
+
+Nine total technology missions; new choice activities have 2/3/4 steps for
+ages 2–3/4–5/6–7. Programs are 2/3/4 commands, with a 3x3 or 4x4 board, obstacles
+in older bands, a toddler visual command model, and undo, clear and run controls.
+Any successful bounded route is accepted; a blocked, outside or incomplete
+route invites editing, never awards a star. The simulated robot never controls
+devices, accesses the network or requests child data. Computer assembly is
+tap-based, not drag-only. Animated rewards retain the existing reduced-motion
+policy. Technology badge titles derive from 3/6/9 unique saved projects.
+
+Nested reward version 4 adds six stable IDs, maximum 27. Frozen v1/v2/v3 sets
+remain readable and serialize to their earliest compatible version. Outer
+summary v4, storage schemas and backup formats are unchanged; older readers
+cannot restore newly earned nested v4 flags. Route commands and attempted
+answers remain ephemeral; no additional data or assessed evidence.
+New bilingual content is draft pending native-speaker and educator review,
+and has no approved narration. The next ordered milestone is remaining
+expandable language/math/science/culture play packs, after acceptance.
+
+Test scope: all 27 missions across all ages, v1–v4 validation, backup/reopen/
+isolation, direct Home destinations, narrow large-text shortcuts, robot editing
+and acknowledged reward replay, and actual bundled-font phone/tablet UI captures.
+Physical devices and supervised family usability remain separate acceptance.
+
 ### Rewards and boundaries
 
 One unique mission completion earns one durable, learner-specific play star
-(maximum twenty-one across the original, kitchen and kindness packs). The repository acknowledges the save
+(maximum twenty-seven across the original, kitchen, kindness and technology packs). The repository acknowledges the save
 before the UI celebrates or increments the balance. A failed save is visible
 and retryable; retries and replay cannot grant duplicates. Levels 2 and 3
 open at combined saved Fidel adventure and play totals of 3 and 6. Previously
@@ -169,7 +210,7 @@ Future slices must keep IDs stable and advance the ledger version before adding 
 3. **Kindness & daily-living (implemented; exact-head and human acceptance pending):** original illustrated branching mini-scenes with
    meaningful consequences, support multiple appropriate choices when applicable,
    avoid shaming or forced sharing, introduce emotion vocabulary and explain why.
-4. **Technology makers:** interactive drag/tap assembly of computer parts with
+4. **Technology makers (implemented; exact-head CI and human acceptance pending):** interactive drag/tap assembly of computer parts with
    accessible alternatives, logical input/output and offline robot programs with
    ordered commands, obstacles, reset/debug, age-appropriate digital citizenship.
    No actual network, account creation, device settings or data entry for kids.

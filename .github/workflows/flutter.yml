@@ -41,6 +41,11 @@ jobs:
           retention-days: 14
       - run: flutter pub get --enforce-lockfile
       - run: dart format --output=none --set-exit-if-changed lib test tool integration_test
+      - name: Report formatting patch on failure
+        if: failure()
+        run: |
+          dart format lib test tool integration_test
+          git diff -- lib test tool integration_test
       - run: flutter analyze
       - run: flutter test
       - name: Capture kitchen academy review screens
@@ -57,5 +62,13 @@ jobs:
         with:
           name: kindness-preview-${{ github.sha }}
           path: mobile/build/kindness-captures/*.png
+          if-no-files-found: error
+          retention-days: 14
+      - name: Capture mobile-first world shortcuts and technology lab
+        run: flutter test tool/capture_technology_test.dart
+      - uses: actions/upload-artifact@v4
+        with:
+          name: technology-preview-${{ github.sha }}
+          path: mobile/build/technology-captures/*.png
           if-no-files-found: error
           retention-days: 14

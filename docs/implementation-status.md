@@ -59,8 +59,12 @@ The Kindness Garden expansion adds six original scenes (nine garden missions),
 2/3/4 age-sized session lengths, alternative kind responses, contextual branches,
 and flower rewards derived from saved flags. Nested ledger v3 keeps previous
 v1/v2 sets compatible; no new child data or assessed evidence.
-Exact-head CI, device/family playtest, reviewed bilingual content and further
-worlds remain follow-ups.
+Technology expansion adds six projects (nine total), age-sized visual assembly,
+patterns, editable offline robot programs, debugging and digital citizenship.
+Home and Play expose direct mascot-led world shortcuts; mobile-first cards
+stack at large text. Nested reward v4 extends the bounded ledger without changing
+outer summary or storage schemas. Exact-head CI, physical device/family playtest,
+reviewed bilingual content and further worlds remain follow-ups.
 
 ## Next milestone and decisions
 
