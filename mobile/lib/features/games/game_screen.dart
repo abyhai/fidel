@@ -15,6 +15,7 @@ import '../../core/learning/evidence_providers.dart';
 import 'game_evidence_status.dart';
 import 'game_lifecycle_controls.dart';
 import 'learner_switch_providers.dart';
+import 'life_play_screen.dart';
 import 'matching_framework_providers.dart';
 import 'presentation/game_adventure_grid.dart';
 import 'presentation/game_presentation_catalog.dart';
@@ -494,8 +495,57 @@ class _GameScreenState extends ConsumerState<GameScreen> {
             onOpen: lifecycle.blocked
                 ? null
                 : (entry) => _openAdventure(entry, catalog, view)),
+        const SizedBox(height: 24),
+        Card(
+          color: FidelColors.peach,
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(tr('life.title'),
+                    style: Theme.of(context).textTheme.titleLarge),
+                Text(tr('life.entry')),
+                const SizedBox(height: 8),
+                FilledButton.icon(
+                  key: const ValueKey('open-life-play'),
+                  onPressed: lifecycle.blocked ||
+                          storageBusy ||
+                          ref.watch(activeChildProvider) == null
+                      ? null
+                      : () => _openLifePlay(view),
+                  icon: const Icon(Icons.restaurant),
+                  label: Text(tr('life.open')),
+                ),
+              ],
+            ),
+          ),
+        ),
       ],
     );
+  }
+
+  Future<void> _openLifePlay(GameViewStamp view) async {
+    if (!mounted ||
+        !lifecycle.accepts(view) ||
+        lifecycle.blocked ||
+        storageBusy) {
+      return;
+    }
+    await lifecycle.retire(view, onRetired: () {
+      if (!mounted ||
+          !gameViewIsActive(context) ||
+          lifecycle.blocked ||
+          storageBusy ||
+          !identical(lifecycle.driver(), view.driver) ||
+          !identical(lifecycle.round(), view.round)) {
+        return;
+      }
+      final child = ref.read(journeyProvider).snapshot?.activeProfile;
+      if (child == null) return;
+      Navigator.of(context).push(MaterialPageRoute<void>(
+          builder: (_) => LifePlayScreen(profile: child, amharic: amharic)));
+    });
   }
 
   Future<void> _openAdventure(GamePresentation entry,

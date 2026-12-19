@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-18 — Little Life Adventures (initial play slice)
+
+- Add nine informal kitchen, kindness and technology missions with three levels,
+  age-sized choices, bilingual vocabulary, original ingredient art and a robot board.
+- Reward unique mission completion during the visit; existing saved Fidel stars
+  also unlock levels. Keep play rewards distinct from assessed mastery; durable
+  life-play rewards and content/human acceptance remain follow-up work.
+- Document the expansion requirements and latest baseline check limitation in
+  [Little Life Adventures](docs/little-life-adventures.md).
+
 ## 2026-12-18 — Responsive adventure map and authorized integration
 
 - Centered wide map content, restored original scene proportions and rounded clipping, and made quests/collectibles adapt to width and text size.

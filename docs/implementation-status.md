@@ -45,6 +45,14 @@ Phases 00–04 are accepted through PRs #23/#24/#25/#26/#28/#29/[#30](https://gi
 - PR #21 had no executed checks and added only a manual generation workflow/review note. It was closed without merge as superseded by the audited Phase 02 plan; its lockfile-missing claim was stale.
 - The rebuilt accepted onboarding entry is visibly loaded at `http://127.0.0.1:4873/fidel/`, using IndexedDB separately from mobile SQLite. The earlier 4872 preview and ignored localStorage experiment remain separate; their data is neither cleared nor silently imported. No public deployment is claimed.
 
+## Life-skills play expansion
+
+The [Little Life Adventures requirements and initial slice](little-life-adventures.md)
+cover informal kitchen, kindness and technology play alongside existing Fidel
+literacy. The proposed slice does not add assessed evidence or change the local
+repository schema. Visit-local stars unlock tiers together with saved adventure
+stars; durable life-play rewards and reviewed content are explicit follow-ups.
+
 ## Next milestone and decisions
 
 The [native maintenance assessment](native-maintenance-plan.md) records the

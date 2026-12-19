@@ -2536,5 +2536,637 @@
     "placeholders": [],
     "am": "ፊደል ልጆች - ረቂቅ የመቅጃ ማጣቀሻ",
     "en": "Fidel Kids - draft visual copy reference"
+  },
+  "life.title": {
+    "en": "Little Life Adventures",
+    "placeholders": [],
+    "am": "የሕይወት ትናንሽ ጀብዱዎች",
+    "review": "draft"
+  },
+  "life.entry": {
+    "en": "Cook with Buna, practice kindness with Tera, and explore technology with Anbessa.",
+    "placeholders": [],
+    "am": "ከቡና ጋር ምግብ አዘጋጅ፣ ከቴራ ጋር ደግነትን ተለማመድ፣ ከአንበሳ ጋር ቴክኖሎጂን አስስ።",
+    "review": "draft"
+  },
+  "life.open": {
+    "en": "Explore life adventures",
+    "placeholders": [],
+    "am": "የሕይወት ጀብዱዎችን አስስ",
+    "review": "draft"
+  },
+  "life.welcome": {
+    "en": "Choose a world to explore",
+    "placeholders": [],
+    "am": "የምታስሰውን ዓለም ምረጥ",
+    "review": "draft"
+  },
+  "life.welcome_detail": {
+    "en": "Make meals, help friends, and guide a robot. Small children can match pictures with a grown-up.",
+    "placeholders": [],
+    "am": "ምግብ አዘጋጅ፣ ጓደኞችን እርዳ፣ ሮቦትን ምራ። ትናንሽ ልጆች ከአዋቂ ጋር ምስሎችን ማዛመድ ይችላሉ።",
+    "review": "draft"
+  },
+  "life.play_stars": {
+    "en": "Play stars this visit: {p0}",
+    "placeholders": [
+      "p0"
+    ],
+    "am": "በዚህ ጉብኝት የጨዋታ ኮከቦች፦ {p0}",
+    "review": "draft"
+  },
+  "life.saved_stars": {
+    "en": "Saved Fidel adventure stars: {p0}",
+    "placeholders": [
+      "p0"
+    ],
+    "am": "የተቀመጡ የፊደል ጀብዱ ኮከቦች፦ {p0}",
+    "review": "draft"
+  },
+  "life.stars_unavailable": {
+    "en": "Saved stars are unavailable. You can still play.",
+    "placeholders": [],
+    "am": "የተቀመጡ ኮከቦች አልተገኙም። አሁንም መጫወት ትችላለህ።",
+    "review": "draft"
+  },
+  "life.reward_rule": {
+    "en": "One play star per mission. Play stars reset when you leave this adventure. Together with saved stars, 3 open level 2 and 6 open level 3.",
+    "placeholders": [],
+    "am": "በእያንዳንዱ ተልዕኮ አንድ የጨዋታ ኮከብ። ከጀብዱው ስትወጣ የጨዋታ ኮከቦች ይጠፋሉ። ከተቀመጡት ኮከቦች ጋር 3 ደረጃ 2ን፣ 6 ደረጃ 3ን ይከፍታሉ።",
+    "review": "draft"
+  },
+  "life.learner_changed": {
+    "en": "The learner has changed. Return to Play to start again.",
+    "placeholders": [],
+    "am": "ተማሪው ተቀይሯል። እንደገና ለመጀመር ወደ ጨዋታ ተመለስ።",
+    "review": "draft"
+  },
+  "life.wait_storage": {
+    "en": "Please wait while the app updates.",
+    "placeholders": [],
+    "am": "መተግበሪያው እስኪዘምን እባክህ ጠብቅ።",
+    "review": "draft"
+  },
+  "life.world.kitchen": {
+    "en": "Buna's Magic Kitchen",
+    "placeholders": [],
+    "am": "የቡና አስደሳች ወጥ ቤት",
+    "review": "draft"
+  },
+  "life.world.kindness": {
+    "en": "Tera's Kindness Garden",
+    "placeholders": [],
+    "am": "የቴራ የደግነት አትክልት",
+    "review": "draft"
+  },
+  "life.world.technology": {
+    "en": "Anbessa's Tech Lab",
+    "placeholders": [],
+    "am": "የአንበሳ ቴክኖሎጂ ላብ",
+    "review": "draft"
+  },
+  "life.star_earned": {
+    "en": "Star earned! Play again anytime.",
+    "placeholders": [],
+    "am": "ኮከብ አግኝተሃል! በማንኛውም ጊዜ እንደገና ተጫወት።",
+    "review": "draft"
+  },
+  "life.level": {
+    "en": "Level {p0}",
+    "placeholders": [
+      "p0"
+    ],
+    "am": "ደረጃ {p0}",
+    "review": "draft"
+  },
+  "life.locked": {
+    "en": "Opens at {p0} stars",
+    "placeholders": [
+      "p0"
+    ],
+    "am": "በ{p0} ኮከቦች ይከፈታል",
+    "review": "draft"
+  },
+  "life.map": {
+    "en": "Back to worlds",
+    "placeholders": [],
+    "am": "ወደ ዓለማት ተመለስ",
+    "review": "draft"
+  },
+  "life.completed": {
+    "en": "Mission complete!",
+    "placeholders": [],
+    "am": "ተልዕኮው ተጠናቋል!",
+    "review": "draft"
+  },
+  "life.step_count": {
+    "en": "Step {p0} of {p1}",
+    "placeholders": [
+      "p0",
+      "p1"
+    ],
+    "am": "ደረጃ {p0} ከ{p1}",
+    "review": "draft"
+  },
+  "life.pick": {
+    "en": "Choose one.",
+    "placeholders": [],
+    "am": "አንዱን ምረጥ።",
+    "review": "draft"
+  },
+  "life.retry": {
+    "en": "Good try! Look again.",
+    "placeholders": [],
+    "am": "ጥሩ ሙከራ! እንደገና ተመልከት።",
+    "review": "draft"
+  },
+  "life.correct": {
+    "en": "You did it!",
+    "placeholders": [],
+    "am": "ተሳክቶልሃል!",
+    "review": "draft"
+  },
+  "life.next": {
+    "en": "Next step",
+    "placeholders": [],
+    "am": "ቀጣይ ደረጃ",
+    "review": "draft"
+  },
+  "life.hint": {
+    "en": "Show a picture hint",
+    "placeholders": [],
+    "am": "የምስል ፍንጭ አሳይ",
+    "review": "draft"
+  },
+  "life.bowl": {
+    "en": "Ingredients in your dish: {p0}/{p1}",
+    "placeholders": [
+      "p0",
+      "p1"
+    ],
+    "am": "በምግብህ ውስጥ ያሉ ቅመሞች፦ {p0}/{p1}",
+    "review": "draft"
+  },
+  "life.parent_note": {
+    "en": "For grown-ups: this is an idea for a meal, not a cooking task for a child. An adult handles heat and knives, checks allergies, and prepares food in a form suitable for the child.",
+    "placeholders": [],
+    "am": "ለአዋቂዎች፦ ይህ የምግብ ሐሳብ እንጂ የልጅ የማብሰል ሥራ አይደለም። እሳትና ቢላዋ አዋቂ ብቻ ይጠቀም፣ አለርጂንም ያረጋግጥ፣ ለልጁ ተስማሚ በሆነ መልክ ምግቡን ያዘጋጅ።",
+    "review": "draft"
+  },
+  "life.mission.breakfast": {
+    "en": "Breakfast: Banana porridge",
+    "placeholders": [],
+    "am": "ቁርስ፦ የአጃና ሙዝ ገንፎ",
+    "review": "draft"
+  },
+  "life.mission.lunch": {
+    "en": "Lunch: Injera and lentils",
+    "placeholders": [],
+    "am": "ምሳ፦ እንጀራና ምስር",
+    "review": "draft"
+  },
+  "life.mission.dinner": {
+    "en": "Dinner: Rice and bean bowl",
+    "placeholders": [],
+    "am": "እራት፦ ሩዝና ባቄላ",
+    "review": "draft"
+  },
+  "life.mission.greetings": {
+    "en": "Hello, little friend",
+    "placeholders": [],
+    "am": "ሰላም ትንሽ ጓደኛ",
+    "review": "draft"
+  },
+  "life.mission.sharing": {
+    "en": "Share and take turns",
+    "placeholders": [],
+    "am": "አካፍል፣ ተራህን ጠብቅ",
+    "review": "draft"
+  },
+  "life.mission.empathy": {
+    "en": "Be a helping friend",
+    "placeholders": [],
+    "am": "ረዳት ጓደኛ ሁን",
+    "review": "draft"
+  },
+  "life.mission.devices": {
+    "en": "Meet the computer",
+    "placeholders": [],
+    "am": "ኮምፒውተሩን እወቅ",
+    "review": "draft"
+  },
+  "life.mission.robot": {
+    "en": "Robot flower delivery",
+    "placeholders": [],
+    "am": "ሮቦቱ አበባ ያድርስ",
+    "review": "draft"
+  },
+  "life.mission.safety": {
+    "en": "Safe screen explorer",
+    "placeholders": [],
+    "am": "በደህና ቴክኖሎጂ ተጠቀም",
+    "review": "draft"
+  },
+  "life.result.breakfast": {
+    "en": "Banana porridge! Meal idea: a grown-up cooks oats in water until soft, then stirs in mashed banana.",
+    "placeholders": [],
+    "am": "የሙዝ ገንፎ! የምግብ ሐሳብ፦ አዋቂ አጃን በውሃ እስኪለሰልስ ያብስል፣ የተፈጨ ሙዝም ይጨምር።",
+    "review": "draft"
+  },
+  "life.result.lunch": {
+    "en": "Injera lunch! Meal idea: serve injera with thoroughly cooked lentils and soft cooked carrots.",
+    "placeholders": [],
+    "am": "የእንጀራ ምሳ! የምግብ ሐሳብ፦ እንጀራን በደንብ ከበሰለ ምስርና ለስላሳ ከበሰለ ካሮት ጋር ያቅርቡ።",
+    "review": "draft"
+  },
+  "life.result.dinner": {
+    "en": "Rice and bean bowl! Meal idea: combine cooked rice, thoroughly cooked beans, and soft cooked vegetables.",
+    "placeholders": [],
+    "am": "የሩዝና ባቄላ ምግብ! የምግብ ሐሳብ፦ የበሰለ ሩዝን፣ በደንብ የበሰለ ባቄላንና ለስላሳ የበሰሉ አትክልቶችን ያዋህዱ።",
+    "review": "draft"
+  },
+  "life.result.greetings": {
+    "en": "Hello, please, and thank you help friends feel welcome.",
+    "placeholders": [],
+    "am": "ሰላም፣ እባክህ እና አመሰግናለሁ ማለት ጓደኞችን ያስደስታል።",
+    "review": "draft"
+  },
+  "life.result.sharing": {
+    "en": "Sharing, waiting and listening help everyone enjoy playing together.",
+    "placeholders": [],
+    "am": "ማካፈል፣ ተራ መጠበቅና ማዳመጥ ሁሉም በጋራ እንዲጫወቱ ይረዳል።",
+    "review": "draft"
+  },
+  "life.result.empathy": {
+    "en": "You can help a friend, apologize when you make a mistake, and listen to their feelings.",
+    "placeholders": [],
+    "am": "ጓደኛህን መርዳት፣ ስትሳሳት ይቅርታ መጠየቅና ስሜቱን ማዳመጥ ትችላለህ።",
+    "review": "draft"
+  },
+  "life.result.devices": {
+    "en": "The screen shows pictures, the keyboard types, and the speakers play sound.",
+    "placeholders": [],
+    "am": "ስክሪኑ ምስል ያሳያል፣ ኪቦርዱ ለመጻፍ ይረዳል፣ ድምፅ ማጉያው ድምፅ ያሰማል።",
+    "review": "draft"
+  },
+  "life.result.robot": {
+    "en": "Up, right, right! Your robot reached the flower. Commands in order make a simple program.",
+    "placeholders": [],
+    "am": "ወደ ላይ፣ ወደ ቀኝ፣ ወደ ቀኝ! ሮቦትህ አበባው ጋር ደረሰ። ትዕዛዞችን በቅደም ተከተል ማስቀመጥ ቀላል ፕሮግራም ይፈጥራል።",
+    "review": "draft"
+  },
+  "life.result.safety": {
+    "en": "Ask a trusted grown-up before sharing information or opening something unfamiliar.",
+    "placeholders": [],
+    "am": "መረጃ ከማካፈልህ ወይም የማታውቀውን ነገር ከመክፈትህ በፊት የምታምነውን አዋቂ ጠይቅ።",
+    "review": "draft"
+  },
+  "life.step.oats": {
+    "en": "Find oats for our porridge.",
+    "placeholders": [],
+    "am": "ለገንፎአችን አጃ ፈልግ።",
+    "review": "draft"
+  },
+  "life.step.water": {
+    "en": "What liquid will we add to the oats?",
+    "placeholders": [],
+    "am": "በአጃው ላይ ምን ፈሳሽ እንጨምር?",
+    "review": "draft"
+  },
+  "life.step.banana": {
+    "en": "Which fruit will we mash into the porridge?",
+    "placeholders": [],
+    "am": "ከገንፎው ጋር የምንፈጨው የትኛውን ፍራፍሬ ነው?",
+    "review": "draft"
+  },
+  "life.step.injera": {
+    "en": "Choose injera for our lunch plate.",
+    "placeholders": [],
+    "am": "ለምሳችን እንጀራ ምረጥ።",
+    "review": "draft"
+  },
+  "life.step.lentils": {
+    "en": "Add lentils for our lunch.",
+    "placeholders": [],
+    "am": "ለምሳችን ምስር ጨምር።",
+    "review": "draft"
+  },
+  "life.step.carrot": {
+    "en": "Add the orange vegetable.",
+    "placeholders": [],
+    "am": "ብርቱካናማውን አትክልት ጨምር።",
+    "review": "draft"
+  },
+  "life.step.rice": {
+    "en": "Find rice for the dinner bowl.",
+    "placeholders": [],
+    "am": "ለእራት ሩዝ ፈልግ።",
+    "review": "draft"
+  },
+  "life.step.beans": {
+    "en": "Add beans to our rice.",
+    "placeholders": [],
+    "am": "በሩዙ ላይ ባቄላ ጨምር።",
+    "review": "draft"
+  },
+  "life.step.vegetables": {
+    "en": "What colorful vegetables can we add?",
+    "placeholders": [],
+    "am": "ምን ዓይነት ባለቀለም አትክልት እንጨምር?",
+    "review": "draft"
+  },
+  "life.step.hello": {
+    "en": "A friend arrives. What can you say?",
+    "placeholders": [],
+    "am": "ጓደኛ መጣ። ምን ማለት ትችላለህ?",
+    "review": "draft"
+  },
+  "life.step.please": {
+    "en": "You would like a toy. How can you ask kindly?",
+    "placeholders": [],
+    "am": "መጫወቻ ትፈልጋለህ። በደግነት እንዴት ትጠይቃለህ?",
+    "review": "draft"
+  },
+  "life.step.thanks": {
+    "en": "A friend gives you a toy. What can you say?",
+    "placeholders": [],
+    "am": "ጓደኛህ መጫወቻ ሰጠህ። ምን ማለት ትችላለህ?",
+    "review": "draft"
+  },
+  "life.step.share": {
+    "en": "You have two toys. Your friend has none. What could you do?",
+    "placeholders": [],
+    "am": "ሁለት መጫወቻዎች አሉህ። ጓደኛህ የለውም። ምን ማድረግ ትችላለህ?",
+    "review": "draft"
+  },
+  "life.step.wait": {
+    "en": "Your friend is taking a turn. What can you do?",
+    "placeholders": [],
+    "am": "ጓደኛህ በተራው እየተጫወተ ነው። ምን ማድረግ ትችላለህ?",
+    "review": "draft"
+  },
+  "life.step.listen": {
+    "en": "Your friend is telling a story. What helps them feel heard?",
+    "placeholders": [],
+    "am": "ጓደኛህ ታሪክ እየነገረህ ነው። ምን ማድረግ ይረዳል?",
+    "review": "draft"
+  },
+  "life.step.help": {
+    "en": "A friend drops some blocks. What could you do?",
+    "placeholders": [],
+    "am": "ጓደኛህ የመጫወቻ ቁርጥራጮችን ጣለ። ምን ማድረግ ትችላለህ?",
+    "review": "draft"
+  },
+  "life.step.sorry": {
+    "en": "You bump into a friend by mistake. What can you say?",
+    "placeholders": [],
+    "am": "በስህተት ጓደኛህን ገፋህ። ምን ማለት ትችላለህ?",
+    "review": "draft"
+  },
+  "life.step.empathy": {
+    "en": "A friend feels sad and wants to talk. What can you do?",
+    "placeholders": [],
+    "am": "ጓደኛህ አዝኖ ማውራት ይፈልጋል። ምን ማድረግ ትችላለህ?",
+    "review": "draft"
+  },
+  "life.step.screen": {
+    "en": "Which part shows pictures and words?",
+    "placeholders": [],
+    "am": "ምስሎችና ቃላትን የሚያሳየው ክፍል የትኛው ነው?",
+    "review": "draft"
+  },
+  "life.step.keyboard": {
+    "en": "Which part helps you type letters?",
+    "placeholders": [],
+    "am": "ፊደላትን ለመጻፍ የሚረዳው ክፍል የትኛው ነው?",
+    "review": "draft"
+  },
+  "life.step.speaker": {
+    "en": "Which part plays sound?",
+    "placeholders": [],
+    "am": "ድምፅ የሚያሰማው ክፍል የትኛው ነው?",
+    "review": "draft"
+  },
+  "life.step.up": {
+    "en": "Move the robot one square up.",
+    "placeholders": [],
+    "am": "ሮቦቱን አንድ ሳጥን ወደ ላይ አንቀሳቅስ።",
+    "review": "draft"
+  },
+  "life.step.right": {
+    "en": "Move the robot one square right.",
+    "placeholders": [],
+    "am": "ሮቦቱን አንድ ሳጥን ወደ ቀኝ አንቀሳቅስ።",
+    "review": "draft"
+  },
+  "life.step.askadult": {
+    "en": "A game asks for your real name. What should you do first?",
+    "placeholders": [],
+    "am": "ጨዋታ እውነተኛ ስምህን ጠየቀህ። መጀመሪያ ምን ማድረግ አለብህ?",
+    "review": "draft"
+  },
+  "life.step.close": {
+    "en": "A strange window appears. What can you do instead of opening it?",
+    "placeholders": [],
+    "am": "የማታውቀው መስኮት ተከፈተ። እሱን ከመክፈት ይልቅ ምን ማድረግ ትችላለህ?",
+    "review": "draft"
+  },
+  "life.step.safety": {
+    "en": "A picture makes you uncomfortable. Who can help?",
+    "placeholders": [],
+    "am": "አንድ ምስል አስጨንቆሃል። ማን ሊረዳህ ይችላል?",
+    "review": "draft"
+  },
+  "life.item.oats": {
+    "en": "Oats",
+    "placeholders": [],
+    "am": "አጃ",
+    "review": "draft"
+  },
+  "life.item.water": {
+    "en": "Water",
+    "placeholders": [],
+    "am": "ውሃ",
+    "review": "draft"
+  },
+  "life.item.banana": {
+    "en": "Banana",
+    "placeholders": [],
+    "am": "ሙዝ",
+    "review": "draft"
+  },
+  "life.item.injera": {
+    "en": "Injera",
+    "placeholders": [],
+    "am": "እንጀራ",
+    "review": "draft"
+  },
+  "life.item.lentils": {
+    "en": "Lentils",
+    "placeholders": [],
+    "am": "ምስር",
+    "review": "draft"
+  },
+  "life.item.carrot": {
+    "en": "Carrot",
+    "placeholders": [],
+    "am": "ካሮት",
+    "review": "draft"
+  },
+  "life.item.rice": {
+    "en": "Rice",
+    "placeholders": [],
+    "am": "ሩዝ",
+    "review": "draft"
+  },
+  "life.item.beans": {
+    "en": "Beans",
+    "placeholders": [],
+    "am": "ባቄላ",
+    "review": "draft"
+  },
+  "life.item.vegetables": {
+    "en": "Vegetables",
+    "placeholders": [],
+    "am": "አትክልቶች",
+    "review": "draft"
+  },
+  "life.item.hello": {
+    "en": "Say hello",
+    "placeholders": [],
+    "am": "ሰላም በል",
+    "review": "draft"
+  },
+  "life.item.please": {
+    "en": "Say please",
+    "placeholders": [],
+    "am": "እባክህ በል",
+    "review": "draft"
+  },
+  "life.item.thanks": {
+    "en": "Say thank you",
+    "placeholders": [],
+    "am": "አመሰግናለሁ በል",
+    "review": "draft"
+  },
+  "life.item.share": {
+    "en": "Share a toy",
+    "placeholders": [],
+    "am": "መጫወቻ አካፍል",
+    "review": "draft"
+  },
+  "life.item.wait": {
+    "en": "Wait your turn",
+    "placeholders": [],
+    "am": "ተራህን ጠብቅ",
+    "review": "draft"
+  },
+  "life.item.grab": {
+    "en": "Grab the toy",
+    "placeholders": [],
+    "am": "መጫወቻውን ነጠቅ",
+    "review": "draft"
+  },
+  "life.item.shout": {
+    "en": "Shout",
+    "placeholders": [],
+    "am": "ጩኽ",
+    "review": "draft"
+  },
+  "life.item.listen": {
+    "en": "Listen",
+    "placeholders": [],
+    "am": "አዳምጥ",
+    "review": "draft"
+  },
+  "life.item.help": {
+    "en": "Offer to help",
+    "placeholders": [],
+    "am": "እርዳታ አቅርብ",
+    "review": "draft"
+  },
+  "life.item.sorry": {
+    "en": "Say sorry",
+    "placeholders": [],
+    "am": "ይቅርታ በል",
+    "review": "draft"
+  },
+  "life.item.ignore": {
+    "en": "Ignore it",
+    "placeholders": [],
+    "am": "ችላ በል",
+    "review": "draft"
+  },
+  "life.item.screen": {
+    "en": "Screen",
+    "placeholders": [],
+    "am": "ስክሪን",
+    "review": "draft"
+  },
+  "life.item.keyboard": {
+    "en": "Keyboard",
+    "placeholders": [],
+    "am": "ኪቦርድ",
+    "review": "draft"
+  },
+  "life.item.mouse": {
+    "en": "Mouse",
+    "placeholders": [],
+    "am": "ማውስ",
+    "review": "draft"
+  },
+  "life.item.speaker": {
+    "en": "Speaker",
+    "placeholders": [],
+    "am": "ድምፅ ማጉያ",
+    "review": "draft"
+  },
+  "life.item.up": {
+    "en": "Up",
+    "placeholders": [],
+    "am": "ወደ ላይ",
+    "review": "draft"
+  },
+  "life.item.right": {
+    "en": "Right",
+    "placeholders": [],
+    "am": "ወደ ቀኝ",
+    "review": "draft"
+  },
+  "life.item.down": {
+    "en": "Down",
+    "placeholders": [],
+    "am": "ወደ ታች",
+    "review": "draft"
+  },
+  "life.item.left": {
+    "en": "Left",
+    "placeholders": [],
+    "am": "ወደ ግራ",
+    "review": "draft"
+  },
+  "life.item.askadult": {
+    "en": "Ask a trusted grown-up",
+    "placeholders": [],
+    "am": "የምታምነውን አዋቂ ጠይቅ",
+    "review": "draft"
+  },
+  "life.item.close": {
+    "en": "Close it",
+    "placeholders": [],
+    "am": "ዝጋው",
+    "review": "draft"
+  },
+  "life.item.click": {
+    "en": "Open it",
+    "placeholders": [],
+    "am": "ክፈተው",
+    "review": "draft"
+  },
+  "life.item.tellname": {
+    "en": "Share your name",
+    "placeholders": [],
+    "am": "ስምህን ንገር",
+    "review": "draft"
   }
 }
