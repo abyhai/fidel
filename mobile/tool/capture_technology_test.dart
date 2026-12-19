@@ -94,17 +94,20 @@ void main() {
         await tester.pumpAndSettle();
       }
 
-      final context = tester.element(find.byType(LifeWorldShortcuts));
+      final shortcuts = find.byType(LifeWorldShortcuts);
+      final context = tester.element(shortcuts);
       await tester.runAsync(() async {
-        await Future.wait([
+        final assets = [
           for (final mascot in FidelMascot.values)
-            precacheImage(
-                AssetImage('assets/mascots/${mascot.name}.webp'), context),
-        ]);
+            AssetImage('assets/mascots/${mascot.name}.webp'),
+        ];
+        final loads = assets.map((asset) => precacheImage(asset, context));
+        await Future.wait(loads);
       });
       await tester.pumpAndSettle();
-      final shortcutImages = tester.widgetList<RawImage>(find.descendant(
-          of: find.byType(LifeWorldShortcuts), matching: find.byType(RawImage)));
+      final raw = find.byType(RawImage);
+      final images = find.descendant(of: shortcuts, matching: raw);
+      final shortcutImages = tester.widgetList<RawImage>(images);
       expect(shortcutImages, hasLength(3));
       expect(shortcutImages.every((image) => image.image != null), isTrue);
       final suffix = amharic ? 'am-tablet' : 'en-phone';

@@ -14,17 +14,17 @@ import 'life_play_screen_test.dart' show tapLife;
 import 'support/journey_app_fixture.dart';
 
 void main() {
-  test('phone and tablet navigation use the bundled Ethiopic fallback', () {
+  test('navigation uses Ethiopic fallback', () {
     final theme = fidelTheme();
     for (final state in [<WidgetState>{}, {WidgetState.selected}]) {
       final style = theme.navigationBarTheme.labelTextStyle!.resolve(state)!;
       expect(style.fontFamilyFallback, contains('NotoSansEthiopic'));
     }
     final rail = theme.navigationRailTheme;
-    expect(rail.selectedLabelTextStyle!.fontFamilyFallback,
-        contains('NotoSansEthiopic'));
-    expect(rail.unselectedLabelTextStyle!.fontFamilyFallback,
-        contains('NotoSansEthiopic'));
+    final selected = rail.selectedLabelTextStyle!;
+    final unselected = rail.unselectedLabelTextStyle!;
+    expect(selected.fontFamilyFallback, contains('NotoSansEthiopic'));
+    expect(unselected.fontFamilyFallback, contains('NotoSansEthiopic'));
   });
 
   testWidgets('phone home opens all three worlds in one visible tap',
