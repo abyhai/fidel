@@ -149,13 +149,18 @@ class _FidelKidsAppState extends ConsumerState<FidelKidsApp>
                       onSelect: select,
                       lifeWorldsEnabled: activeJourney && !storageBusy,
                       onOpenLifeWorld: (homeContext, world) {
-                        if (!mounted || selected != 0 ||
+                        if (!mounted ||
+                            selected != 0 ||
+                            ModalRoute.of(homeContext)?.isCurrent != true ||
                             ref.read(learningStorageBusyProvider)) return;
-                        final profile = ref.read(journeyProvider).snapshot?.activeProfile;
+                        final profile =
+                            ref.read(journeyProvider).snapshot?.activeProfile;
                         if (profile == null) return;
                         Navigator.of(homeContext).push(MaterialPageRoute<void>(
-                          builder: (_) => LifePlayScreen(profile: profile,
-                            amharic: amharic, initialWorld: world),
+                          builder: (_) => LifePlayScreen(
+                              profile: profile,
+                              amharic: amharic,
+                              initialWorld: world),
                         ));
                       },
                       companion: mascotFor(journey

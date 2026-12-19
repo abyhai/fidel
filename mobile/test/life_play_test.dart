@@ -47,8 +47,14 @@ void main() {
         'completed': ['unknown']
       },
       {'version': '5', 'completed': []},
-      {'version': '3', 'completed': ['computerbuilder']},
-      {'version': '4', 'completed': ['computerbuilder', 'computerbuilder']},
+      {
+        'version': '3',
+        'completed': ['computerbuilder']
+      },
+      {
+        'version': '4',
+        'completed': ['computerbuilder', 'computerbuilder']
+      },
       {
         'version': '2',
         'completed': ['feelings']
@@ -71,7 +77,8 @@ void main() {
     }
   });
 
-  test('all twenty-seven missions have bilingual content and achievable choices',
+  test(
+      'all twenty-seven missions have bilingual content and achievable choices',
       () {
     expect(lifeMissions.map((m) => m.id).toSet(), LifeMissionId.values.toSet());
     for (final age in AgeBand.values) {
@@ -148,10 +155,10 @@ void main() {
           expect(play.runProgram(mission.id), isTrue);
         } else {
           for (var index = 0; index < play.steps.length; index++) {
-          expect(play.choices, hasLength(play.choiceCount));
-          expect(play.choices, contains(play.step!.correct));
-          expect(play.choose(mission.id, index, play.step!.correct), isTrue);
-          play.next();
+            expect(play.choices, hasLength(play.choiceCount));
+            expect(play.choices, contains(play.step!.correct));
+            expect(play.choose(mission.id, index, play.step!.correct), isTrue);
+            play.next();
           }
         }
         expect(play.finished, isTrue);
@@ -173,7 +180,8 @@ void main() {
         expect(play.begin(mission, 0), isFalse);
         expect(play.begin(mission, 6), isTrue);
         final route = play.program!;
-        expect(route.commands.length, id == LifeMissionId.debugrobot ? route.plan.solution.length : 0);
+        expect(route.commands.length,
+            id == LifeMissionId.debugrobot ? route.plan.solution.length : 0);
         route.clear();
         route.add(LifeItem.screen);
         expect(route.commands, isEmpty);
@@ -183,7 +191,10 @@ void main() {
         expect(route.commands.length, route.plan.solution.length);
         expect(play.choose(id, 0, LifeItem.up), isFalse);
         expect(play.runProgram(id), isFalse);
-        expect(route.result, anyOf(TechRouteResult.blocked, TechRouteResult.outside, TechRouteResult.incomplete));
+        expect(
+            route.result,
+            anyOf(TechRouteResult.blocked, TechRouteResult.outside,
+                TechRouteResult.incomplete));
         expect(play.finished, isFalse);
         expect(play.stars, 0);
         route.undo();
@@ -217,9 +228,15 @@ void main() {
     expect(old.toJson()['version'], '3');
     final expanded = old.complete(LifeMissionId.computerbuilder, 0);
     expect(expanded.toJson()['version'], '4');
-    expect(LifePlayRewards.fromJson(expanded.toJson()).completed, {...old.completed, LifeMissionId.computerbuilder});
+    expect(LifePlayRewards.fromJson(expanded.toJson()).completed,
+        {...old.completed, LifeMissionId.computerbuilder});
     expect(expanded.complete(LifeMissionId.computerbuilder, 0), same(expanded));
-    expect(() => LifePlayRewards.fromJson({'version': '3', 'completed': ['debugrobot']}), throwsFormatException);
+    expect(
+        () => LifePlayRewards.fromJson({
+              'version': '3',
+              'completed': ['debugrobot']
+            }),
+        throwsFormatException);
   });
 
   test('stars unlock tiers, retries are gentle, and replays do not farm stars',

@@ -70,7 +70,8 @@ class _AdventureHomeState extends State<AdventureHome> {
           padding: EdgeInsets.fromLTRB(padding, wide ? 26 : 16, padding, 32),
           children: [
             if (widget.onOpenLifeWorld != null) ...[
-              LifeWorldShortcuts(amharic: widget.strings.amharic,
+              LifeWorldShortcuts(
+                  amharic: widget.strings.amharic,
                   onOpen: widget.lifeWorldsEnabled
                       ? (world) => widget.onOpenLifeWorld!(context, world)
                       : null),

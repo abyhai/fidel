@@ -185,10 +185,15 @@ final class LifeMission {
   final KindnessTheme? garden;
   final LifeStep? olderStep;
   final TechnologyTheme? technology;
-  bool get isProgram => technology == TechnologyTheme.route || technology == TechnologyTheme.debug;
+  bool get isProgram =>
+      technology == TechnologyTheme.route ||
+      technology == TechnologyTheme.debug;
 
   List<LifeStep> stepsFor(AgeBand age) {
-    if (isProgram) return TechRoutePlan.forAge(age, debug: technology == TechnologyTheme.debug).steps;
+    if (isProgram)
+      return TechRoutePlan.forAge(age,
+              debug: technology == TechnologyTheme.debug)
+          .steps;
     if (garden != null || technology != null) {
       return List.unmodifiable([
         ...steps.take(age == AgeBand.toddler ? 2 : 3),
@@ -587,7 +592,10 @@ final class LifePlaySession {
       .where((entry) =>
           entry.world == LifeWorld.kindness && _completed.contains(entry.id))
       .length;
-  int get technologyProjects => lifeMissions.where((entry) => entry.world == LifeWorld.technology && _completed.contains(entry.id)).length;
+  int get technologyProjects => lifeMissions
+      .where((entry) =>
+          entry.world == LifeWorld.technology && _completed.contains(entry.id))
+      .length;
   TechRouteSession? _program;
   TechRouteSession? get program => _program;
   LifeItem? lastChoice;
@@ -617,7 +625,10 @@ final class LifePlaySession {
     if (!unlocked(entry, savedStars)) return false;
     mission = entry;
     _steps = entry.stepsFor(ageBand);
-    _program = entry.isProgram ? TechRouteSession(TechRoutePlan.forAge(ageBand, debug: entry.technology == TechnologyTheme.debug)) : null;
+    _program = entry.isProgram
+        ? TechRouteSession(TechRoutePlan.forAge(ageBand,
+            debug: entry.technology == TechnologyTheme.debug))
+        : null;
     stepIndex = 0;
     feedback = LifeFeedback.ready;
     hinted = false;
@@ -638,7 +649,8 @@ final class LifePlaySession {
   }
 
   bool choose(LifeMissionId expected, int index, LifeItem item) {
-    if (_program != null || mission?.id != expected ||
+    if (_program != null ||
+        mission?.id != expected ||
         stepIndex != index ||
         finished ||
         feedback == LifeFeedback.correct ||

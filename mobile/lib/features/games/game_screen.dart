@@ -423,9 +423,11 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         LifeWorldShortcuts(
           amharic: amharic,
           legacyKitchenKey: true,
-          onOpen: lifecycle.blocked || storageBusy ||
-              ref.watch(activeChildProvider) == null
-              ? null : (world) => _openLifePlay(view, world),
+          onOpen: lifecycle.blocked ||
+                  storageBusy ||
+                  ref.watch(activeChildProvider) == null
+              ? null
+              : (world) => _openLifePlay(view, world),
         ),
         const SizedBox(height: 20),
         Container(
@@ -506,7 +508,6 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                 ? null
                 : (entry) => _openAdventure(entry, catalog, view)),
         const SizedBox(height: 24),
-
       ],
     );
   }
@@ -530,7 +531,8 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       final child = ref.read(journeyProvider).snapshot?.activeProfile;
       if (child == null) return;
       Navigator.of(context).push(MaterialPageRoute<void>(
-          builder: (_) => LifePlayScreen(profile: child, amharic: amharic, initialWorld: world)));
+          builder: (_) => LifePlayScreen(
+              profile: child, amharic: amharic, initialWorld: world)));
     });
   }
 

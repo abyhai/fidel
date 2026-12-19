@@ -14,7 +14,8 @@ import 'life_play_screen_test.dart' show tapLife;
 import 'support/journey_app_fixture.dart';
 
 void main() {
-  testWidgets('phone home opens all three worlds in one visible tap', (tester) async {
+  testWidgets('phone home opens all three worlds in one visible tap',
+      (tester) async {
     await tester.binding.setSurfaceSize(const Size(390, 844));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await pumpReadyJourney(tester);
@@ -26,7 +27,8 @@ void main() {
       await tester.pumpAndSettle();
       final screen = tester.widget<LifePlayScreen>(find.byType(LifePlayScreen));
       expect(screen.initialWorld, world);
-      final chip = tester.widget<ChoiceChip>(find.byKey(ValueKey('life-world-${world.name}')));
+      final chip = tester
+          .widget<ChoiceChip>(find.byKey(ValueKey('life-world-${world.name}')));
       expect(chip.selected, isTrue);
       await tester.pageBack();
       await tester.pumpAndSettle();
@@ -34,37 +36,56 @@ void main() {
     }
   });
 
-  testWidgets('all shortcuts remain reachable on 320px at 200% text', (tester) async {
+  testWidgets('all shortcuts remain reachable on 320px at 200% text',
+      (tester) async {
     await tester.binding.setSurfaceSize(const Size(320, 640));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     for (final amharic in [false, true]) {
       LifeWorld? selected;
-      await tester.pumpWidget(MaterialApp(theme: fidelTheme(),
-        builder: (context, child) => MediaQuery(data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(2)), child: child!),
-        home: Scaffold(body: ListView(padding: const EdgeInsets.all(16), children: [
-          LifeWorldShortcuts(amharic: amharic, onOpen: (world) => selected = world),
-        ]))));
+      await tester.pumpWidget(MaterialApp(
+          theme: fidelTheme(),
+          builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(context)
+                  .copyWith(textScaler: const TextScaler.linear(2)),
+              child: child!),
+          home: Scaffold(
+              body: ListView(padding: const EdgeInsets.all(16), children: [
+            LifeWorldShortcuts(
+                amharic: amharic, onOpen: (world) => selected = world),
+          ]))));
       await tester.pumpAndSettle();
       for (final world in LifeWorld.values) {
-        await tapLife(tester, find.byKey(ValueKey('life-shortcut-${world.name}')));
+        await tapLife(
+            tester, find.byKey(ValueKey('life-shortcut-${world.name}')));
         expect(selected, world);
       }
       expect(tester.takeException(), isNull);
     }
   });
 
-  testWidgets('robot rejects a bad program, edits, saves once and replays', (tester) async {
+  testWidgets('robot rejects a bad program, edits, saves once and replays',
+      (tester) async {
     await tester.binding.setSurfaceSize(const Size(390, 844));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final repository = await readyJourneyRepository();
     final LifePlayRewardRepository rewards = repository;
-    final binding = (await rewards.loadLifePlayRewards('test-explorer')).binding;
-    for (final id in [LifeMissionId.breakfast, LifeMissionId.greetings, LifeMissionId.devices]) {
+    final binding =
+        (await rewards.loadLifePlayRewards('test-explorer')).binding;
+    for (final id in [
+      LifeMissionId.breakfast,
+      LifeMissionId.greetings,
+      LifeMissionId.devices
+    ]) {
       await rewards.completeLifePlayMission(binding, id);
     }
-    await tester.pumpWidget(journeyApp(repository, child: MaterialApp(theme: fidelTheme(),
-      home: LifePlayScreen(profile: ChildProfile(id: 'test-explorer', ageBand: AgeBand.preschool),
-        amharic: false, initialWorld: LifeWorld.technology))));
+    await tester.pumpWidget(journeyApp(repository,
+        child: MaterialApp(
+            theme: fidelTheme(),
+            home: LifePlayScreen(
+                profile: ChildProfile(
+                    id: 'test-explorer', ageBand: AgeBand.preschool),
+                amharic: false,
+                initialWorld: LifeWorld.technology))));
     await tester.pumpAndSettle();
     Future<void> tap(String key) => tapLife(tester, find.byKey(ValueKey(key)));
     await tap('life-mission-robotroute');
@@ -72,8 +93,10 @@ void main() {
       await tap('life-command-up');
     }
     await tap('life-program-run');
-    expect(find.text('A wall stopped the robot. Change the commands.'), findsOneWidget);
-    expect((await rewards.loadLifePlayRewards('test-explorer')).rewards.stars, 3);
+    expect(find.text('A wall stopped the robot. Change the commands.'),
+        findsOneWidget);
+    expect(
+        (await rewards.loadLifePlayRewards('test-explorer')).rewards.stars, 3);
     await tap('life-program-undo');
     await tap('life-program-clear');
     for (final command in ['right', 'up', 'right']) {
@@ -91,7 +114,8 @@ void main() {
       await tap('life-command-$command');
     }
     await tap('life-program-run');
-    expect((await rewards.loadLifePlayRewards('test-explorer')).rewards.stars, 4);
+    expect(
+        (await rewards.loadLifePlayRewards('test-explorer')).rewards.stars, 4);
     expect(tester.takeException(), isNull);
   });
 }

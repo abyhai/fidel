@@ -63,7 +63,8 @@ final class LifePlayRewards {
             : completed.every(_kitchenMissions.contains)
                 ? '2'
                 : completed.every(_kindnessMissions.contains)
-                    ? '3' : '4',
+                    ? '3'
+                    : '4',
         'completed': [
           for (final id in LifeMissionId.values)
             if (completed.contains(id)) id.name,

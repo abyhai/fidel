@@ -17,7 +17,8 @@ import 'package:sqlite3/sqlite3.dart';
 import '../test/support/journey_app_fixture.dart';
 
 void main() {
-  testWidgets('capture Anbessa technology lab with real bundled fonts', (tester) async {
+  testWidgets('capture Anbessa technology lab with real bundled fonts',
+      (tester) async {
     for (final family in {
       'Nunito': [
         'Nunito.ttf',
@@ -63,8 +64,8 @@ void main() {
         await repository.completeLifePlayMission(snapshot.binding, mission);
       }
       final key = GlobalKey();
-      await tester.pumpWidget(RepaintBoundary(
-          key: key, child: journeyApp(repository)));
+      await tester
+          .pumpWidget(RepaintBoundary(key: key, child: journeyApp(repository)));
       await tester.pumpAndSettle();
       Future<void> save(String name) async {
         expect(tester.takeException(), isNull);
@@ -82,7 +83,8 @@ void main() {
       Future<void> tap(String value) async {
         final finder = find.byKey(ValueKey(value));
         if (finder.evaluate().isEmpty) {
-          await tester.scrollUntilVisible(finder, 180, scrollable: find.byType(Scrollable).last);
+          await tester.scrollUntilVisible(finder, 180,
+              scrollable: find.byType(Scrollable).last);
         }
         await tester.ensureVisible(finder);
         await tester.pumpAndSettle();
@@ -114,7 +116,7 @@ void main() {
       await save('technology-complete-$suffix');
       expect((await repository.evidenceSummary(profile.id)).lifePlay.stars, 8);
       expect((await repository.evidenceSummary(profile.id)).lifePlay.completed,
-        contains(LifeMissionId.robotroute));
+          contains(LifeMissionId.robotroute));
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pumpAndSettle();
     }

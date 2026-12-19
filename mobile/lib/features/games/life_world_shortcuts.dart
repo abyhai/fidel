@@ -38,7 +38,8 @@ class LifeWorldShortcuts extends StatelessWidget {
               for (final world in LifeWorld.values)
                 SizedBox(
                   key: legacyKitchenKey && world == LifeWorld.kitchen
-                      ? const ValueKey('open-life-play') : null,
+                      ? const ValueKey('open-life-play')
+                      : null,
                   width: width,
                   child: _WorldShortcut(
                     world: world,
@@ -89,16 +90,22 @@ class _WorldShortcut extends StatelessWidget {
       children: [
         MascotImage(mascot: mascot, size: 52),
         DecoratedBox(
-          decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-          child: Padding(padding: const EdgeInsets.all(4), child: Icon(icon, size: 18, color: FidelColors.forest)),
+          decoration:
+              const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+          child: Padding(
+              padding: const EdgeInsets.all(4),
+              child: Icon(icon, size: 18, color: FidelColors.forest)),
         ),
       ],
     );
-    final title = Text(label, textAlign: horizontal ? TextAlign.center : TextAlign.start,
-      style: const TextStyle(fontWeight: FontWeight.w800, color: FidelColors.forest));
+    final title = Text(label,
+        textAlign: horizontal ? TextAlign.center : TextAlign.start,
+        style: const TextStyle(
+            fontWeight: FontWeight.w800, color: FidelColors.forest));
     return Material(
       color: color,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20),
+      shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
           side: const BorderSide(color: Colors.white, width: 2)),
       child: InkWell(
         key: ValueKey('life-shortcut-${world.name}'),
@@ -107,10 +114,20 @@ class _WorldShortcut extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
           child: horizontal
-              ? Column(children: [art, const SizedBox(height: 4), title,
-                  const Icon(Icons.play_arrow_rounded, size: 18, color: FidelColors.forest)])
-              : Row(children: [art, const SizedBox(width: 10), Expanded(child: title),
-                  const Icon(Icons.play_arrow_rounded, size: 24, color: FidelColors.forest)]),
+              ? Column(children: [
+                  art,
+                  const SizedBox(height: 4),
+                  title,
+                  const Icon(Icons.play_arrow_rounded,
+                      size: 18, color: FidelColors.forest)
+                ])
+              : Row(children: [
+                  art,
+                  const SizedBox(width: 10),
+                  Expanded(child: title),
+                  const Icon(Icons.play_arrow_rounded,
+                      size: 24, color: FidelColors.forest)
+                ]),
         ),
       ),
     );
