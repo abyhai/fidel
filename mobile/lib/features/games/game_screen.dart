@@ -839,7 +839,9 @@ class _DetectiveArt extends StatelessWidget {
                             color: FidelColors.peach,
                             borderRadius: BorderRadius.circular(36)),
                         child: const MascotImage(
-                            mascot: FidelMascot.anbessa, size: 172)),
+                            key: ValueKey('featured-detective-mascot'),
+                            mascot: FidelMascot.anbessa,
+                            size: 172)),
                     Positioned(
                       left: constraints.maxWidth / 2 + 34,
                       bottom: 20,
