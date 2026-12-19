@@ -16,15 +16,16 @@ import 'support/journey_app_fixture.dart';
 void main() {
   test('navigation uses Ethiopic fallback', () {
     final theme = fidelTheme();
-    for (final state in [<WidgetState>{}, {WidgetState.selected}]) {
-      final style = theme.navigationBarTheme.labelTextStyle!.resolve(state)!;
-      expect(style.fontFamilyFallback, contains('NotoSansEthiopic'));
-    }
+    final bar = theme.navigationBarTheme;
     final rail = theme.navigationRailTheme;
-    final selected = rail.selectedLabelTextStyle!;
-    final unselected = rail.unselectedLabelTextStyle!;
+    final selected = bar.labelTextStyle!.resolve({WidgetState.selected})!;
+    final unselected = bar.labelTextStyle!.resolve({})!;
     expect(selected.fontFamilyFallback, contains('NotoSansEthiopic'));
     expect(unselected.fontFamilyFallback, contains('NotoSansEthiopic'));
+    final railSelected = rail.selectedLabelTextStyle!;
+    final railUnselected = rail.unselectedLabelTextStyle!;
+    expect(railSelected.fontFamilyFallback, contains('NotoSansEthiopic'));
+    expect(railUnselected.fontFamilyFallback, contains('NotoSansEthiopic'));
   });
 
   testWidgets('phone home opens all three worlds in one visible tap',
