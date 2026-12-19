@@ -38,8 +38,14 @@ void main() {
 
   test('reward payload rejects duplicate, unknown and extra fields', () {
     for (final json in [
-      {'version': '1', 'completed': ['breakfast', 'breakfast']},
-      {'version': '1', 'completed': ['unknown']},
+      {
+        'version': '1',
+        'completed': ['breakfast', 'breakfast']
+      },
+      {
+        'version': '1',
+        'completed': ['unknown']
+      },
       {'version': '2', 'completed': []},
       {'version': '1', 'completed': [], 'answers': []},
     ]) {

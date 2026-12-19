@@ -91,9 +91,9 @@ void main() {
         )));
     await tester.pumpAndSettle();
     await tapLife(tester, find.byKey(const ValueKey('life-mission-breakfast')));
-    database.execute(
-        "CREATE TRIGGER fail_life BEFORE INSERT ON learning_summaries "
-        "BEGIN SELECT RAISE(ABORT, 'synthetic write failure'); END");
+    database
+        .execute("CREATE TRIGGER fail_life BEFORE INSERT ON learning_summaries "
+            "BEGIN SELECT RAISE(ABORT, 'synthetic write failure'); END");
     for (final item in [LifeItem.oats, LifeItem.water, LifeItem.banana]) {
       await tapLife(tester, find.byKey(ValueKey('life-choice-${item.name}')));
       if (item != LifeItem.banana) {

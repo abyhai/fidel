@@ -588,8 +588,8 @@ final class SqliteProfileRepository
 
   @override
   Future<LifePlayRewardSnapshot> loadLifePlayRewards(String learnerId) async =>
-      _transaction(() =>
-          _evidence!.lifePlaySnapshot(_activeLifePlayProfile(learnerId)));
+      _transaction(
+          () => _evidence!.lifePlaySnapshot(_activeLifePlayProfile(learnerId)));
 
   @override
   Future<LifePlayRewardSnapshot> completeLifePlayMission(

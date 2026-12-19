@@ -84,7 +84,8 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
     }
   }
 
-  Future<void> _choose(LifeMissionId missionId, int index, LifeItem item) async {
+  Future<void> _choose(
+      LifeMissionId missionId, int index, LifeItem item) async {
     if (!mounted || !current || saving) return;
     var accepted = false;
     setState(() => accepted = play.choose(missionId, index, item));
@@ -107,7 +108,8 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
     try {
       final repository = await _repository();
       if (!mounted || retired) return;
-      final result = await repository.completeLifePlayMission(binding, missionId);
+      final result =
+          await repository.completeLifePlayMission(binding, missionId);
       if (result.binding != binding ||
           !result.rewards.completed.contains(missionId)) {
         throw StateError('Life play completion acknowledgement differs');
@@ -154,7 +156,8 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
     ref.listen(activeChildProvider, (_, id) {
       if (id != widget.profile.id) setState(() => retired = true);
     });
-    ref.listen(journeyProvider.select((s) => s.snapshot?.activeProfile?.ageBand),
+    ref.listen(
+        journeyProvider.select((s) => s.snapshot?.activeProfile?.ageBand),
         (_, age) {
       if (age != null && age != widget.profile.ageBand) {
         setState(() => retired = true);
@@ -172,43 +175,43 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
     return PopScope(
       canPop: !saving,
       child: Scaffold(
-      appBar: AppBar(title: Text(tr('life.title'))),
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 760),
-            child: unavailable
-                ? Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: Text(tr('life.learner_changed')),
-                  )
-                : ListView(
-                    key: ValueKey(
-                        (play.mission?.id, play.stepIndex, play.finished)),
-                    padding: const EdgeInsets.all(20),
-                    children: [
-                      if (saved != null) ...[
-                        _rewards(savedStars),
-                        const SizedBox(height: 16),
+        appBar: AppBar(title: Text(tr('life.title'))),
+        body: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 760),
+              child: unavailable
+                  ? Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: Text(tr('life.learner_changed')),
+                    )
+                  : ListView(
+                      key: ValueKey(
+                          (play.mission?.id, play.stepIndex, play.finished)),
+                      padding: const EdgeInsets.all(20),
+                      children: [
+                        if (saved != null) ...[
+                          _rewards(savedStars),
+                          const SizedBox(height: 16),
+                        ],
+                        if (loading || busy) Text(tr('life.wait_storage')),
+                        if (loadFailed) ...[
+                          Text(tr('life.stars_unavailable')),
+                          FilledButton(
+                            onPressed: busy ? null : () => _load(retry: true),
+                            child: Text(tr('life.retry_storage')),
+                          ),
+                        ] else if (!loading && saved != null) ...[
+                          if (play.mission == null)
+                            ..._map(savedStars, busy)
+                          else
+                            ..._mission(play.mission!, busy),
+                        ],
                       ],
-                      if (loading || busy) Text(tr('life.wait_storage')),
-                      if (loadFailed) ...[
-                        Text(tr('life.stars_unavailable')),
-                        FilledButton(
-                          onPressed: busy ? null : () => _load(retry: true),
-                          child: Text(tr('life.retry_storage')),
-                        ),
-                      ] else if (!loading && saved != null) ...[
-                        if (play.mission == null)
-                          ..._map(savedStars, busy)
-                        else
-                          ..._mission(play.mission!, busy),
-                      ],
-                    ],
-                  ),
+                    ),
+            ),
           ),
         ),
-      ),
       ),
     );
   }

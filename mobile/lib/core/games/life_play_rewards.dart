@@ -41,7 +41,8 @@ final class LifePlayRewards {
     }
     final ids = <LifeMissionId>{};
     for (final value in values) {
-      final id = LifeMissionId.values.where((id) => id.name == value).firstOrNull;
+      final id =
+          LifeMissionId.values.where((id) => id.name == value).firstOrNull;
       if (id == null || !ids.add(id)) {
         throw const FormatException('Unknown or duplicate life play mission');
       }

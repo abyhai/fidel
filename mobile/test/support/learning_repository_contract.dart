@@ -344,8 +344,10 @@ void registerLifePlayRewardsContract({
           rewards().completeLifePlayMission(start.binding, LifeMissionId.lunch),
           throwsStateError);
       final results = await Future.wait([
-        rewards().completeLifePlayMission(start.binding, LifeMissionId.breakfast),
-        rewards().completeLifePlayMission(start.binding, LifeMissionId.breakfast),
+        rewards()
+            .completeLifePlayMission(start.binding, LifeMissionId.breakfast),
+        rewards()
+            .completeLifePlayMission(start.binding, LifeMissionId.breakfast),
       ]);
       expect(results.map((r) => r.rewards.stars), [1, 1]);
       await rewards()
@@ -364,10 +366,14 @@ void registerLifePlayRewardsContract({
           .evidenceSummary(one.id);
       expect(summary.activities, isEmpty);
       expect(summary.progress, isEmpty);
-      expect((await fixture.repository.learningReport(one.id, DateTime.utc(2026)))
-          .attempts, 0);
-      expect(await (fixture.repository as LearningArchiveRepository)
-          .retainedSessions(one.id), isEmpty);
+      expect(
+          (await fixture.repository.learningReport(one.id, DateTime.utc(2026)))
+              .attempts,
+          0);
+      expect(
+          await (fixture.repository as LearningArchiveRepository)
+              .retainedSessions(one.id),
+          isEmpty);
     });
 
     test('switch, delete and reused ID cannot inherit a stale binding',
@@ -377,7 +383,8 @@ void registerLifePlayRewardsContract({
           .completeLifePlayMission(original.binding, LifeMissionId.breakfast);
       await fixture.repository.selectActiveProfile(two.id);
       await expectLater(
-          rewards().completeLifePlayMission(original.binding, LifeMissionId.greetings),
+          rewards().completeLifePlayMission(
+              original.binding, LifeMissionId.greetings),
           throwsStateError);
       expect((await rewards().loadLifePlayRewards(two.id)).rewards.stars, 0);
       await fixture.repository.selectActiveProfile(one.id);
@@ -389,7 +396,8 @@ void registerLifePlayRewardsContract({
       expect(fresh.rewards.stars, 0);
       expect(fresh.binding, isNot(original.binding));
       await expectLater(
-          rewards().completeLifePlayMission(original.binding, LifeMissionId.breakfast),
+          rewards().completeLifePlayMission(
+              original.binding, LifeMissionId.breakfast),
           throwsStateError);
     });
 
@@ -397,10 +405,12 @@ void registerLifePlayRewardsContract({
         () async {
       final archive = fixture.repository as LearningArchiveRepository;
       final original = await rewards().loadLifePlayRewards(one.id);
-      final legacy = LearningArchive.decode((await archive.exportArchive()).encode());
+      final legacy =
+          LearningArchive.decode((await archive.exportArchive()).encode());
       await rewards()
           .completeLifePlayMission(original.binding, LifeMissionId.breakfast);
-      final backup = LearningArchive.decode((await archive.exportArchive()).encode());
+      final backup =
+          LearningArchive.decode((await archive.exportArchive()).encode());
       await rewards()
           .completeLifePlayMission(original.binding, LifeMissionId.greetings);
       await archive.restoreArchive(backup);
@@ -408,7 +418,8 @@ void registerLifePlayRewardsContract({
       expect(restored.rewards.completed, {LifeMissionId.breakfast});
       expect(restored.binding, isNot(original.binding));
       await expectLater(
-          rewards().completeLifePlayMission(original.binding, LifeMissionId.greetings),
+          rewards().completeLifePlayMission(
+              original.binding, LifeMissionId.greetings),
           throwsStateError);
       await archive.restoreArchive(legacy);
       expect((await rewards().loadLifePlayRewards(one.id)).rewards.stars, 0);
