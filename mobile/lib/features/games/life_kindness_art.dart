@@ -50,7 +50,8 @@ class _GardenScenePainter extends CustomPainter {
     final paint = Paint()..isAntiAlias = true;
     void fillRect(Rect rect, Color color, double radius) {
       paint.color = color;
-      canvas.drawRRect(RRect.fromRectAndRadius(rect, Radius.circular(radius)), paint);
+      canvas.drawRRect(
+          RRect.fromRectAndRadius(rect, Radius.circular(radius)), paint);
     }
 
     void circle(double x, double y, double radius, Color color) {
@@ -65,7 +66,7 @@ class _GardenScenePainter extends CustomPainter {
       _flower(canvas, Offset(x, 83), 0.55, true);
     }
 
-    void person(double x, Color shirt, Color skin, bool smiling) {
+    void person(double x, Color shirt, Color skin, double mouthCurve) {
       fillRect(Rect.fromLTWH(x - 15, 52, 30, 28), shirt, 11);
       circle(x, 38, 20, FidelColors.forest);
       circle(x, 43, 17, skin);
@@ -77,16 +78,18 @@ class _GardenScenePainter extends CustomPainter {
         ..strokeWidth = 1.8
         ..strokeCap = StrokeCap.round;
       final path = Path()..moveTo(x - 6, 48);
-      path.quadraticBezierTo(x, smiling ? 56 : 48, x + 6, 48);
+      path.quadraticBezierTo(x, mouthCurve, x + 6, 48);
       canvas.drawPath(path, mouth);
     }
 
-    final smiled = feedback == LifeFeedback.correct;
-    person(70, const Color(0xff8b7dde), const Color(0xffa96542),
-        theme == KindnessTheme.feelings
-            ? feeling == LifeItem.happy
-            : smiled);
-    person(210, const Color(0xffefac5b), const Color(0xffbc815b), smiled);
+    // Depict only the stated feeling, not an assumed emotion caused by an answer.
+    final mouthCurve = switch (feeling) {
+      LifeItem.happy => 56.0,
+      LifeItem.sad => 40.0,
+      _ => 48.0,
+    };
+    person(70, const Color(0xff8b7dde), const Color(0xffa96542), mouthCurve);
+    person(210, const Color(0xffefac5b), const Color(0xffbc815b), 48);
 
     final glyph = kindnessThemeIcon(theme);
     final icon = TextPainter(
@@ -101,8 +104,11 @@ class _GardenScenePainter extends CustomPainter {
       ),
       textDirection: TextDirection.ltr,
     )..layout();
-    fillRect(const Rect.fromLTWH(115, 24, 50, 50), Colors.white, 14);
+    final propColor =
+        feedback == LifeFeedback.correct ? FidelColors.sunbeam : Colors.white;
+    fillRect(const Rect.fromLTWH(115, 24, 50, 50), propColor, 14);
     icon.paint(canvas, Offset(140 - icon.width / 2, 49 - icon.height / 2));
+    icon.dispose();
     canvas.restore();
   }
 

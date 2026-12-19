@@ -475,17 +475,23 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Center(child: MascotImage(mascot: _friend(mission.world), size: 100)),
+                  Center(
+                      child: MascotImage(
+                          mascot: _friend(mission.world), size: 100)),
                   Text(tr('life.completed'),
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.titleLarge),
                   if (mission.world == LifeWorld.kitchen) _ingredients(mission),
-                  if (mission.id == LifeMissionId.robot) Center(child: _robotBoard(3)),
+                  if (mission.id == LifeMissionId.robot)
+                    Center(child: _robotBoard(3)),
                   if (mission.world != LifeWorld.kitchen &&
                       mission.id != LifeMissionId.robot)
                     Icon(_worldIcon(mission.world), size: 64),
                   if (mission.garden != null) ...[
-                    Center(child: KindnessSceneArt(theme: mission.garden!, feedback: LifeFeedback.correct)),
+                    Center(
+                        child: KindnessSceneArt(
+                            theme: mission.garden!,
+                            feedback: LifeFeedback.correct)),
                     if (play.lastChoice != null)
                       _consequence(step, play.lastChoice!),
                   ],
@@ -540,7 +546,8 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
                 if (counting) _countPieces(mission.quantity!),
                 if (mission.id == LifeMissionId.robot)
                   _robotBoard(index + (correct ? 1 : 0)),
-                if (play.hinted || widget.profile.ageBand == AgeBand.toddler) ...[
+                if (play.hinted ||
+                    widget.profile.ageBand == AgeBand.toddler) ...[
                   if (step.scene != null) Text(tr('life.garden.model')),
                   _picture(step.correct),
                 ],
@@ -820,5 +827,4 @@ IconData _itemIcon(LifeItem item) => switch (item) {
       LifeItem.floor => Icons.horizontal_rule,
       LifeItem.shelf => Icons.menu_book,
       LifeItem.basket => Icons.shopping_basket,
-
     };

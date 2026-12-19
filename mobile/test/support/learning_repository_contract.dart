@@ -412,21 +412,32 @@ void registerLifePlayRewardsContract({
     test('kindness expansion preserves v2 backups and restores v3 flags',
         () async {
       final original = await rewards().loadLifePlayRewards(one.id);
-      await rewards().completeLifePlayMission(original.binding, LifeMissionId.breakfast);
-      await rewards().completeLifePlayMission(original.binding, LifeMissionId.yogurtbowl);
+      await rewards()
+          .completeLifePlayMission(original.binding, LifeMissionId.breakfast);
+      await rewards()
+          .completeLifePlayMission(original.binding, LifeMissionId.yogurtbowl);
       final archive = fixture.repository as LearningArchiveRepository;
-      final v2 = LearningArchive.decode((await archive.exportArchive()).encode());
-      final expanded = await rewards().completeLifePlayMission(
-          original.binding, LifeMissionId.feelings);
+      final v2 =
+          LearningArchive.decode((await archive.exportArchive()).encode());
+      final expanded = await rewards()
+          .completeLifePlayMission(original.binding, LifeMissionId.feelings);
       expect(expanded.rewards.stars, 3);
       expect(expanded.rewards.toJson()['version'], '3');
-      final v3 = LearningArchive.decode((await archive.exportArchive()).encode());
+      final v3 =
+          LearningArchive.decode((await archive.exportArchive()).encode());
       await fixture.reopen();
       final reopened = await rewards().loadLifePlayRewards(one.id);
-      expect(reopened.rewards.completed,
-          {LifeMissionId.breakfast, LifeMissionId.yogurtbowl, LifeMissionId.feelings});
-      expect((await rewards().completeLifePlayMission(
-          reopened.binding, LifeMissionId.feelings)).rewards.stars, 3);
+      expect(reopened.rewards.completed, {
+        LifeMissionId.breakfast,
+        LifeMissionId.yogurtbowl,
+        LifeMissionId.feelings
+      });
+      expect(
+          (await rewards().completeLifePlayMission(
+                  reopened.binding, LifeMissionId.feelings))
+              .rewards
+              .stars,
+          3);
       final reopenedArchive = fixture.repository as LearningArchiveRepository;
       await reopenedArchive.restoreArchive(v2);
       final old = await rewards().loadLifePlayRewards(one.id);
@@ -437,8 +448,10 @@ void registerLifePlayRewardsContract({
           expanded.rewards.completed);
       await fixture.repository.selectActiveProfile(two.id);
       expect((await rewards().loadLifePlayRewards(two.id)).rewards.stars, 0);
-      await expectLater(rewards().completeLifePlayMission(
-          original.binding, LifeMissionId.feelings), throwsStateError);
+      await expectLater(
+          rewards().completeLifePlayMission(
+              original.binding, LifeMissionId.feelings),
+          throwsStateError);
     });
 
     test('switch, delete and reused ID cannot inherit a stale binding',

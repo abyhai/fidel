@@ -626,7 +626,8 @@ final class LifePlaySession {
     }
     final current = step!;
     lastChoice = item;
-    feedback = current.accepts(item) ? LifeFeedback.correct : LifeFeedback.retry;
+    feedback =
+        current.accepts(item) ? LifeFeedback.correct : LifeFeedback.retry;
     if (item == current.alternative &&
         current.alternateNext != null &&
         stepIndex + 1 < steps.length) {

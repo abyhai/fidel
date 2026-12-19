@@ -204,37 +204,46 @@ void main() {
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final repository = SqliteProfileRepository(sqlite3.openInMemory());
     addTearDown(repository.close);
-    final profile = ChildProfile(
-        id: 'test-explorer', ageBand: AgeBand.earlyReader);
-    await repository.completeSetup(InitialJourneySetup(
-        profile: profile, language: AppLanguage.en));
+    final profile =
+        ChildProfile(id: 'test-explorer', ageBand: AgeBand.earlyReader);
+    await repository.completeSetup(
+        InitialJourneySetup(profile: profile, language: AppLanguage.en));
     final snapshot = await repository.loadLifePlayRewards(profile.id);
     for (final mission in [
-      LifeMissionId.breakfast, LifeMissionId.yogurtbowl,
-      LifeMissionId.avocadotoast, LifeMissionId.greetings,
-      LifeMissionId.devices, LifeMissionId.feelings,
+      LifeMissionId.breakfast,
+      LifeMissionId.yogurtbowl,
+      LifeMissionId.avocadotoast,
+      LifeMissionId.greetings,
+      LifeMissionId.devices,
+      LifeMissionId.feelings,
     ]) {
       await repository.completeLifePlayMission(snapshot.binding, mission);
     }
     await tester.pumpWidget(journeyApp(repository,
-        child: MaterialApp(theme: fidelTheme(),
+        child: MaterialApp(
+            theme: fidelTheme(),
             home: LifePlayScreen(profile: profile, amharic: false))));
     await tester.pumpAndSettle();
     await tapLife(tester, find.byKey(const ValueKey('life-world-kindness')));
     expect(find.text('Flowers planted: 2 of 9'), findsOneWidget);
     for (final alternate in [true, false]) {
-      await tapLife(tester, find.byKey(const ValueKey('life-mission-inclusion')));
+      await tapLife(
+          tester, find.byKey(const ValueKey('life-mission-inclusion')));
       if (alternate) {
         await tapLife(tester, find.byKey(const ValueKey('life-choice-ignore')));
         expect(find.byKey(const ValueKey('life-next')), findsNothing);
-        expect((await repository.evidenceSummary(profile.id)).lifePlay.stars, 6);
+        expect(
+            (await repository.evidenceSummary(profile.id)).lifePlay.stars, 6);
       }
-      await tapLife(tester, find.byKey(ValueKey(
-          alternate ? 'life-choice-checkin' : 'life-choice-invite')));
+      await tapLife(
+          tester,
+          find.byKey(ValueKey(
+              alternate ? 'life-choice-checkin' : 'life-choice-invite')));
       await tapLife(tester, find.byKey(const ValueKey('life-next')));
-      expect(find.text(alternate
-          ? 'They want a little time alone. What could you do?'
-          : 'They join your game. How can everyone choose what to play?'),
+      expect(
+          find.text(alternate
+              ? 'They want a little time alone. What could you do?'
+              : 'They join your game. How can everyone choose what to play?'),
           findsOneWidget);
       for (final item in [
         alternate ? LifeItem.givespace : LifeItem.shareidea,
@@ -247,8 +256,10 @@ void main() {
         }
       }
       expect((await repository.evidenceSummary(profile.id)).lifePlay.stars, 7);
-      expect((await repository.evidenceSummary(profile.id)).activities, isEmpty);
-      await tapLife(tester, find.widgetWithText(FilledButton, 'Back to worlds'));
+      expect(
+          (await repository.evidenceSummary(profile.id)).activities, isEmpty);
+      await tapLife(
+          tester, find.widgetWithText(FilledButton, 'Back to worlds'));
       expect(find.text('Flowers planted: 3 of 9'), findsOneWidget);
       expect(find.text('Garden helper'), findsOneWidget);
     }
@@ -291,7 +302,8 @@ void main() {
       }
       await tapLife(tester, map);
       await tapLife(tester, find.byKey(const ValueKey('life-world-kindness')));
-      await tapLife(tester, find.byKey(const ValueKey('life-mission-feelings')));
+      await tapLife(
+          tester, find.byKey(const ValueKey('life-mission-feelings')));
       await tapLife(tester, find.byKey(const ValueKey('life-choice-sad')));
       await tapLife(tester, find.byKey(const ValueKey('life-choice-happy')));
       await tapLife(tester, next);

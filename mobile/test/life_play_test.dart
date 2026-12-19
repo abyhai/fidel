@@ -80,7 +80,11 @@ void main() {
         expect(
           play.steps,
           hasLength(mission.garden != null
-              ? (age == AgeBand.toddler ? 2 : age == AgeBand.preschool ? 3 : 4)
+              ? (age == AgeBand.toddler
+                  ? 2
+                  : age == AgeBand.preschool
+                      ? 3
+                      : 4)
               : mission.meal == null || age == AgeBand.toddler
                   ? 3
                   : age == AgeBand.preschool
@@ -107,15 +111,19 @@ void main() {
                 isNotEmpty);
             expect(step.options.toSet(), hasLength(4));
             void checkScene(LifeStep candidate) {
-              expect(strings.message(candidate.prompt,
-                  candidate.prompt == 'life.kitchen.count'
-                      ? [mission.quantity!.first, mission.quantity!.more]
-                      : const []), isNotEmpty);
+              expect(
+                  strings.message(
+                      candidate.prompt,
+                      candidate.prompt == 'life.kitchen.count'
+                          ? [mission.quantity!.first, mission.quantity!.more]
+                          : const []),
+                  isNotEmpty);
               expect(candidate.options.toSet(), hasLength(4));
               for (final item in candidate.options) {
                 expect(strings.message('life.item.${item.name}'), isNotEmpty);
                 if (candidate.scene != null) {
-                  expect(strings.message(candidate.consequenceKey(item)), isNotEmpty);
+                  expect(strings.message(candidate.consequenceKey(item)),
+                      isNotEmpty);
                 }
               }
               if (candidate.alternative != null) {
@@ -124,6 +132,7 @@ void main() {
                 expect(candidate.accepts(candidate.options[1]), isFalse);
               }
             }
+
             checkScene(step);
             if (step.alternateNext != null) checkScene(step.alternateNext!);
           }
@@ -206,7 +215,8 @@ void main() {
         () => expanded.complete(LifeMissionId.lentilrice, 0), throwsStateError);
   });
 
-  test('kindness v3 retains old-only versions and rejects future IDs in v2', () {
+  test('kindness v3 retains old-only versions and rejects future IDs in v2',
+      () {
     final original = LifePlayRewards.fromJson({
       'version': '2',
       'completed': ['breakfast', 'greetings', 'yogurtbowl'],
@@ -217,15 +227,19 @@ void main() {
     expect(LifePlayRewards.fromJson(expanded.toJson()).completed,
         {...original.completed, LifeMissionId.feelings});
     expect(expanded.complete(LifeMissionId.feelings, 0), same(expanded));
-    expect(() => LifePlayRewards.fromJson({
-      'version': '2', 'completed': ['breakfast', 'feelings'],
-    }), throwsFormatException);
-    expect(() => expanded.complete(LifeMissionId.inclusion, 0),
-        throwsStateError);
+    expect(
+        () => LifePlayRewards.fromJson({
+              'version': '2',
+              'completed': ['breakfast', 'feelings'],
+            }),
+        throwsFormatException);
+    expect(
+        () => expanded.complete(LifeMissionId.inclusion, 0), throwsStateError);
   });
 
   test('an alternative kind choice branches locally, never farms a reward', () {
-    final mission = lifeMissions.firstWhere((m) => m.id == LifeMissionId.inclusion);
+    final mission =
+        lifeMissions.firstWhere((m) => m.id == LifeMissionId.inclusion);
     final play = LifePlaySession(AgeBand.earlyReader);
     expect(play.begin(mission, 5), isFalse);
     expect(play.begin(mission, 6), isTrue);
@@ -258,8 +272,8 @@ void main() {
 
   test('both branching routes retain age-sized choices and complete', () {
     for (final age in [AgeBand.preschool, AgeBand.earlyReader]) {
-      for (final mission in kindnessMissions.where(
-          (m) => m.steps.first.alternateNext != null)) {
+      for (final mission in kindnessMissions
+          .where((m) => m.steps.first.alternateNext != null)) {
         final play = LifePlaySession(age);
         expect(play.begin(mission, 6), isTrue);
         expect(play.choose(mission.id, 0, mission.steps.first.alternative!),
