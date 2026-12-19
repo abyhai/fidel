@@ -33,8 +33,15 @@ completion counts for optional daily goals. Storage maintenance/open/restore
 clears non-current day counts, including after late completion receipts. No
 dated quest list is retained. Lifetime stars, collectibles and badges are
 deterministic views of existing real `completedSessions` totals; there is no
-second reward ledger or child financial data. All summaries cascade on learner
+second assessed reward ledger or child financial data. All summaries cascade on learner
 deletion. Map views/companion reactions never create evidence or transmission.
+Little Life Adventures summary payload 4 adds a bounded set of at most nine
+stable completed mission IDs (one flag per mission), separate from assessed
+Fidel evidence. No timestamps, selections, free text, new personal identifiers
+or detailed life-play history. The flags remain until parent deletion, use
+the existing learner-bound transactions and are included in explicit summary
+backup and restore. Empty flags retain payload version 3; old app versions
+cannot read nonempty version 4 summaries. Database versions are unchanged.
 Do not collect production child data or enable analytics without approved privacy design.
 
 ## Parent-triggered summary backup

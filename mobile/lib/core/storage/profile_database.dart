@@ -3,11 +3,14 @@ import 'dart:convert';
 import '../profiles/learning_archive.dart';
 import '../profiles/child_profile.dart';
 import '../curriculum/fidel_catalog.dart';
+import '../games/life_play.dart';
+import '../games/life_play_rewards.dart';
 import '../progress/mastery.dart';
 import '../progress/learning_report.dart';
 import '../profiles/learning_repository.dart';
 import '../journey/journey_preferences.dart';
 import '../learning/durable_evidence.dart';
+import '../learning/evidence_commit_contract.dart';
 import '../learning/learning_evidence.dart';
 import '../learning/learning_evidence_repository.dart';
 import 'sqlite_learning_evidence.dart';
@@ -18,7 +21,8 @@ final class SqliteProfileRepository
     implements
         LearningRepository,
         LearningEvidenceRepository,
-        LearningArchiveRepository {
+        LearningArchiveRepository,
+        LifePlayRewardRepository {
   SqliteProfileRepository(this._db, {DateTime Function()? clock})
       : _clock = clock ?? (() => DateTime.now().toUtc()) {
     configureSqliteSafety(_db);
@@ -573,6 +577,25 @@ final class SqliteProfileRepository
           next.dueAt?.millisecondsSinceEpoch,
         ]);
   }
+
+  ChildProfile _activeLifePlayProfile(String learnerId) {
+    final profile = _readJourney().activeProfile;
+    if (profile == null || profile.id != learnerId) {
+      throw EvidenceConflict('Life play learner is no longer active');
+    }
+    return profile;
+  }
+
+  @override
+  Future<LifePlayRewardSnapshot> loadLifePlayRewards(String learnerId) async =>
+      _transaction(() =>
+          _evidence!.lifePlaySnapshot(_activeLifePlayProfile(learnerId)));
+
+  @override
+  Future<LifePlayRewardSnapshot> completeLifePlayMission(
+          LifePlayRewardBinding binding, LifeMissionId missionId) async =>
+      _transaction(() => _evidence!.completeLifePlayMission(
+          _activeLifePlayProfile(binding.learnerId), binding, missionId));
 
   @override
   Future<LearnerEvidenceSummary> evidenceSummary(String learnerId) async =>

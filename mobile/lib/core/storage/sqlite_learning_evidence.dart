@@ -3,6 +3,9 @@ import 'dart:math';
 
 import 'package:sqlite3/sqlite3.dart';
 
+import '../games/life_play.dart';
+import '../games/life_play_rewards.dart';
+import '../profiles/child_profile.dart';
 import '../learning/durable_evidence.dart';
 import '../learning/evidence_commit_contract.dart';
 import '../learning/learning_evidence.dart';
@@ -378,6 +381,31 @@ final class SqliteLearningEvidence {
       throw const FormatException('Invalid summary binding');
     }
     return value;
+  }
+
+  LifePlayRewardBinding _lifePlayBinding(ChildProfile profile) => (
+        learnerId: profile.id,
+        databaseNonce: _metadata().databaseNonce,
+        generation: _incarnation(profile.id).generation,
+        ageBand: profile.ageBand,
+      );
+
+  LifePlayRewardSnapshot lifePlaySnapshot(ChildProfile profile) =>
+      summary(profile.id).lifePlaySnapshot(_lifePlayBinding(profile));
+
+  LifePlayRewardSnapshot completeLifePlayMission(ChildProfile profile,
+      LifePlayRewardBinding binding, LifeMissionId missionId) {
+    if (_lifePlayBinding(profile) != binding) {
+      throw EvidenceConflict('Life play learner incarnation changed');
+    }
+    final before = summary(profile.id);
+    final after = before.recordLifePlayMission(missionId);
+    if (!identical(before, after)) {
+      database.execute(
+          'INSERT INTO learning_summaries VALUES (?, ?) ON CONFLICT(profile_id) DO UPDATE SET payload = excluded.payload',
+          [after.learnerId, jsonEncode(after.toJson())]);
+    }
+    return after.lifePlaySnapshot(binding);
   }
 
   EvidenceReduction apply(DurableEvidenceCommand command,

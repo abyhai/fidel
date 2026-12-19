@@ -2479,58 +2479,333 @@
     "am": "አማርኛ",
     "en": "አማርኛ"
   },
-  "privacy.title": {"en":"Local data and privacy","am":"የመሣሪያ መረጃና ግላዊነት","placeholders":[],"review":"draft"},
-  "privacy.records": {"en":"This preview saves a local learner identifier, age group, preferences, completed activities and learning evidence such as target letters, correctness, hints, retries and dates. It does not ask for a child’s name, contact details, birth date, photo or voice recording.","am":"ይህ ቅድመ እይታ የመሣሪያ የተማሪ መለያ፣ የዕድሜ ቡድን፣ ምርጫዎች፣ የተጠናቀቁ እንቅስቃሴዎችና እንደ ግብ ፊደሎች፣ ትክክለኛነት፣ ፍንጮች፣ ዳግም ሙከራዎችና ቀኖች ያሉ የመማር መረጃዎችን ያስቀምጣል። የልጅ ስም፣ የመገናኛ መረጃ፣ የልደት ቀን፣ ፎቶ ወይም የድምፅ ቅጂ አይጠይቅም።","placeholders":[],"review":"draft"},
-  "privacy.retention": {"en":"Detailed sessions and answers expire after 90 days. The app checks expiry when it opens and works with learning records, including after a backup restore. Summary progress stays until you delete the learner; it does not reconstruct expired detailed history.","am":"ዝርዝር ክፍለ ልምምዶችና መልሶች ከ90 ቀናት በኋላ ጊዜያቸው ያልፋል። መተግበሪያው ሲከፈትና ከመማር መዝገቦች ጋር ሲሠራ፣ ቅጂ ከተመለሰ በኋላም፣ ጊዜውን ያረጋግጣል። ተማሪውን እስኪሰርዙ ድረስ አጠቃላይ እድገት ይቆያል፤ ጊዜው ያለፈ ዝርዝር ታሪክን እንደገና አይፈጥርም።","placeholders":[],"review":"draft"},
-  "privacy.backups": {"en":"Learning is saved locally. Native device backups may copy app data to the device owner’s account or cloud under operating-system settings. This app does not provide its own learning-sync service. Browser storage is managed by the browser and may be cleared or evicted.","am":"የመማር መረጃ በመሣሪያው ይቀመጣል። የመሣሪያ ቅጂዎች በስርዓቱ ቅንብሮች መሠረት የመተግበሪያ መረጃን ወደ መሣሪያ ባለቤቱ መለያ ወይም ደመና ሊቀዱ ይችላሉ። መተግበሪያው የራሱ የመማር ማመሳሰል አገልግሎት አያቀርብም። የአሳሽ ማከማቻ በአሳሹ ይተዳደራል፤ ሊጸዳ ወይም ሊወገድ ይችላል።","placeholders":[],"review":"draft"},
-  "privacy.deletion": {"en":"Deleting a learner in Family removes that learner’s local detailed history, progress and achievements. Existing exported copies, clipboard history and operating-system backups must be managed separately. Local deletion cannot erase those older copies.","am":"በቤተሰብ ውስጥ ተማሪን መሰረዝ የዚያን ተማሪ የመሣሪያ ዝርዝር ታሪክ፣ እድገትና ስኬቶች ያስወግዳል። አስቀድመው የተላኩ ቅጂዎች፣ የቅንጥብ ሰሌዳ ታሪክና የስርዓት ቅጂዎች ለየብቻ መተዳደር አለባቸው። የመሣሪያ ስረዛ እነዚያን የቆዩ ቅጂዎች አያጠፋም።","placeholders":[],"review":"draft"},
-  "privacy.exports": {"en":"Summary backups are unencrypted text copied only when you request it. Clipboard history or synchronization may retain copies. Restore replaces local learning data after confirmation and excludes purchases and detailed sessions. Worksheets and lesson-package exports contain public curriculum and reviewer references, not learner history. You choose the system export destination, which may be another app or cloud service.","am":"የማጠቃለያ ቅጂዎች ያልተመሰጠሩ ጽሑፎች ናቸው፤ ሲጠይቁ ብቻ ይቀዳሉ። የቅንጥብ ሰሌዳ ታሪክ ወይም ማመሳሰል ቅጂዎችን ሊያቆይ ይችላል። መልሶ ማግኘት ከማረጋገጫ በኋላ የመሣሪያውን የመማር መረጃ ይተካል፤ ግዢዎችንና ዝርዝር ክፍለ ልምምዶችን አያካትትም። የሥራ ወረቀቶችና የትምህርት ጥቅል ላኪዎች የሕዝብ ሥርዓተ ትምህርትና የገምጋሚ ማጣቀሻዎችን ይይዛሉ፤ የተማሪ ታሪክ አይይዙም። ሌላ መተግበሪያ ወይም ደመና ሊሆን የሚችለውን የስርዓት የመላኪያ መድረሻ እርስዎ ይመርጣሉ።","placeholders":[],"review":"draft"},
-  "privacy.network": {"en":"No ads, analytics or app-operated learning server are configured in this preview. The browser downloads the app and assets from its host; the host, browser and operating system may keep their own request or diagnostic records. Store purchases are unavailable in this preview. Store-data handling will need another review before purchases are enabled.","am":"በዚህ ቅድመ እይታ ማስታወቂያ፣ ትንታኔ ወይም በመተግበሪያው የሚተዳደር የመማር አገልጋይ አልተዋቀረም። አሳሹ መተግበሪያውንና ሀብቶቹን ከአስተናጋጁ ያወርዳል፤ አስተናጋጁ፣ አሳሹና ስርዓቱ የራሳቸውን የጥያቄ ወይም የምርመራ መዝገቦች ሊያቆዩ ይችላሉ። በዚህ ቅድመ እይታ የመደብር ግዢዎች አይገኙም። ግዢዎች ከመከፈታቸው በፊት የመደብር መረጃ አያያዝ ሌላ ግምገማ ይፈልጋል።","placeholders":[],"review":"draft"},
-  "privacy.shared_device": {"en":"The grown-up challenge is not authentication or legal parental consent. Someone else using the device may solve it. Use device passcodes and account settings to manage shared-device access. This page describes the development preview; final privacy disclosures and translations still require professional review.","am":"የአዋቂ ጥያቄ የማንነት ማረጋገጫ ወይም ሕጋዊ የወላጅ ፈቃድ አይደለም። መሣሪያውን የሚጠቀም ሌላ ሰው ሊፈታው ይችላል። የጋራ መሣሪያ አጠቃቀምን ለመቆጣጠር የመሣሪያ የይለፍ ቁጥሮችንና የመለያ ቅንብሮችን ይጠቀሙ። ይህ ገጽ የልማት ቅድመ እይታውን ይገልጻል፤ የመጨረሻ የግላዊነት መግለጫዎችና ትርጉሞች የባለሙያ ግምገማ ገና ይፈልጋሉ።","placeholders":[],"review":"draft"},
-  "purchase.title": {"en":"Lifetime access","am":"የዕድሜ ልክ አገልግሎት","placeholders":[],"review":"draft"},
-  "purchase.model": {"en":"Free sample, one-time lifetime unlock","am":"ነፃ ናሙና፣ አንድ ጊዜ የሚገዛ የዕድሜ ልክ አገልግሎት","placeholders":[],"review":"draft"},
-  "purchase.boundary": {"en":"For grown-ups. No ads or subscriptions. A purchase uses your device’s store account. Restore with the same store account; purchases on different platforms are not automatically linked. Purchases do not move or erase learner history. You can keep using the sample while a purchase is pending or cannot be checked.","am":"ለአዋቂዎች። ማስታወቂያ ወይም ምዝገባ የለም። ግዢ የመሣሪያዎን የመደብር መለያ ይጠቀማል። በዚያው የመደብር መለያ መልሰው ያግኙ፤ በተለያዩ መድረኮች ያሉ ግዢዎች በራስ ሰር አይገናኙም። ግዢዎች የተማሪ ታሪክን አያንቀሳቅሱም ወይም አያጠፉም። ግዢ በመጠባበቅ ላይ ሲሆን ወይም ማረጋገጥ ሳይቻል ናሙናውን መጠቀም ይችላሉ።","placeholders":[],"review":"draft"},
-  "purchase.offer_unavailable": {"en":"No purchase offer is available right now. You can keep learning.","am":"አሁን የግዢ አማራጭ የለም። መማርዎን መቀጠል ይችላሉ።","placeholders":[],"review":"draft"},
-  "purchase.cancelled": {"en":"Purchase cancelled. Your learning history is unchanged.","am":"ግዢው ተሰርዟል። የትምህርት ታሪክዎ አልተቀየረም።","placeholders":[],"review":"draft"},
-  "purchase.pending": {"en":"Waiting for the store to confirm the purchase. You can return later and restore to check again.","am":"መደብሩ ግዢውን እስኪያረጋግጥ እየተጠበቀ ነው። ቆይተው በመመለስ እንደገና ለማረጋገጥ መልሰው ማግኘት ይችላሉ።","placeholders":[],"review":"draft"},
-  "purchase.failed": {"en":"The purchase did not complete. Check the store and try again.","am":"ግዢው አልተጠናቀቀም። መደብሩን አረጋግጠው እንደገና ይሞክሩ።","placeholders":[],"review":"draft"},
-  "purchase.verification_unavailable": {"en":"Purchase access could not be verified. This does not mean that no purchase exists. This check does not change previously verified access. Try restoring again later.","am":"የግዢ አገልግሎትን ማረጋገጥ አልተቻለም። ይህ ግዢ የለም ማለት አይደለም። ይህ ማረጋገጫ ቀድሞ የተረጋገጠውን አገልግሎት አይቀይርም። ቆይተው እንደገና መልሰው ለማግኘት ይሞክሩ።","placeholders":[],"review":"draft"},
-  "purchase.verified": {"en":"Lifetime access verified.","am":"የዕድሜ ልክ አገልግሎት ተረጋግጧል።","placeholders":[],"review":"draft"},
-  "purchase.no_purchase": {"en":"The store confirmed no current lifetime purchase for this account.","am":"መደብሩ ለዚህ መለያ የአሁኑ የዕድሜ ልክ ግዢ እንደሌለ አረጋግጧል።","placeholders":[],"review":"draft"},
-  "purchase.status_unknown": {"en":"Lifetime access has not been verified.","am":"የዕድሜ ልክ አገልግሎት ገና አልተረጋገጠም።","placeholders":[],"review":"draft"},
-  "purchase.status_free": {"en":"Sample access is available.","am":"የናሙና አገልግሎት ይገኛል።","placeholders":[],"review":"draft"},
-  "purchase.status_lifetime": {"en":"Lifetime access is available.","am":"የዕድሜ ልክ አገልግሎት ይገኛል።","placeholders":[],"review":"draft"},
-  "purchase.checking": {"en":"Checking the store","am":"መደብሩን በማረጋገጥ ላይ","placeholders":[],"review":"draft"},
-  "purchase.buy": {"en":"Unlock once for {p0}","am":"ለአንድ ጊዜ በ{p0} ክፈት","placeholders":["p0"],"review":"draft"},
-  "purchase.restore": {"en":"Restore lifetime purchase","am":"የዕድሜ ልክ ግዢን መልሰህ አግኝ","placeholders":[],"review":"draft"},
-  "purchase.refresh": {"en":"Check available offer","am":"ያለውን የግዢ አማራጭ አረጋግጥ","placeholders":[],"review":"draft"},
-  "content.title": {"en":"Lesson packages","am":"የትምህርት ጥቅሎች","placeholders":[],"review":"draft"},
-  "content.review_evidence": {"en":"Reviewer: {p0}\nEvidence: {p1}\nReview date: {p2}","am":"ገምጋሚ፦ {p0}\nማስረጃ፦ {p1}\nየግምገማ ቀን፦ {p2}","placeholders":["p0","p1","p2"],"review":"draft"},
-  "content.active_learner": {"en":"Lessons use the current learner. To practice with another learner, select them in Family first.","am":"ትምህርቶች የአሁኑን ተማሪ ይጠቀማሉ። ከሌላ ተማሪ ጋር ለመለማመድ መጀመሪያ በቤተሰብ ውስጥ ይምረጡት።","placeholders":[],"review":"draft"},
-  "content.boundary": {"en":"For grown-ups: import a package from a trusted maintainer. Review records are supplied by its author. This version supports reviewed visual matching lessons. Packages contain curriculum and reviewer references, not learner history. Exports use your chosen device destination.","am":"ለአዋቂዎች፦ ከሚታመን አዘጋጅ የትምህርት ጥቅል ያስገቡ። የግምገማ መረጃውን አዘጋጁ ያቀርባል። ይህ እትም የተገመገሙ የምስል ማዛመድ ትምህርቶችን ይደግፋል። ጥቅሎች የትምህርትና የገምጋሚ ማጣቀሻዎችን ይይዛሉ፤ የተማሪ ታሪክ አይይዙም። የሚላኩ ቅጂዎች የመረጡትን የመሣሪያ መድረሻ ይጠቀማሉ።","placeholders":[],"review":"draft"},
-  "content.confirm_body": {"en":"Change the lesson package on this device? Learner history stays saved. An activity already running keeps its current targets.","am":"በዚህ መሣሪያ ላይ ያለውን የትምህርት ጥቅል ይቀይሩ? የተማሪ ታሪክ ተቀምጦ ይቆያል። እየተካሄደ ያለ እንቅስቃሴ የአሁኑን ግቦች ይጠብቃል።","placeholders":[],"review":"draft"},
-  "content.cancel": {"en":"Cancel","am":"ይቅር","placeholders":[],"review":"draft"},
-  "content.confirm": {"en":"Confirm","am":"አረጋግጥ","placeholders":[],"review":"draft"},
-  "content.failed": {"en":"The package could not be loaded or changed. The saved content was preserved. Check the package review, version and supported lesson type, then retry.","am":"ጥቅሉን መክፈት ወይም መቀየር አልተቻለም። የተቀመጠው ይዘት ተጠብቋል። ግምገማውን፣ እትሙንና የሚደገፈውን የትምህርት ዓይነት አረጋግጠው ደግመው ይሞክሩ።","placeholders":[],"review":"draft"},
-  "content.invalid": {"en":"This is not a valid lesson package. Nothing was installed.","am":"ይህ ትክክለኛ የትምህርት ጥቅል አይደለም። ምንም አልተጫነም።","placeholders":[],"review":"draft"},
-  "content.activate": {"en":"Use this reviewed package","am":"ይህን የተገመገመ ጥቅል ተጠቀም","placeholders":[],"review":"draft"},
-  "content.rollback": {"en":"Return to previous package","am":"ወደ ቀድሞው ጥቅል ተመለስ","placeholders":[],"review":"draft"},
-  "content.saved": {"en":"Lesson package saved on this device.","am":"የትምህርት ጥቅሉ በዚህ መሣሪያ ተቀምጧል።","placeholders":[],"review":"draft"},
-  "content.exported": {"en":"Package exported.","am":"ጥቅሉ ተልኳል።","placeholders":[],"review":"draft"},
-  "content.export_cancelled": {"en":"Package export was cancelled or unavailable.","am":"ጥቅሉን መላክ ተሰርዟል ወይም አልተቻለም።","placeholders":[],"review":"draft"},
-  "content.retry": {"en":"Retry package storage","am":"የጥቅል ማከማቻውን እንደገና ሞክር","placeholders":[],"review":"draft"},
-  "content.recovered": {"en":"A saved package needs attention. A valid previous package or bundled content is being used.","am":"የተቀመጠ ጥቅል ማስተካከያ ይፈልጋል። ትክክለኛው የቀድሞ ጥቅል ወይም የመተግበሪያው ይዘት እየተጠቀመ ነው።","placeholders":[],"review":"draft"},
-  "content.bundled": {"en":"Using bundled reference content.","am":"የመተግበሪያውን የማጣቀሻ ይዘት እየተጠቀመ ነው።","placeholders":[],"review":"draft"},
-  "content.active": {"en":"Active package: {p0}, version {p1}","am":"በአገልግሎት ላይ ያለ ጥቅል፦ {p0}፣ እትም {p1}","placeholders":["p0","p1"],"review":"draft"},
-  "content.export": {"en":"Export package","am":"ጥቅል ላክ","placeholders":[],"review":"draft"},
-  "content.paste": {"en":"Paste package from clipboard","am":"ጥቅል ከቅንጥብ ሰሌዳ ለጥፍ","placeholders":[],"review":"draft"},
-  "content.input": {"en":"Package text","am":"የጥቅል ጽሑፍ","placeholders":[],"review":"draft"},
-  "content.preview": {"en":"Preview package","am":"ጥቅሉን ቀድመህ ተመልከት","placeholders":[],"review":"draft"},
-  "content.preview_summary": {"en":"{p0}, version {p1}: {p2} records","am":"{p0}፣ እትም {p1}፦ {p2} መዝገቦች","placeholders":["p0","p1","p2"],"review":"draft"},
-  "content.review_draft": {"en":"Draft: review is still needed.","am":"ረቂቅ፦ ግምገማ ገና ያስፈልጋል።","placeholders":[],"review":"draft"},
-  "content.review_approved": {"en":"The author supplied review evidence. Check its source before use.","am":"አዘጋጁ የግምገማ ማስረጃ አቅርቧል። ከመጠቀምዎ በፊት ምንጩን ያረጋግጡ።","placeholders":[],"review":"draft"},
-  "content.review_rejected": {"en":"Rejected: this package cannot be used.","am":"ውድቅ፦ ይህን ጥቅል መጠቀም አይቻልም።","placeholders":[],"review":"draft"},
-  "content.lesson_start": {"en":"Practice lesson: {p0}","am":"ትምህርቱን ተለማመድ፦ {p0}","placeholders":["p0"],"review":"draft"},
+  "privacy.title": {
+    "en": "Local data and privacy",
+    "am": "የመሣሪያ መረጃና ግላዊነት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "privacy.records": {
+    "en": "This preview saves a local learner identifier, age group, preferences, completed activities and learning evidence such as target letters, correctness, hints, retries and dates. It does not ask for a child’s name, contact details, birth date, photo or voice recording.",
+    "am": "ይህ ቅድመ እይታ የመሣሪያ የተማሪ መለያ፣ የዕድሜ ቡድን፣ ምርጫዎች፣ የተጠናቀቁ እንቅስቃሴዎችና እንደ ግብ ፊደሎች፣ ትክክለኛነት፣ ፍንጮች፣ ዳግም ሙከራዎችና ቀኖች ያሉ የመማር መረጃዎችን ያስቀምጣል። የልጅ ስም፣ የመገናኛ መረጃ፣ የልደት ቀን፣ ፎቶ ወይም የድምፅ ቅጂ አይጠይቅም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "privacy.retention": {
+    "en": "Detailed sessions and answers expire after 90 days. The app checks expiry when it opens and works with learning records, including after a backup restore. Summary progress stays until you delete the learner; it does not reconstruct expired detailed history.",
+    "am": "ዝርዝር ክፍለ ልምምዶችና መልሶች ከ90 ቀናት በኋላ ጊዜያቸው ያልፋል። መተግበሪያው ሲከፈትና ከመማር መዝገቦች ጋር ሲሠራ፣ ቅጂ ከተመለሰ በኋላም፣ ጊዜውን ያረጋግጣል። ተማሪውን እስኪሰርዙ ድረስ አጠቃላይ እድገት ይቆያል፤ ጊዜው ያለፈ ዝርዝር ታሪክን እንደገና አይፈጥርም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "privacy.backups": {
+    "en": "Learning is saved locally. Native device backups may copy app data to the device owner’s account or cloud under operating-system settings. This app does not provide its own learning-sync service. Browser storage is managed by the browser and may be cleared or evicted.",
+    "am": "የመማር መረጃ በመሣሪያው ይቀመጣል። የመሣሪያ ቅጂዎች በስርዓቱ ቅንብሮች መሠረት የመተግበሪያ መረጃን ወደ መሣሪያ ባለቤቱ መለያ ወይም ደመና ሊቀዱ ይችላሉ። መተግበሪያው የራሱ የመማር ማመሳሰል አገልግሎት አያቀርብም። የአሳሽ ማከማቻ በአሳሹ ይተዳደራል፤ ሊጸዳ ወይም ሊወገድ ይችላል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "privacy.deletion": {
+    "en": "Deleting a learner in Family removes that learner’s local detailed history, progress and achievements. Existing exported copies, clipboard history and operating-system backups must be managed separately. Local deletion cannot erase those older copies.",
+    "am": "በቤተሰብ ውስጥ ተማሪን መሰረዝ የዚያን ተማሪ የመሣሪያ ዝርዝር ታሪክ፣ እድገትና ስኬቶች ያስወግዳል። አስቀድመው የተላኩ ቅጂዎች፣ የቅንጥብ ሰሌዳ ታሪክና የስርዓት ቅጂዎች ለየብቻ መተዳደር አለባቸው። የመሣሪያ ስረዛ እነዚያን የቆዩ ቅጂዎች አያጠፋም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "privacy.exports": {
+    "en": "Summary backups are unencrypted text copied only when you request it. Clipboard history or synchronization may retain copies. Restore replaces local learning data after confirmation and excludes purchases and detailed sessions. Worksheets and lesson-package exports contain public curriculum and reviewer references, not learner history. You choose the system export destination, which may be another app or cloud service.",
+    "am": "የማጠቃለያ ቅጂዎች ያልተመሰጠሩ ጽሑፎች ናቸው፤ ሲጠይቁ ብቻ ይቀዳሉ። የቅንጥብ ሰሌዳ ታሪክ ወይም ማመሳሰል ቅጂዎችን ሊያቆይ ይችላል። መልሶ ማግኘት ከማረጋገጫ በኋላ የመሣሪያውን የመማር መረጃ ይተካል፤ ግዢዎችንና ዝርዝር ክፍለ ልምምዶችን አያካትትም። የሥራ ወረቀቶችና የትምህርት ጥቅል ላኪዎች የሕዝብ ሥርዓተ ትምህርትና የገምጋሚ ማጣቀሻዎችን ይይዛሉ፤ የተማሪ ታሪክ አይይዙም። ሌላ መተግበሪያ ወይም ደመና ሊሆን የሚችለውን የስርዓት የመላኪያ መድረሻ እርስዎ ይመርጣሉ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "privacy.network": {
+    "en": "No ads, analytics or app-operated learning server are configured in this preview. The browser downloads the app and assets from its host; the host, browser and operating system may keep their own request or diagnostic records. Store purchases are unavailable in this preview. Store-data handling will need another review before purchases are enabled.",
+    "am": "በዚህ ቅድመ እይታ ማስታወቂያ፣ ትንታኔ ወይም በመተግበሪያው የሚተዳደር የመማር አገልጋይ አልተዋቀረም። አሳሹ መተግበሪያውንና ሀብቶቹን ከአስተናጋጁ ያወርዳል፤ አስተናጋጁ፣ አሳሹና ስርዓቱ የራሳቸውን የጥያቄ ወይም የምርመራ መዝገቦች ሊያቆዩ ይችላሉ። በዚህ ቅድመ እይታ የመደብር ግዢዎች አይገኙም። ግዢዎች ከመከፈታቸው በፊት የመደብር መረጃ አያያዝ ሌላ ግምገማ ይፈልጋል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "privacy.shared_device": {
+    "en": "The grown-up challenge is not authentication or legal parental consent. Someone else using the device may solve it. Use device passcodes and account settings to manage shared-device access. This page describes the development preview; final privacy disclosures and translations still require professional review.",
+    "am": "የአዋቂ ጥያቄ የማንነት ማረጋገጫ ወይም ሕጋዊ የወላጅ ፈቃድ አይደለም። መሣሪያውን የሚጠቀም ሌላ ሰው ሊፈታው ይችላል። የጋራ መሣሪያ አጠቃቀምን ለመቆጣጠር የመሣሪያ የይለፍ ቁጥሮችንና የመለያ ቅንብሮችን ይጠቀሙ። ይህ ገጽ የልማት ቅድመ እይታውን ይገልጻል፤ የመጨረሻ የግላዊነት መግለጫዎችና ትርጉሞች የባለሙያ ግምገማ ገና ይፈልጋሉ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "purchase.title": {
+    "en": "Lifetime access",
+    "am": "የዕድሜ ልክ አገልግሎት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "purchase.model": {
+    "en": "Free sample, one-time lifetime unlock",
+    "am": "ነፃ ናሙና፣ አንድ ጊዜ የሚገዛ የዕድሜ ልክ አገልግሎት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "purchase.boundary": {
+    "en": "For grown-ups. No ads or subscriptions. A purchase uses your device’s store account. Restore with the same store account; purchases on different platforms are not automatically linked. Purchases do not move or erase learner history. You can keep using the sample while a purchase is pending or cannot be checked.",
+    "am": "ለአዋቂዎች። ማስታወቂያ ወይም ምዝገባ የለም። ግዢ የመሣሪያዎን የመደብር መለያ ይጠቀማል። በዚያው የመደብር መለያ መልሰው ያግኙ፤ በተለያዩ መድረኮች ያሉ ግዢዎች በራስ ሰር አይገናኙም። ግዢዎች የተማሪ ታሪክን አያንቀሳቅሱም ወይም አያጠፉም። ግዢ በመጠባበቅ ላይ ሲሆን ወይም ማረጋገጥ ሳይቻል ናሙናውን መጠቀም ይችላሉ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "purchase.offer_unavailable": {
+    "en": "No purchase offer is available right now. You can keep learning.",
+    "am": "አሁን የግዢ አማራጭ የለም። መማርዎን መቀጠል ይችላሉ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "purchase.cancelled": {
+    "en": "Purchase cancelled. Your learning history is unchanged.",
+    "am": "ግዢው ተሰርዟል። የትምህርት ታሪክዎ አልተቀየረም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "purchase.pending": {
+    "en": "Waiting for the store to confirm the purchase. You can return later and restore to check again.",
+    "am": "መደብሩ ግዢውን እስኪያረጋግጥ እየተጠበቀ ነው። ቆይተው በመመለስ እንደገና ለማረጋገጥ መልሰው ማግኘት ይችላሉ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "purchase.failed": {
+    "en": "The purchase did not complete. Check the store and try again.",
+    "am": "ግዢው አልተጠናቀቀም። መደብሩን አረጋግጠው እንደገና ይሞክሩ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "purchase.verification_unavailable": {
+    "en": "Purchase access could not be verified. This does not mean that no purchase exists. This check does not change previously verified access. Try restoring again later.",
+    "am": "የግዢ አገልግሎትን ማረጋገጥ አልተቻለም። ይህ ግዢ የለም ማለት አይደለም። ይህ ማረጋገጫ ቀድሞ የተረጋገጠውን አገልግሎት አይቀይርም። ቆይተው እንደገና መልሰው ለማግኘት ይሞክሩ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "purchase.verified": {
+    "en": "Lifetime access verified.",
+    "am": "የዕድሜ ልክ አገልግሎት ተረጋግጧል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "purchase.no_purchase": {
+    "en": "The store confirmed no current lifetime purchase for this account.",
+    "am": "መደብሩ ለዚህ መለያ የአሁኑ የዕድሜ ልክ ግዢ እንደሌለ አረጋግጧል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "purchase.status_unknown": {
+    "en": "Lifetime access has not been verified.",
+    "am": "የዕድሜ ልክ አገልግሎት ገና አልተረጋገጠም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "purchase.status_free": {
+    "en": "Sample access is available.",
+    "am": "የናሙና አገልግሎት ይገኛል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "purchase.status_lifetime": {
+    "en": "Lifetime access is available.",
+    "am": "የዕድሜ ልክ አገልግሎት ይገኛል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "purchase.checking": {
+    "en": "Checking the store",
+    "am": "መደብሩን በማረጋገጥ ላይ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "purchase.buy": {
+    "en": "Unlock once for {p0}",
+    "am": "ለአንድ ጊዜ በ{p0} ክፈት",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "purchase.restore": {
+    "en": "Restore lifetime purchase",
+    "am": "የዕድሜ ልክ ግዢን መልሰህ አግኝ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "purchase.refresh": {
+    "en": "Check available offer",
+    "am": "ያለውን የግዢ አማራጭ አረጋግጥ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.title": {
+    "en": "Lesson packages",
+    "am": "የትምህርት ጥቅሎች",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.review_evidence": {
+    "en": "Reviewer: {p0}\nEvidence: {p1}\nReview date: {p2}",
+    "am": "ገምጋሚ፦ {p0}\nማስረጃ፦ {p1}\nየግምገማ ቀን፦ {p2}",
+    "placeholders": [
+      "p0",
+      "p1",
+      "p2"
+    ],
+    "review": "draft"
+  },
+  "content.active_learner": {
+    "en": "Lessons use the current learner. To practice with another learner, select them in Family first.",
+    "am": "ትምህርቶች የአሁኑን ተማሪ ይጠቀማሉ። ከሌላ ተማሪ ጋር ለመለማመድ መጀመሪያ በቤተሰብ ውስጥ ይምረጡት።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.boundary": {
+    "en": "For grown-ups: import a package from a trusted maintainer. Review records are supplied by its author. This version supports reviewed visual matching lessons. Packages contain curriculum and reviewer references, not learner history. Exports use your chosen device destination.",
+    "am": "ለአዋቂዎች፦ ከሚታመን አዘጋጅ የትምህርት ጥቅል ያስገቡ። የግምገማ መረጃውን አዘጋጁ ያቀርባል። ይህ እትም የተገመገሙ የምስል ማዛመድ ትምህርቶችን ይደግፋል። ጥቅሎች የትምህርትና የገምጋሚ ማጣቀሻዎችን ይይዛሉ፤ የተማሪ ታሪክ አይይዙም። የሚላኩ ቅጂዎች የመረጡትን የመሣሪያ መድረሻ ይጠቀማሉ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.confirm_body": {
+    "en": "Change the lesson package on this device? Learner history stays saved. An activity already running keeps its current targets.",
+    "am": "በዚህ መሣሪያ ላይ ያለውን የትምህርት ጥቅል ይቀይሩ? የተማሪ ታሪክ ተቀምጦ ይቆያል። እየተካሄደ ያለ እንቅስቃሴ የአሁኑን ግቦች ይጠብቃል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.cancel": {
+    "en": "Cancel",
+    "am": "ይቅር",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.confirm": {
+    "en": "Confirm",
+    "am": "አረጋግጥ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.failed": {
+    "en": "The package could not be loaded or changed. The saved content was preserved. Check the package review, version and supported lesson type, then retry.",
+    "am": "ጥቅሉን መክፈት ወይም መቀየር አልተቻለም። የተቀመጠው ይዘት ተጠብቋል። ግምገማውን፣ እትሙንና የሚደገፈውን የትምህርት ዓይነት አረጋግጠው ደግመው ይሞክሩ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.invalid": {
+    "en": "This is not a valid lesson package. Nothing was installed.",
+    "am": "ይህ ትክክለኛ የትምህርት ጥቅል አይደለም። ምንም አልተጫነም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.activate": {
+    "en": "Use this reviewed package",
+    "am": "ይህን የተገመገመ ጥቅል ተጠቀም",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.rollback": {
+    "en": "Return to previous package",
+    "am": "ወደ ቀድሞው ጥቅል ተመለስ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.saved": {
+    "en": "Lesson package saved on this device.",
+    "am": "የትምህርት ጥቅሉ በዚህ መሣሪያ ተቀምጧል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.exported": {
+    "en": "Package exported.",
+    "am": "ጥቅሉ ተልኳል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.export_cancelled": {
+    "en": "Package export was cancelled or unavailable.",
+    "am": "ጥቅሉን መላክ ተሰርዟል ወይም አልተቻለም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.retry": {
+    "en": "Retry package storage",
+    "am": "የጥቅል ማከማቻውን እንደገና ሞክር",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.recovered": {
+    "en": "A saved package needs attention. A valid previous package or bundled content is being used.",
+    "am": "የተቀመጠ ጥቅል ማስተካከያ ይፈልጋል። ትክክለኛው የቀድሞ ጥቅል ወይም የመተግበሪያው ይዘት እየተጠቀመ ነው።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.bundled": {
+    "en": "Using bundled reference content.",
+    "am": "የመተግበሪያውን የማጣቀሻ ይዘት እየተጠቀመ ነው።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.active": {
+    "en": "Active package: {p0}, version {p1}",
+    "am": "በአገልግሎት ላይ ያለ ጥቅል፦ {p0}፣ እትም {p1}",
+    "placeholders": [
+      "p0",
+      "p1"
+    ],
+    "review": "draft"
+  },
+  "content.export": {
+    "en": "Export package",
+    "am": "ጥቅል ላክ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.paste": {
+    "en": "Paste package from clipboard",
+    "am": "ጥቅል ከቅንጥብ ሰሌዳ ለጥፍ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.input": {
+    "en": "Package text",
+    "am": "የጥቅል ጽሑፍ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.preview": {
+    "en": "Preview package",
+    "am": "ጥቅሉን ቀድመህ ተመልከት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.preview_summary": {
+    "en": "{p0}, version {p1}: {p2} records",
+    "am": "{p0}፣ እትም {p1}፦ {p2} መዝገቦች",
+    "placeholders": [
+      "p0",
+      "p1",
+      "p2"
+    ],
+    "review": "draft"
+  },
+  "content.review_draft": {
+    "en": "Draft: review is still needed.",
+    "am": "ረቂቅ፦ ግምገማ ገና ያስፈልጋል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.review_approved": {
+    "en": "The author supplied review evidence. Check its source before use.",
+    "am": "አዘጋጁ የግምገማ ማስረጃ አቅርቧል። ከመጠቀምዎ በፊት ምንጩን ያረጋግጡ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.review_rejected": {
+    "en": "Rejected: this package cannot be used.",
+    "am": "ውድቅ፦ ይህን ጥቅል መጠቀም አይቻልም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.lesson_start": {
+    "en": "Practice lesson: {p0}",
+    "am": "ትምህርቱን ተለማመድ፦ {p0}",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
   "worksheet.document_title": {
     "review": "draft",
     "placeholders": [],
@@ -2568,11 +2843,11 @@
     "review": "draft"
   },
   "life.play_stars": {
-    "en": "Play stars this visit: {p0}",
+    "en": "Saved play stars: {p0}",
     "placeholders": [
       "p0"
     ],
-    "am": "በዚህ ጉብኝት የጨዋታ ኮከቦች፦ {p0}",
+    "am": "የተቀመጡ የጨዋታ ኮከቦች፦ {p0}",
     "review": "draft"
   },
   "life.saved_stars": {
@@ -2584,15 +2859,15 @@
     "review": "draft"
   },
   "life.stars_unavailable": {
-    "en": "Saved stars are unavailable. You can still play.",
+    "en": "Saved stars could not be loaded. Try again.",
     "placeholders": [],
-    "am": "የተቀመጡ ኮከቦች አልተገኙም። አሁንም መጫወት ትችላለህ።",
+    "am": "የተቀመጡ ኮከቦች መጫን አልተቻለም። እንደገና ሞክር።",
     "review": "draft"
   },
   "life.reward_rule": {
-    "en": "One play star per mission. Play stars reset when you leave this adventure. Together with saved stars, 3 open level 2 and 6 open level 3.",
+    "en": "One saved play star per mission. Together with saved Fidel stars, 3 open level 2 and 6 open level 3.",
     "placeholders": [],
-    "am": "በእያንዳንዱ ተልዕኮ አንድ የጨዋታ ኮከብ። ከጀብዱው ስትወጣ የጨዋታ ኮከቦች ይጠፋሉ። ከተቀመጡት ኮከቦች ጋር 3 ደረጃ 2ን፣ 6 ደረጃ 3ን ይከፍታሉ።",
+    "am": "በእያንዳንዱ ተልዕኮ አንድ የተቀመጠ የጨዋታ ኮከብ። ከተቀመጡ የፊደል ኮከቦች ጋር 3 ደረጃ 2ን፣ 6 ደረጃ 3ን ይከፍታሉ።",
     "review": "draft"
   },
   "life.learner_changed": {
@@ -3167,6 +3442,24 @@
     "en": "Share your name",
     "placeholders": [],
     "am": "ስምህን ንገር",
+    "review": "draft"
+  },
+  "life.retry_storage": {
+    "en": "Try again",
+    "placeholders": [],
+    "am": "እንደገና ሞክር",
+    "review": "draft"
+  },
+  "life.save_failed": {
+    "en": "Your mission is finished, but the star has not been saved. Try again.",
+    "placeholders": [],
+    "am": "ተልዕኮህ ተጠናቋል፣ ግን ኮከብህ ገና አልተቀመጠም። እንደገና ሞክር።",
+    "review": "draft"
+  },
+  "life.saving_star": {
+    "en": "Saving your star…",
+    "placeholders": [],
+    "am": "ኮከብህን በማስቀመጥ ላይ…",
     "review": "draft"
   }
 }

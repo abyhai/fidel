@@ -19,6 +19,10 @@ void main() {
     supportsReopen: true,
     createFixture: _createFixture,
   );
+  registerLifePlayRewardsContract(
+    backend: 'IndexedDB',
+    createFixture: _createFixture,
+  );
   registerJourneyPreferencesContract(
     backend: 'IndexedDB',
     supportsReopen: true,

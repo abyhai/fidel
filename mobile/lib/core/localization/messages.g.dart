@@ -200,11 +200,7 @@ const fidelMessages = <String, (String, String, int)>{
     0
   ),
   "life.pick": ("Choose one.", "አንዱን ምረጥ።", 0),
-  "life.play_stars": (
-    "Play stars this visit: {p0}",
-    "በዚህ ጉብኝት የጨዋታ ኮከቦች፦ {p0}",
-    1
-  ),
+  "life.play_stars": ("Saved play stars: {p0}", "የተቀመጡ የጨዋታ ኮከቦች፦ {p0}", 1),
   "life.result.breakfast": (
     "Banana porridge! Meal idea: a grown-up cooks oats in water until soft, then stirs in mashed banana.",
     "የሙዝ ገንፎ! የምግብ ሐሳብ፦ አዋቂ አጃን በውሃ እስኪለሰልስ ያብስል፣ የተፈጨ ሙዝም ይጨምር።",
@@ -251,9 +247,15 @@ const fidelMessages = <String, (String, String, int)>{
     0
   ),
   "life.retry": ("Good try! Look again.", "ጥሩ ሙከራ! እንደገና ተመልከት።", 0),
+  "life.retry_storage": ("Try again", "እንደገና ሞክር", 0),
   "life.reward_rule": (
-    "One play star per mission. Play stars reset when you leave this adventure. Together with saved stars, 3 open level 2 and 6 open level 3.",
-    "በእያንዳንዱ ተልዕኮ አንድ የጨዋታ ኮከብ። ከጀብዱው ስትወጣ የጨዋታ ኮከቦች ይጠፋሉ። ከተቀመጡት ኮከቦች ጋር 3 ደረጃ 2ን፣ 6 ደረጃ 3ን ይከፍታሉ።",
+    "One saved play star per mission. Together with saved Fidel stars, 3 open level 2 and 6 open level 3.",
+    "በእያንዳንዱ ተልዕኮ አንድ የተቀመጠ የጨዋታ ኮከብ። ከተቀመጡ የፊደል ኮከቦች ጋር 3 ደረጃ 2ን፣ 6 ደረጃ 3ን ይከፍታሉ።",
+    0
+  ),
+  "life.save_failed": (
+    "Your mission is finished, but the star has not been saved. Try again.",
+    "ተልዕኮህ ተጠናቋል፣ ግን ኮከብህ ገና አልተቀመጠም። እንደገና ሞክር።",
     0
   ),
   "life.saved_stars": (
@@ -261,14 +263,15 @@ const fidelMessages = <String, (String, String, int)>{
     "የተቀመጡ የፊደል ጀብዱ ኮከቦች፦ {p0}",
     1
   ),
+  "life.saving_star": ("Saving your star…", "ኮከብህን በማስቀመጥ ላይ…", 0),
   "life.star_earned": (
     "Star earned! Play again anytime.",
     "ኮከብ አግኝተሃል! በማንኛውም ጊዜ እንደገና ተጫወት።",
     0
   ),
   "life.stars_unavailable": (
-    "Saved stars are unavailable. You can still play.",
-    "የተቀመጡ ኮከቦች አልተገኙም። አሁንም መጫወት ትችላለህ።",
+    "Saved stars could not be loaded. Try again.",
+    "የተቀመጡ ኮከቦች መጫን አልተቻለም። እንደገና ሞክር።",
     0
   ),
   "life.step_count": ("Step {p0} of {p1}", "ደረጃ {p0} ከ{p1}", 2),

@@ -254,8 +254,8 @@ const lifeMissions = [
 
 enum LifeFeedback { ready, retry, correct }
 
-/// A route-local journey. Existing durable adventure stars can unlock tiers,
-/// but these exploratory stars never create assessed Fidel evidence.
+/// Route-local challenge state. Stars reflect only acknowledged saved
+/// completions, never a final answer awaiting a storage commit.
 final class LifePlaySession {
   LifePlaySession(this.ageBand);
   final AgeBand ageBand;
@@ -274,7 +274,14 @@ final class LifePlaySession {
       };
   LifeStep? get step => mission?.steps[stepIndex];
   bool unlocked(LifeMission entry, int savedStars) =>
+      _completed.contains(entry.id) ||
       stars + savedStars >= entry.requiredStars;
+
+  void acceptSavedCompletions(Iterable<LifeMissionId> completed) {
+    _completed
+      ..clear()
+      ..addAll(completed);
+  }
 
   bool begin(LifeMission entry, int savedStars) {
     if (!unlocked(entry, savedStars)) return false;
@@ -310,7 +317,6 @@ final class LifePlaySession {
     if (feedback == LifeFeedback.correct &&
         stepIndex + 1 == mission!.steps.length) {
       finished = true;
-      _completed.add(expected);
     }
     return true;
   }

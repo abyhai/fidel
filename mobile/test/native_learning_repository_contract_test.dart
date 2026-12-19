@@ -41,6 +41,10 @@ void main() {
     supportsReopen: true,
     createFixture: createFixture,
   );
+  registerLifePlayRewardsContract(
+    backend: 'SQLite file',
+    createFixture: createFixture,
+  );
   registerJourneyPreferencesContract(
     backend: 'SQLite file',
     supportsReopen: true,
