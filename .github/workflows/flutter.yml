@@ -41,12 +41,6 @@ jobs:
           retention-days: 14
       - run: flutter pub get --enforce-lockfile
       - run: dart format --output=none --set-exit-if-changed lib test tool integration_test
-        id: format
-      - if: ${{ failure() && steps.format.conclusion == 'failure' }}
-        name: Report required formatting changes
-        run: |
-          dart format lib test tool integration_test
-          git diff -- lib test tool integration_test
       - run: flutter analyze
       - run: flutter test
       - name: Capture kitchen academy review screens

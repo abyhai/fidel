@@ -51,7 +51,8 @@ void main() {
       final profile =
           ChildProfile(id: 'capture-chef', ageBand: AgeBand.earlyReader);
       await repository.completeSetup(InitialJourneySetup(
-          profile: profile, language: amharic ? AppLanguage.am : AppLanguage.en));
+          profile: profile,
+          language: amharic ? AppLanguage.am : AppLanguage.en));
       final key = GlobalKey();
       await tester.pumpWidget(RepaintBoundary(
           key: key,
