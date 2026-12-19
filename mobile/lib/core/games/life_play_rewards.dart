@@ -14,7 +14,18 @@ const _originalMissions = {
   LifeMissionId.safety,
 };
 
+const _kitchenMissions = {
+  ..._originalMissions,
+  LifeMissionId.yogurtbowl,
+  LifeMissionId.avocadotoast,
+  LifeMissionId.pastalunch,
+  LifeMissionId.chickpealunch,
+  LifeMissionId.potatopeas,
+  LifeMissionId.lentilrice,
+};
+
 /// Version 1 retains the original nine IDs; version 2 adds the kitchen pack.
+/// Version 3 adds the six kindness scenes.
 /// No answers, dates, history, profile names or assessed skills are stored here.
 final class LifePlayRewards {
   LifePlayRewards([Iterable<LifeMissionId> completed = const []])
@@ -37,7 +48,11 @@ final class LifePlayRewards {
   }
 
   Map<String, Object> toJson() => {
-        'version': completed.every(_originalMissions.contains) ? '1' : '2',
+        'version': completed.every(_originalMissions.contains)
+            ? '1'
+            : completed.every(_kitchenMissions.contains)
+                ? '2'
+                : '3',
         'completed': [
           for (final id in LifeMissionId.values)
             if (completed.contains(id)) id.name,
@@ -47,22 +62,23 @@ final class LifePlayRewards {
   factory LifePlayRewards.fromJson(Map<String, Object?> json) {
     final values = json['completed'];
     final version = json['version'];
+    final allowed = switch (version) {
+      '1' => _originalMissions,
+      '2' => _kitchenMissions,
+      '3' => LifeMissionId.values.toSet(),
+      _ => null,
+    };
     if (json.length != 2 ||
-        (version != '1' && version != '2') ||
+        allowed == null ||
         values is! List ||
-        values.length >
-            (version == '1'
-                ? _originalMissions.length
-                : LifeMissionId.values.length)) {
+        values.length > allowed.length) {
       throw const FormatException('Unsupported life play rewards');
     }
     final ids = <LifeMissionId>{};
     for (final value in values) {
       final id =
           LifeMissionId.values.where((id) => id.name == value).firstOrNull;
-      if (id == null ||
-          (version == '1' && !_originalMissions.contains(id)) ||
-          !ids.add(id)) {
+      if (id == null || !allowed.contains(id) || !ids.add(id)) {
         throw const FormatException('Unknown or duplicate life play mission');
       }
     }

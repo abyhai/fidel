@@ -82,10 +82,48 @@ and ordering, valid/invalid v1/v2 flags, unlock thresholds/replay, SQLite and
 IndexedDB reopen/backup restore, gated recipe UI, and large-text narrow layout.
 Exact-head CI, screenshots/device and family playtest remain acceptance gates.
 
+## Kindness Garden expansion
+
+Reviewed main `8c4b1e2fb2568c664c40f664b6cf739c4e8a1eeb` (merged PR #68).
+Tera now has nine missions, including the original greetings, sharing and empathy
+missions. Six new illustrated, bilingual mini-scenarios are:
+
+| Tier | New activities | Learning objective |
+| --- | --- | --- |
+| 1 | Feelings flowers; Tidy-up picnic | Naming stated feelings, calming down, putting toys/books away and routines |
+| 2 | One swing, two friends; My space, your space | Fair turns, permission, respecting no, trusted adult help |
+| 3 | Room for a new friend; Make it right | Invitation without pressure, friendship boundaries, apologizing, repairing and listening |
+
+The new stories have 2/3/4 prompts for ages 2–3/4–5/6–7, respectively.
+Toddlers receive a picture model and two choices; older children get guided
+options and contextual dilemmas. More than one appropriate response is accepted
+when authored. Choosing a different helpful response in the swing and inclusion
+scenarios changes the next prompt and explains the outcome. No points are lost
+for retrying, and feelings are not judged as good or bad. Children may decline
+a hug, say no to peer pressure, decline to lend a special possession, and seek
+trusted adult help. Choices are pretend practice, not a social-skills assessment.
+Original offline garden artwork, nine flowers and 3/6/9 distinct completion
+milestones use the existing acknowledged reward flags.
+
+Nested reward version 3 adds exactly six new stable IDs, for a maximum of 21.
+Version 1 still allows only the original nine IDs; version 2 still allows
+only the original plus six kitchen IDs. Old-only sets serialize to v1 or v2.
+The outer summary version, database and backup formats stay unchanged. An
+app reading only v1/v2 cannot read a new v3 set; avoid downgrading after earning
+a new garden flag. Responses, branch, hints and emotion choices remain route-local
+and are never persisted or sent. Draft English/Amharic content requires native-
+speaker, educator, developmental and family review. This is not a counseling,
+diagnostic, parenting or assessment tool. No recorded narration is introduced.
+
+Tests cover all ages, bilingual branch consequences, safe alternative routes,
+v1/v2/v3 validation, backup/reopen, isolation, replay, real widget branch flow,
+large text, and bundled-font captures. Exact-head CI and device/human review
+remain acceptance gates.
+
 ### Rewards and boundaries
 
 One unique mission completion earns one durable, learner-specific play star
-(maximum fifteen across the original and kitchen packs). The repository acknowledges the save
+(maximum twenty-one across the original, kitchen and kindness packs). The repository acknowledges the save
 before the UI celebrates or increments the balance. A failed save is visible
 and retryable; retries and replay cannot grant duplicates. Levels 2 and 3
 open at combined saved Fidel adventure and play totals of 3 and 6. Previously
@@ -128,7 +166,7 @@ Future slices must keep IDs stable and advance the ledger version before adding 
    engine, actual dish illustrations, breakfast/lunch/dinner collections with
    parent-only recipe details, adult supervision and allergy review. No nutrition
    prescriptions or unsafe cookware tasks. Add reviewed bilingual vocabulary.
-3. **Kindness & daily-living:** original illustrated branching mini-scenes with
+3. **Kindness & daily-living (implemented; exact-head and human acceptance pending):** original illustrated branching mini-scenes with
    meaningful consequences, support multiple appropriate choices when applicable,
    avoid shaming or forced sharing, introduce emotion vocabulary and explain why.
 4. **Technology makers:** interactive drag/tap assembly of computer parts with

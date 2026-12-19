@@ -16,6 +16,7 @@ import '../../core/localization/fidel_strings.dart';
 import '../../core/profiles/child_profile.dart';
 import '../../core/storage/profile_providers.dart';
 import 'life_food_art.dart';
+import 'life_kindness_art.dart';
 
 /// Saves participation flags, never assessed answers or mastery.
 class LifePlayScreen extends ConsumerStatefulWidget {
@@ -271,6 +272,17 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
             for (final mission in lifeMissions.where((m) => m.meal == meal))
               _missionTile(mission, savedStars, busy),
           ],
+        ] else if (selectedWorld == LifeWorld.kindness) ...[
+          const SizedBox(height: 12),
+          _gardenProgress(),
+          for (var level = 1; level <= 3; level++) ...[
+            const SizedBox(height: 20),
+            Text(tr('life.garden.level$level'),
+                style: Theme.of(context).textTheme.titleLarge),
+            for (final mission in lifeMissions.where(
+                (m) => m.world == LifeWorld.kindness && m.level == level))
+              _missionTile(mission, savedStars, busy),
+          ],
         ] else ...[
           for (final mission
               in lifeMissions.where((m) => m.world == selectedWorld))
@@ -313,6 +325,38 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
     );
   }
 
+  Widget _gardenProgress() {
+    final count = play.gardenFlowers;
+    final badge = count >= 9
+        ? 'life.garden.full'
+        : count >= 6
+            ? 'life.garden.grove'
+            : count >= 3
+                ? 'life.garden.bloom'
+                : 'life.garden.seedling';
+    return Card(
+      color: FidelColors.mint,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(tr('life.garden.title'),
+                style: Theme.of(context).textTheme.titleLarge),
+            Text(tr(badge)),
+            const SizedBox(height: 8),
+            Text(tr('life.garden.flowers', [count, 9]),
+                key: const ValueKey('life-garden-progress')),
+            const SizedBox(height: 8),
+            LifeGardenFlowers(count: count),
+            const SizedBox(height: 8),
+            Text(tr('life.garden.milestones')),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _missionTile(LifeMission mission, int savedStars, bool busy) =>
       Padding(
         padding: const EdgeInsets.only(top: 8),
@@ -320,9 +364,11 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
           color: _worldColor(mission.world),
           child: ListTile(
             key: ValueKey('life-mission-${mission.id.name}'),
-            leading: mission.meal == null
-                ? Icon(_worldIcon(mission.world), size: 32)
-                : _itemArt(mission.steps.first.correct, 42),
+            leading: mission.garden != null
+                ? Icon(kindnessThemeIcon(mission.garden!), size: 32)
+                : mission.meal == null
+                    ? Icon(_worldIcon(mission.world), size: 32)
+                    : _itemArt(mission.steps.first.correct, 42),
             title: Text(tr(mission.titleKey)),
             subtitle: Text(play.completed.contains(mission.id)
                 ? tr('life.star_earned')
@@ -398,6 +444,7 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
       Align(
         alignment: Alignment.centerLeft,
         child: TextButton.icon(
+          key: const ValueKey('life-map'),
           onPressed: busy || (play.finished && !acknowledged)
               ? null
               : () => act(play.backToMap),
@@ -426,15 +473,28 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
             child: Padding(
               padding: const EdgeInsets.all(20),
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  MascotImage(mascot: _friend(mission.world), size: 100),
+                  Center(
+                      child: MascotImage(
+                          mascot: _friend(mission.world), size: 100)),
                   Text(tr('life.completed'),
+                      textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.titleLarge),
                   if (mission.world == LifeWorld.kitchen) _ingredients(mission),
-                  if (mission.id == LifeMissionId.robot) _robotBoard(3),
+                  if (mission.id == LifeMissionId.robot)
+                    Center(child: _robotBoard(3)),
                   if (mission.world != LifeWorld.kitchen &&
                       mission.id != LifeMissionId.robot)
                     Icon(_worldIcon(mission.world), size: 64),
+                  if (mission.garden != null) ...[
+                    Center(
+                        child: KindnessSceneArt(
+                            theme: mission.garden!,
+                            feedback: LifeFeedback.correct)),
+                    if (play.lastChoice != null)
+                      _consequence(step, play.lastChoice!),
+                  ],
                   Text(tr(mission.resultKey), textAlign: TextAlign.center),
                   if (mission.world == LifeWorld.kitchen) ...[
                     const SizedBox(height: 12),
@@ -474,12 +534,23 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
                         : tr(step.prompt),
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.titleLarge),
+                if (step.scene != null)
+                  KindnessSceneArt(
+                    theme: step.scene!,
+                    feedback: play.feedback,
+                    feeling: step.scene == KindnessTheme.feelings
+                        ? step.correct
+                        : null,
+                  ),
                 if (mission.world == LifeWorld.kitchen) _ingredients(mission),
                 if (counting) _countPieces(mission.quantity!),
                 if (mission.id == LifeMissionId.robot)
                   _robotBoard(index + (correct ? 1 : 0)),
-                if (play.hinted || widget.profile.ageBand == AgeBand.toddler)
+                if (play.hinted ||
+                    widget.profile.ageBand == AgeBand.toddler) ...[
+                  if (step.scene != null) Text(tr('life.garden.model')),
                   _picture(step.correct),
+                ],
               ],
             ),
           ),
@@ -519,6 +590,8 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
             LifeFeedback.correct => 'life.correct',
           })),
         ),
+        if (step.scene != null && play.lastChoice != null)
+          _consequence(step, play.lastChoice!),
         if (correct)
           FilledButton(
             key: const ValueKey('life-next'),
@@ -533,6 +606,19 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
       ],
     ];
   }
+
+  Widget _consequence(LifeStep step, LifeItem choice) => Semantics(
+        liveRegion: true,
+        child: Card(
+          key: const ValueKey('life-kindness-consequence'),
+          color: FidelColors.mint,
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Text(tr(step.consequenceKey(choice)),
+                textAlign: TextAlign.center),
+          ),
+        ),
+      );
 
   Widget _picture(LifeItem item) => Padding(
         padding: const EdgeInsets.all(8),
@@ -721,4 +807,24 @@ IconData _itemIcon(LifeItem item) => switch (item) {
       LifeItem.number3 => Icons.looks_3,
       LifeItem.number4 => Icons.looks_4,
       LifeItem.number5 => Icons.looks_5,
+      LifeItem.happy => Icons.sentiment_very_satisfied,
+      LifeItem.sad => Icons.sentiment_very_dissatisfied,
+      LifeItem.worried => Icons.sentiment_neutral,
+      LifeItem.angry => Icons.sentiment_dissatisfied,
+      LifeItem.breathe => Icons.air,
+      LifeItem.invite => Icons.person_add_alt_1,
+      LifeItem.playnearby => Icons.sports_soccer,
+      LifeItem.askfirst => Icons.question_answer,
+      LifeItem.sayno => Icons.pan_tool,
+      LifeItem.takebreak => Icons.self_improvement,
+      LifeItem.rebuild => Icons.construction,
+      LifeItem.askturn => Icons.sync_alt,
+      LifeItem.choosetoy => Icons.toys,
+      LifeItem.shareidea => Icons.lightbulb,
+      LifeItem.givespace => Icons.social_distance,
+      LifeItem.checkin => Icons.chat_bubble_outline,
+      LifeItem.askhelp => Icons.volunteer_activism,
+      LifeItem.floor => Icons.horizontal_rule,
+      LifeItem.shelf => Icons.menu_book,
+      LifeItem.basket => Icons.shopping_basket,
     };

@@ -2479,58 +2479,333 @@
     "am": "አማርኛ",
     "en": "አማርኛ"
   },
-  "privacy.title": {"en":"Local data and privacy","am":"የመሣሪያ መረጃና ግላዊነት","placeholders":[],"review":"draft"},
-  "privacy.records": {"en":"This preview saves a local learner identifier, age group, preferences, completed activities and learning evidence such as target letters, correctness, hints, retries and dates. It does not ask for a child’s name, contact details, birth date, photo or voice recording.","am":"ይህ ቅድመ እይታ የመሣሪያ የተማሪ መለያ፣ የዕድሜ ቡድን፣ ምርጫዎች፣ የተጠናቀቁ እንቅስቃሴዎችና እንደ ግብ ፊደሎች፣ ትክክለኛነት፣ ፍንጮች፣ ዳግም ሙከራዎችና ቀኖች ያሉ የመማር መረጃዎችን ያስቀምጣል። የልጅ ስም፣ የመገናኛ መረጃ፣ የልደት ቀን፣ ፎቶ ወይም የድምፅ ቅጂ አይጠይቅም።","placeholders":[],"review":"draft"},
-  "privacy.retention": {"en":"Detailed sessions and answers expire after 90 days. The app checks expiry when it opens and works with learning records, including after a backup restore. Summary progress stays until you delete the learner; it does not reconstruct expired detailed history.","am":"ዝርዝር ክፍለ ልምምዶችና መልሶች ከ90 ቀናት በኋላ ጊዜያቸው ያልፋል። መተግበሪያው ሲከፈትና ከመማር መዝገቦች ጋር ሲሠራ፣ ቅጂ ከተመለሰ በኋላም፣ ጊዜውን ያረጋግጣል። ተማሪውን እስኪሰርዙ ድረስ አጠቃላይ እድገት ይቆያል፤ ጊዜው ያለፈ ዝርዝር ታሪክን እንደገና አይፈጥርም።","placeholders":[],"review":"draft"},
-  "privacy.backups": {"en":"Learning is saved locally. Native device backups may copy app data to the device owner’s account or cloud under operating-system settings. This app does not provide its own learning-sync service. Browser storage is managed by the browser and may be cleared or evicted.","am":"የመማር መረጃ በመሣሪያው ይቀመጣል። የመሣሪያ ቅጂዎች በስርዓቱ ቅንብሮች መሠረት የመተግበሪያ መረጃን ወደ መሣሪያ ባለቤቱ መለያ ወይም ደመና ሊቀዱ ይችላሉ። መተግበሪያው የራሱ የመማር ማመሳሰል አገልግሎት አያቀርብም። የአሳሽ ማከማቻ በአሳሹ ይተዳደራል፤ ሊጸዳ ወይም ሊወገድ ይችላል።","placeholders":[],"review":"draft"},
-  "privacy.deletion": {"en":"Deleting a learner in Family removes that learner’s local detailed history, progress and achievements. Existing exported copies, clipboard history and operating-system backups must be managed separately. Local deletion cannot erase those older copies.","am":"በቤተሰብ ውስጥ ተማሪን መሰረዝ የዚያን ተማሪ የመሣሪያ ዝርዝር ታሪክ፣ እድገትና ስኬቶች ያስወግዳል። አስቀድመው የተላኩ ቅጂዎች፣ የቅንጥብ ሰሌዳ ታሪክና የስርዓት ቅጂዎች ለየብቻ መተዳደር አለባቸው። የመሣሪያ ስረዛ እነዚያን የቆዩ ቅጂዎች አያጠፋም።","placeholders":[],"review":"draft"},
-  "privacy.exports": {"en":"Summary backups are unencrypted text copied only when you request it. Clipboard history or synchronization may retain copies. Restore replaces local learning data after confirmation and excludes purchases and detailed sessions. Worksheets and lesson-package exports contain public curriculum and reviewer references, not learner history. You choose the system export destination, which may be another app or cloud service.","am":"የማጠቃለያ ቅጂዎች ያልተመሰጠሩ ጽሑፎች ናቸው፤ ሲጠይቁ ብቻ ይቀዳሉ። የቅንጥብ ሰሌዳ ታሪክ ወይም ማመሳሰል ቅጂዎችን ሊያቆይ ይችላል። መልሶ ማግኘት ከማረጋገጫ በኋላ የመሣሪያውን የመማር መረጃ ይተካል፤ ግዢዎችንና ዝርዝር ክፍለ ልምምዶችን አያካትትም። የሥራ ወረቀቶችና የትምህርት ጥቅል ላኪዎች የሕዝብ ሥርዓተ ትምህርትና የገምጋሚ ማጣቀሻዎችን ይይዛሉ፤ የተማሪ ታሪክ አይይዙም። ሌላ መተግበሪያ ወይም ደመና ሊሆን የሚችለውን የስርዓት የመላኪያ መድረሻ እርስዎ ይመርጣሉ።","placeholders":[],"review":"draft"},
-  "privacy.network": {"en":"No ads, analytics or app-operated learning server are configured in this preview. The browser downloads the app and assets from its host; the host, browser and operating system may keep their own request or diagnostic records. Store purchases are unavailable in this preview. Store-data handling will need another review before purchases are enabled.","am":"በዚህ ቅድመ እይታ ማስታወቂያ፣ ትንታኔ ወይም በመተግበሪያው የሚተዳደር የመማር አገልጋይ አልተዋቀረም። አሳሹ መተግበሪያውንና ሀብቶቹን ከአስተናጋጁ ያወርዳል፤ አስተናጋጁ፣ አሳሹና ስርዓቱ የራሳቸውን የጥያቄ ወይም የምርመራ መዝገቦች ሊያቆዩ ይችላሉ። በዚህ ቅድመ እይታ የመደብር ግዢዎች አይገኙም። ግዢዎች ከመከፈታቸው በፊት የመደብር መረጃ አያያዝ ሌላ ግምገማ ይፈልጋል።","placeholders":[],"review":"draft"},
-  "privacy.shared_device": {"en":"The grown-up challenge is not authentication or legal parental consent. Someone else using the device may solve it. Use device passcodes and account settings to manage shared-device access. This page describes the development preview; final privacy disclosures and translations still require professional review.","am":"የአዋቂ ጥያቄ የማንነት ማረጋገጫ ወይም ሕጋዊ የወላጅ ፈቃድ አይደለም። መሣሪያውን የሚጠቀም ሌላ ሰው ሊፈታው ይችላል። የጋራ መሣሪያ አጠቃቀምን ለመቆጣጠር የመሣሪያ የይለፍ ቁጥሮችንና የመለያ ቅንብሮችን ይጠቀሙ። ይህ ገጽ የልማት ቅድመ እይታውን ይገልጻል፤ የመጨረሻ የግላዊነት መግለጫዎችና ትርጉሞች የባለሙያ ግምገማ ገና ይፈልጋሉ።","placeholders":[],"review":"draft"},
-  "purchase.title": {"en":"Lifetime access","am":"የዕድሜ ልክ አገልግሎት","placeholders":[],"review":"draft"},
-  "purchase.model": {"en":"Free sample, one-time lifetime unlock","am":"ነፃ ናሙና፣ አንድ ጊዜ የሚገዛ የዕድሜ ልክ አገልግሎት","placeholders":[],"review":"draft"},
-  "purchase.boundary": {"en":"For grown-ups. No ads or subscriptions. A purchase uses your device’s store account. Restore with the same store account; purchases on different platforms are not automatically linked. Purchases do not move or erase learner history. You can keep using the sample while a purchase is pending or cannot be checked.","am":"ለአዋቂዎች። ማስታወቂያ ወይም ምዝገባ የለም። ግዢ የመሣሪያዎን የመደብር መለያ ይጠቀማል። በዚያው የመደብር መለያ መልሰው ያግኙ፤ በተለያዩ መድረኮች ያሉ ግዢዎች በራስ ሰር አይገናኙም። ግዢዎች የተማሪ ታሪክን አያንቀሳቅሱም ወይም አያጠፉም። ግዢ በመጠባበቅ ላይ ሲሆን ወይም ማረጋገጥ ሳይቻል ናሙናውን መጠቀም ይችላሉ።","placeholders":[],"review":"draft"},
-  "purchase.offer_unavailable": {"en":"No purchase offer is available right now. You can keep learning.","am":"አሁን የግዢ አማራጭ የለም። መማርዎን መቀጠል ይችላሉ።","placeholders":[],"review":"draft"},
-  "purchase.cancelled": {"en":"Purchase cancelled. Your learning history is unchanged.","am":"ግዢው ተሰርዟል። የትምህርት ታሪክዎ አልተቀየረም።","placeholders":[],"review":"draft"},
-  "purchase.pending": {"en":"Waiting for the store to confirm the purchase. You can return later and restore to check again.","am":"መደብሩ ግዢውን እስኪያረጋግጥ እየተጠበቀ ነው። ቆይተው በመመለስ እንደገና ለማረጋገጥ መልሰው ማግኘት ይችላሉ።","placeholders":[],"review":"draft"},
-  "purchase.failed": {"en":"The purchase did not complete. Check the store and try again.","am":"ግዢው አልተጠናቀቀም። መደብሩን አረጋግጠው እንደገና ይሞክሩ።","placeholders":[],"review":"draft"},
-  "purchase.verification_unavailable": {"en":"Purchase access could not be verified. This does not mean that no purchase exists. This check does not change previously verified access. Try restoring again later.","am":"የግዢ አገልግሎትን ማረጋገጥ አልተቻለም። ይህ ግዢ የለም ማለት አይደለም። ይህ ማረጋገጫ ቀድሞ የተረጋገጠውን አገልግሎት አይቀይርም። ቆይተው እንደገና መልሰው ለማግኘት ይሞክሩ።","placeholders":[],"review":"draft"},
-  "purchase.verified": {"en":"Lifetime access verified.","am":"የዕድሜ ልክ አገልግሎት ተረጋግጧል።","placeholders":[],"review":"draft"},
-  "purchase.no_purchase": {"en":"The store confirmed no current lifetime purchase for this account.","am":"መደብሩ ለዚህ መለያ የአሁኑ የዕድሜ ልክ ግዢ እንደሌለ አረጋግጧል።","placeholders":[],"review":"draft"},
-  "purchase.status_unknown": {"en":"Lifetime access has not been verified.","am":"የዕድሜ ልክ አገልግሎት ገና አልተረጋገጠም።","placeholders":[],"review":"draft"},
-  "purchase.status_free": {"en":"Sample access is available.","am":"የናሙና አገልግሎት ይገኛል።","placeholders":[],"review":"draft"},
-  "purchase.status_lifetime": {"en":"Lifetime access is available.","am":"የዕድሜ ልክ አገልግሎት ይገኛል።","placeholders":[],"review":"draft"},
-  "purchase.checking": {"en":"Checking the store","am":"መደብሩን በማረጋገጥ ላይ","placeholders":[],"review":"draft"},
-  "purchase.buy": {"en":"Unlock once for {p0}","am":"ለአንድ ጊዜ በ{p0} ክፈት","placeholders":["p0"],"review":"draft"},
-  "purchase.restore": {"en":"Restore lifetime purchase","am":"የዕድሜ ልክ ግዢን መልሰህ አግኝ","placeholders":[],"review":"draft"},
-  "purchase.refresh": {"en":"Check available offer","am":"ያለውን የግዢ አማራጭ አረጋግጥ","placeholders":[],"review":"draft"},
-  "content.title": {"en":"Lesson packages","am":"የትምህርት ጥቅሎች","placeholders":[],"review":"draft"},
-  "content.review_evidence": {"en":"Reviewer: {p0}\nEvidence: {p1}\nReview date: {p2}","am":"ገምጋሚ፦ {p0}\nማስረጃ፦ {p1}\nየግምገማ ቀን፦ {p2}","placeholders":["p0","p1","p2"],"review":"draft"},
-  "content.active_learner": {"en":"Lessons use the current learner. To practice with another learner, select them in Family first.","am":"ትምህርቶች የአሁኑን ተማሪ ይጠቀማሉ። ከሌላ ተማሪ ጋር ለመለማመድ መጀመሪያ በቤተሰብ ውስጥ ይምረጡት።","placeholders":[],"review":"draft"},
-  "content.boundary": {"en":"For grown-ups: import a package from a trusted maintainer. Review records are supplied by its author. This version supports reviewed visual matching lessons. Packages contain curriculum and reviewer references, not learner history. Exports use your chosen device destination.","am":"ለአዋቂዎች፦ ከሚታመን አዘጋጅ የትምህርት ጥቅል ያስገቡ። የግምገማ መረጃውን አዘጋጁ ያቀርባል። ይህ እትም የተገመገሙ የምስል ማዛመድ ትምህርቶችን ይደግፋል። ጥቅሎች የትምህርትና የገምጋሚ ማጣቀሻዎችን ይይዛሉ፤ የተማሪ ታሪክ አይይዙም። የሚላኩ ቅጂዎች የመረጡትን የመሣሪያ መድረሻ ይጠቀማሉ።","placeholders":[],"review":"draft"},
-  "content.confirm_body": {"en":"Change the lesson package on this device? Learner history stays saved. An activity already running keeps its current targets.","am":"በዚህ መሣሪያ ላይ ያለውን የትምህርት ጥቅል ይቀይሩ? የተማሪ ታሪክ ተቀምጦ ይቆያል። እየተካሄደ ያለ እንቅስቃሴ የአሁኑን ግቦች ይጠብቃል።","placeholders":[],"review":"draft"},
-  "content.cancel": {"en":"Cancel","am":"ይቅር","placeholders":[],"review":"draft"},
-  "content.confirm": {"en":"Confirm","am":"አረጋግጥ","placeholders":[],"review":"draft"},
-  "content.failed": {"en":"The package could not be loaded or changed. The saved content was preserved. Check the package review, version and supported lesson type, then retry.","am":"ጥቅሉን መክፈት ወይም መቀየር አልተቻለም። የተቀመጠው ይዘት ተጠብቋል። ግምገማውን፣ እትሙንና የሚደገፈውን የትምህርት ዓይነት አረጋግጠው ደግመው ይሞክሩ።","placeholders":[],"review":"draft"},
-  "content.invalid": {"en":"This is not a valid lesson package. Nothing was installed.","am":"ይህ ትክክለኛ የትምህርት ጥቅል አይደለም። ምንም አልተጫነም።","placeholders":[],"review":"draft"},
-  "content.activate": {"en":"Use this reviewed package","am":"ይህን የተገመገመ ጥቅል ተጠቀም","placeholders":[],"review":"draft"},
-  "content.rollback": {"en":"Return to previous package","am":"ወደ ቀድሞው ጥቅል ተመለስ","placeholders":[],"review":"draft"},
-  "content.saved": {"en":"Lesson package saved on this device.","am":"የትምህርት ጥቅሉ በዚህ መሣሪያ ተቀምጧል።","placeholders":[],"review":"draft"},
-  "content.exported": {"en":"Package exported.","am":"ጥቅሉ ተልኳል።","placeholders":[],"review":"draft"},
-  "content.export_cancelled": {"en":"Package export was cancelled or unavailable.","am":"ጥቅሉን መላክ ተሰርዟል ወይም አልተቻለም።","placeholders":[],"review":"draft"},
-  "content.retry": {"en":"Retry package storage","am":"የጥቅል ማከማቻውን እንደገና ሞክር","placeholders":[],"review":"draft"},
-  "content.recovered": {"en":"A saved package needs attention. A valid previous package or bundled content is being used.","am":"የተቀመጠ ጥቅል ማስተካከያ ይፈልጋል። ትክክለኛው የቀድሞ ጥቅል ወይም የመተግበሪያው ይዘት እየተጠቀመ ነው።","placeholders":[],"review":"draft"},
-  "content.bundled": {"en":"Using bundled reference content.","am":"የመተግበሪያውን የማጣቀሻ ይዘት እየተጠቀመ ነው።","placeholders":[],"review":"draft"},
-  "content.active": {"en":"Active package: {p0}, version {p1}","am":"በአገልግሎት ላይ ያለ ጥቅል፦ {p0}፣ እትም {p1}","placeholders":["p0","p1"],"review":"draft"},
-  "content.export": {"en":"Export package","am":"ጥቅል ላክ","placeholders":[],"review":"draft"},
-  "content.paste": {"en":"Paste package from clipboard","am":"ጥቅል ከቅንጥብ ሰሌዳ ለጥፍ","placeholders":[],"review":"draft"},
-  "content.input": {"en":"Package text","am":"የጥቅል ጽሑፍ","placeholders":[],"review":"draft"},
-  "content.preview": {"en":"Preview package","am":"ጥቅሉን ቀድመህ ተመልከት","placeholders":[],"review":"draft"},
-  "content.preview_summary": {"en":"{p0}, version {p1}: {p2} records","am":"{p0}፣ እትም {p1}፦ {p2} መዝገቦች","placeholders":["p0","p1","p2"],"review":"draft"},
-  "content.review_draft": {"en":"Draft: review is still needed.","am":"ረቂቅ፦ ግምገማ ገና ያስፈልጋል።","placeholders":[],"review":"draft"},
-  "content.review_approved": {"en":"The author supplied review evidence. Check its source before use.","am":"አዘጋጁ የግምገማ ማስረጃ አቅርቧል። ከመጠቀምዎ በፊት ምንጩን ያረጋግጡ።","placeholders":[],"review":"draft"},
-  "content.review_rejected": {"en":"Rejected: this package cannot be used.","am":"ውድቅ፦ ይህን ጥቅል መጠቀም አይቻልም።","placeholders":[],"review":"draft"},
-  "content.lesson_start": {"en":"Practice lesson: {p0}","am":"ትምህርቱን ተለማመድ፦ {p0}","placeholders":["p0"],"review":"draft"},
+  "privacy.title": {
+    "en": "Local data and privacy",
+    "am": "የመሣሪያ መረጃና ግላዊነት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "privacy.records": {
+    "en": "This preview saves a local learner identifier, age group, preferences, completed activities and learning evidence such as target letters, correctness, hints, retries and dates. It does not ask for a child’s name, contact details, birth date, photo or voice recording.",
+    "am": "ይህ ቅድመ እይታ የመሣሪያ የተማሪ መለያ፣ የዕድሜ ቡድን፣ ምርጫዎች፣ የተጠናቀቁ እንቅስቃሴዎችና እንደ ግብ ፊደሎች፣ ትክክለኛነት፣ ፍንጮች፣ ዳግም ሙከራዎችና ቀኖች ያሉ የመማር መረጃዎችን ያስቀምጣል። የልጅ ስም፣ የመገናኛ መረጃ፣ የልደት ቀን፣ ፎቶ ወይም የድምፅ ቅጂ አይጠይቅም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "privacy.retention": {
+    "en": "Detailed sessions and answers expire after 90 days. The app checks expiry when it opens and works with learning records, including after a backup restore. Summary progress stays until you delete the learner; it does not reconstruct expired detailed history.",
+    "am": "ዝርዝር ክፍለ ልምምዶችና መልሶች ከ90 ቀናት በኋላ ጊዜያቸው ያልፋል። መተግበሪያው ሲከፈትና ከመማር መዝገቦች ጋር ሲሠራ፣ ቅጂ ከተመለሰ በኋላም፣ ጊዜውን ያረጋግጣል። ተማሪውን እስኪሰርዙ ድረስ አጠቃላይ እድገት ይቆያል፤ ጊዜው ያለፈ ዝርዝር ታሪክን እንደገና አይፈጥርም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "privacy.backups": {
+    "en": "Learning is saved locally. Native device backups may copy app data to the device owner’s account or cloud under operating-system settings. This app does not provide its own learning-sync service. Browser storage is managed by the browser and may be cleared or evicted.",
+    "am": "የመማር መረጃ በመሣሪያው ይቀመጣል። የመሣሪያ ቅጂዎች በስርዓቱ ቅንብሮች መሠረት የመተግበሪያ መረጃን ወደ መሣሪያ ባለቤቱ መለያ ወይም ደመና ሊቀዱ ይችላሉ። መተግበሪያው የራሱ የመማር ማመሳሰል አገልግሎት አያቀርብም። የአሳሽ ማከማቻ በአሳሹ ይተዳደራል፤ ሊጸዳ ወይም ሊወገድ ይችላል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "privacy.deletion": {
+    "en": "Deleting a learner in Family removes that learner’s local detailed history, progress and achievements. Existing exported copies, clipboard history and operating-system backups must be managed separately. Local deletion cannot erase those older copies.",
+    "am": "በቤተሰብ ውስጥ ተማሪን መሰረዝ የዚያን ተማሪ የመሣሪያ ዝርዝር ታሪክ፣ እድገትና ስኬቶች ያስወግዳል። አስቀድመው የተላኩ ቅጂዎች፣ የቅንጥብ ሰሌዳ ታሪክና የስርዓት ቅጂዎች ለየብቻ መተዳደር አለባቸው። የመሣሪያ ስረዛ እነዚያን የቆዩ ቅጂዎች አያጠፋም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "privacy.exports": {
+    "en": "Summary backups are unencrypted text copied only when you request it. Clipboard history or synchronization may retain copies. Restore replaces local learning data after confirmation and excludes purchases and detailed sessions. Worksheets and lesson-package exports contain public curriculum and reviewer references, not learner history. You choose the system export destination, which may be another app or cloud service.",
+    "am": "የማጠቃለያ ቅጂዎች ያልተመሰጠሩ ጽሑፎች ናቸው፤ ሲጠይቁ ብቻ ይቀዳሉ። የቅንጥብ ሰሌዳ ታሪክ ወይም ማመሳሰል ቅጂዎችን ሊያቆይ ይችላል። መልሶ ማግኘት ከማረጋገጫ በኋላ የመሣሪያውን የመማር መረጃ ይተካል፤ ግዢዎችንና ዝርዝር ክፍለ ልምምዶችን አያካትትም። የሥራ ወረቀቶችና የትምህርት ጥቅል ላኪዎች የሕዝብ ሥርዓተ ትምህርትና የገምጋሚ ማጣቀሻዎችን ይይዛሉ፤ የተማሪ ታሪክ አይይዙም። ሌላ መተግበሪያ ወይም ደመና ሊሆን የሚችለውን የስርዓት የመላኪያ መድረሻ እርስዎ ይመርጣሉ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "privacy.network": {
+    "en": "No ads, analytics or app-operated learning server are configured in this preview. The browser downloads the app and assets from its host; the host, browser and operating system may keep their own request or diagnostic records. Store purchases are unavailable in this preview. Store-data handling will need another review before purchases are enabled.",
+    "am": "በዚህ ቅድመ እይታ ማስታወቂያ፣ ትንታኔ ወይም በመተግበሪያው የሚተዳደር የመማር አገልጋይ አልተዋቀረም። አሳሹ መተግበሪያውንና ሀብቶቹን ከአስተናጋጁ ያወርዳል፤ አስተናጋጁ፣ አሳሹና ስርዓቱ የራሳቸውን የጥያቄ ወይም የምርመራ መዝገቦች ሊያቆዩ ይችላሉ። በዚህ ቅድመ እይታ የመደብር ግዢዎች አይገኙም። ግዢዎች ከመከፈታቸው በፊት የመደብር መረጃ አያያዝ ሌላ ግምገማ ይፈልጋል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "privacy.shared_device": {
+    "en": "The grown-up challenge is not authentication or legal parental consent. Someone else using the device may solve it. Use device passcodes and account settings to manage shared-device access. This page describes the development preview; final privacy disclosures and translations still require professional review.",
+    "am": "የአዋቂ ጥያቄ የማንነት ማረጋገጫ ወይም ሕጋዊ የወላጅ ፈቃድ አይደለም። መሣሪያውን የሚጠቀም ሌላ ሰው ሊፈታው ይችላል። የጋራ መሣሪያ አጠቃቀምን ለመቆጣጠር የመሣሪያ የይለፍ ቁጥሮችንና የመለያ ቅንብሮችን ይጠቀሙ። ይህ ገጽ የልማት ቅድመ እይታውን ይገልጻል፤ የመጨረሻ የግላዊነት መግለጫዎችና ትርጉሞች የባለሙያ ግምገማ ገና ይፈልጋሉ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "purchase.title": {
+    "en": "Lifetime access",
+    "am": "የዕድሜ ልክ አገልግሎት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "purchase.model": {
+    "en": "Free sample, one-time lifetime unlock",
+    "am": "ነፃ ናሙና፣ አንድ ጊዜ የሚገዛ የዕድሜ ልክ አገልግሎት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "purchase.boundary": {
+    "en": "For grown-ups. No ads or subscriptions. A purchase uses your device’s store account. Restore with the same store account; purchases on different platforms are not automatically linked. Purchases do not move or erase learner history. You can keep using the sample while a purchase is pending or cannot be checked.",
+    "am": "ለአዋቂዎች። ማስታወቂያ ወይም ምዝገባ የለም። ግዢ የመሣሪያዎን የመደብር መለያ ይጠቀማል። በዚያው የመደብር መለያ መልሰው ያግኙ፤ በተለያዩ መድረኮች ያሉ ግዢዎች በራስ ሰር አይገናኙም። ግዢዎች የተማሪ ታሪክን አያንቀሳቅሱም ወይም አያጠፉም። ግዢ በመጠባበቅ ላይ ሲሆን ወይም ማረጋገጥ ሳይቻል ናሙናውን መጠቀም ይችላሉ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "purchase.offer_unavailable": {
+    "en": "No purchase offer is available right now. You can keep learning.",
+    "am": "አሁን የግዢ አማራጭ የለም። መማርዎን መቀጠል ይችላሉ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "purchase.cancelled": {
+    "en": "Purchase cancelled. Your learning history is unchanged.",
+    "am": "ግዢው ተሰርዟል። የትምህርት ታሪክዎ አልተቀየረም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "purchase.pending": {
+    "en": "Waiting for the store to confirm the purchase. You can return later and restore to check again.",
+    "am": "መደብሩ ግዢውን እስኪያረጋግጥ እየተጠበቀ ነው። ቆይተው በመመለስ እንደገና ለማረጋገጥ መልሰው ማግኘት ይችላሉ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "purchase.failed": {
+    "en": "The purchase did not complete. Check the store and try again.",
+    "am": "ግዢው አልተጠናቀቀም። መደብሩን አረጋግጠው እንደገና ይሞክሩ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "purchase.verification_unavailable": {
+    "en": "Purchase access could not be verified. This does not mean that no purchase exists. This check does not change previously verified access. Try restoring again later.",
+    "am": "የግዢ አገልግሎትን ማረጋገጥ አልተቻለም። ይህ ግዢ የለም ማለት አይደለም። ይህ ማረጋገጫ ቀድሞ የተረጋገጠውን አገልግሎት አይቀይርም። ቆይተው እንደገና መልሰው ለማግኘት ይሞክሩ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "purchase.verified": {
+    "en": "Lifetime access verified.",
+    "am": "የዕድሜ ልክ አገልግሎት ተረጋግጧል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "purchase.no_purchase": {
+    "en": "The store confirmed no current lifetime purchase for this account.",
+    "am": "መደብሩ ለዚህ መለያ የአሁኑ የዕድሜ ልክ ግዢ እንደሌለ አረጋግጧል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "purchase.status_unknown": {
+    "en": "Lifetime access has not been verified.",
+    "am": "የዕድሜ ልክ አገልግሎት ገና አልተረጋገጠም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "purchase.status_free": {
+    "en": "Sample access is available.",
+    "am": "የናሙና አገልግሎት ይገኛል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "purchase.status_lifetime": {
+    "en": "Lifetime access is available.",
+    "am": "የዕድሜ ልክ አገልግሎት ይገኛል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "purchase.checking": {
+    "en": "Checking the store",
+    "am": "መደብሩን በማረጋገጥ ላይ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "purchase.buy": {
+    "en": "Unlock once for {p0}",
+    "am": "ለአንድ ጊዜ በ{p0} ክፈት",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
+  "purchase.restore": {
+    "en": "Restore lifetime purchase",
+    "am": "የዕድሜ ልክ ግዢን መልሰህ አግኝ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "purchase.refresh": {
+    "en": "Check available offer",
+    "am": "ያለውን የግዢ አማራጭ አረጋግጥ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.title": {
+    "en": "Lesson packages",
+    "am": "የትምህርት ጥቅሎች",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.review_evidence": {
+    "en": "Reviewer: {p0}\nEvidence: {p1}\nReview date: {p2}",
+    "am": "ገምጋሚ፦ {p0}\nማስረጃ፦ {p1}\nየግምገማ ቀን፦ {p2}",
+    "placeholders": [
+      "p0",
+      "p1",
+      "p2"
+    ],
+    "review": "draft"
+  },
+  "content.active_learner": {
+    "en": "Lessons use the current learner. To practice with another learner, select them in Family first.",
+    "am": "ትምህርቶች የአሁኑን ተማሪ ይጠቀማሉ። ከሌላ ተማሪ ጋር ለመለማመድ መጀመሪያ በቤተሰብ ውስጥ ይምረጡት።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.boundary": {
+    "en": "For grown-ups: import a package from a trusted maintainer. Review records are supplied by its author. This version supports reviewed visual matching lessons. Packages contain curriculum and reviewer references, not learner history. Exports use your chosen device destination.",
+    "am": "ለአዋቂዎች፦ ከሚታመን አዘጋጅ የትምህርት ጥቅል ያስገቡ። የግምገማ መረጃውን አዘጋጁ ያቀርባል። ይህ እትም የተገመገሙ የምስል ማዛመድ ትምህርቶችን ይደግፋል። ጥቅሎች የትምህርትና የገምጋሚ ማጣቀሻዎችን ይይዛሉ፤ የተማሪ ታሪክ አይይዙም። የሚላኩ ቅጂዎች የመረጡትን የመሣሪያ መድረሻ ይጠቀማሉ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.confirm_body": {
+    "en": "Change the lesson package on this device? Learner history stays saved. An activity already running keeps its current targets.",
+    "am": "በዚህ መሣሪያ ላይ ያለውን የትምህርት ጥቅል ይቀይሩ? የተማሪ ታሪክ ተቀምጦ ይቆያል። እየተካሄደ ያለ እንቅስቃሴ የአሁኑን ግቦች ይጠብቃል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.cancel": {
+    "en": "Cancel",
+    "am": "ይቅር",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.confirm": {
+    "en": "Confirm",
+    "am": "አረጋግጥ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.failed": {
+    "en": "The package could not be loaded or changed. The saved content was preserved. Check the package review, version and supported lesson type, then retry.",
+    "am": "ጥቅሉን መክፈት ወይም መቀየር አልተቻለም። የተቀመጠው ይዘት ተጠብቋል። ግምገማውን፣ እትሙንና የሚደገፈውን የትምህርት ዓይነት አረጋግጠው ደግመው ይሞክሩ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.invalid": {
+    "en": "This is not a valid lesson package. Nothing was installed.",
+    "am": "ይህ ትክክለኛ የትምህርት ጥቅል አይደለም። ምንም አልተጫነም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.activate": {
+    "en": "Use this reviewed package",
+    "am": "ይህን የተገመገመ ጥቅል ተጠቀም",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.rollback": {
+    "en": "Return to previous package",
+    "am": "ወደ ቀድሞው ጥቅል ተመለስ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.saved": {
+    "en": "Lesson package saved on this device.",
+    "am": "የትምህርት ጥቅሉ በዚህ መሣሪያ ተቀምጧል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.exported": {
+    "en": "Package exported.",
+    "am": "ጥቅሉ ተልኳል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.export_cancelled": {
+    "en": "Package export was cancelled or unavailable.",
+    "am": "ጥቅሉን መላክ ተሰርዟል ወይም አልተቻለም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.retry": {
+    "en": "Retry package storage",
+    "am": "የጥቅል ማከማቻውን እንደገና ሞክር",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.recovered": {
+    "en": "A saved package needs attention. A valid previous package or bundled content is being used.",
+    "am": "የተቀመጠ ጥቅል ማስተካከያ ይፈልጋል። ትክክለኛው የቀድሞ ጥቅል ወይም የመተግበሪያው ይዘት እየተጠቀመ ነው።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.bundled": {
+    "en": "Using bundled reference content.",
+    "am": "የመተግበሪያውን የማጣቀሻ ይዘት እየተጠቀመ ነው።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.active": {
+    "en": "Active package: {p0}, version {p1}",
+    "am": "በአገልግሎት ላይ ያለ ጥቅል፦ {p0}፣ እትም {p1}",
+    "placeholders": [
+      "p0",
+      "p1"
+    ],
+    "review": "draft"
+  },
+  "content.export": {
+    "en": "Export package",
+    "am": "ጥቅል ላክ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.paste": {
+    "en": "Paste package from clipboard",
+    "am": "ጥቅል ከቅንጥብ ሰሌዳ ለጥፍ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.input": {
+    "en": "Package text",
+    "am": "የጥቅል ጽሑፍ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.preview": {
+    "en": "Preview package",
+    "am": "ጥቅሉን ቀድመህ ተመልከት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.preview_summary": {
+    "en": "{p0}, version {p1}: {p2} records",
+    "am": "{p0}፣ እትም {p1}፦ {p2} መዝገቦች",
+    "placeholders": [
+      "p0",
+      "p1",
+      "p2"
+    ],
+    "review": "draft"
+  },
+  "content.review_draft": {
+    "en": "Draft: review is still needed.",
+    "am": "ረቂቅ፦ ግምገማ ገና ያስፈልጋል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.review_approved": {
+    "en": "The author supplied review evidence. Check its source before use.",
+    "am": "አዘጋጁ የግምገማ ማስረጃ አቅርቧል። ከመጠቀምዎ በፊት ምንጩን ያረጋግጡ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.review_rejected": {
+    "en": "Rejected: this package cannot be used.",
+    "am": "ውድቅ፦ ይህን ጥቅል መጠቀም አይቻልም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "content.lesson_start": {
+    "en": "Practice lesson: {p0}",
+    "am": "ትምህርቱን ተለማመድ፦ {p0}",
+    "placeholders": [
+      "p0"
+    ],
+    "review": "draft"
+  },
   "worksheet.document_title": {
     "review": "draft",
     "placeholders": [],
@@ -3395,7 +3670,7 @@
     "review": "draft"
   },
   "life.kitchen.count": {
-    "en": "Count {p0} pieces and {p1} more. How many altogether?",
+    "en": "Count {p0}, then {p1} more. How many altogether?",
     "placeholders": [
       "p0",
       "p1"
@@ -3627,6 +3902,849 @@
     "en": "5",
     "placeholders": [],
     "am": "5",
+    "review": "draft"
+  },
+  "life.item.happy": {
+    "en": "Happy",
+    "am": "ደስተኛ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.item.sad": {
+    "en": "Sad",
+    "am": "ሀዘን",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.item.worried": {
+    "en": "Worried",
+    "am": "መጨነቅ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.item.angry": {
+    "en": "Angry",
+    "am": "ቁጣ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.item.breathe": {
+    "en": "Take a slow breath",
+    "am": "ቀስ ብለህ ተንፍስ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.item.invite": {
+    "en": "Invite them to play",
+    "am": "እንዲጫወቱ ጋብዝ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.item.playnearby": {
+    "en": "Play nearby",
+    "am": "በአቅራቢያ ተጫወት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.item.askfirst": {
+    "en": "Ask first",
+    "am": "መጀመሪያ ጠይቅ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.item.sayno": {
+    "en": "Say no, kindly",
+    "am": "በትህትና አይ በል",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.item.takebreak": {
+    "en": "Take a little break",
+    "am": "ትንሽ እረፍት ውሰድ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.item.rebuild": {
+    "en": "Help rebuild it",
+    "am": "መልሶ ለመሥራት እርዳ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.item.askturn": {
+    "en": "Ask for a turn",
+    "am": "ተራህን ጠይቅ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.item.choosetoy": {
+    "en": "Choose another toy",
+    "am": "ሌላ አሻንጉሊት ምረጥ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.item.shareidea": {
+    "en": "Offer an idea",
+    "am": "ሐሳብ አቅርብ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.item.givespace": {
+    "en": "Give them space",
+    "am": "ቦታ ስጣቸው",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.item.checkin": {
+    "en": "Ask how they feel",
+    "am": "ስሜታቸውን ጠይቅ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.item.askhelp": {
+    "en": "Ask for help",
+    "am": "እርዳታ ጠይቅ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.item.floor": {
+    "en": "Floor",
+    "am": "ወለል",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.item.shelf": {
+    "en": "Shelf",
+    "am": "መደርደሪያ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.item.basket": {
+    "en": "Basket",
+    "am": "ቅርጫት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.title": {
+    "en": "Tera’s growing garden",
+    "am": "የቴራ እያደገ ያለ የአበባ ስፍራ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.flowers": {
+    "en": "Flowers planted: {p0} of {p1}",
+    "am": "የተተከሉ አበቦች፦ {p0} ከ {p1}",
+    "placeholders": [
+      "p0",
+      "p1"
+    ],
+    "review": "draft"
+  },
+  "life.garden.milestones": {
+    "en": "Collect a flower for each different mission. Celebrate at 3, 6 and 9.",
+    "am": "ለእያንዳንዱ የተለየ ተልዕኮ አንድ አበባ። በ3፣ 6 እና 9 አክብር።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.seedling": {
+    "en": "Little gardener",
+    "am": "ትንሽ አትክልተኛ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.bloom": {
+    "en": "Garden helper",
+    "am": "የአበባ ስፍራ ረዳት",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.grove": {
+    "en": "Garden explorer",
+    "am": "የአበባ ስፍራ አሳሽ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.full": {
+    "en": "Garden full of flowers",
+    "am": "በአበባ የሞላ ስፍራ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.model": {
+    "en": "Try this idea",
+    "am": "ይህን ሐሳብ ሞክር",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.level1": {
+    "en": "Feelings and everyday routines",
+    "am": "ስሜቶችና የዕለት ተዕለት ልማዶች",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.level2": {
+    "en": "Play and respect",
+    "am": "ጨዋታና መከባበር",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.level3": {
+    "en": "Friendship and repair",
+    "am": "ጓደኝነትና ስህተትን ማረም",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.mission.feelings": {
+    "en": "Feelings flowers",
+    "am": "የስሜት አበቦች",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.result.feelings": {
+    "en": "You practiced naming feelings and finding calm.",
+    "am": "ስሜቶችን መሰየምና መረጋጋትን ተለማመድክ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.feelings1": {
+    "en": "Tera says, “I feel happy!” Find happy.",
+    "am": "ቴራ «ደስ ብሎኛል!» አለ። ደስታን ምረጥ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.feelings1.why": {
+    "en": "Happy is a wonderful feeling to name.",
+    "am": "ደስታ ልንሰይመው የምንችለው ስሜት ነው።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.feelings1.retry": {
+    "en": "Listen to Tera’s words: happy.",
+    "am": "የቴራን ቃል አዳምጥ፤ ደስታ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.feelings2": {
+    "en": "Tera misses a friend and says, “I feel sad.” Find sad.",
+    "am": "ቴራ ጓደኛውን ናፍቆ «አዝኛለሁ» አለ። ሀዘንን ምረጥ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.feelings2.why": {
+    "en": "It is okay to feel sad.",
+    "am": "ማዘን የተለመደ ስሜት ነው።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.feelings2.retry": {
+    "en": "Tera told us how he feels. Listen again.",
+    "am": "ቴራ ስሜቱን ነግሮናል። እንደገና አዳምጥ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.feelings3": {
+    "en": "Your tower falls. What can help you feel calmer?",
+    "am": "ያሠራኸው ግንብ ወደቀ። ለመረጋጋት ምን ማድረግ ትችላለህ?",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.feelings3.why": {
+    "en": "A slow breath can help you pause.",
+    "am": "ቀስ ብለህ መተንፈስ ለመረጋጋት ይረዳሃል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.feelings3.retry": {
+    "en": "Let us try something that helps us pause without hurting anyone.",
+    "am": "ማንንም ሳንጎዳ የሚያረጋጋንን እንሞክር።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.feelings3.alternate": {
+    "en": "A break gives you time to settle.",
+    "am": "እረፍት ለመረጋጋት ጊዜ ይሰጥሃል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.feelings4": {
+    "en": "A friend looks quiet. You do not know their feeling. What could you do?",
+    "am": "ጓደኛህ ዝም ብሏል። ስሜቱን አታውቅም። ምን ታደርጋለህ?",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.feelings4.why": {
+    "en": "Asking gently lets your friend tell you, if they want.",
+    "am": "በትህትና መጠየቅ ጓደኛህ ከፈለገ ስሜቱን እንዲነግርህ ይረዳል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.feelings4.retry": {
+    "en": "A quiet face does not tell us everything. Try asking or giving space.",
+    "am": "ዝምታ ሁሉን አይነግረንም። ጠይቅ ወይም ቦታ ስጥ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.feelings4.alternate": {
+    "en": "Space is kind too; they can talk when ready.",
+    "am": "ቦታ መስጠትም ደግነት ነው፤ ሲዘጋጁ ማውራት ይችላሉ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.mission.tidy": {
+    "en": "Tidy-up picnic",
+    "am": "የንጽሕና ጨዋታ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.result.tidy": {
+    "en": "You helped keep the play space tidy and welcoming.",
+    "am": "የመጫወቻ ቦታውን ንጹሕና ምቹ አደረግክ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.tidy1": {
+    "en": "Playtime is done. Where do the toy blocks go?",
+    "am": "ጨዋታ አለቀ። የመገንቢያ አሻንጉሊቶች ወዴት ይገባሉ?",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.tidy1.why": {
+    "en": "The toy basket keeps the path clear.",
+    "am": "የአሻንጉሊት ቅርጫቱ መንገዱን ክፍት ያደርጋል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.tidy1.retry": {
+    "en": "Look for the toy basket instead of leaving blocks on the ground.",
+    "am": "አሻንጉሊቶቹን መሬት ላይ ከመተው ቅርጫቱን ፈልግ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.tidy2": {
+    "en": "The books are finished. Put them on the book shelf.",
+    "am": "መጻሕፍቱን አንብበን ጨርሰናል። በመጻሕፍት መደርደሪያ ላይ አስቀምጥ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.tidy2.why": {
+    "en": "Books are easy to find on their shelf.",
+    "am": "መጻሕፍት በመደርደሪያቸው ላይ በቀላሉ ይገኛሉ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.tidy2.retry": {
+    "en": "Let us find the place made for books.",
+    "am": "ለመጻሕፍት የተዘጋጀውን ቦታ እንፈልግ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.tidy3": {
+    "en": "It is snack time. What comes before eating?",
+    "am": "የመክሰስ ጊዜ ደርሷል። ከመብላት በፊት ምን እናደርጋለን?",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.tidy3.why": {
+    "en": "Clean hands are a good way to get ready.",
+    "am": "ንጹሕ እጆች ለመብላት መዘጋጃ ናቸው።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.tidy3.retry": {
+    "en": "Start by washing your hands.",
+    "am": "እጅህን በመታጠብ ጀምር።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.tidy4": {
+    "en": "A heavy toy needs moving. You cannot lift it easily. What now?",
+    "am": "ከባድ አሻንጉሊት ማንሳት ያስፈልጋል። በቀላሉ ማንሳት አትችልም። ምን ታደርጋለህ?",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.tidy4.why": {
+    "en": "A grown-up can help you move it safely.",
+    "am": "ትልቅ ሰው በጥንቃቄ ለማንሳት ይረዳሃል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.tidy4.retry": {
+    "en": "You do not need to lift a heavy thing by yourself.",
+    "am": "ከባድ ነገርን ብቻህን ማንሳት አያስፈልግም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.tidy4.alternate": {
+    "en": "Asking for help is a useful skill.",
+    "am": "እርዳታ መጠየቅ ጠቃሚ ክህሎት ነው።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.mission.turntaking": {
+    "en": "One swing, two friends",
+    "am": "አንድ ዥዋዥዌ ሁለት ጓደኞች",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.result.turntaking": {
+    "en": "You found fair ways to take turns.",
+    "am": "ተራ በተራ ለመጫወት ፍትሐዊ መንገዶችን አገኘህ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.turntaking1": {
+    "en": "A friend is on the swing. You want a turn. What can you do?",
+    "am": "ጓደኛህ ዥዋዥዌ ላይ ነው። መጫወት ትፈልጋለህ። ምን ታደርጋለህ?",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.turntaking1.why": {
+    "en": "Asking lets your friend know you want a turn.",
+    "am": "መጠየቅ ተራ እንደምትፈልግ ለጓደኛህ ያሳውቃል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.turntaking1.retry": {
+    "en": "Pushing or grabbing can hurt. Try a turn request or another toy.",
+    "am": "መግፋት ወይም መንጠቅ ሊጎዳ ይችላል። ተራ ጠይቅ ወይም ሌላ አሻንጉሊት ምረጥ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.turntaking1.alternate": {
+    "en": "Another toy lets you enjoy play while waiting.",
+    "am": "ሌላ አሻንጉሊት እየጠበቅክ እንድትደሰት ይረዳሃል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.turntaking2": {
+    "en": "Your friend says, “After my turn.” What next?",
+    "am": "ጓደኛህ «ተራዬን ስጨርስ» አለ። ቀጥሎ ምን ታደርጋለህ?",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.turntaking2.why": {
+    "en": "Waiting gives everyone a turn.",
+    "am": "መጠበቅ ሁሉም ተራ እንዲያገኝ ይረዳል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.turntaking2.retry": {
+    "en": "Your friend is still using it. Let them finish.",
+    "am": "ጓደኛህ ገና እየተጫወተ ነው። እንዲጨርስ ጠብቅ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.turntaking2.alternate": {
+    "en": "You can have fun with something else until your turn.",
+    "am": "ተራህ እስኪደርስ በሌላ ነገር መዝናናት ትችላለህ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.turntaking3": {
+    "en": "It is your turn now. What can you say to your friend?",
+    "am": "አሁን ተራህ ደርሷል። ጓደኛህን ምን ትለዋለህ?",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.turntaking3.why": {
+    "en": "Thanking a friend recognizes their kindness.",
+    "am": "ጓደኛን ማመስገን ደግነቱን ያከብራል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.turntaking3.retry": {
+    "en": "Try a friendly thank you.",
+    "am": "በደስታ አመስግን።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.turntaking4": {
+    "en": "Two friends both want the last turn and cannot agree. What helps?",
+    "am": "ሁለት ጓደኞች የመጨረሻውን ተራ ይፈልጋሉ፣ መስማማት አልቻሉም። ምን ይረዳል?",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.turntaking4.why": {
+    "en": "An idea for fair turns helps both friends.",
+    "am": "ፍትሐዊ የተራ ሐሳብ ሁለቱንም ይረዳል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.turntaking4.retry": {
+    "en": "Try to find a fair plan or ask for help instead of grabbing.",
+    "am": "ፍትሐዊ ዕቅድ ፈልግ ወይም እርዳታ ጠይቅ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.turntaking4.alternate": {
+    "en": "A grown-up can help everyone agree on a plan.",
+    "am": "ትልቅ ሰው ሁሉም በዕቅድ እንዲስማሙ ይረዳል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.mission.boundaries": {
+    "en": "My space, your space",
+    "am": "የእኔ ቦታ የአንተ ቦታ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.result.boundaries": {
+    "en": "You practiced asking permission and respecting no.",
+    "am": "ፈቃድ መጠየቅና አይ የሚለውን ማክበር ተለማመድክ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.boundaries1": {
+    "en": "You want to borrow a friend’s special toy. What comes first?",
+    "am": "የጓደኛህን ልዩ አሻንጉሊት መዋስ ትፈልጋለህ። መጀመሪያ ምን ታደርጋለህ?",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.boundaries1.why": {
+    "en": "Asking first respects your friend’s belongings.",
+    "am": "መጀመሪያ መጠየቅ የጓደኛህን ንብረት ማክበር ነው።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.boundaries1.retry": {
+    "en": "It belongs to your friend. Ask before taking it.",
+    "am": "የጓደኛህ ነው። ከመውሰድ በፊት ጠይቅ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.boundaries2": {
+    "en": "Your friend says no. What can you do?",
+    "am": "ጓደኛህ አይ አለ። ምን ታደርጋለህ?",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.boundaries2.why": {
+    "en": "You can choose another toy and respect no.",
+    "am": "ሌላ አሻንጉሊት መምረጥና አይ የሚለውን ማክበር ትችላለህ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.boundaries2.retry": {
+    "en": "No means stop asking for that toy. Find another choice.",
+    "am": "አይ ማለት ለዚያ አሻንጉሊት መጠየቅን አቁም ማለት ነው። ሌላ ምርጫ ፈልግ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.boundaries2.alternate": {
+    "en": "Giving space respects your friend’s choice.",
+    "am": "ቦታ መስጠት የጓደኛህን ምርጫ ያከብራል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.boundaries3": {
+    "en": "Someone wants a hug and you do not want one. What can you say?",
+    "am": "አንድ ሰው ሊያቅፍህ ይፈልጋል፤ አንተ ግን አትፈልግም። ምን ትላለህ?",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.boundaries3.why": {
+    "en": "You can say no. You do not owe anyone a hug.",
+    "am": "አይ ማለት ትችላለህ። ማንንም ማቀፍ ግዴታህ አይደለም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.boundaries3.retry": {
+    "en": "You may say no or ask a trusted grown-up for help.",
+    "am": "አይ ማለት ወይም የምታምነውን ትልቅ ሰው እርዳታ መጠየቅ ትችላለህ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.boundaries3.alternate": {
+    "en": "A trusted grown-up can help you feel safe.",
+    "am": "የምታምነው ትልቅ ሰው ደኅንነትህን ለመጠበቅ ይረዳሃል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.boundaries4": {
+    "en": "A friend keeps taking your toy after you say no. What helps?",
+    "am": "ጓደኛህ አይ ካልክ በኋላም አሻንጉሊትህን ይወስዳል። ምን ይረዳል?",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.boundaries4.why": {
+    "en": "A trusted grown-up can help when someone ignores your boundary.",
+    "am": "አንድ ሰው ገደብህን ካላከበረ የምታምነው ትልቅ ሰው ሊረዳህ ይችላል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.boundaries4.retry": {
+    "en": "You can move away and get help. You do not need to fight.",
+    "am": "መራቅና እርዳታ መጠየቅ ትችላለህ። መጣላት አያስፈልግም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.boundaries4.alternate": {
+    "en": "Move somewhere safe and ask a grown-up for help.",
+    "am": "ወደ ደኅንነቱ የተጠበቀ ቦታ ሂድና ትልቅ ሰውን እርዳታ ጠይቅ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.mission.inclusion": {
+    "en": "Room for a new friend",
+    "am": "ለአዲስ ጓደኛ ቦታ",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.result.inclusion": {
+    "en": "You welcomed others while respecting their choices.",
+    "am": "የሌሎችን ምርጫ በማክበር ተቀበልካቸው።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.inclusion.branch": {
+    "en": "They want a little time alone. What could you do?",
+    "am": "ትንሽ ጊዜ ብቻቸውን መሆን ይፈልጋሉ። ምን ታደርጋለህ?",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.inclusion.branch.why": {
+    "en": "Giving space lets your new friend decide when to join.",
+    "am": "ቦታ መስጠት አዲሱ ጓደኛህ መቼ እንደሚቀላቀል እንዲወስን ይረዳል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.inclusion.branch.retry": {
+    "en": "They asked for time. Give them space; they can join later.",
+    "am": "ጊዜ ጠይቀዋል። ቦታ ስጣቸው፤ በኋላ መቀላቀል ይችላሉ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.inclusion.branch.alternate": {
+    "en": "Playing nearby quietly also respects their choice.",
+    "am": "በአቅራቢያ በጸጥታ መጫወትም ምርጫቸውን ያከብራል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.inclusion1": {
+    "en": "A new child stands beside your game. How could you welcome them?",
+    "am": "አዲስ ልጅ በጨዋታችሁ አጠገብ ቆሟል። እንዴት ትቀበለዋለህ?",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.inclusion1.why": {
+    "en": "You invited them. They say yes!",
+    "am": "ጋበዝካቸው። እሺ አሉ!",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.inclusion1.retry": {
+    "en": "You can welcome someone without forcing them to join.",
+    "am": "እንዲጫወት ሳታስገድድ ልትቀበለው ትችላለህ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.inclusion1.alternate": {
+    "en": "You checked in. They say they want a little time.",
+    "am": "ስሜታቸውን ጠየቅክ። ትንሽ ጊዜ ፈለጉ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.inclusion2": {
+    "en": "They join your game. How can everyone choose what to play?",
+    "am": "ወደ ጨዋታችሁ ተቀላቀሉ። ሁሉም የሚጫወተውን እንዴት ሊመርጥ ይችላል?",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.inclusion2.why": {
+    "en": "Sharing ideas gives everyone a voice.",
+    "am": "ሐሳብ መጋራት ሁሉም ድምፅ እንዲኖረው ያደርጋል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.inclusion2.retry": {
+    "en": "Listen and make room for their ideas.",
+    "am": "አዳምጥና ለሐሳባቸው ቦታ ስጥ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.inclusion2.alternate": {
+    "en": "Listening lets you learn what your new friend likes.",
+    "am": "ማዳመጥ አዲሱ ጓደኛህ የሚወደውን እንድታውቅ ይረዳል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.inclusion3": {
+    "en": "A friend says, “I do not want to play that game.” What now?",
+    "am": "ጓደኛህ «ያንን ጨዋታ አልፈልግም» አለ። ምን ታደርጋለህ?",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.inclusion3.why": {
+    "en": "Another idea may be fun for both of you.",
+    "am": "ሌላ ሐሳብ ሁለታችሁንም ሊያስደስት ይችላል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.inclusion3.retry": {
+    "en": "Friends can like different games. No one has to join.",
+    "am": "ጓደኞች የተለያየ ጨዋታ ሊወዱ ይችላሉ። መሳተፍ ግዴታ አይደለም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.inclusion3.alternate": {
+    "en": "They can choose to play or rest.",
+    "am": "መጫወት ወይም ማረፍ መምረጥ ይችላሉ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.inclusion4": {
+    "en": "A friend says you must leave someone out to stay friends. What can you do?",
+    "am": "ጓደኛህ ጓደኝነታችሁ እንዲቀጥል ሌላ ልጅን ማግለል አለብህ አለ። ምን ታደርጋለህ?",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.inclusion4.why": {
+    "en": "You can kindly say no and make your own choice.",
+    "am": "በትህትና አይ ማለትና የራስህን ምርጫ ማድረግ ትችላለህ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.inclusion4.retry": {
+    "en": "You do not have to exclude someone to keep a friendship.",
+    "am": "ጓደኝነትን ለመጠበቅ ሌላውን ማግለል የለብህም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.inclusion4.alternate": {
+    "en": "A trusted grown-up can help if you feel pressured.",
+    "am": "ጫና ከተሰማህ የምታምነው ትልቅ ሰው ሊረዳህ ይችላል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.mission.repair": {
+    "en": "Make it right",
+    "am": "ስህተትን ማረም",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.result.repair": {
+    "en": "You practiced saying sorry and making a repair.",
+    "am": "ይቅርታ መጠየቅና ስህተትን ማረም ተለማመድክ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.repair1": {
+    "en": "You accidentally knock down a friend’s block tower. What can you say?",
+    "am": "በድንገት የጓደኛህን ግንብ አፈረስክ። ምን ትላለህ?",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.repair1.why": {
+    "en": "A sincere sorry acknowledges what happened.",
+    "am": "ከልብ የሆነ ይቅርታ የተፈጠረውን ይቀበላል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.repair1.retry": {
+    "en": "Accidents happen. Try saying sorry, not blaming your friend.",
+    "am": "ድንገተኛ ስህተት ይፈጠራል። ጓደኛህን ከመውቀስ ይልቅ ይቅርታ ጠይቅ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.repair1.alternate": {
+    "en": "Checking in shows care. You can also say sorry.",
+    "am": "ስሜታቸውን መጠየቅ እንደምታስብላቸው ያሳያል። ይቅርታም መጠየቅ ትችላለህ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.repair2": {
+    "en": "Your friend wants help fixing the tower. What could you offer?",
+    "am": "ጓደኛህ ግንቡን ለመሥራት እርዳታ ይፈልጋል። ምን ታደርጋለህ?",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.repair2.why": {
+    "en": "Helping rebuild can repair the accident.",
+    "am": "ግንቡን መልሶ ለመሥራት መርዳት ስህተቱን ያርማል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.repair2.retry": {
+    "en": "Try an action that helps fix what happened.",
+    "am": "የተፈጠረውን ለማረም የሚረዳ ተግባር ሞክር።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.repair2.alternate": {
+    "en": "Offering help lets your friend choose how to repair it.",
+    "am": "እርዳታ ማቅረብ ጓደኛህ እንዴት ማረም እንደሚፈልግ እንዲመርጥ ይረዳል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.repair3": {
+    "en": "Your friend says they need quiet time. What can you do?",
+    "am": "ጓደኛህ የረጋ ጊዜ እንደሚፈልግ ነገረህ። ምን ታደርጋለህ?",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.repair3.why": {
+    "en": "Giving space respects their feelings.",
+    "am": "ቦታ መስጠት ስሜታቸውን ያከብራል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.repair3.retry": {
+    "en": "An apology does not mean someone must feel better right away.",
+    "am": "ይቅርታ መጠየቅ ሌላው ወዲያው መደሰት አለበት ማለት አይደለም።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.repair3.alternate": {
+    "en": "You can play quietly nearby while they take time.",
+    "am": "እነሱ ጊዜ ሲወስዱ አንተ በጸጥታ በአቅራቢያ መጫወት ትችላለህ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.repair4": {
+    "en": "Two friends disagree about what happened. How can you help?",
+    "am": "ሁለት ጓደኞች በተፈጠረው ነገር አልተስማሙም። እንዴት ትረዳለህ?",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.repair4.why": {
+    "en": "Listening to each person gives everyone a chance to speak.",
+    "am": "እያንዳንዱን ማዳመጥ ሁሉም እንዲናገር ዕድል ይሰጣል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.repair4.retry": {
+    "en": "You do not need to pick sides. Listen or get trusted help.",
+    "am": "ወገን መምረጥ አያስፈልግም። አዳምጥ ወይም የምታምነውን ሰው እርዳታ ጠይቅ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.repair4.alternate": {
+    "en": "A trusted grown-up can help people resolve a disagreement.",
+    "am": "የምታምነው ትልቅ ሰው አለመስማማትን ለመፍታት ሊረዳ ይችላል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.turntakingbranch": {
+    "en": "You found another toy. The swing is still busy. What can you do?",
+    "am": "ሌላ አሻንጉሊት አገኘህ። ዥዋዥዌው ገና ነፃ አልሆነም። ምን ታደርጋለህ?",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.turntakingbranch.why": {
+    "en": "Waiting lets your friend finish their turn.",
+    "am": "መጠበቅ ጓደኛህ ተራውን እንዲጨርስ ያደርጋል።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.turntakingbranch.retry": {
+    "en": "Let your friend finish. Keep playing or wait.",
+    "am": "ጓደኛህ እንዲጨርስ ጠብቅ። ተጫወት ወይም ጠብቅ።",
+    "placeholders": [],
+    "review": "draft"
+  },
+  "life.garden.turntakingbranch.alternate": {
+    "en": "Playing nearby gives everyone space to play.",
+    "am": "በአቅራቢያ መጫወት ሁሉም የመጫወቻ ቦታ እንዲኖረው ይረዳል።",
+    "placeholders": [],
     "review": "draft"
   }
 }

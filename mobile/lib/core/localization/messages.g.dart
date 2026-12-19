@@ -138,22 +138,542 @@ const fidelMessages = <String, (String, String, int)>{
     "ከቡና ጋር ምግብ አዘጋጅ፣ ከቴራ ጋር ደግነትን ተለማመድ፣ ከአንበሳ ጋር ቴክኖሎጂን አስስ።",
     0
   ),
+  "life.garden.bloom": ("Garden helper", "የአበባ ስፍራ ረዳት", 0),
+  "life.garden.boundaries1": (
+    "You want to borrow a friend’s special toy. What comes first?",
+    "የጓደኛህን ልዩ አሻንጉሊት መዋስ ትፈልጋለህ። መጀመሪያ ምን ታደርጋለህ?",
+    0
+  ),
+  "life.garden.boundaries1.retry": (
+    "It belongs to your friend. Ask before taking it.",
+    "የጓደኛህ ነው። ከመውሰድ በፊት ጠይቅ።",
+    0
+  ),
+  "life.garden.boundaries1.why": (
+    "Asking first respects your friend’s belongings.",
+    "መጀመሪያ መጠየቅ የጓደኛህን ንብረት ማክበር ነው።",
+    0
+  ),
+  "life.garden.boundaries2": (
+    "Your friend says no. What can you do?",
+    "ጓደኛህ አይ አለ። ምን ታደርጋለህ?",
+    0
+  ),
+  "life.garden.boundaries2.alternate": (
+    "Giving space respects your friend’s choice.",
+    "ቦታ መስጠት የጓደኛህን ምርጫ ያከብራል።",
+    0
+  ),
+  "life.garden.boundaries2.retry": (
+    "No means stop asking for that toy. Find another choice.",
+    "አይ ማለት ለዚያ አሻንጉሊት መጠየቅን አቁም ማለት ነው። ሌላ ምርጫ ፈልግ።",
+    0
+  ),
+  "life.garden.boundaries2.why": (
+    "You can choose another toy and respect no.",
+    "ሌላ አሻንጉሊት መምረጥና አይ የሚለውን ማክበር ትችላለህ።",
+    0
+  ),
+  "life.garden.boundaries3": (
+    "Someone wants a hug and you do not want one. What can you say?",
+    "አንድ ሰው ሊያቅፍህ ይፈልጋል፤ አንተ ግን አትፈልግም። ምን ትላለህ?",
+    0
+  ),
+  "life.garden.boundaries3.alternate": (
+    "A trusted grown-up can help you feel safe.",
+    "የምታምነው ትልቅ ሰው ደኅንነትህን ለመጠበቅ ይረዳሃል።",
+    0
+  ),
+  "life.garden.boundaries3.retry": (
+    "You may say no or ask a trusted grown-up for help.",
+    "አይ ማለት ወይም የምታምነውን ትልቅ ሰው እርዳታ መጠየቅ ትችላለህ።",
+    0
+  ),
+  "life.garden.boundaries3.why": (
+    "You can say no. You do not owe anyone a hug.",
+    "አይ ማለት ትችላለህ። ማንንም ማቀፍ ግዴታህ አይደለም።",
+    0
+  ),
+  "life.garden.boundaries4": (
+    "A friend keeps taking your toy after you say no. What helps?",
+    "ጓደኛህ አይ ካልክ በኋላም አሻንጉሊትህን ይወስዳል። ምን ይረዳል?",
+    0
+  ),
+  "life.garden.boundaries4.alternate": (
+    "Move somewhere safe and ask a grown-up for help.",
+    "ወደ ደኅንነቱ የተጠበቀ ቦታ ሂድና ትልቅ ሰውን እርዳታ ጠይቅ።",
+    0
+  ),
+  "life.garden.boundaries4.retry": (
+    "You can move away and get help. You do not need to fight.",
+    "መራቅና እርዳታ መጠየቅ ትችላለህ። መጣላት አያስፈልግም።",
+    0
+  ),
+  "life.garden.boundaries4.why": (
+    "A trusted grown-up can help when someone ignores your boundary.",
+    "አንድ ሰው ገደብህን ካላከበረ የምታምነው ትልቅ ሰው ሊረዳህ ይችላል።",
+    0
+  ),
+  "life.garden.feelings1": (
+    "Tera says, “I feel happy!” Find happy.",
+    "ቴራ «ደስ ብሎኛል!» አለ። ደስታን ምረጥ።",
+    0
+  ),
+  "life.garden.feelings1.retry": (
+    "Listen to Tera’s words: happy.",
+    "የቴራን ቃል አዳምጥ፤ ደስታ።",
+    0
+  ),
+  "life.garden.feelings1.why": (
+    "Happy is a wonderful feeling to name.",
+    "ደስታ ልንሰይመው የምንችለው ስሜት ነው።",
+    0
+  ),
+  "life.garden.feelings2": (
+    "Tera misses a friend and says, “I feel sad.” Find sad.",
+    "ቴራ ጓደኛውን ናፍቆ «አዝኛለሁ» አለ። ሀዘንን ምረጥ።",
+    0
+  ),
+  "life.garden.feelings2.retry": (
+    "Tera told us how he feels. Listen again.",
+    "ቴራ ስሜቱን ነግሮናል። እንደገና አዳምጥ።",
+    0
+  ),
+  "life.garden.feelings2.why": (
+    "It is okay to feel sad.",
+    "ማዘን የተለመደ ስሜት ነው።",
+    0
+  ),
+  "life.garden.feelings3": (
+    "Your tower falls. What can help you feel calmer?",
+    "ያሠራኸው ግንብ ወደቀ። ለመረጋጋት ምን ማድረግ ትችላለህ?",
+    0
+  ),
+  "life.garden.feelings3.alternate": (
+    "A break gives you time to settle.",
+    "እረፍት ለመረጋጋት ጊዜ ይሰጥሃል።",
+    0
+  ),
+  "life.garden.feelings3.retry": (
+    "Let us try something that helps us pause without hurting anyone.",
+    "ማንንም ሳንጎዳ የሚያረጋጋንን እንሞክር።",
+    0
+  ),
+  "life.garden.feelings3.why": (
+    "A slow breath can help you pause.",
+    "ቀስ ብለህ መተንፈስ ለመረጋጋት ይረዳሃል።",
+    0
+  ),
+  "life.garden.feelings4": (
+    "A friend looks quiet. You do not know their feeling. What could you do?",
+    "ጓደኛህ ዝም ብሏል። ስሜቱን አታውቅም። ምን ታደርጋለህ?",
+    0
+  ),
+  "life.garden.feelings4.alternate": (
+    "Space is kind too; they can talk when ready.",
+    "ቦታ መስጠትም ደግነት ነው፤ ሲዘጋጁ ማውራት ይችላሉ።",
+    0
+  ),
+  "life.garden.feelings4.retry": (
+    "A quiet face does not tell us everything. Try asking or giving space.",
+    "ዝምታ ሁሉን አይነግረንም። ጠይቅ ወይም ቦታ ስጥ።",
+    0
+  ),
+  "life.garden.feelings4.why": (
+    "Asking gently lets your friend tell you, if they want.",
+    "በትህትና መጠየቅ ጓደኛህ ከፈለገ ስሜቱን እንዲነግርህ ይረዳል።",
+    0
+  ),
+  "life.garden.flowers": (
+    "Flowers planted: {p0} of {p1}",
+    "የተተከሉ አበቦች፦ {p0} ከ {p1}",
+    2
+  ),
+  "life.garden.full": ("Garden full of flowers", "በአበባ የሞላ ስፍራ", 0),
+  "life.garden.grove": ("Garden explorer", "የአበባ ስፍራ አሳሽ", 0),
+  "life.garden.inclusion.branch": (
+    "They want a little time alone. What could you do?",
+    "ትንሽ ጊዜ ብቻቸውን መሆን ይፈልጋሉ። ምን ታደርጋለህ?",
+    0
+  ),
+  "life.garden.inclusion.branch.alternate": (
+    "Playing nearby quietly also respects their choice.",
+    "በአቅራቢያ በጸጥታ መጫወትም ምርጫቸውን ያከብራል።",
+    0
+  ),
+  "life.garden.inclusion.branch.retry": (
+    "They asked for time. Give them space; they can join later.",
+    "ጊዜ ጠይቀዋል። ቦታ ስጣቸው፤ በኋላ መቀላቀል ይችላሉ።",
+    0
+  ),
+  "life.garden.inclusion.branch.why": (
+    "Giving space lets your new friend decide when to join.",
+    "ቦታ መስጠት አዲሱ ጓደኛህ መቼ እንደሚቀላቀል እንዲወስን ይረዳል።",
+    0
+  ),
+  "life.garden.inclusion1": (
+    "A new child stands beside your game. How could you welcome them?",
+    "አዲስ ልጅ በጨዋታችሁ አጠገብ ቆሟል። እንዴት ትቀበለዋለህ?",
+    0
+  ),
+  "life.garden.inclusion1.alternate": (
+    "You checked in. They say they want a little time.",
+    "ስሜታቸውን ጠየቅክ። ትንሽ ጊዜ ፈለጉ።",
+    0
+  ),
+  "life.garden.inclusion1.retry": (
+    "You can welcome someone without forcing them to join.",
+    "እንዲጫወት ሳታስገድድ ልትቀበለው ትችላለህ።",
+    0
+  ),
+  "life.garden.inclusion1.why": (
+    "You invited them. They say yes!",
+    "ጋበዝካቸው። እሺ አሉ!",
+    0
+  ),
+  "life.garden.inclusion2": (
+    "They join your game. How can everyone choose what to play?",
+    "ወደ ጨዋታችሁ ተቀላቀሉ። ሁሉም የሚጫወተውን እንዴት ሊመርጥ ይችላል?",
+    0
+  ),
+  "life.garden.inclusion2.alternate": (
+    "Listening lets you learn what your new friend likes.",
+    "ማዳመጥ አዲሱ ጓደኛህ የሚወደውን እንድታውቅ ይረዳል።",
+    0
+  ),
+  "life.garden.inclusion2.retry": (
+    "Listen and make room for their ideas.",
+    "አዳምጥና ለሐሳባቸው ቦታ ስጥ።",
+    0
+  ),
+  "life.garden.inclusion2.why": (
+    "Sharing ideas gives everyone a voice.",
+    "ሐሳብ መጋራት ሁሉም ድምፅ እንዲኖረው ያደርጋል።",
+    0
+  ),
+  "life.garden.inclusion3": (
+    "A friend says, “I do not want to play that game.” What now?",
+    "ጓደኛህ «ያንን ጨዋታ አልፈልግም» አለ። ምን ታደርጋለህ?",
+    0
+  ),
+  "life.garden.inclusion3.alternate": (
+    "They can choose to play or rest.",
+    "መጫወት ወይም ማረፍ መምረጥ ይችላሉ።",
+    0
+  ),
+  "life.garden.inclusion3.retry": (
+    "Friends can like different games. No one has to join.",
+    "ጓደኞች የተለያየ ጨዋታ ሊወዱ ይችላሉ። መሳተፍ ግዴታ አይደለም።",
+    0
+  ),
+  "life.garden.inclusion3.why": (
+    "Another idea may be fun for both of you.",
+    "ሌላ ሐሳብ ሁለታችሁንም ሊያስደስት ይችላል።",
+    0
+  ),
+  "life.garden.inclusion4": (
+    "A friend says you must leave someone out to stay friends. What can you do?",
+    "ጓደኛህ ጓደኝነታችሁ እንዲቀጥል ሌላ ልጅን ማግለል አለብህ አለ። ምን ታደርጋለህ?",
+    0
+  ),
+  "life.garden.inclusion4.alternate": (
+    "A trusted grown-up can help if you feel pressured.",
+    "ጫና ከተሰማህ የምታምነው ትልቅ ሰው ሊረዳህ ይችላል።",
+    0
+  ),
+  "life.garden.inclusion4.retry": (
+    "You do not have to exclude someone to keep a friendship.",
+    "ጓደኝነትን ለመጠበቅ ሌላውን ማግለል የለብህም።",
+    0
+  ),
+  "life.garden.inclusion4.why": (
+    "You can kindly say no and make your own choice.",
+    "በትህትና አይ ማለትና የራስህን ምርጫ ማድረግ ትችላለህ።",
+    0
+  ),
+  "life.garden.level1": (
+    "Feelings and everyday routines",
+    "ስሜቶችና የዕለት ተዕለት ልማዶች",
+    0
+  ),
+  "life.garden.level2": ("Play and respect", "ጨዋታና መከባበር", 0),
+  "life.garden.level3": ("Friendship and repair", "ጓደኝነትና ስህተትን ማረም", 0),
+  "life.garden.milestones": (
+    "Collect a flower for each different mission. Celebrate at 3, 6 and 9.",
+    "ለእያንዳንዱ የተለየ ተልዕኮ አንድ አበባ። በ3፣ 6 እና 9 አክብር።",
+    0
+  ),
+  "life.garden.model": ("Try this idea", "ይህን ሐሳብ ሞክር", 0),
+  "life.garden.repair1": (
+    "You accidentally knock down a friend’s block tower. What can you say?",
+    "በድንገት የጓደኛህን ግንብ አፈረስክ። ምን ትላለህ?",
+    0
+  ),
+  "life.garden.repair1.alternate": (
+    "Checking in shows care. You can also say sorry.",
+    "ስሜታቸውን መጠየቅ እንደምታስብላቸው ያሳያል። ይቅርታም መጠየቅ ትችላለህ።",
+    0
+  ),
+  "life.garden.repair1.retry": (
+    "Accidents happen. Try saying sorry, not blaming your friend.",
+    "ድንገተኛ ስህተት ይፈጠራል። ጓደኛህን ከመውቀስ ይልቅ ይቅርታ ጠይቅ።",
+    0
+  ),
+  "life.garden.repair1.why": (
+    "A sincere sorry acknowledges what happened.",
+    "ከልብ የሆነ ይቅርታ የተፈጠረውን ይቀበላል።",
+    0
+  ),
+  "life.garden.repair2": (
+    "Your friend wants help fixing the tower. What could you offer?",
+    "ጓደኛህ ግንቡን ለመሥራት እርዳታ ይፈልጋል። ምን ታደርጋለህ?",
+    0
+  ),
+  "life.garden.repair2.alternate": (
+    "Offering help lets your friend choose how to repair it.",
+    "እርዳታ ማቅረብ ጓደኛህ እንዴት ማረም እንደሚፈልግ እንዲመርጥ ይረዳል።",
+    0
+  ),
+  "life.garden.repair2.retry": (
+    "Try an action that helps fix what happened.",
+    "የተፈጠረውን ለማረም የሚረዳ ተግባር ሞክር።",
+    0
+  ),
+  "life.garden.repair2.why": (
+    "Helping rebuild can repair the accident.",
+    "ግንቡን መልሶ ለመሥራት መርዳት ስህተቱን ያርማል።",
+    0
+  ),
+  "life.garden.repair3": (
+    "Your friend says they need quiet time. What can you do?",
+    "ጓደኛህ የረጋ ጊዜ እንደሚፈልግ ነገረህ። ምን ታደርጋለህ?",
+    0
+  ),
+  "life.garden.repair3.alternate": (
+    "You can play quietly nearby while they take time.",
+    "እነሱ ጊዜ ሲወስዱ አንተ በጸጥታ በአቅራቢያ መጫወት ትችላለህ።",
+    0
+  ),
+  "life.garden.repair3.retry": (
+    "An apology does not mean someone must feel better right away.",
+    "ይቅርታ መጠየቅ ሌላው ወዲያው መደሰት አለበት ማለት አይደለም።",
+    0
+  ),
+  "life.garden.repair3.why": (
+    "Giving space respects their feelings.",
+    "ቦታ መስጠት ስሜታቸውን ያከብራል።",
+    0
+  ),
+  "life.garden.repair4": (
+    "Two friends disagree about what happened. How can you help?",
+    "ሁለት ጓደኞች በተፈጠረው ነገር አልተስማሙም። እንዴት ትረዳለህ?",
+    0
+  ),
+  "life.garden.repair4.alternate": (
+    "A trusted grown-up can help people resolve a disagreement.",
+    "የምታምነው ትልቅ ሰው አለመስማማትን ለመፍታት ሊረዳ ይችላል።",
+    0
+  ),
+  "life.garden.repair4.retry": (
+    "You do not need to pick sides. Listen or get trusted help.",
+    "ወገን መምረጥ አያስፈልግም። አዳምጥ ወይም የምታምነውን ሰው እርዳታ ጠይቅ።",
+    0
+  ),
+  "life.garden.repair4.why": (
+    "Listening to each person gives everyone a chance to speak.",
+    "እያንዳንዱን ማዳመጥ ሁሉም እንዲናገር ዕድል ይሰጣል።",
+    0
+  ),
+  "life.garden.seedling": ("Little gardener", "ትንሽ አትክልተኛ", 0),
+  "life.garden.tidy1": (
+    "Playtime is done. Where do the toy blocks go?",
+    "ጨዋታ አለቀ። የመገንቢያ አሻንጉሊቶች ወዴት ይገባሉ?",
+    0
+  ),
+  "life.garden.tidy1.retry": (
+    "Look for the toy basket instead of leaving blocks on the ground.",
+    "አሻንጉሊቶቹን መሬት ላይ ከመተው ቅርጫቱን ፈልግ።",
+    0
+  ),
+  "life.garden.tidy1.why": (
+    "The toy basket keeps the path clear.",
+    "የአሻንጉሊት ቅርጫቱ መንገዱን ክፍት ያደርጋል።",
+    0
+  ),
+  "life.garden.tidy2": (
+    "The books are finished. Put them on the book shelf.",
+    "መጻሕፍቱን አንብበን ጨርሰናል። በመጻሕፍት መደርደሪያ ላይ አስቀምጥ።",
+    0
+  ),
+  "life.garden.tidy2.retry": (
+    "Let us find the place made for books.",
+    "ለመጻሕፍት የተዘጋጀውን ቦታ እንፈልግ።",
+    0
+  ),
+  "life.garden.tidy2.why": (
+    "Books are easy to find on their shelf.",
+    "መጻሕፍት በመደርደሪያቸው ላይ በቀላሉ ይገኛሉ።",
+    0
+  ),
+  "life.garden.tidy3": (
+    "It is snack time. What comes before eating?",
+    "የመክሰስ ጊዜ ደርሷል። ከመብላት በፊት ምን እናደርጋለን?",
+    0
+  ),
+  "life.garden.tidy3.retry": (
+    "Start by washing your hands.",
+    "እጅህን በመታጠብ ጀምር።",
+    0
+  ),
+  "life.garden.tidy3.why": (
+    "Clean hands are a good way to get ready.",
+    "ንጹሕ እጆች ለመብላት መዘጋጃ ናቸው።",
+    0
+  ),
+  "life.garden.tidy4": (
+    "A heavy toy needs moving. You cannot lift it easily. What now?",
+    "ከባድ አሻንጉሊት ማንሳት ያስፈልጋል። በቀላሉ ማንሳት አትችልም። ምን ታደርጋለህ?",
+    0
+  ),
+  "life.garden.tidy4.alternate": (
+    "Asking for help is a useful skill.",
+    "እርዳታ መጠየቅ ጠቃሚ ክህሎት ነው።",
+    0
+  ),
+  "life.garden.tidy4.retry": (
+    "You do not need to lift a heavy thing by yourself.",
+    "ከባድ ነገርን ብቻህን ማንሳት አያስፈልግም።",
+    0
+  ),
+  "life.garden.tidy4.why": (
+    "A grown-up can help you move it safely.",
+    "ትልቅ ሰው በጥንቃቄ ለማንሳት ይረዳሃል።",
+    0
+  ),
+  "life.garden.title": ("Tera’s growing garden", "የቴራ እያደገ ያለ የአበባ ስፍራ", 0),
+  "life.garden.turntaking1": (
+    "A friend is on the swing. You want a turn. What can you do?",
+    "ጓደኛህ ዥዋዥዌ ላይ ነው። መጫወት ትፈልጋለህ። ምን ታደርጋለህ?",
+    0
+  ),
+  "life.garden.turntaking1.alternate": (
+    "Another toy lets you enjoy play while waiting.",
+    "ሌላ አሻንጉሊት እየጠበቅክ እንድትደሰት ይረዳሃል።",
+    0
+  ),
+  "life.garden.turntaking1.retry": (
+    "Pushing or grabbing can hurt. Try a turn request or another toy.",
+    "መግፋት ወይም መንጠቅ ሊጎዳ ይችላል። ተራ ጠይቅ ወይም ሌላ አሻንጉሊት ምረጥ።",
+    0
+  ),
+  "life.garden.turntaking1.why": (
+    "Asking lets your friend know you want a turn.",
+    "መጠየቅ ተራ እንደምትፈልግ ለጓደኛህ ያሳውቃል።",
+    0
+  ),
+  "life.garden.turntaking2": (
+    "Your friend says, “After my turn.” What next?",
+    "ጓደኛህ «ተራዬን ስጨርስ» አለ። ቀጥሎ ምን ታደርጋለህ?",
+    0
+  ),
+  "life.garden.turntaking2.alternate": (
+    "You can have fun with something else until your turn.",
+    "ተራህ እስኪደርስ በሌላ ነገር መዝናናት ትችላለህ።",
+    0
+  ),
+  "life.garden.turntaking2.retry": (
+    "Your friend is still using it. Let them finish.",
+    "ጓደኛህ ገና እየተጫወተ ነው። እንዲጨርስ ጠብቅ።",
+    0
+  ),
+  "life.garden.turntaking2.why": (
+    "Waiting gives everyone a turn.",
+    "መጠበቅ ሁሉም ተራ እንዲያገኝ ይረዳል።",
+    0
+  ),
+  "life.garden.turntaking3": (
+    "It is your turn now. What can you say to your friend?",
+    "አሁን ተራህ ደርሷል። ጓደኛህን ምን ትለዋለህ?",
+    0
+  ),
+  "life.garden.turntaking3.retry": (
+    "Try a friendly thank you.",
+    "በደስታ አመስግን።",
+    0
+  ),
+  "life.garden.turntaking3.why": (
+    "Thanking a friend recognizes their kindness.",
+    "ጓደኛን ማመስገን ደግነቱን ያከብራል።",
+    0
+  ),
+  "life.garden.turntaking4": (
+    "Two friends both want the last turn and cannot agree. What helps?",
+    "ሁለት ጓደኞች የመጨረሻውን ተራ ይፈልጋሉ፣ መስማማት አልቻሉም። ምን ይረዳል?",
+    0
+  ),
+  "life.garden.turntaking4.alternate": (
+    "A grown-up can help everyone agree on a plan.",
+    "ትልቅ ሰው ሁሉም በዕቅድ እንዲስማሙ ይረዳል።",
+    0
+  ),
+  "life.garden.turntaking4.retry": (
+    "Try to find a fair plan or ask for help instead of grabbing.",
+    "ፍትሐዊ ዕቅድ ፈልግ ወይም እርዳታ ጠይቅ።",
+    0
+  ),
+  "life.garden.turntaking4.why": (
+    "An idea for fair turns helps both friends.",
+    "ፍትሐዊ የተራ ሐሳብ ሁለቱንም ይረዳል።",
+    0
+  ),
+  "life.garden.turntakingbranch": (
+    "You found another toy. The swing is still busy. What can you do?",
+    "ሌላ አሻንጉሊት አገኘህ። ዥዋዥዌው ገና ነፃ አልሆነም። ምን ታደርጋለህ?",
+    0
+  ),
+  "life.garden.turntakingbranch.alternate": (
+    "Playing nearby gives everyone space to play.",
+    "በአቅራቢያ መጫወት ሁሉም የመጫወቻ ቦታ እንዲኖረው ይረዳል።",
+    0
+  ),
+  "life.garden.turntakingbranch.retry": (
+    "Let your friend finish. Keep playing or wait.",
+    "ጓደኛህ እንዲጨርስ ጠብቅ። ተጫወት ወይም ጠብቅ።",
+    0
+  ),
+  "life.garden.turntakingbranch.why": (
+    "Waiting lets your friend finish their turn.",
+    "መጠበቅ ጓደኛህ ተራውን እንዲጨርስ ያደርጋል።",
+    0
+  ),
   "life.hint": ("Show a picture hint", "የምስል ፍንጭ አሳይ", 0),
+  "life.item.angry": ("Angry", "ቁጣ", 0),
   "life.item.askadult": ("Ask a trusted grown-up", "የምታምነውን አዋቂ ጠይቅ", 0),
+  "life.item.askfirst": ("Ask first", "መጀመሪያ ጠይቅ", 0),
+  "life.item.askhelp": ("Ask for help", "እርዳታ ጠይቅ", 0),
+  "life.item.askturn": ("Ask for a turn", "ተራህን ጠይቅ", 0),
   "life.item.avocado": ("Avocado", "አቮካዶ", 0),
   "life.item.banana": ("Banana", "ሙዝ", 0),
+  "life.item.basket": ("Basket", "ቅርጫት", 0),
   "life.item.beans": ("Beans", "ባቄላ", 0),
   "life.item.bread": ("Bread", "ዳቦ", 0),
+  "life.item.breathe": ("Take a slow breath", "ቀስ ብለህ ተንፍስ", 0),
   "life.item.carrot": ("Carrot", "ካሮት", 0),
+  "life.item.checkin": ("Ask how they feel", "ስሜታቸውን ጠይቅ", 0),
   "life.item.chickpeas": ("Chickpeas", "ሽምብራ", 0),
+  "life.item.choosetoy": ("Choose another toy", "ሌላ አሻንጉሊት ምረጥ", 0),
   "life.item.click": ("Open it", "ክፈተው", 0),
   "life.item.close": ("Close it", "ዝጋው", 0),
   "life.item.down": ("Down", "ወደ ታች", 0),
+  "life.item.floor": ("Floor", "ወለል", 0),
+  "life.item.givespace": ("Give them space", "ቦታ ስጣቸው", 0),
   "life.item.grab": ("Grab the toy", "መጫወቻውን ነጠቅ", 0),
+  "life.item.happy": ("Happy", "ደስተኛ", 0),
   "life.item.hello": ("Say hello", "ሰላም በል", 0),
   "life.item.help": ("Offer to help", "እርዳታ አቅርብ", 0),
   "life.item.ignore": ("Ignore it", "ችላ በል", 0),
   "life.item.injera": ("Injera", "እንጀራ", 0),
+  "life.item.invite": ("Invite them to play", "እንዲጫወቱ ጋብዝ", 0),
   "life.item.keyboard": ("Keyboard", "ኪቦርድ", 0),
   "life.item.left": ("Left", "ወደ ግራ", 0),
   "life.item.lentils": ("Lentils", "ምስር", 0),
@@ -168,18 +688,25 @@ const fidelMessages = <String, (String, String, int)>{
   "life.item.oats": ("Oats", "አጃ", 0),
   "life.item.pasta": ("Pasta", "ፓስታ", 0),
   "life.item.peas": ("Peas", "አተር", 0),
+  "life.item.playnearby": ("Play nearby", "በአቅራቢያ ተጫወት", 0),
   "life.item.please": ("Say please", "እባክህ በል", 0),
   "life.item.potato": ("Potato", "ድንች", 0),
+  "life.item.rebuild": ("Help rebuild it", "መልሶ ለመሥራት እርዳ", 0),
   "life.item.rice": ("Rice", "ሩዝ", 0),
   "life.item.right": ("Right", "ወደ ቀኝ", 0),
+  "life.item.sad": ("Sad", "ሀዘን", 0),
+  "life.item.sayno": ("Say no, kindly", "በትህትና አይ በል", 0),
   "life.item.screen": ("Screen", "ስክሪን", 0),
   "life.item.serve": ("Serve", "ማቅረብ", 0),
   "life.item.settable": ("Set the table", "ገበታ ማዘጋጀት", 0),
   "life.item.share": ("Share a toy", "መጫወቻ አካፍል", 0),
+  "life.item.shareidea": ("Offer an idea", "ሐሳብ አቅርብ", 0),
+  "life.item.shelf": ("Shelf", "መደርደሪያ", 0),
   "life.item.shout": ("Shout", "ጩኽ", 0),
   "life.item.sorry": ("Say sorry", "ይቅርታ በል", 0),
   "life.item.speaker": ("Speaker", "ድምፅ ማጉያ", 0),
   "life.item.strawberry": ("Strawberry", "እንጆሪ", 0),
+  "life.item.takebreak": ("Take a little break", "ትንሽ እረፍት ውሰድ", 0),
   "life.item.tellname": ("Share your name", "ስምህን ንገር", 0),
   "life.item.thanks": ("Say thank you", "አመሰግናለሁ በል", 0),
   "life.item.tomato": ("Tomato", "ቲማቲም", 0),
@@ -188,13 +715,14 @@ const fidelMessages = <String, (String, String, int)>{
   "life.item.wait": ("Wait your turn", "ተራህን ጠብቅ", 0),
   "life.item.washhands": ("Wash hands", "እጅ መታጠብ", 0),
   "life.item.water": ("Water", "ውሃ", 0),
+  "life.item.worried": ("Worried", "መጨነቅ", 0),
   "life.item.yogurt": ("Yogurt", "እርጎ", 0),
   "life.kitchen.chef.builder": ("Recipe builder", "የምግብ አዘጋጅ", 0),
   "life.kitchen.chef.explorer": ("Kitchen explorer", "የወጥ ቤት አሳሽ", 0),
   "life.kitchen.chef.master": ("Buna’s kitchen champion", "የቡና ወጥ ቤት ሻምፒዮን", 0),
   "life.kitchen.chef.start": ("Buna’s little chef", "የቡና ትንሽ ምግብ አዘጋጅ", 0),
   "life.kitchen.count": (
-    "Count {p0} pieces and {p1} more. How many altogether?",
+    "Count {p0}, then {p1} more. How many altogether?",
     "{p0} ቁራጮችና {p1} ተጨማሪ ቁራጮችን ቁጠር። በጠቅላላ ስንት ናቸው?",
     2
   ),
@@ -316,6 +844,7 @@ const fidelMessages = <String, (String, String, int)>{
   "life.locked": ("Opens at {p0} stars", "በ{p0} ኮከቦች ይከፈታል", 1),
   "life.map": ("Back to worlds", "ወደ ዓለማት ተመለስ", 0),
   "life.mission.avocadotoast": ("Avocado toast", "ዳቦ ከአቮካዶ ጋር", 0),
+  "life.mission.boundaries": ("My space, your space", "የእኔ ቦታ የአንተ ቦታ", 0),
   "life.mission.breakfast": ("Banana porridge", "የአጃና ሙዝ ገንፎ", 0),
   "life.mission.chickpealunch": (
     "Injera, chickpeas and greens",
@@ -325,7 +854,9 @@ const fidelMessages = <String, (String, String, int)>{
   "life.mission.devices": ("Meet the computer", "ኮምፒውተሩን እወቅ", 0),
   "life.mission.dinner": ("Rice and bean bowl", "የሩዝና ባቄላ ምግብ", 0),
   "life.mission.empathy": ("Be a helping friend", "ረዳት ጓደኛ ሁን", 0),
+  "life.mission.feelings": ("Feelings flowers", "የስሜት አበቦች", 0),
   "life.mission.greetings": ("Hello, little friend", "ሰላም ትንሽ ጓደኛ", 0),
+  "life.mission.inclusion": ("Room for a new friend", "ለአዲስ ጓደኛ ቦታ", 0),
   "life.mission.lentilrice": (
     "Lentil, rice and tomato bowl",
     "ምስር፣ ሩዝና ቲማቲም",
@@ -346,9 +877,12 @@ const fidelMessages = <String, (String, String, int)>{
     "ድንች፣ ካሮትና አተር",
     0
   ),
+  "life.mission.repair": ("Make it right", "ስህተትን ማረም", 0),
   "life.mission.robot": ("Robot flower delivery", "ሮቦቱ አበባ ያድርስ", 0),
   "life.mission.safety": ("Safe screen explorer", "በደህና ቴክኖሎጂ ተጠቀም", 0),
   "life.mission.sharing": ("Share and take turns", "አካፍል፣ ተራህን ጠብቅ", 0),
+  "life.mission.tidy": ("Tidy-up picnic", "የንጽሕና ጨዋታ", 0),
+  "life.mission.turntaking": ("One swing, two friends", "አንድ ዥዋዥዌ ሁለት ጓደኞች", 0),
   "life.mission.yogurtbowl": ("Fruit and yogurt bowl", "እርጎ ከፍራፍሬ ጋር", 0),
   "life.next": ("Next step", "ቀጣይ ደረጃ", 0),
   "life.open": ("Explore life adventures", "የሕይወት ጀብዱዎችን አስስ", 0),
@@ -362,6 +896,11 @@ const fidelMessages = <String, (String, String, int)>{
   "life.result.avocadotoast": (
     "You made avocado toast!",
     "በጣም ጎበዝ፦ ዳቦ ከአቮካዶ ጋር አዘጋጅተሃል!",
+    0
+  ),
+  "life.result.boundaries": (
+    "You practiced asking permission and respecting no.",
+    "ፈቃድ መጠየቅና አይ የሚለውን ማክበር ተለማመድክ።",
     0
   ),
   "life.result.breakfast": (
@@ -389,9 +928,19 @@ const fidelMessages = <String, (String, String, int)>{
     "ጓደኛህን መርዳት፣ ስትሳሳት ይቅርታ መጠየቅና ስሜቱን ማዳመጥ ትችላለህ።",
     0
   ),
+  "life.result.feelings": (
+    "You practiced naming feelings and finding calm.",
+    "ስሜቶችን መሰየምና መረጋጋትን ተለማመድክ።",
+    0
+  ),
   "life.result.greetings": (
     "Hello, please, and thank you help friends feel welcome.",
     "ሰላም፣ እባክህ እና አመሰግናለሁ ማለት ጓደኞችን ያስደስታል።",
+    0
+  ),
+  "life.result.inclusion": (
+    "You welcomed others while respecting their choices.",
+    "የሌሎችን ምርጫ በማክበር ተቀበልካቸው።",
     0
   ),
   "life.result.lentilrice": (
@@ -414,6 +963,11 @@ const fidelMessages = <String, (String, String, int)>{
     "በጣም ጎበዝ፦ ድንች፣ ካሮትና አተር አዘጋጅተሃል!",
     0
   ),
+  "life.result.repair": (
+    "You practiced saying sorry and making a repair.",
+    "ይቅርታ መጠየቅና ስህተትን ማረም ተለማመድክ።",
+    0
+  ),
   "life.result.robot": (
     "Up, right, right! Your robot reached the flower. Commands in order make a simple program.",
     "ወደ ላይ፣ ወደ ቀኝ፣ ወደ ቀኝ! ሮቦትህ አበባው ጋር ደረሰ። ትዕዛዞችን በቅደም ተከተል ማስቀመጥ ቀላል ፕሮግራም ይፈጥራል።",
@@ -427,6 +981,16 @@ const fidelMessages = <String, (String, String, int)>{
   "life.result.sharing": (
     "Sharing, waiting and listening help everyone enjoy playing together.",
     "ማካፈል፣ ተራ መጠበቅና ማዳመጥ ሁሉም በጋራ እንዲጫወቱ ይረዳል።",
+    0
+  ),
+  "life.result.tidy": (
+    "You helped keep the play space tidy and welcoming.",
+    "የመጫወቻ ቦታውን ንጹሕና ምቹ አደረግክ።",
+    0
+  ),
+  "life.result.turntaking": (
+    "You found fair ways to take turns.",
+    "ተራ በተራ ለመጫወት ፍትሐዊ መንገዶችን አገኘህ።",
     0
   ),
   "life.result.yogurtbowl": (

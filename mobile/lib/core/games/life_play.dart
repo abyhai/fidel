@@ -1,5 +1,7 @@
 import '../profiles/child_profile.dart';
 
+part 'life_kindness.dart';
+
 /// Informal, picture-led play. These are not assessed curriculum items.
 enum LifeWorld { kitchen, kindness, technology }
 
@@ -19,6 +21,12 @@ enum LifeMissionId {
   chickpealunch,
   potatopeas,
   lentilrice,
+  feelings,
+  tidy,
+  turntaking,
+  boundaries,
+  inclusion,
+  repair,
 }
 
 enum LifeItem {
@@ -72,14 +80,43 @@ enum LifeItem {
   number3,
   number4,
   number5,
+  happy,
+  sad,
+  worried,
+  angry,
+  breathe,
+  invite,
+  playnearby,
+  askfirst,
+  sayno,
+  takebreak,
+  rebuild,
+  askturn,
+  choosetoy,
+  shareidea,
+  givespace,
+  checkin,
+  askhelp,
+  floor,
+  shelf,
+  basket,
 }
 
 final class LifeStep {
-  const LifeStep(this.prompt, this.options);
+  const LifeStep(this.prompt, this.options,
+      {this.scene, this.alternative, this.alternateNext});
   final String prompt;
   // The first item is correct; display order is determined by the session.
   final List<LifeItem> options;
   LifeItem get correct => options.first;
+  final KindnessTheme? scene;
+  final LifeItem? alternative;
+  // Optional route-local replacement for the next scene after an equally
+  // appropriate choice. Never contributes a separate saved completion.
+  final LifeStep? alternateNext;
+  bool accepts(LifeItem item) => item == correct || item == alternative;
+  String consequenceKey(LifeItem item) =>
+      '$prompt.${item == correct ? 'why' : item == alternative ? 'alternate' : 'retry'}';
 }
 
 enum KitchenMeal { breakfast, lunch, dinner }
@@ -123,7 +160,7 @@ const kitchenServeStep = LifeStep('life.kitchen.serve', [
 
 final class LifeMission {
   const LifeMission(this.id, this.world, this.level, this.steps,
-      {this.meal, this.quantity});
+      {this.meal, this.quantity, this.garden, this.olderStep});
   final LifeMissionId id;
   final LifeWorld world;
   final int level;
@@ -132,15 +169,24 @@ final class LifeMission {
   final List<LifeStep> steps;
   final KitchenMeal? meal;
   final KitchenQuantity? quantity;
+  final KindnessTheme? garden;
+  final LifeStep? olderStep;
 
-  List<LifeStep> stepsFor(AgeBand age) => meal == null || age == AgeBand.toddler
-      ? steps
-      : List.unmodifiable([
-          kitchenWashStep,
-          ...steps,
-          if (age == AgeBand.earlyReader) quantity!.step,
-          kitchenServeStep,
-        ]);
+  List<LifeStep> stepsFor(AgeBand age) {
+    if (garden != null) {
+      return List.unmodifiable([
+        ...steps.take(age == AgeBand.toddler ? 2 : 3),
+        if (age == AgeBand.earlyReader) olderStep!,
+      ]);
+    }
+    if (meal == null || age == AgeBand.toddler) return steps;
+    return List.unmodifiable([
+      kitchenWashStep,
+      ...steps,
+      if (age == AgeBand.earlyReader) quantity!.step,
+      kitchenServeStep,
+    ]);
+  }
 
   String get parentRecipeKey => 'life.kitchen.recipe.${id.name}';
   int get requiredStars => (level - 1) * 3;
@@ -503,6 +549,7 @@ const lifeMissions = [
       ],
       meal: KitchenMeal.dinner,
       quantity: KitchenQuantity(LifeItem.tomato, 1, 2)),
+  ...kindnessMissions,
 ];
 
 enum LifeFeedback { ready, retry, correct }
@@ -519,6 +566,11 @@ final class LifePlaySession {
   int get kitchenRecipes => lifeMissions
       .where((entry) => entry.meal != null && _completed.contains(entry.id))
       .length;
+  int get gardenFlowers => lifeMissions
+      .where((entry) =>
+          entry.world == LifeWorld.kindness && _completed.contains(entry.id))
+      .length;
+  LifeItem? lastChoice;
   int stepIndex = 0;
   LifeFeedback feedback = LifeFeedback.ready;
   bool hinted = false;
@@ -548,6 +600,7 @@ final class LifePlaySession {
     stepIndex = 0;
     feedback = LifeFeedback.ready;
     hinted = false;
+    lastChoice = null;
     finished = false;
     return true;
   }
@@ -571,8 +624,19 @@ final class LifePlaySession {
         !choices.contains(item)) {
       return false;
     }
+    final current = step!;
+    lastChoice = item;
     feedback =
-        item == step!.correct ? LifeFeedback.correct : LifeFeedback.retry;
+        current.accepts(item) ? LifeFeedback.correct : LifeFeedback.retry;
+    if (item == current.alternative &&
+        current.alternateNext != null &&
+        stepIndex + 1 < steps.length) {
+      _steps = List.unmodifiable([
+        ...steps.take(stepIndex + 1),
+        current.alternateNext!,
+        ...steps.skip(stepIndex + 2),
+      ]);
+    }
     if (feedback == LifeFeedback.correct && stepIndex + 1 == steps.length) {
       finished = true;
     }
@@ -582,6 +646,7 @@ final class LifePlaySession {
   void next() {
     if (finished || feedback != LifeFeedback.correct) return;
     stepIndex++;
+    lastChoice = null;
     feedback = LifeFeedback.ready;
     hinted = false;
   }
@@ -592,6 +657,7 @@ final class LifePlaySession {
     stepIndex = 0;
     feedback = LifeFeedback.ready;
     hinted = false;
+    lastChoice = null;
     finished = false;
   }
 }

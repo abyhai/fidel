@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-19 — Tera’s Kindness Garden
+
+- Add six bilingual illustrated missions alongside the original three, with
+  age-specific prompts, meaningful alternative responses, two branching
+  scenes, and gentle contextual feedback without shaming or forced sharing.
+- Grow nine flowers from unique saved rewards; preserve v1/v2 flags and add
+  nested v3 for the new mission IDs. No additional collected child data.
+- Add branch, persistence, replay, bilingual accessibility and render checks.
+  Fix singular kitchen counting copy and align completion cards. Draft content,
+  exact-head checks and device/family acceptance remain separate.
+
 ## 2026-12-19 — Buna’s kitchen academy
 
 - Expand from three to nine kitchen recipes grouped by breakfast, lunch and

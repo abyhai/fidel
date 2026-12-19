@@ -51,3 +51,11 @@ jobs:
           path: mobile/build/kitchen-captures/*.png
           if-no-files-found: error
           retention-days: 14
+      - name: Capture kindness garden review screens
+        run: flutter test tool/capture_kindness_test.dart
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kindness-preview-${{ github.sha }}
+          path: mobile/build/kindness-captures/*.png
+          if-no-files-found: error
+          retention-days: 14
