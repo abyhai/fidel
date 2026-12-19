@@ -46,7 +46,15 @@ void main() {
         'version': '1',
         'completed': ['unknown']
       },
-      {'version': '4', 'completed': []},
+      {'version': '5', 'completed': []},
+      {
+        'version': '3',
+        'completed': ['computerbuilder']
+      },
+      {
+        'version': '4',
+        'completed': ['computerbuilder', 'computerbuilder']
+      },
       {
         'version': '2',
         'completed': ['feelings']
@@ -69,17 +77,18 @@ void main() {
     }
   });
 
-  test('all twenty-one missions have bilingual content and achievable choices',
+  test(
+      'all twenty-seven missions have bilingual content and achievable choices',
       () {
     expect(lifeMissions.map((m) => m.id).toSet(), LifeMissionId.values.toSet());
     for (final age in AgeBand.values) {
       final play = LifePlaySession(age);
       for (final mission in lifeMissions) {
-        expect(mission.steps, hasLength(3));
+        expect(mission.steps, hasLength(mission.isProgram ? 0 : 3));
         expect(play.begin(mission, 6), isTrue);
         expect(
           play.steps,
-          hasLength(mission.garden != null
+          hasLength(mission.garden != null || mission.technology != null
               ? (age == AgeBand.toddler
                   ? 2
                   : age == AgeBand.preschool
@@ -137,20 +146,97 @@ void main() {
             if (step.alternateNext != null) checkScene(step.alternateNext!);
           }
         }
-        for (var index = 0; index < play.steps.length; index++) {
-          expect(play.choices, hasLength(play.choiceCount));
-          expect(play.choices, contains(play.step!.correct));
-          expect(play.choose(mission.id, index, play.step!.correct), isTrue);
-          play.next();
+        if (mission.isProgram) {
+          final route = play.program!;
+          route.clear();
+          for (final command in route.plan.solution) {
+            route.add(command);
+          }
+          expect(play.runProgram(mission.id), isTrue);
+        } else {
+          for (var index = 0; index < play.steps.length; index++) {
+            expect(play.choices, hasLength(play.choiceCount));
+            expect(play.choices, contains(play.step!.correct));
+            expect(play.choose(mission.id, index, play.step!.correct), isTrue);
+            play.next();
+          }
         }
         expect(play.finished, isTrue);
         expect(play.completed, isNot(contains(mission.id)));
         play.acceptSavedCompletions({...play.completed, mission.id});
       }
-      expect(play.stars, 21);
+      expect(play.stars, 27);
+      expect(play.technologyProjects, 9);
       expect(play.gardenFlowers, 9);
       expect(play.kitchenRecipes, 9);
     }
+  });
+
+  test('programs are bounded, editable, and only successful runs finish', () {
+    for (final age in AgeBand.values) {
+      for (final id in [LifeMissionId.robotroute, LifeMissionId.debugrobot]) {
+        final play = LifePlaySession(age);
+        final mission = lifeMissions.firstWhere((m) => m.id == id);
+        expect(play.begin(mission, 0), isFalse);
+        expect(play.begin(mission, 6), isTrue);
+        final route = play.program!;
+        expect(route.commands.length,
+            id == LifeMissionId.debugrobot ? route.plan.solution.length : 0);
+        route.clear();
+        route.add(LifeItem.screen);
+        expect(route.commands, isEmpty);
+        for (var i = 0; i < route.plan.solution.length + 2; i++) {
+          route.add(LifeItem.up);
+        }
+        expect(route.commands.length, route.plan.solution.length);
+        expect(play.choose(id, 0, LifeItem.up), isFalse);
+        expect(play.runProgram(id), isFalse);
+        expect(
+            route.result,
+            anyOf(TechRouteResult.blocked, TechRouteResult.outside,
+                TechRouteResult.incomplete));
+        expect(play.finished, isFalse);
+        expect(play.stars, 0);
+        route.undo();
+        expect(route.position, route.plan.start);
+        route.clear();
+        for (final command in route.plan.solution) {
+          route.add(command);
+        }
+        expect(play.runProgram(LifeMissionId.robot), isFalse);
+        expect(play.runProgram(id), isTrue);
+        expect(route.position, route.plan.goal);
+        expect(play.finished, isTrue);
+        expect(play.stars, 0);
+        expect(play.runProgram(id), isFalse);
+        play.acceptSavedCompletions({id});
+        expect(play.stars, 1);
+        play.backToMap();
+        expect(play.program, isNull);
+        expect(play.runProgram(id), isFalse);
+        expect(play.begin(mission, 0), isTrue);
+        expect(play.stars, 1);
+      }
+    }
+  });
+
+  test('tech v4 preserves frozen older mission sets', () {
+    final old = LifePlayRewards.fromJson({
+      'version': '3',
+      'completed': ['breakfast', 'yogurtbowl', 'feelings'],
+    });
+    expect(old.toJson()['version'], '3');
+    final expanded = old.complete(LifeMissionId.computerbuilder, 0);
+    expect(expanded.toJson()['version'], '4');
+    expect(LifePlayRewards.fromJson(expanded.toJson()).completed,
+        {...old.completed, LifeMissionId.computerbuilder});
+    expect(expanded.complete(LifeMissionId.computerbuilder, 0), same(expanded));
+    expect(
+        () => LifePlayRewards.fromJson({
+              'version': '3',
+              'completed': ['debugrobot']
+            }),
+        throwsFormatException);
   });
 
   test('stars unlock tiers, retries are gentle, and replays do not farm stars',

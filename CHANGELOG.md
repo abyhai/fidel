@@ -1,5 +1,12 @@
 # Changelog
 
+## Technology Lab and mobile-first world entry (unreleased)
+- Add one-tap mascot-led Kitchen, Kindness and Tech Lab shortcuts to Home and Play.
+- Add six age-adapted tech missions, bounded editable robot programs and project badges.
+- Preserve saved stars with nested reward v4 and frozen older versions; no new child data.
+- Add responsive, persistence and screenshot coverage; human content/device acceptance remains.
+
+
 ## 2026-12-19 — Tera’s Kindness Garden
 
 - Add six bilingual illustrated missions alongside the original three, with

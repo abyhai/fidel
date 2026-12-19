@@ -4746,5 +4746,372 @@
     "am": "በአቅራቢያ መጫወት ሁሉም የመጫወቻ ቦታ እንዲኖረው ይረዳል።",
     "placeholders": [],
     "review": "draft"
+  },
+  "life.shortcut.kitchen": {
+    "en": "Kitchen",
+    "placeholders": [],
+    "am": "ወጥ ቤት",
+    "review": "draft"
+  },
+  "life.shortcut.kindness": {
+    "en": "Kindness",
+    "placeholders": [],
+    "am": "ደግነት",
+    "review": "draft"
+  },
+  "life.shortcut.technology": {
+    "en": "Tech Lab",
+    "placeholders": [],
+    "am": "ቴክ ላብ",
+    "review": "draft"
+  },
+  "life.mission.computerbuilder": {
+    "en": "Build a computer",
+    "placeholders": [],
+    "am": "ኮምፒውተር እንሥራ",
+    "review": "draft"
+  },
+  "life.mission.inputoutput": {
+    "en": "What does it do?",
+    "placeholders": [],
+    "am": "ምን ይሠራል?",
+    "review": "draft"
+  },
+  "life.mission.patternlab": {
+    "en": "Pattern factory",
+    "placeholders": [],
+    "am": "የቅርጽ ንድፎች",
+    "review": "draft"
+  },
+  "life.mission.robotroute": {
+    "en": "Robot delivery",
+    "placeholders": [],
+    "am": "የሮቦት ጉዞ",
+    "review": "draft"
+  },
+  "life.mission.debugrobot": {
+    "en": "Fix the robot code",
+    "placeholders": [],
+    "am": "የሮቦቱን ኮድ እናስተካክል",
+    "review": "draft"
+  },
+  "life.mission.smartchoices": {
+    "en": "Smart screen choices",
+    "placeholders": [],
+    "am": "ጥንቃቄ በስክሪን",
+    "review": "draft"
+  },
+  "life.result.computerbuilder": {
+    "en": "You put computer parts together!",
+    "placeholders": [],
+    "am": "የኮምፒውተር ክፍሎችን አገናኘህ!",
+    "review": "draft"
+  },
+  "life.result.inputoutput": {
+    "en": "Parts have different jobs. Together they help a computer work.",
+    "placeholders": [],
+    "am": "ክፍሎቹ የተለያየ ሥራ አላቸው። በጋራ ኮምፒውተሩን ያሠራሉ።",
+    "review": "draft"
+  },
+  "life.result.patternlab": {
+    "en": "You found the rule in a repeating pattern!",
+    "placeholders": [],
+    "am": "የሚደጋገመውን የቅርጽ ሕግ አገኘህ!",
+    "review": "draft"
+  },
+  "life.result.robotroute": {
+    "en": "Your commands brought the robot to its star!",
+    "placeholders": [],
+    "am": "ትዕዛዞችህ ሮቦቱን ወደ ኮከቡ አደረሱት!",
+    "review": "draft"
+  },
+  "life.result.debugrobot": {
+    "en": "You fixed the commands and reached the star. That is debugging!",
+    "placeholders": [],
+    "am": "ትዕዛዞቹን አስተካክለህ ኮከቡ ጋር ደረስክ።",
+    "review": "draft"
+  },
+  "life.result.smartchoices": {
+    "en": "You practiced asking for help, privacy and screen breaks.",
+    "placeholders": [],
+    "am": "እርዳታ መጠየቅ፣ ግላዊነትን መጠበቅና ዕረፍት ማድረግ ተለማመድክ።",
+    "review": "draft"
+  },
+  "life.item.storage": {
+    "en": "Storage",
+    "placeholders": [],
+    "am": "ማከማቻ",
+    "review": "draft"
+  },
+  "life.item.processor": {
+    "en": "Processor",
+    "placeholders": [],
+    "am": "ፕሮሰሰር",
+    "review": "draft"
+  },
+  "life.item.circle": {
+    "en": "Circle",
+    "placeholders": [],
+    "am": "ክብ",
+    "review": "draft"
+  },
+  "life.item.square": {
+    "en": "Square",
+    "placeholders": [],
+    "am": "ካሬ",
+    "review": "draft"
+  },
+  "life.item.triangle": {
+    "en": "Triangle",
+    "placeholders": [],
+    "am": "ሦስት ማዕዘን",
+    "review": "draft"
+  },
+  "life.item.diamond": {
+    "en": "Diamond",
+    "placeholders": [],
+    "am": "ሮምበስ",
+    "review": "draft"
+  },
+  "life.tech.build1": {
+    "en": "Tap the screen to put it on the desk.",
+    "placeholders": [],
+    "am": "ስክሪኑን ወደ ጠረጴዛው ለማስገባት ንካ።",
+    "review": "draft"
+  },
+  "life.tech.build2": {
+    "en": "Add the keyboard.",
+    "placeholders": [],
+    "am": "የፊደል መተየቢያውን ጨምር።",
+    "review": "draft"
+  },
+  "life.tech.build3": {
+    "en": "Add the mouse to point and click.",
+    "placeholders": [],
+    "am": "ማውሱን ጨምር።",
+    "review": "draft"
+  },
+  "life.tech.build4": {
+    "en": "Add a speaker to hear sound.",
+    "placeholders": [],
+    "am": "ድምፅ ለመስማት ስፒከሩን ጨምር።",
+    "review": "draft"
+  },
+  "life.tech.role1": {
+    "en": "Which part sends letters into the computer?",
+    "placeholders": [],
+    "am": "ፊደላትን ወደ ኮምፒውተር የሚያስገባው የትኛው ነው?",
+    "review": "draft"
+  },
+  "life.tech.role2": {
+    "en": "Which part plays sound out loud?",
+    "placeholders": [],
+    "am": "ድምፅን የሚያሰማው የትኛው ነው?",
+    "review": "draft"
+  },
+  "life.tech.role3": {
+    "en": "Which part keeps your saved pictures?",
+    "placeholders": [],
+    "am": "የተቀመጡ ስዕሎችን የሚያከማቸው የትኛው ነው?",
+    "review": "draft"
+  },
+  "life.tech.role4": {
+    "en": "Which part follows instructions and processes information?",
+    "placeholders": [],
+    "am": "ትዕዛዝን የሚፈጽመውና መረጃን የሚያቀናብረው የትኛው ነው?",
+    "review": "draft"
+  },
+  "life.tech.pattern": {
+    "en": "Which shape comes next?",
+    "placeholders": [],
+    "am": "ቀጥሎ የሚመጣው ቅርጽ የትኛው ነው?",
+    "review": "draft"
+  },
+  "life.tech.safe1": {
+    "en": "An unfamiliar button appears. What can you do?",
+    "placeholders": [],
+    "am": "የማታውቀው ቁልፍ ታየ። ምን ታደርጋለህ?",
+    "review": "draft"
+  },
+  "life.tech.safe2": {
+    "en": "A pretend message asks for your name. What can you do?",
+    "placeholders": [],
+    "am": "አንድ መልእክት ስምህን ጠየቀ። ምን ታደርጋለህ?",
+    "review": "draft"
+  },
+  "life.tech.safe3": {
+    "en": "Your eyes feel tired while playing. What helps?",
+    "placeholders": [],
+    "am": "ስትጫወት ዓይኖችህ ደከሙ። ምን ይረዳል?",
+    "review": "draft"
+  },
+  "life.tech.safe4": {
+    "en": "Before sharing someone’s photo, what should you do?",
+    "placeholders": [],
+    "am": "የሌላ ሰውን ፎቶ ከማጋራትህ በፊት ምን ታደርጋለህ?",
+    "review": "draft"
+  },
+  "life.tech.badge0": {
+    "en": "Little maker",
+    "placeholders": [],
+    "am": "ትንሽ ፈጣሪ",
+    "review": "draft"
+  },
+  "life.tech.badge1": {
+    "en": "Tech explorer",
+    "placeholders": [],
+    "am": "የቴክኖሎጂ አሳሽ",
+    "review": "draft"
+  },
+  "life.tech.badge2": {
+    "en": "Robot engineer",
+    "placeholders": [],
+    "am": "የሮቦት መሐንዲስ",
+    "review": "draft"
+  },
+  "life.tech.badge3": {
+    "en": "Tech star",
+    "placeholders": [],
+    "am": "የቴክኖሎጂ ኮከብ",
+    "review": "draft"
+  },
+  "life.tech.projects": {
+    "en": "Projects completed: {p0} of {p1}",
+    "placeholders": [
+      "p0",
+      "p1"
+    ],
+    "am": "የተጠናቀቁ ሥራዎች፦ {p0} ከ {p1}",
+    "review": "draft"
+  },
+  "life.tech.placed": {
+    "en": "Placed",
+    "placeholders": [],
+    "am": "ተቀምጧል",
+    "review": "draft"
+  },
+  "life.tech.empty": {
+    "en": "Empty",
+    "placeholders": [],
+    "am": "ባዶ",
+    "review": "draft"
+  },
+  "life.tech.robot": {
+    "en": "Robot",
+    "placeholders": [],
+    "am": "ሮቦት",
+    "review": "draft"
+  },
+  "life.tech.goal": {
+    "en": "Star destination",
+    "placeholders": [],
+    "am": "የኮከብ መድረሻ",
+    "review": "draft"
+  },
+  "life.tech.wall": {
+    "en": "Blocked",
+    "placeholders": [],
+    "am": "ተዘግቷል",
+    "review": "draft"
+  },
+  "life.tech.arrived": {
+    "en": "Robot at the star",
+    "placeholders": [],
+    "am": "ሮቦቱ ኮከቡ ጋር ደርሷል",
+    "review": "draft"
+  },
+  "life.tech.cell": {
+    "en": "Row {p0}, column {p1}: {p2}",
+    "placeholders": [
+      "p0",
+      "p1",
+      "p2"
+    ],
+    "am": "ረድፍ {p0}፣ ዓምድ {p1}፦ {p2}",
+    "review": "draft"
+  },
+  "life.tech.route_instruction": {
+    "en": "Tap arrows, then run the robot to the star.",
+    "placeholders": [],
+    "am": "ቀስቶቹን ንካ፤ ከዚያ ሮቦቱን ወደ ኮከቡ አስኪድ።",
+    "review": "draft"
+  },
+  "life.tech.debug_instruction": {
+    "en": "These commands need fixing! Change them and run again.",
+    "placeholders": [],
+    "am": "ትዕዛዞቹ ማስተካከያ ይፈልጋሉ! ቀይረህ እንደገና ሞክር።",
+    "review": "draft"
+  },
+  "life.tech.program_count": {
+    "en": "Commands: {p0} of {p1}",
+    "placeholders": [
+      "p0",
+      "p1"
+    ],
+    "am": "ትዕዛዞች፦ {p0} ከ {p1}",
+    "review": "draft"
+  },
+  "life.tech.command": {
+    "en": "Command {p0}: {p1}",
+    "placeholders": [
+      "p0",
+      "p1"
+    ],
+    "am": "ትዕዛዝ {p0}፦ {p1}",
+    "review": "draft"
+  },
+  "life.tech.model": {
+    "en": "Try:",
+    "placeholders": [],
+    "am": "ሞክር፦",
+    "review": "draft"
+  },
+  "life.tech.route.ready": {
+    "en": "Make your own route!",
+    "placeholders": [],
+    "am": "የራስህን መንገድ ሥራ!",
+    "review": "draft"
+  },
+  "life.tech.route.incomplete": {
+    "en": "Not at the star yet. Try a different route.",
+    "placeholders": [],
+    "am": "ገና ኮከቡ ጋር አልደረሰም። ሌላ መንገድ ሞክር።",
+    "review": "draft"
+  },
+  "life.tech.route.blocked": {
+    "en": "A wall stopped the robot. Change the commands.",
+    "placeholders": [],
+    "am": "ግድግዳው ሮቦቱን አቆመው። ትዕዛዞቹን ቀይር።",
+    "review": "draft"
+  },
+  "life.tech.route.outside": {
+    "en": "The robot reached the edge. Try another path.",
+    "placeholders": [],
+    "am": "ሮቦቱ ጫፉ ላይ ደረሰ። ሌላ መንገድ ሞክር።",
+    "review": "draft"
+  },
+  "life.tech.route.success": {
+    "en": "You reached the star!",
+    "placeholders": [],
+    "am": "ኮከቡ ጋር ደረስክ!",
+    "review": "draft"
+  },
+  "life.tech.undo": {
+    "en": "Undo",
+    "placeholders": [],
+    "am": "መልስ",
+    "review": "draft"
+  },
+  "life.tech.clear": {
+    "en": "Clear",
+    "placeholders": [],
+    "am": "አጽዳ",
+    "review": "draft"
+  },
+  "life.tech.run": {
+    "en": "Run robot",
+    "placeholders": [],
+    "am": "ሮቦቱን አስኪድ",
+    "review": "draft"
   }
 }

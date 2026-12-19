@@ -168,7 +168,12 @@ void main() {
     try {
       await fixture.pump(tester, const GameScreen(amharic: false));
       expect(find.text('Fidel Detective'), findsOneWidget);
-      expect(tester.widget<MascotImage>(find.byType(MascotImage)).mascot,
+      expect(find.byType(MascotImage), findsNWidgets(4));
+      expect(
+          tester
+              .widget<MascotImage>(
+                  find.byKey(const ValueKey('featured-detective-mascot')))
+              .mascot,
           FidelMascot.anbessa);
       await _reveal(tester, find.byType(GameAdventureGrid));
       final grid =

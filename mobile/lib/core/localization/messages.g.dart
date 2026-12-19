@@ -662,8 +662,10 @@ const fidelMessages = <String, (String, String, int)>{
   "life.item.checkin": ("Ask how they feel", "ስሜታቸውን ጠይቅ", 0),
   "life.item.chickpeas": ("Chickpeas", "ሽምብራ", 0),
   "life.item.choosetoy": ("Choose another toy", "ሌላ አሻንጉሊት ምረጥ", 0),
+  "life.item.circle": ("Circle", "ክብ", 0),
   "life.item.click": ("Open it", "ክፈተው", 0),
   "life.item.close": ("Close it", "ዝጋው", 0),
+  "life.item.diamond": ("Diamond", "ሮምበስ", 0),
   "life.item.down": ("Down", "ወደ ታች", 0),
   "life.item.floor": ("Floor", "ወለል", 0),
   "life.item.givespace": ("Give them space", "ቦታ ስጣቸው", 0),
@@ -691,6 +693,7 @@ const fidelMessages = <String, (String, String, int)>{
   "life.item.playnearby": ("Play nearby", "በአቅራቢያ ተጫወት", 0),
   "life.item.please": ("Say please", "እባክህ በል", 0),
   "life.item.potato": ("Potato", "ድንች", 0),
+  "life.item.processor": ("Processor", "ፕሮሰሰር", 0),
   "life.item.rebuild": ("Help rebuild it", "መልሶ ለመሥራት እርዳ", 0),
   "life.item.rice": ("Rice", "ሩዝ", 0),
   "life.item.right": ("Right", "ወደ ቀኝ", 0),
@@ -705,11 +708,14 @@ const fidelMessages = <String, (String, String, int)>{
   "life.item.shout": ("Shout", "ጩኽ", 0),
   "life.item.sorry": ("Say sorry", "ይቅርታ በል", 0),
   "life.item.speaker": ("Speaker", "ድምፅ ማጉያ", 0),
+  "life.item.square": ("Square", "ካሬ", 0),
+  "life.item.storage": ("Storage", "ማከማቻ", 0),
   "life.item.strawberry": ("Strawberry", "እንጆሪ", 0),
   "life.item.takebreak": ("Take a little break", "ትንሽ እረፍት ውሰድ", 0),
   "life.item.tellname": ("Share your name", "ስምህን ንገር", 0),
   "life.item.thanks": ("Say thank you", "አመሰግናለሁ በል", 0),
   "life.item.tomato": ("Tomato", "ቲማቲም", 0),
+  "life.item.triangle": ("Triangle", "ሦስት ማዕዘን", 0),
   "life.item.up": ("Up", "ወደ ላይ", 0),
   "life.item.vegetables": ("Vegetables", "አትክልቶች", 0),
   "life.item.wait": ("Wait your turn", "ተራህን ጠብቅ", 0),
@@ -851,12 +857,15 @@ const fidelMessages = <String, (String, String, int)>{
     "እንጀራ፣ ሽምብራና አትክልት",
     0
   ),
+  "life.mission.computerbuilder": ("Build a computer", "ኮምፒውተር እንሥራ", 0),
+  "life.mission.debugrobot": ("Fix the robot code", "የሮቦቱን ኮድ እናስተካክል", 0),
   "life.mission.devices": ("Meet the computer", "ኮምፒውተሩን እወቅ", 0),
   "life.mission.dinner": ("Rice and bean bowl", "የሩዝና ባቄላ ምግብ", 0),
   "life.mission.empathy": ("Be a helping friend", "ረዳት ጓደኛ ሁን", 0),
   "life.mission.feelings": ("Feelings flowers", "የስሜት አበቦች", 0),
   "life.mission.greetings": ("Hello, little friend", "ሰላም ትንሽ ጓደኛ", 0),
   "life.mission.inclusion": ("Room for a new friend", "ለአዲስ ጓደኛ ቦታ", 0),
+  "life.mission.inputoutput": ("What does it do?", "ምን ይሠራል?", 0),
   "life.mission.lentilrice": (
     "Lentil, rice and tomato bowl",
     "ምስር፣ ሩዝና ቲማቲም",
@@ -872,6 +881,7 @@ const fidelMessages = <String, (String, String, int)>{
     "ፓስታ ከቲማቲምና አተር ጋር",
     0
   ),
+  "life.mission.patternlab": ("Pattern factory", "የቅርጽ ንድፎች", 0),
   "life.mission.potatopeas": (
     "Potato, carrot and pea plate",
     "ድንች፣ ካሮትና አተር",
@@ -879,8 +889,10 @@ const fidelMessages = <String, (String, String, int)>{
   ),
   "life.mission.repair": ("Make it right", "ስህተትን ማረም", 0),
   "life.mission.robot": ("Robot flower delivery", "ሮቦቱ አበባ ያድርስ", 0),
+  "life.mission.robotroute": ("Robot delivery", "የሮቦት ጉዞ", 0),
   "life.mission.safety": ("Safe screen explorer", "በደህና ቴክኖሎጂ ተጠቀም", 0),
   "life.mission.sharing": ("Share and take turns", "አካፍል፣ ተራህን ጠብቅ", 0),
+  "life.mission.smartchoices": ("Smart screen choices", "ጥንቃቄ በስክሪን", 0),
   "life.mission.tidy": ("Tidy-up picnic", "የንጽሕና ጨዋታ", 0),
   "life.mission.turntaking": ("One swing, two friends", "አንድ ዥዋዥዌ ሁለት ጓደኞች", 0),
   "life.mission.yogurtbowl": ("Fruit and yogurt bowl", "እርጎ ከፍራፍሬ ጋር", 0),
@@ -913,6 +925,16 @@ const fidelMessages = <String, (String, String, int)>{
     "በጣም ጎበዝ፦ እንጀራ፣ ሽምብራና አትክልት አዘጋጅተሃል!",
     0
   ),
+  "life.result.computerbuilder": (
+    "You put computer parts together!",
+    "የኮምፒውተር ክፍሎችን አገናኘህ!",
+    0
+  ),
+  "life.result.debugrobot": (
+    "You fixed the commands and reached the star. That is debugging!",
+    "ትዕዛዞቹን አስተካክለህ ኮከቡ ጋር ደረስክ።",
+    0
+  ),
   "life.result.devices": (
     "The screen shows pictures, the keyboard types, and the speakers play sound.",
     "ስክሪኑ ምስል ያሳያል፣ ኪቦርዱ ለመጻፍ ይረዳል፣ ድምፅ ማጉያው ድምፅ ያሰማል።",
@@ -943,6 +965,11 @@ const fidelMessages = <String, (String, String, int)>{
     "የሌሎችን ምርጫ በማክበር ተቀበልካቸው።",
     0
   ),
+  "life.result.inputoutput": (
+    "Parts have different jobs. Together they help a computer work.",
+    "ክፍሎቹ የተለያየ ሥራ አላቸው። በጋራ ኮምፒውተሩን ያሠራሉ።",
+    0
+  ),
   "life.result.lentilrice": (
     "You made lentil, rice and tomato bowl!",
     "በጣም ጎበዝ፦ ምስር፣ ሩዝና ቲማቲም አዘጋጅተሃል!",
@@ -956,6 +983,11 @@ const fidelMessages = <String, (String, String, int)>{
   "life.result.pastalunch": (
     "You made pasta with tomato and peas!",
     "በጣም ጎበዝ፦ ፓስታ ከቲማቲምና አተር ጋር አዘጋጅተሃል!",
+    0
+  ),
+  "life.result.patternlab": (
+    "You found the rule in a repeating pattern!",
+    "የሚደጋገመውን የቅርጽ ሕግ አገኘህ!",
     0
   ),
   "life.result.potatopeas": (
@@ -973,6 +1005,11 @@ const fidelMessages = <String, (String, String, int)>{
     "ወደ ላይ፣ ወደ ቀኝ፣ ወደ ቀኝ! ሮቦትህ አበባው ጋር ደረሰ። ትዕዛዞችን በቅደም ተከተል ማስቀመጥ ቀላል ፕሮግራም ይፈጥራል።",
     0
   ),
+  "life.result.robotroute": (
+    "Your commands brought the robot to its star!",
+    "ትዕዛዞችህ ሮቦቱን ወደ ኮከቡ አደረሱት!",
+    0
+  ),
   "life.result.safety": (
     "Ask a trusted grown-up before sharing information or opening something unfamiliar.",
     "መረጃ ከማካፈልህ ወይም የማታውቀውን ነገር ከመክፈትህ በፊት የምታምነውን አዋቂ ጠይቅ።",
@@ -981,6 +1018,11 @@ const fidelMessages = <String, (String, String, int)>{
   "life.result.sharing": (
     "Sharing, waiting and listening help everyone enjoy playing together.",
     "ማካፈል፣ ተራ መጠበቅና ማዳመጥ ሁሉም በጋራ እንዲጫወቱ ይረዳል።",
+    0
+  ),
+  "life.result.smartchoices": (
+    "You practiced asking for help, privacy and screen breaks.",
+    "እርዳታ መጠየቅ፣ ግላዊነትን መጠበቅና ዕረፍት ማድረግ ተለማመድክ።",
     0
   ),
   "life.result.tidy": (
@@ -1016,6 +1058,9 @@ const fidelMessages = <String, (String, String, int)>{
     1
   ),
   "life.saving_star": ("Saving your star…", "ኮከብህን በማስቀመጥ ላይ…", 0),
+  "life.shortcut.kindness": ("Kindness", "ደግነት", 0),
+  "life.shortcut.kitchen": ("Kitchen", "ወጥ ቤት", 0),
+  "life.shortcut.technology": ("Tech Lab", "ቴክ ላብ", 0),
   "life.star_earned": (
     "Star earned! Play again anytime.",
     "ኮከብ አግኝተሃል! በማንኛውም ጊዜ እንደገና ተጫወት።",
@@ -1137,6 +1182,116 @@ const fidelMessages = <String, (String, String, int)>{
     "በአጃው ላይ ምን ፈሳሽ እንጨምር?",
     0
   ),
+  "life.tech.arrived": ("Robot at the star", "ሮቦቱ ኮከቡ ጋር ደርሷል", 0),
+  "life.tech.badge0": ("Little maker", "ትንሽ ፈጣሪ", 0),
+  "life.tech.badge1": ("Tech explorer", "የቴክኖሎጂ አሳሽ", 0),
+  "life.tech.badge2": ("Robot engineer", "የሮቦት መሐንዲስ", 0),
+  "life.tech.badge3": ("Tech star", "የቴክኖሎጂ ኮከብ", 0),
+  "life.tech.build1": (
+    "Tap the screen to put it on the desk.",
+    "ስክሪኑን ወደ ጠረጴዛው ለማስገባት ንካ።",
+    0
+  ),
+  "life.tech.build2": ("Add the keyboard.", "የፊደል መተየቢያውን ጨምር።", 0),
+  "life.tech.build3": ("Add the mouse to point and click.", "ማውሱን ጨምር።", 0),
+  "life.tech.build4": (
+    "Add a speaker to hear sound.",
+    "ድምፅ ለመስማት ስፒከሩን ጨምር።",
+    0
+  ),
+  "life.tech.cell": (
+    "Row {p0}, column {p1}: {p2}",
+    "ረድፍ {p0}፣ ዓምድ {p1}፦ {p2}",
+    3
+  ),
+  "life.tech.clear": ("Clear", "አጽዳ", 0),
+  "life.tech.command": ("Command {p0}: {p1}", "ትዕዛዝ {p0}፦ {p1}", 2),
+  "life.tech.debug_instruction": (
+    "These commands need fixing! Change them and run again.",
+    "ትዕዛዞቹ ማስተካከያ ይፈልጋሉ! ቀይረህ እንደገና ሞክር።",
+    0
+  ),
+  "life.tech.empty": ("Empty", "ባዶ", 0),
+  "life.tech.goal": ("Star destination", "የኮከብ መድረሻ", 0),
+  "life.tech.model": ("Try:", "ሞክር፦", 0),
+  "life.tech.pattern": ("Which shape comes next?", "ቀጥሎ የሚመጣው ቅርጽ የትኛው ነው?", 0),
+  "life.tech.placed": ("Placed", "ተቀምጧል", 0),
+  "life.tech.program_count": (
+    "Commands: {p0} of {p1}",
+    "ትዕዛዞች፦ {p0} ከ {p1}",
+    2
+  ),
+  "life.tech.projects": (
+    "Projects completed: {p0} of {p1}",
+    "የተጠናቀቁ ሥራዎች፦ {p0} ከ {p1}",
+    2
+  ),
+  "life.tech.robot": ("Robot", "ሮቦት", 0),
+  "life.tech.role1": (
+    "Which part sends letters into the computer?",
+    "ፊደላትን ወደ ኮምፒውተር የሚያስገባው የትኛው ነው?",
+    0
+  ),
+  "life.tech.role2": (
+    "Which part plays sound out loud?",
+    "ድምፅን የሚያሰማው የትኛው ነው?",
+    0
+  ),
+  "life.tech.role3": (
+    "Which part keeps your saved pictures?",
+    "የተቀመጡ ስዕሎችን የሚያከማቸው የትኛው ነው?",
+    0
+  ),
+  "life.tech.role4": (
+    "Which part follows instructions and processes information?",
+    "ትዕዛዝን የሚፈጽመውና መረጃን የሚያቀናብረው የትኛው ነው?",
+    0
+  ),
+  "life.tech.route_instruction": (
+    "Tap arrows, then run the robot to the star.",
+    "ቀስቶቹን ንካ፤ ከዚያ ሮቦቱን ወደ ኮከቡ አስኪድ።",
+    0
+  ),
+  "life.tech.route.blocked": (
+    "A wall stopped the robot. Change the commands.",
+    "ግድግዳው ሮቦቱን አቆመው። ትዕዛዞቹን ቀይር።",
+    0
+  ),
+  "life.tech.route.incomplete": (
+    "Not at the star yet. Try a different route.",
+    "ገና ኮከቡ ጋር አልደረሰም። ሌላ መንገድ ሞክር።",
+    0
+  ),
+  "life.tech.route.outside": (
+    "The robot reached the edge. Try another path.",
+    "ሮቦቱ ጫፉ ላይ ደረሰ። ሌላ መንገድ ሞክር።",
+    0
+  ),
+  "life.tech.route.ready": ("Make your own route!", "የራስህን መንገድ ሥራ!", 0),
+  "life.tech.route.success": ("You reached the star!", "ኮከቡ ጋር ደረስክ!", 0),
+  "life.tech.run": ("Run robot", "ሮቦቱን አስኪድ", 0),
+  "life.tech.safe1": (
+    "An unfamiliar button appears. What can you do?",
+    "የማታውቀው ቁልፍ ታየ። ምን ታደርጋለህ?",
+    0
+  ),
+  "life.tech.safe2": (
+    "A pretend message asks for your name. What can you do?",
+    "አንድ መልእክት ስምህን ጠየቀ። ምን ታደርጋለህ?",
+    0
+  ),
+  "life.tech.safe3": (
+    "Your eyes feel tired while playing. What helps?",
+    "ስትጫወት ዓይኖችህ ደከሙ። ምን ይረዳል?",
+    0
+  ),
+  "life.tech.safe4": (
+    "Before sharing someone’s photo, what should you do?",
+    "የሌላ ሰውን ፎቶ ከማጋራትህ በፊት ምን ታደርጋለህ?",
+    0
+  ),
+  "life.tech.undo": ("Undo", "መልስ", 0),
+  "life.tech.wall": ("Blocked", "ተዘግቷል", 0),
   "life.title": ("Little Life Adventures", "የሕይወት ትናንሽ ጀብዱዎች", 0),
   "life.wait_storage": (
     "Please wait while the app updates.",
