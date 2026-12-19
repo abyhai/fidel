@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-19 — Buna’s kitchen academy
+
+- Expand from three to nine kitchen recipes grouped by breakfast, lunch and
+  dinner, with separate world tabs and an illustrated growing plate.
+- Add age-appropriate preparation/serving, visual ingredient counting,
+  deterministic chef milestones, and grown-up meal ideas.
+- Keep original reward IDs and v1 compatibility; use nested v2 for new recipe
+  flags. Add native/browser backup and replay regressions plus gated widget flow.
+- Draft translations, exact-head CI and human/device acceptance remain open.
+
 ## 2026-12-18 — Durable Little Life rewards
 
 - Persist one learner-scoped participation flag per mission in existing SQLite

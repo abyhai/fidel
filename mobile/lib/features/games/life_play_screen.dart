@@ -8,6 +8,7 @@ import '../../core/design/fidel_theme.dart';
 import '../../core/design/mascot.dart';
 import '../../core/games/life_play.dart';
 import '../../core/games/life_play_rewards.dart';
+import '../../core/grownups/grown_up_gate.dart';
 import '../../core/journey/journey_controller.dart';
 import '../../core/learning/evidence_providers.dart';
 import '../../core/localization/fidel_language_scope.dart';
@@ -29,6 +30,7 @@ class LifePlayScreen extends ConsumerStatefulWidget {
 
 class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
   late final LifePlaySession play = LifePlaySession(widget.profile.ageBand);
+  LifeWorld selectedWorld = LifeWorld.kitchen;
   bool retired = false;
   bool loading = true;
   bool saving = false;
@@ -244,49 +246,145 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
 
   List<Widget> _map(int savedStars, bool busy) => [
         Text(tr('life.welcome'), style: Theme.of(context).textTheme.titleLarge),
-        Text(tr('life.welcome_detail')),
-        for (final world in LifeWorld.values) ...[
-          const SizedBox(height: 20),
-          Text(tr('life.world.${world.name}'),
-              style: Theme.of(context).textTheme.titleLarge),
-          for (final mission in lifeMissions.where((m) => m.world == world))
-            Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: Card(
-                color: _worldColor(world),
-                child: ListTile(
-                  key: ValueKey('life-mission-${mission.id.name}'),
-                  leading: Icon(_worldIcon(world), size: 32),
-                  title: Text(tr(mission.titleKey)),
-                  subtitle: Text(play.completed.contains(mission.id)
-                      ? tr('life.star_earned')
-                      : play.unlocked(mission, savedStars)
-                          ? tr('life.level', [mission.level])
-                          : tr('life.locked', [mission.requiredStars])),
-                  trailing: Icon(play.completed.contains(mission.id)
-                      ? Icons.star_rounded
-                      : play.unlocked(mission, savedStars)
-                          ? Icons.play_arrow_rounded
-                          : Icons.lock_outline),
-                  enabled: !busy && play.unlocked(mission, savedStars),
-                  onTap: busy || !play.unlocked(mission, savedStars)
-                      ? null
-                      : () => act(() {
-                            if (play.begin(mission, savedStars)) {
-                              acknowledged = false;
-                              saveFailed = false;
-                            }
-                          }),
-                ),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final world in LifeWorld.values)
+              ChoiceChip(
+                key: ValueKey('life-world-${world.name}'),
+                avatar: Icon(_worldIcon(world), color: FidelColors.forest),
+                label: Text(tr('life.world.${world.name}')),
+                selected: selectedWorld == world,
+                onSelected: busy ? null : (_) => act(() => selectedWorld = world),
               ),
-            ),
+          ],
+        ),
+        if (selectedWorld == LifeWorld.kitchen) ...[
+          const SizedBox(height: 12),
+          _chefProgress(),
+          for (final meal in KitchenMeal.values) ...[
+            const SizedBox(height: 20),
+            Text(tr('life.kitchen.meal.${meal.name}'),
+                style: Theme.of(context).textTheme.titleLarge),
+            for (final mission in lifeMissions.where((m) => m.meal == meal))
+              _missionTile(mission, savedStars, busy),
+          ],
+        ] else ...[
+          for (final mission in lifeMissions.where((m) => m.world == selectedWorld))
+            _missionTile(mission, savedStars, busy),
         ],
       ];
+
+  Widget _chefProgress() {
+    final count = play.kitchenRecipes;
+    final badge = count >= 9
+        ? 'life.kitchen.chef.master'
+        : count >= 6
+            ? 'life.kitchen.chef.builder'
+            : count >= 3
+                ? 'life.kitchen.chef.explorer'
+                : 'life.kitchen.chef.start';
+    return Card(
+      color: FidelColors.peach,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(children: [
+              const Icon(Icons.emoji_events, color: FidelColors.primary, size: 32),
+              const SizedBox(width: 8),
+              Expanded(child: Text(tr(badge), style: Theme.of(context).textTheme.titleLarge)),
+            ]),
+            Text(tr('life.kitchen.recipes_done', [count, 9])),
+            const SizedBox(height: 8),
+            LinearProgressIndicator(value: count / 9),
+            const SizedBox(height: 8),
+            Text(tr('life.kitchen.milestones')),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _missionTile(LifeMission mission, int savedStars, bool busy) =>
+      Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: Card(
+          color: _worldColor(mission.world),
+          child: ListTile(
+            key: ValueKey('life-mission-${mission.id.name}'),
+            leading: mission.meal == null
+                ? Icon(_worldIcon(mission.world), size: 32)
+                : _itemArt(mission.steps.first.correct, 42),
+            title: Text(tr(mission.titleKey)),
+            subtitle: Text(play.completed.contains(mission.id)
+                ? tr('life.star_earned')
+                : play.unlocked(mission, savedStars)
+                    ? tr('life.level', [mission.level])
+                    : tr('life.locked', [mission.requiredStars])),
+            trailing: Icon(play.completed.contains(mission.id)
+                ? Icons.star_rounded
+                : play.unlocked(mission, savedStars)
+                    ? Icons.play_arrow_rounded
+                    : Icons.lock_outline),
+            enabled: !busy && play.unlocked(mission, savedStars),
+            onTap: busy || !play.unlocked(mission, savedStars)
+                ? null
+                : () => act(() {
+                      if (play.begin(mission, savedStars)) {
+                        acknowledged = false;
+                        saveFailed = false;
+                      }
+                    }),
+          ),
+        ),
+      );
+
+  Future<void> _showRecipe(LifeMission mission) async {
+    if (!current || !acknowledged || mission.meal == null) return;
+    var unlocked = false;
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, update) => AlertDialog(
+          title: Text(tr('life.kitchen.parent_title')),
+          scrollable: true,
+          content: unlocked
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(tr(mission.titleKey), style: Theme.of(context).textTheme.titleMedium),
+                    const SizedBox(height: 12),
+                    Text(tr(mission.parentRecipeKey), key: const ValueKey('life-parent-recipe-detail')),
+                    const SizedBox(height: 12),
+                    Text(tr('life.parent_note')),
+                  ],
+                )
+              : GrownUpGate(
+                  amharic: amharic,
+                  onUnlocked: () {
+                    if (mounted && current && acknowledged) update(() => unlocked = true);
+                  },
+                ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: Text(tr('close')),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
   List<Widget> _mission(LifeMission mission, bool busy) {
     final index = play.stepIndex;
     final step = play.step!;
     final correct = play.feedback == LifeFeedback.correct;
+    final counting = step.prompt == 'life.kitchen.count';
     return [
       Align(
         alignment: Alignment.centerLeft,
@@ -331,7 +429,12 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
                   Text(tr(mission.resultKey), textAlign: TextAlign.center),
                   if (mission.world == LifeWorld.kitchen) ...[
                     const SizedBox(height: 12),
-                    Text(tr('life.parent_note'), textAlign: TextAlign.center),
+                    OutlinedButton.icon(
+                      key: const ValueKey('life-parent-recipe'),
+                      onPressed: busy ? null : () => _showRecipe(mission),
+                      icon: const Icon(Icons.menu_book),
+                      label: Text(tr('life.kitchen.parent_button')),
+                    ),
                   ],
                   const SizedBox(height: 12),
                   FilledButton(
@@ -344,9 +447,9 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
           ),
         )
       else ...[
-        Text(tr('life.step_count', [index + 1, mission.steps.length])),
+        Text(tr('life.step_count', [index + 1, play.steps.length])),
         const SizedBox(height: 8),
-        LinearProgressIndicator(value: index / mission.steps.length),
+        LinearProgressIndicator(value: index / play.steps.length),
         const SizedBox(height: 12),
         Card(
           color: _worldColor(mission.world),
@@ -355,10 +458,13 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
             child: Column(
               children: [
                 MascotImage(mascot: _friend(mission.world), size: 76),
-                Text(tr(step.prompt),
+                Text(counting
+                        ? tr(step.prompt, [mission.quantity!.first, mission.quantity!.more])
+                        : tr(step.prompt),
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.titleLarge),
                 if (mission.world == LifeWorld.kitchen) _ingredients(mission),
+                if (counting) _countPieces(mission.quantity!),
                 if (mission.id == LifeMissionId.robot)
                   _robotBoard(index + (correct ? 1 : 0)),
                 if (play.hinted || widget.profile.ageBand == AgeBand.toddler)
@@ -404,6 +510,7 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
         ),
         if (correct)
           FilledButton(
+            key: const ValueKey('life-next'),
             onPressed: busy ? null : () => act(play.next),
             child: Text(tr('life.next')),
           )
@@ -428,24 +535,30 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
       );
 
   Widget _ingredients(LifeMission mission) {
-    final count = play.finished
-        ? mission.steps.length
+    final accepted = play.finished
+        ? play.steps.length
         : play.stepIndex + (play.feedback == LifeFeedback.correct ? 1 : 0);
+    final ingredients = play.steps
+        .take(accepted)
+        .where(mission.steps.contains)
+        .map((step) => step.correct)
+        .toList();
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 12),
       child: Column(
         children: [
-          const Icon(Icons.rice_bowl, size: 48, color: FidelColors.primary),
-          Text(tr('life.bowl', [count, mission.steps.length])),
+          LifeKitchenPlate(ingredients),
+          const SizedBox(height: 8),
+          Text(tr('life.bowl', [ingredients.length, mission.steps.length])),
           Wrap(
             alignment: WrapAlignment.center,
             spacing: 8,
             runSpacing: 4,
             children: [
-              for (final step in mission.steps.take(count))
+              for (final item in ingredients)
                 Chip(
-                  avatar: _itemArt(step.correct, 24),
-                  label: Text(itemName(step.correct)),
+                  avatar: _itemArt(item, 24),
+                  label: Text(itemName(item)),
                 ),
             ],
           ),
@@ -453,6 +566,37 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
       ),
     );
   }
+
+  Widget _countPieces(KitchenQuantity quantity) => Semantics(
+        label: tr('life.kitchen.count_pieces', [
+          quantity.first,
+          quantity.more,
+          itemName(quantity.item),
+        ]),
+        child: ExcludeSemantics(
+          child: Column(children: [
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 6,
+              runSpacing: 4,
+              children: [
+                for (var i = 0; i < quantity.first; i++)
+                  _itemArt(quantity.item, 44),
+              ],
+            ),
+            const Icon(Icons.add, color: FidelColors.primary),
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 6,
+              runSpacing: 4,
+              children: [
+                for (var i = 0; i < quantity.more; i++)
+                  _itemArt(quantity.item, 44),
+              ],
+            ),
+          ]),
+        ),
+      );
 
   Widget _robotBoard(int index) {
     final robot = [6, 3, 4, 5][index];
@@ -547,4 +691,22 @@ IconData _itemIcon(LifeItem item) => switch (item) {
       LifeItem.close => Icons.close,
       LifeItem.click => Icons.touch_app,
       LifeItem.tellname => Icons.badge,
+      LifeItem.yogurt ||
+      LifeItem.strawberry ||
+      LifeItem.bread ||
+      LifeItem.avocado ||
+      LifeItem.tomato ||
+      LifeItem.pasta ||
+      LifeItem.peas ||
+      LifeItem.chickpeas ||
+      LifeItem.potato => Icons.restaurant,
+      LifeItem.washhands => Icons.wash,
+      LifeItem.mix => Icons.rice_bowl,
+      LifeItem.serve => Icons.restaurant_menu,
+      LifeItem.settable => Icons.table_restaurant,
+      LifeItem.number1 => Icons.looks_one,
+      LifeItem.number2 => Icons.looks_two,
+      LifeItem.number3 => Icons.looks_3,
+      LifeItem.number4 => Icons.looks_4,
+      LifeItem.number5 => Icons.looks_5,
     };

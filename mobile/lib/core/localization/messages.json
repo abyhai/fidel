@@ -2714,21 +2714,21 @@
     "review": "draft"
   },
   "life.mission.breakfast": {
-    "en": "Breakfast: Banana porridge",
+    "en": "Banana porridge",
     "placeholders": [],
-    "am": "ቁርስ፦ የአጃና ሙዝ ገንፎ",
+    "am": "የአጃና ሙዝ ገንፎ",
     "review": "draft"
   },
   "life.mission.lunch": {
-    "en": "Lunch: Injera and lentils",
+    "en": "Injera with lentils and carrots",
     "placeholders": [],
-    "am": "ምሳ፦ እንጀራና ምስር",
+    "am": "እንጀራ ከምስርና ካሮት ጋር",
     "review": "draft"
   },
   "life.mission.dinner": {
-    "en": "Dinner: Rice and bean bowl",
+    "en": "Rice and bean bowl",
     "placeholders": [],
-    "am": "እራት፦ ሩዝና ባቄላ",
+    "am": "የሩዝና ባቄላ ምግብ",
     "review": "draft"
   },
   "life.mission.greetings": {
@@ -2768,21 +2768,21 @@
     "review": "draft"
   },
   "life.result.breakfast": {
-    "en": "Banana porridge! Meal idea: a grown-up cooks oats in water until soft, then stirs in mashed banana.",
+    "en": "You made banana porridge!",
     "placeholders": [],
-    "am": "የሙዝ ገንፎ! የምግብ ሐሳብ፦ አዋቂ አጃን በውሃ እስኪለሰልስ ያብስል፣ የተፈጨ ሙዝም ይጨምር።",
+    "am": "በጣም ጎበዝ፦ የአጃና ሙዝ ገንፎ አዘጋጅተሃል!",
     "review": "draft"
   },
   "life.result.lunch": {
-    "en": "Injera lunch! Meal idea: serve injera with thoroughly cooked lentils and soft cooked carrots.",
+    "en": "You made injera with lentils and carrots!",
     "placeholders": [],
-    "am": "የእንጀራ ምሳ! የምግብ ሐሳብ፦ እንጀራን በደንብ ከበሰለ ምስርና ለስላሳ ከበሰለ ካሮት ጋር ያቅርቡ።",
+    "am": "በጣም ጎበዝ፦ እንጀራ ከምስርና ካሮት ጋር አዘጋጅተሃል!",
     "review": "draft"
   },
   "life.result.dinner": {
-    "en": "Rice and bean bowl! Meal idea: combine cooked rice, thoroughly cooked beans, and soft cooked vegetables.",
+    "en": "You made rice and bean bowl!",
     "placeholders": [],
-    "am": "የሩዝና ባቄላ ምግብ! የምግብ ሐሳብ፦ የበሰለ ሩዝን፣ በደንብ የበሰለ ባቄላንና ለስላሳ የበሰሉ አትክልቶችን ያዋህዱ።",
+    "am": "በጣም ጎበዝ፦ የሩዝና ባቄላ ምግብ አዘጋጅተሃል!",
     "review": "draft"
   },
   "life.result.greetings": {
@@ -3185,6 +3185,448 @@
     "en": "Saving your star…",
     "placeholders": [],
     "am": "ኮከብህን በማስቀመጥ ላይ…",
+    "review": "draft"
+  },
+  "life.kitchen.recipe.breakfast": {
+    "en": "A grown-up cooks oats in water until soft, then stirs in mashed banana.",
+    "placeholders": [],
+    "am": "አዋቂ አጃን በውሃ እስኪለሰልስ ያብስል፣ የተፈጨ ሙዝም ይጨምር።",
+    "review": "draft"
+  },
+  "life.kitchen.recipe.lunch": {
+    "en": "Serve injera with thoroughly cooked lentils and soft cooked carrots.",
+    "placeholders": [],
+    "am": "እንጀራን በደንብ ከበሰለ ምስርና ለስላሳ ከበሰለ ካሮት ጋር ያቅርቡ።",
+    "review": "draft"
+  },
+  "life.kitchen.recipe.dinner": {
+    "en": "Combine cooked rice, thoroughly cooked beans, and soft cooked vegetables.",
+    "placeholders": [],
+    "am": "የበሰለ ሩዝን፣ በደንብ የበሰለ ባቄላንና ለስላሳ የበሰሉ አትክልቶችን ያዋህዱ።",
+    "review": "draft"
+  },
+  "life.mission.yogurtbowl": {
+    "en": "Fruit and yogurt bowl",
+    "placeholders": [],
+    "am": "እርጎ ከፍራፍሬ ጋር",
+    "review": "draft"
+  },
+  "life.result.yogurtbowl": {
+    "en": "You made fruit and yogurt bowl!",
+    "placeholders": [],
+    "am": "በጣም ጎበዝ፦ እርጎ ከፍራፍሬ ጋር አዘጋጅተሃል!",
+    "review": "draft"
+  },
+  "life.kitchen.recipe.yogurtbowl": {
+    "en": "Combine plain yogurt with ripe banana and washed strawberries prepared in an age-appropriate texture.",
+    "placeholders": [],
+    "am": "ተራ እርጎን ከበሰለ ሙዝና ከታጠበ፣ ለልጁ ተስማሚ በሆነ መልክ ከተዘጋጀ እንጆሪ ጋር ያዋህዱ።",
+    "review": "draft"
+  },
+  "life.mission.avocadotoast": {
+    "en": "Avocado toast",
+    "placeholders": [],
+    "am": "ዳቦ ከአቮካዶ ጋር",
+    "review": "draft"
+  },
+  "life.result.avocadotoast": {
+    "en": "You made avocado toast!",
+    "placeholders": [],
+    "am": "በጣም ጎበዝ፦ ዳቦ ከአቮካዶ ጋር አዘጋጅተሃል!",
+    "review": "draft"
+  },
+  "life.kitchen.recipe.avocadotoast": {
+    "en": "Spread mashed avocado on suitable bread and add washed tomato prepared for the child.",
+    "placeholders": [],
+    "am": "የተፈጨ አቮካዶን ተስማሚ ዳቦ ላይ ይቀቡ፣ ታጥቦ ለልጁ የተዘጋጀ ቲማቲምም ይጨምሩ።",
+    "review": "draft"
+  },
+  "life.mission.pastalunch": {
+    "en": "Pasta with tomato and peas",
+    "placeholders": [],
+    "am": "ፓስታ ከቲማቲምና አተር ጋር",
+    "review": "draft"
+  },
+  "life.result.pastalunch": {
+    "en": "You made pasta with tomato and peas!",
+    "placeholders": [],
+    "am": "በጣም ጎበዝ፦ ፓስታ ከቲማቲምና አተር ጋር አዘጋጅተሃል!",
+    "review": "draft"
+  },
+  "life.kitchen.recipe.pastalunch": {
+    "en": "Combine soft cooked pasta with cooked tomato and peas, prepared to a suitable texture.",
+    "placeholders": [],
+    "am": "ለስላሳ የበሰለ ፓስታን ከበሰለ ቲማቲምና አተር ጋር ለልጁ ተስማሚ አድርገው ያዘጋጁ።",
+    "review": "draft"
+  },
+  "life.mission.chickpealunch": {
+    "en": "Injera, chickpeas and greens",
+    "placeholders": [],
+    "am": "እንጀራ፣ ሽምብራና አትክልት",
+    "review": "draft"
+  },
+  "life.result.chickpealunch": {
+    "en": "You made injera, chickpeas and greens!",
+    "placeholders": [],
+    "am": "በጣም ጎበዝ፦ እንጀራ፣ ሽምብራና አትክልት አዘጋጅተሃል!",
+    "review": "draft"
+  },
+  "life.kitchen.recipe.chickpealunch": {
+    "en": "Serve injera with thoroughly cooked, mashed chickpeas and soft cooked greens.",
+    "placeholders": [],
+    "am": "እንጀራን በደንብ ከበሰለና ከተፈጨ ሽምብራ እና ለስላሳ ከበሰለ አትክልት ጋር ያቅርቡ።",
+    "review": "draft"
+  },
+  "life.mission.potatopeas": {
+    "en": "Potato, carrot and pea plate",
+    "placeholders": [],
+    "am": "ድንች፣ ካሮትና አተር",
+    "review": "draft"
+  },
+  "life.result.potatopeas": {
+    "en": "You made potato, carrot and pea plate!",
+    "placeholders": [],
+    "am": "በጣም ጎበዝ፦ ድንች፣ ካሮትና አተር አዘጋጅተሃል!",
+    "review": "draft"
+  },
+  "life.kitchen.recipe.potatopeas": {
+    "en": "Serve soft cooked potatoes, carrots and peas in a texture suitable for the child.",
+    "placeholders": [],
+    "am": "ለስላሳ የበሰሉ ድንች፣ ካሮትና አተርን ለልጁ ተስማሚ በሆነ መልክ ያቅርቡ።",
+    "review": "draft"
+  },
+  "life.mission.lentilrice": {
+    "en": "Lentil, rice and tomato bowl",
+    "placeholders": [],
+    "am": "ምስር፣ ሩዝና ቲማቲም",
+    "review": "draft"
+  },
+  "life.result.lentilrice": {
+    "en": "You made lentil, rice and tomato bowl!",
+    "placeholders": [],
+    "am": "በጣም ጎበዝ፦ ምስር፣ ሩዝና ቲማቲም አዘጋጅተሃል!",
+    "review": "draft"
+  },
+  "life.kitchen.recipe.lentilrice": {
+    "en": "Combine cooked rice and thoroughly cooked lentils with cooked tomato.",
+    "placeholders": [],
+    "am": "የበሰለ ሩዝንና በደንብ የበሰለ ምስርን ከበሰለ ቲማቲም ጋር ያዋህዱ።",
+    "review": "draft"
+  },
+  "life.kitchen.meal.breakfast": {
+    "en": "Breakfast",
+    "placeholders": [],
+    "am": "ቁርስ",
+    "review": "draft"
+  },
+  "life.kitchen.meal.lunch": {
+    "en": "Lunch",
+    "placeholders": [],
+    "am": "ምሳ",
+    "review": "draft"
+  },
+  "life.kitchen.meal.dinner": {
+    "en": "Dinner",
+    "placeholders": [],
+    "am": "እራት",
+    "review": "draft"
+  },
+  "life.kitchen.parent_title": {
+    "en": "Recipe idea for grown-ups",
+    "placeholders": [],
+    "am": "የምግብ ሐሳብ ለአዋቂዎች",
+    "review": "draft"
+  },
+  "life.kitchen.parent_button": {
+    "en": "Recipe for grown-ups",
+    "placeholders": [],
+    "am": "የምግብ አዘገጃጀት ለአዋቂዎች",
+    "review": "draft"
+  },
+  "life.kitchen.chef.start": {
+    "en": "Buna’s little chef",
+    "placeholders": [],
+    "am": "የቡና ትንሽ ምግብ አዘጋጅ",
+    "review": "draft"
+  },
+  "life.kitchen.chef.explorer": {
+    "en": "Kitchen explorer",
+    "placeholders": [],
+    "am": "የወጥ ቤት አሳሽ",
+    "review": "draft"
+  },
+  "life.kitchen.chef.builder": {
+    "en": "Recipe builder",
+    "placeholders": [],
+    "am": "የምግብ አዘጋጅ",
+    "review": "draft"
+  },
+  "life.kitchen.chef.master": {
+    "en": "Buna’s kitchen champion",
+    "placeholders": [],
+    "am": "የቡና ወጥ ቤት ሻምፒዮን",
+    "review": "draft"
+  },
+  "life.kitchen.recipes_done": {
+    "en": "Recipes completed: {p0} of {p1}",
+    "placeholders": [
+      "p0",
+      "p1"
+    ],
+    "am": "የተጠናቀቁ ምግቦች፦ {p0} ከ{p1}",
+    "review": "draft"
+  },
+  "life.kitchen.milestones": {
+    "en": "Earn chef badges at 3, 6 and 9 different recipes.",
+    "placeholders": [],
+    "am": "3፣ 6 እና 9 የተለያዩ ምግቦችን ሲያጠናቅቁ የምግብ አዘጋጅ ምልክት ያገኛሉ።",
+    "review": "draft"
+  },
+  "life.kitchen.wash": {
+    "en": "What comes first before preparing food?",
+    "placeholders": [],
+    "am": "ምግብ ከማዘጋጀት በፊት መጀመሪያ ምን እናድርግ?",
+    "review": "draft"
+  },
+  "life.kitchen.serve": {
+    "en": "Our pretend meal is ready. What comes next?",
+    "placeholders": [],
+    "am": "የጨዋታ ምግባችን ተዘጋጅቷል። ቀጥሎ ምን እናድርግ?",
+    "review": "draft"
+  },
+  "life.kitchen.count": {
+    "en": "Count {p0} pieces and {p1} more. How many altogether?",
+    "placeholders": [
+      "p0",
+      "p1"
+    ],
+    "am": "{p0} ቁራጮችና {p1} ተጨማሪ ቁራጮችን ቁጠር። በጠቅላላ ስንት ናቸው?",
+    "review": "draft"
+  },
+  "life.kitchen.count_pieces": {
+    "en": "{p0} pieces plus {p1} more pieces of {p2}",
+    "placeholders": [
+      "p0",
+      "p1",
+      "p2"
+    ],
+    "am": "{p0} ቁራጮች እና {p1} ተጨማሪ የ{p2} ቁራጮች",
+    "review": "draft"
+  },
+  "life.kitchen.step.yogurtbowl1": {
+    "en": "Choose yogurt for the bowl.",
+    "placeholders": [],
+    "am": "ለሳህኑ እርጎ ምረጥ።",
+    "review": "draft"
+  },
+  "life.kitchen.step.yogurtbowl2": {
+    "en": "Add banana.",
+    "placeholders": [],
+    "am": "ሙዝ ጨምር።",
+    "review": "draft"
+  },
+  "life.kitchen.step.yogurtbowl3": {
+    "en": "Finish with strawberries.",
+    "placeholders": [],
+    "am": "እንጆሪ ጨምረህ ጨርስ።",
+    "review": "draft"
+  },
+  "life.kitchen.step.avocadotoast1": {
+    "en": "Choose bread.",
+    "placeholders": [],
+    "am": "ዳቦ ምረጥ።",
+    "review": "draft"
+  },
+  "life.kitchen.step.avocadotoast2": {
+    "en": "Add avocado.",
+    "placeholders": [],
+    "am": "አቮካዶ ጨምር።",
+    "review": "draft"
+  },
+  "life.kitchen.step.avocadotoast3": {
+    "en": "Add tomato.",
+    "placeholders": [],
+    "am": "ቲማቲም ጨምር።",
+    "review": "draft"
+  },
+  "life.kitchen.step.pastalunch1": {
+    "en": "Choose pasta.",
+    "placeholders": [],
+    "am": "ፓስታ ምረጥ።",
+    "review": "draft"
+  },
+  "life.kitchen.step.pastalunch2": {
+    "en": "Add tomato.",
+    "placeholders": [],
+    "am": "ቲማቲም ጨምር።",
+    "review": "draft"
+  },
+  "life.kitchen.step.pastalunch3": {
+    "en": "Finish with peas.",
+    "placeholders": [],
+    "am": "አተር ጨምረህ ጨርስ።",
+    "review": "draft"
+  },
+  "life.kitchen.step.chickpealunch1": {
+    "en": "Choose injera.",
+    "placeholders": [],
+    "am": "እንጀራ ምረጥ።",
+    "review": "draft"
+  },
+  "life.kitchen.step.chickpealunch2": {
+    "en": "Add chickpeas.",
+    "placeholders": [],
+    "am": "ሽምብራ ጨምር።",
+    "review": "draft"
+  },
+  "life.kitchen.step.chickpealunch3": {
+    "en": "Add greens.",
+    "placeholders": [],
+    "am": "አትክልት ጨምር።",
+    "review": "draft"
+  },
+  "life.kitchen.step.potatopeas1": {
+    "en": "Choose potato.",
+    "placeholders": [],
+    "am": "ድንች ምረጥ።",
+    "review": "draft"
+  },
+  "life.kitchen.step.potatopeas2": {
+    "en": "Add carrot.",
+    "placeholders": [],
+    "am": "ካሮት ጨምር።",
+    "review": "draft"
+  },
+  "life.kitchen.step.potatopeas3": {
+    "en": "Add peas.",
+    "placeholders": [],
+    "am": "አተር ጨምር።",
+    "review": "draft"
+  },
+  "life.kitchen.step.lentilrice1": {
+    "en": "Choose rice.",
+    "placeholders": [],
+    "am": "ሩዝ ምረጥ።",
+    "review": "draft"
+  },
+  "life.kitchen.step.lentilrice2": {
+    "en": "Add lentils.",
+    "placeholders": [],
+    "am": "ምስር ጨምር።",
+    "review": "draft"
+  },
+  "life.kitchen.step.lentilrice3": {
+    "en": "Add tomato.",
+    "placeholders": [],
+    "am": "ቲማቲም ጨምር።",
+    "review": "draft"
+  },
+  "life.item.yogurt": {
+    "en": "Yogurt",
+    "placeholders": [],
+    "am": "እርጎ",
+    "review": "draft"
+  },
+  "life.item.strawberry": {
+    "en": "Strawberry",
+    "placeholders": [],
+    "am": "እንጆሪ",
+    "review": "draft"
+  },
+  "life.item.bread": {
+    "en": "Bread",
+    "placeholders": [],
+    "am": "ዳቦ",
+    "review": "draft"
+  },
+  "life.item.avocado": {
+    "en": "Avocado",
+    "placeholders": [],
+    "am": "አቮካዶ",
+    "review": "draft"
+  },
+  "life.item.tomato": {
+    "en": "Tomato",
+    "placeholders": [],
+    "am": "ቲማቲም",
+    "review": "draft"
+  },
+  "life.item.pasta": {
+    "en": "Pasta",
+    "placeholders": [],
+    "am": "ፓስታ",
+    "review": "draft"
+  },
+  "life.item.peas": {
+    "en": "Peas",
+    "placeholders": [],
+    "am": "አተር",
+    "review": "draft"
+  },
+  "life.item.chickpeas": {
+    "en": "Chickpeas",
+    "placeholders": [],
+    "am": "ሽምብራ",
+    "review": "draft"
+  },
+  "life.item.potato": {
+    "en": "Potato",
+    "placeholders": [],
+    "am": "ድንች",
+    "review": "draft"
+  },
+  "life.item.washhands": {
+    "en": "Wash hands",
+    "placeholders": [],
+    "am": "እጅ መታጠብ",
+    "review": "draft"
+  },
+  "life.item.mix": {
+    "en": "Mix",
+    "placeholders": [],
+    "am": "መቀላቀል",
+    "review": "draft"
+  },
+  "life.item.serve": {
+    "en": "Serve",
+    "placeholders": [],
+    "am": "ማቅረብ",
+    "review": "draft"
+  },
+  "life.item.settable": {
+    "en": "Set the table",
+    "placeholders": [],
+    "am": "ገበታ ማዘጋጀት",
+    "review": "draft"
+  },
+  "life.item.number1": {
+    "en": "1",
+    "placeholders": [],
+    "am": "1",
+    "review": "draft"
+  },
+  "life.item.number2": {
+    "en": "2",
+    "placeholders": [],
+    "am": "2",
+    "review": "draft"
+  },
+  "life.item.number3": {
+    "en": "3",
+    "placeholders": [],
+    "am": "3",
+    "review": "draft"
+  },
+  "life.item.number4": {
+    "en": "4",
+    "placeholders": [],
+    "am": "4",
+    "review": "draft"
+  },
+  "life.item.number5": {
+    "en": "5",
+    "placeholders": [],
+    "am": "5",
     "review": "draft"
   }
 }

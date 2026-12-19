@@ -1,7 +1,20 @@
 import '../profiles/child_profile.dart';
 import 'life_play.dart';
 
-/// Versioned, bounded participation summary: one flag per original mission ID.
+/// Versioned, bounded participation summary: one flag per stable mission ID.
+const _originalMissions = {
+  LifeMissionId.breakfast,
+  LifeMissionId.lunch,
+  LifeMissionId.dinner,
+  LifeMissionId.greetings,
+  LifeMissionId.sharing,
+  LifeMissionId.empathy,
+  LifeMissionId.devices,
+  LifeMissionId.robot,
+  LifeMissionId.safety,
+};
+
+/// Version 1 retains the original nine IDs; version 2 adds the kitchen pack.
 /// No answers, dates, history, profile names or assessed skills are stored here.
 final class LifePlayRewards {
   LifePlayRewards([Iterable<LifeMissionId> completed = const []])
@@ -24,7 +37,7 @@ final class LifePlayRewards {
   }
 
   Map<String, Object> toJson() => {
-        'version': '1',
+        'version': completed.every(_originalMissions.contains) ? '1' : '2',
         'completed': [
           for (final id in LifeMissionId.values)
             if (completed.contains(id)) id.name,
@@ -33,17 +46,19 @@ final class LifePlayRewards {
 
   factory LifePlayRewards.fromJson(Map<String, Object?> json) {
     final values = json['completed'];
+    final version = json['version'];
     if (json.length != 2 ||
-        json['version'] != '1' ||
+        (version != '1' && version != '2') ||
         values is! List ||
-        values.length > LifeMissionId.values.length) {
+        values.length >
+            (version == '1' ? _originalMissions.length : LifeMissionId.values.length)) {
       throw const FormatException('Unsupported life play rewards');
     }
     final ids = <LifeMissionId>{};
     for (final value in values) {
       final id =
           LifeMissionId.values.where((id) => id.name == value).firstOrNull;
-      if (id == null || !ids.add(id)) {
+      if (id == null || (version == '1' && !_originalMissions.contains(id)) || !ids.add(id)) {
         throw const FormatException('Unknown or duplicate life play mission');
       }
     }
