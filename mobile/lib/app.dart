@@ -152,7 +152,9 @@ class _FidelKidsAppState extends ConsumerState<FidelKidsApp>
                         if (!mounted ||
                             selected != 0 ||
                             ModalRoute.of(homeContext)?.isCurrent != true ||
-                            ref.read(learningStorageBusyProvider)) return;
+                            ref.read(learningStorageBusyProvider)) {
+                          return;
+                        }
                         final profile =
                             ref.read(journeyProvider).snapshot?.activeProfile;
                         if (profile == null) return;

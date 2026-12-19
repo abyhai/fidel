@@ -660,9 +660,8 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
           children: [
             for (var i = 0; i < parts.length; i++)
               Semantics(
-                label: itemName(parts[i]) +
-                    ' — ' +
-                    tr(i < count ? 'life.tech.placed' : 'life.tech.empty'),
+                label:
+                    '${itemName(parts[i])} — ${tr(i < count ? 'life.tech.placed' : 'life.tech.empty')}',
                 child: Container(
                   key: ValueKey('life-part-${parts[i].name}'),
                   width: 60,
@@ -859,7 +858,9 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
                 if (!current ||
                     saving ||
                     play.finished ||
-                    !identical(play.program, route)) return;
+                    !identical(play.program, route)) {
+                  return;
+                }
                 var success = false;
                 setState(() => success = play.runProgram(mission.id));
                 if (success) await _save();

@@ -190,10 +190,11 @@ final class LifeMission {
       technology == TechnologyTheme.debug;
 
   List<LifeStep> stepsFor(AgeBand age) {
-    if (isProgram)
+    if (isProgram) {
       return TechRoutePlan.forAge(age,
               debug: technology == TechnologyTheme.debug)
           .steps;
+    }
     if (garden != null || technology != null) {
       return List.unmodifiable([
         ...steps.take(age == AgeBand.toddler ? 2 : 3),
