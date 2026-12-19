@@ -1,5 +1,7 @@
 import '../curriculum/curriculum_reference.dart';
 import '../curriculum/versioned_fidel_catalog.dart';
+import '../games/life_play.dart';
+import '../games/life_play_rewards.dart';
 import 'evidence_commit_contract.dart';
 import 'learning_evidence.dart';
 import '../progress/retained_skill_progress.dart';
@@ -792,10 +794,12 @@ final class LearnerEvidenceSummary {
       {required this.learnerId,
       Iterable<EvidenceActivitySummary> activities = const [],
       Iterable<RetainedSkillProgress> progress = const [],
-      AdventureDayProgress? adventure})
+      AdventureDayProgress? adventure,
+      LifePlayRewards? lifePlay})
       : activities = _summaryMap(learnerId, activities),
         progress = _progressMap(progress),
-        adventure = adventure ?? AdventureDayProgress() {
+        adventure = adventure ?? AdventureDayProgress(),
+        lifePlay = lifePlay ?? LifePlayRewards() {
     _learner(learnerId);
     for (final entry in this.adventure.completed.entries) {
       if (entry.value > (this.activities[entry.key]?.completedSessions ?? 0)) {
@@ -826,6 +830,31 @@ final class LearnerEvidenceSummary {
   final Map<LearningActivityKind, EvidenceActivitySummary> activities;
   final Map<SkillTarget, RetainedSkillProgress> progress;
   final AdventureDayProgress adventure;
+  final LifePlayRewards lifePlay;
+
+  int get fidelAdventureStars => AdventureRewards({
+        for (final row in activities.values)
+          row.activity.kind: row.completedSessions,
+      }).stars;
+
+  LifePlayRewardSnapshot lifePlaySnapshot(LifePlayRewardBinding binding) {
+    if (binding.learnerId != learnerId) {
+      throw EvidenceConflict('Life play learner differs from summary');
+    }
+    return LifePlayRewardSnapshot(binding, lifePlay, fidelAdventureStars);
+  }
+
+  LearnerEvidenceSummary recordLifePlayMission(LifeMissionId missionId) {
+    final next = lifePlay.complete(missionId, fidelAdventureStars);
+    if (identical(next, lifePlay)) return this;
+    return LearnerEvidenceSummary(
+        learnerId: learnerId,
+        activities: activities.values,
+        progress: progress.values,
+        adventure: adventure,
+        lifePlay: next);
+  }
+
   LearnerEvidenceSummary expireDaily(DateTime now) {
     if (adventure.day == null ||
         adventure.day == AdventureDayProgress.utcDay(now)) {
@@ -834,7 +863,8 @@ final class LearnerEvidenceSummary {
     return LearnerEvidenceSummary(
         learnerId: learnerId,
         activities: activities.values,
-        progress: progress.values);
+        progress: progress.values,
+        lifePlay: lifePlay);
   }
 
   LearnerEvidenceSummary record(EvidenceReduction result) {
@@ -862,6 +892,7 @@ final class LearnerEvidenceSummary {
             ? adventure
             : adventure.record(result.completion!, activity),
         progress: nextProgress.values,
+        lifePlay: lifePlay,
         activities: [
           ...activities.values
               .where((entry) => entry.activity.kind != activity.kind),
@@ -870,8 +901,9 @@ final class LearnerEvidenceSummary {
   }
 
   Map<String, Object> toJson() => {
-        'schemaVersion': '3',
+        'schemaVersion': lifePlay.stars == 0 ? '3' : '4',
         'profileId': learnerId,
+        if (lifePlay.stars != 0) 'lifePlay': lifePlay.toJson(),
         'adventure': adventure.toJson(),
         'progress': progress.values.map((p) => p.toJson()).toList(),
         'activities': [
@@ -887,16 +919,20 @@ final class LearnerEvidenceSummary {
       'profileId',
       'activities',
       if (!legacy) 'progress',
-      if (version == '3') 'adventure'
+      if (version == '3' || version == '4') 'adventure',
+      if (version == '4') 'lifePlay'
     };
-    if (!{'1', '2', '3'}.contains(version) ||
+    if (!{'1', '2', '3', '4'}.contains(version) ||
         json.length != keys.length ||
         !json.keys.every(keys.contains)) {
       throw const FormatException('Unsupported learner summary');
     }
     return LearnerEvidenceSummary(
         learnerId: _string(json['profileId']),
-        adventure: version == '3'
+        lifePlay: version == '4'
+            ? LifePlayRewards.fromJson(_object(json['lifePlay']))
+            : null,
+        adventure: version == '3' || version == '4'
             ? AdventureDayProgress.fromJson(_object(json['adventure']))
             : null,
         progress: legacy

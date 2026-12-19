@@ -2568,11 +2568,11 @@
     "review": "draft"
   },
   "life.play_stars": {
-    "en": "Play stars this visit: {p0}",
+    "en": "Saved play stars: {p0}",
     "placeholders": [
       "p0"
     ],
-    "am": "በዚህ ጉብኝት የጨዋታ ኮከቦች፦ {p0}",
+    "am": "የተቀመጡ የጨዋታ ኮከቦች፦ {p0}",
     "review": "draft"
   },
   "life.saved_stars": {
@@ -2584,15 +2584,15 @@
     "review": "draft"
   },
   "life.stars_unavailable": {
-    "en": "Saved stars are unavailable. You can still play.",
+    "en": "Saved stars could not be loaded. Try again.",
     "placeholders": [],
-    "am": "የተቀመጡ ኮከቦች አልተገኙም። አሁንም መጫወት ትችላለህ።",
+    "am": "የተቀመጡ ኮከቦች መጫን አልተቻለም። እንደገና ሞክር።",
     "review": "draft"
   },
   "life.reward_rule": {
-    "en": "One play star per mission. Play stars reset when you leave this adventure. Together with saved stars, 3 open level 2 and 6 open level 3.",
+    "en": "One saved play star per mission. Together with saved Fidel stars, 3 open level 2 and 6 open level 3.",
     "placeholders": [],
-    "am": "በእያንዳንዱ ተልዕኮ አንድ የጨዋታ ኮከብ። ከጀብዱው ስትወጣ የጨዋታ ኮከቦች ይጠፋሉ። ከተቀመጡት ኮከቦች ጋር 3 ደረጃ 2ን፣ 6 ደረጃ 3ን ይከፍታሉ።",
+    "am": "በእያንዳንዱ ተልዕኮ አንድ የተቀመጠ የጨዋታ ኮከብ። ከተቀመጡ የፊደል ኮከቦች ጋር 3 ደረጃ 2ን፣ 6 ደረጃ 3ን ይከፍታሉ።",
     "review": "draft"
   },
   "life.learner_changed": {
@@ -3167,6 +3167,24 @@
     "en": "Share your name",
     "placeholders": [],
     "am": "ስምህን ንገር",
+    "review": "draft"
+  },
+  "life.retry_storage": {
+    "en": "Try again",
+    "placeholders": [],
+    "am": "እንደገና ሞክር",
+    "review": "draft"
+  },
+  "life.save_failed": {
+    "en": "Your mission is finished, but the star has not been saved. Try again.",
+    "placeholders": [],
+    "am": "ተልዕኮህ ተጠናቋል፣ ግን ኮከብህ ገና አልተቀመጠም። እንደገና ሞክር።",
+    "review": "draft"
+  },
+  "life.saving_star": {
+    "en": "Saving your star…",
+    "placeholders": [],
+    "am": "ኮከብህን በማስቀመጥ ላይ…",
     "review": "draft"
   }
 }

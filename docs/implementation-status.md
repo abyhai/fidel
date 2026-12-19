@@ -49,9 +49,11 @@ Phases 00–04 are accepted through PRs #23/#24/#25/#26/#28/#29/[#30](https://gi
 
 The [Little Life Adventures requirements and initial slice](little-life-adventures.md)
 cover informal kitchen, kindness and technology play alongside existing Fidel
-literacy. The proposed slice does not add assessed evidence or change the local
-repository schema. Visit-local stars unlock tiers together with saved adventure
-stars; durable life-play rewards and reviewed content are explicit follow-ups.
+literacy. The reward foundation now saves unique, learner-specific play stars
+in a separate bounded field of the existing summary alongside (not as) assessed
+Fidel evidence. Saved stars unlock tiers, survive route exit, and participate
+in existing backup/deletion transactions. Exact-head CI, device/family playtest,
+reviewed content and further age-specific worlds remain follow-ups.
 
 ## Next milestone and decisions
 

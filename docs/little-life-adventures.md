@@ -44,21 +44,28 @@ approved for a particular child's allergies/needs. All new translations remain
 
 ### Rewards and boundaries
 
-One unique mission completion earns one visit-local play star (maximum nine).
-Retry, hints and replay do not remove stars or give an additional star for the
-same mission. No punishment, streak loss, pay-to-unlock or random loot. Levels
-2 and 3 open when saved Fidel adventure stars plus the current visit's play stars
-reach 3 and 6. All level 1 missions are accessible without prior stars; previous
-missions remain replayable. On leaving the route, new play stars reset; existing
-Fidel stars are read from the real active learner's repository and stay saved.
-The UI explicitly distinguishes the two balances. The initial implementation
-uses no new learner persistence, no mastery writes, no schema or dependency
-changes; a changed learner or restored archive retires the visit. An unavailable
-saved-star read still allows level 1 and visit-local progression.
+One unique mission completion earns one durable, learner-specific play star
+(maximum nine for this initial pack). The repository acknowledges the save
+before the UI celebrates or increments the balance. A failed save is visible
+and retryable; retries and replay cannot grant duplicates. Levels 2 and 3
+open at combined saved Fidel adventure and play totals of 3 and 6. Previously
+completed missions remain replayable. All introductory missions are accessible
+without stars. No punishment, streak loss, pay-to-unlock or random loot.
 
-This is an intentionally small starting PR, not the finished life-skills program.
-The next persistence slice must make life-play stars durable before production
-release, with no false Fidel evidence and no loss or duplication on restart.
+The existing learner summary gains a separate bounded versioned `lifePlay`
+completion set; native SQLite and browser IndexedDB use their existing atomic
+summary transactions. Active profile, age and learner-incarnation checks
+prevent stale callbacks following a switch, deletion/re-add or restore.
+Existing summary versions 1–3 remain readable without invented completions.
+Nonempty life-play summaries use version 4; older app versions cannot read
+that payload (do not downgrade a database that contains it). The outer backup
+format and database schemas stay unchanged. Existing backup/restore and learner
+deletion include the new flag set. No raw answers, timestamps, new dependency,
+new database, assessed mastery or external transmission. Visit-local stars from
+the initial release cannot be recovered because they were never persisted.
+
+The next content slices should reuse stable mission IDs and advance the ledger
+content/version policy before adding a new pack; do not rename saved IDs.
 
 ## Follow-on work, in ordered reviewable PRs
 
@@ -71,7 +78,7 @@ release, with no false Fidel evidence and no loss or duplication on restart.
 | Math & science | Colors, shapes, sizes, counts 1–5 | Match quantities, sort/classify, patterns, compare | Addition/subtraction, measurements, puzzles, cause and effect, simple plant/weather exploration |
 | Creativity & culture | Decorate a basket, choose colors, match animals | Garden planting, Ethiopian market, clothing and music rhythm play | Design a market stall, build a bridge, solve themed quests and create a picture story |
 
-1. **Durable reward foundation:** add a separate versioned non-assessed
+1. **Durable reward foundation (implemented; CI and device acceptance pending):** add a separate versioned non-assessed
    completion ledger (only learner-scoped stable mission ID/content version,
    completed flag, capped summary; no raw selections or personal text). Extend
    SQLite and IndexedDB together, validate migration, atomic uniqueness,

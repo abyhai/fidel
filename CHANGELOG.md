@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-18 — Durable Little Life rewards
+
+- Persist one learner-scoped participation flag per mission in existing SQLite
+  and IndexedDB summary transactions; retain earlier Fidel evidence unchanged.
+- Restore stars after reopening, prevent duplicate replay rewards and enforce
+  tier unlocks and active learner/incarnation binding at save time.
+- Add native/browser repository contracts, legacy summary/backup coverage and
+  widget replay coverage. New content and human/device acceptance remain open.
+
 ## 2026-12-18 — Little Life Adventures (initial play slice)
 
 - Add nine informal kitchen, kindness and technology missions with three levels,

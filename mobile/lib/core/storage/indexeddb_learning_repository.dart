@@ -5,6 +5,8 @@ import 'dart:math';
 import 'package:web/web.dart' as web;
 
 import '../curriculum/fidel_catalog.dart';
+import '../games/life_play.dart';
+import '../games/life_play_rewards.dart';
 import '../journey/journey_preferences.dart';
 import '../learning/durable_evidence.dart';
 import '../learning/evidence_commit_contract.dart';
@@ -25,7 +27,8 @@ final class IndexedDbLearningRepository
     implements
         LearningRepository,
         LearningEvidenceRepository,
-        LearningArchiveRepository {
+        LearningArchiveRepository,
+        LifePlayRewardRepository {
   IndexedDbLearningRepository._(this._database, this._clock) {
     _database.onversionchange = ((web.Event _) {
       _invalidate(
@@ -990,6 +993,46 @@ final class IndexedDbLearningRepository
           }
         }
         return reduction;
+      });
+
+  static Future<LifePlayRewardBinding> _lifePlayBinding(
+      web.IDBTransaction transaction, String learnerId) async {
+    final profile = (await _journeySnapshot(transaction)).activeProfile;
+    if (profile == null || profile.id != learnerId) {
+      throw EvidenceConflict('Life play learner is no longer active');
+    }
+    final metadata = await _readEvidenceMetadata(transaction);
+    final incarnation = await _requireEvidenceLearner(transaction, learnerId);
+    return (
+      learnerId: learnerId,
+      databaseNonce: metadata.databaseNonce,
+      generation: incarnation.generation,
+      ageBand: profile.ageBand,
+    );
+  }
+
+  @override
+  Future<LifePlayRewardSnapshot> loadLifePlayRewards(String learnerId) =>
+      _transaction('readonly', (transaction) async {
+        final binding = await _lifePlayBinding(transaction, learnerId);
+        final summary = await _readEvidenceSummary(transaction, learnerId);
+        return summary.lifePlaySnapshot(binding);
+      });
+
+  @override
+  Future<LifePlayRewardSnapshot> completeLifePlayMission(
+          LifePlayRewardBinding binding, LifeMissionId missionId) =>
+      _transaction('readwrite', (transaction) async {
+        if (await _lifePlayBinding(transaction, binding.learnerId) != binding) {
+          throw EvidenceConflict('Life play learner incarnation changed');
+        }
+        final before =
+            await _readEvidenceSummary(transaction, binding.learnerId);
+        final after = before.recordLifePlayMission(missionId);
+        if (!identical(before, after)) {
+          await _writeEvidenceSummary(transaction, after);
+        }
+        return after.lifePlaySnapshot(binding);
       });
 
   @override

@@ -1,4 +1,6 @@
 import 'package:fidel_kids/core/games/life_play.dart';
+import 'package:fidel_kids/core/games/life_play_rewards.dart';
+import 'package:fidel_kids/core/learning/durable_evidence.dart';
 import 'package:fidel_kids/core/localization/fidel_strings.dart';
 import 'package:fidel_kids/core/profiles/child_profile.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -12,9 +14,45 @@ void complete(LifePlaySession play, LifeMission mission, {int saved = 0}) {
     play.next();
   }
   expect(play.finished, isTrue);
+  play.acceptSavedCompletions({...play.completed, mission.id});
 }
 
 void main() {
+  test('legacy summary remains readable; unique flags round trip', () {
+    final empty = LearnerEvidenceSummary(learnerId: 'one');
+    expect(empty.toJson()['schemaVersion'], '3');
+    expect(LearnerEvidenceSummary.fromJson(empty.toJson()).lifePlay.stars, 0);
+    final saved = empty.recordLifePlayMission(LifeMissionId.breakfast);
+    expect(saved.toJson()['schemaVersion'], '4');
+    final restored = LearnerEvidenceSummary.fromJson(saved.toJson());
+    expect(restored.lifePlay.completed, {LifeMissionId.breakfast});
+    expect(restored.activities, isEmpty);
+    expect(restored.progress, isEmpty);
+    expect(restored.fidelAdventureStars, 0);
+    expect(restored.expireDaily(DateTime.utc(2027)).lifePlay.stars, 1);
+    expect(restored.recordLifePlayMission(LifeMissionId.breakfast),
+        same(restored));
+    expect(() => restored.recordLifePlayMission(LifeMissionId.dinner),
+        throwsStateError);
+  });
+
+  test('reward payload rejects duplicate, unknown and extra fields', () {
+    for (final json in [
+      {
+        'version': '1',
+        'completed': ['breakfast', 'breakfast']
+      },
+      {
+        'version': '1',
+        'completed': ['unknown']
+      },
+      {'version': '2', 'completed': []},
+      {'version': '1', 'completed': [], 'answers': []},
+    ]) {
+      expect(() => LifePlayRewards.fromJson(json), throwsFormatException);
+    }
+  });
+
   test('nine missions have bilingual content and unique achievable choices',
       () {
     expect(lifeMissions.map((m) => m.id).toSet(), LifeMissionId.values.toSet());
@@ -44,6 +82,8 @@ void main() {
           play.next();
         }
         expect(play.finished, isTrue);
+        expect(play.completed, isNot(contains(mission.id)));
+        play.acceptSavedCompletions({...play.completed, mission.id});
       }
       expect(play.stars, 9);
     }

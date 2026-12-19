@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -5,15 +7,16 @@ import '../../core/design/celebration_frame.dart';
 import '../../core/design/fidel_theme.dart';
 import '../../core/design/mascot.dart';
 import '../../core/games/life_play.dart';
+import '../../core/games/life_play_rewards.dart';
 import '../../core/journey/journey_controller.dart';
 import '../../core/learning/evidence_providers.dart';
 import '../../core/localization/fidel_language_scope.dart';
 import '../../core/localization/fidel_strings.dart';
 import '../../core/profiles/child_profile.dart';
-import '../adventure/adventure_providers.dart';
+import '../../core/storage/profile_providers.dart';
 import 'life_food_art.dart';
 
-/// No learner writes, timers, microphone, external requests, or assessments.
+/// Saves participation flags, never assessed answers or mastery.
 class LifePlayScreen extends ConsumerStatefulWidget {
   const LifePlayScreen(
       {super.key, required this.profile, required this.amharic});
@@ -27,6 +30,105 @@ class LifePlayScreen extends ConsumerStatefulWidget {
 class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
   late final LifePlaySession play = LifePlaySession(widget.profile.ageBand);
   bool retired = false;
+  bool loading = true;
+  bool saving = false;
+  bool loadFailed = false;
+  bool saveFailed = false;
+  bool acknowledged = false;
+  LifePlayRewardSnapshot? saved;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(_load());
+    });
+  }
+
+  Future<LifePlayRewardRepository> _repository() async {
+    final repository = await ref.read(profileRepositoryProvider.future);
+    if (repository is! LifePlayRewardRepository) {
+      throw StateError('Life play reward storage unavailable');
+    }
+    return repository as LifePlayRewardRepository;
+  }
+
+  Future<void> _load({bool retry = false}) async {
+    if (!mounted || retired) return;
+    if (retry && !ref.read(learningStorageReopenerProvider)()) return;
+    setState(() {
+      loading = true;
+      loadFailed = false;
+    });
+    try {
+      final repository = await _repository();
+      final snapshot = await repository.loadLifePlayRewards(widget.profile.id);
+      if (!mounted || retired) return;
+      if (snapshot.binding.learnerId != widget.profile.id ||
+          snapshot.binding.ageBand != widget.profile.ageBand) {
+        setState(() => retired = true);
+        return;
+      }
+      setState(() {
+        saved = snapshot;
+        play.acceptSavedCompletions(snapshot.rewards.completed);
+        loading = false;
+      });
+    } catch (_) {
+      if (mounted && !retired) {
+        setState(() {
+          loading = false;
+          loadFailed = true;
+        });
+      }
+    }
+  }
+
+  Future<void> _choose(
+      LifeMissionId missionId, int index, LifeItem item) async {
+    if (!mounted || !current || saving) return;
+    var accepted = false;
+    setState(() => accepted = play.choose(missionId, index, item));
+    if (accepted && play.finished && !acknowledged) await _save();
+  }
+
+  Future<void> _save() async {
+    if (!mounted || !current || saving || !play.finished || acknowledged) {
+      return;
+    }
+    final binding = saved!.binding;
+    final missionId = play.mission!.id;
+    final mutations = ref.read(evidenceMutationCountProvider.notifier);
+    final revision = ref.read(matchingSummaryRevisionProvider.notifier);
+    setState(() {
+      saving = true;
+      saveFailed = false;
+    });
+    mutations.state++;
+    try {
+      final repository = await _repository();
+      if (!mounted || retired) return;
+      final result =
+          await repository.completeLifePlayMission(binding, missionId);
+      if (result.binding != binding ||
+          !result.rewards.completed.contains(missionId)) {
+        throw StateError('Life play completion acknowledgement differs');
+      }
+      if (revision.mounted) revision.state++;
+      if (!mounted || retired) return;
+      setState(() {
+        saved = result;
+        play.acceptSavedCompletions(result.rewards.completed);
+        acknowledged = true;
+      });
+    } catch (_) {
+      if (mounted && !retired) setState(() => saveFailed = true);
+    } finally {
+      if (mutations.mounted) mutations.state--;
+      if (mounted) setState(() => saving = false);
+    }
+  }
+
   bool get amharic =>
       FidelLanguageScope.amharicOf(context, fallback: widget.amharic);
   String tr(String key, [List<Object?> args = const []]) =>
@@ -38,6 +140,8 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
   bool get current {
     final profile = ref.read(journeyProvider).snapshot?.activeProfile;
     return !retired &&
+        saved != null &&
+        !loading &&
         profile?.id == widget.profile.id &&
         profile?.ageBand == widget.profile.ageBand &&
         !ref.read(learningStorageBusyProvider);
@@ -52,50 +156,67 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
     ref.listen(activeChildProvider, (_, id) {
       if (id != widget.profile.id) setState(() => retired = true);
     });
+    ref.listen(
+        journeyProvider.select((s) => s.snapshot?.activeProfile?.ageBand),
+        (_, age) {
+      if (age != null && age != widget.profile.ageBand) {
+        setState(() => retired = true);
+      }
+    });
     ref.listen(restoredJourneyRevisionProvider, (_, __) {
       setState(() => retired = true);
     });
     final profile = ref.watch(journeyProvider).snapshot?.activeProfile;
     final busy = ref.watch(learningStorageBusyProvider);
-    final view = ref.watch(adventureViewProvider).asData?.value;
-    final savedStars =
-        view?.profile.id == widget.profile.id ? view!.rewards.stars : 0;
+    final savedStars = saved?.fidelStars ?? 0;
     final unavailable = retired ||
         profile?.id != widget.profile.id ||
         profile?.ageBand != widget.profile.ageBand;
-    return Scaffold(
-      appBar: AppBar(title: Text(tr('life.title'))),
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 760),
-            child: unavailable
-                ? Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: Text(tr('life.learner_changed')),
-                  )
-                : ListView(
-                    key: ValueKey(
-                        (play.mission?.id, play.stepIndex, play.finished)),
-                    padding: const EdgeInsets.all(20),
-                    children: [
-                      _rewards(
-                          savedStars, view?.profile.id == widget.profile.id),
-                      const SizedBox(height: 16),
-                      if (busy) Text(tr('life.wait_storage')),
-                      if (play.mission == null)
-                        ..._map(savedStars, busy)
-                      else
-                        ..._mission(play.mission!, busy),
-                    ],
-                  ),
+    return PopScope(
+      canPop: !saving,
+      child: Scaffold(
+        appBar: AppBar(title: Text(tr('life.title'))),
+        body: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 760),
+              child: unavailable
+                  ? Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: Text(tr('life.learner_changed')),
+                    )
+                  : ListView(
+                      key: ValueKey(
+                          (play.mission?.id, play.stepIndex, play.finished)),
+                      padding: const EdgeInsets.all(20),
+                      children: [
+                        if (saved != null) ...[
+                          _rewards(savedStars),
+                          const SizedBox(height: 16),
+                        ],
+                        if (loading || busy) Text(tr('life.wait_storage')),
+                        if (loadFailed) ...[
+                          Text(tr('life.stars_unavailable')),
+                          FilledButton(
+                            onPressed: busy ? null : () => _load(retry: true),
+                            child: Text(tr('life.retry_storage')),
+                          ),
+                        ] else if (!loading && saved != null) ...[
+                          if (play.mission == null)
+                            ..._map(savedStars, busy)
+                          else
+                            ..._mission(play.mission!, busy),
+                        ],
+                      ],
+                    ),
+            ),
           ),
         ),
       ),
     );
   }
 
-  Widget _rewards(int savedStars, bool available) => Card(
+  Widget _rewards(int savedStars) => Card(
         color: FidelColors.sunbeam,
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -109,9 +230,7 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
                   Expanded(child: Text(tr('life.play_stars', [play.stars]))),
                 ],
               ),
-              Text(available
-                  ? tr('life.saved_stars', [savedStars])
-                  : tr('life.stars_unavailable')),
+              Text(tr('life.saved_stars', [savedStars])),
               Text(tr('life.reward_rule')),
               const SizedBox(height: 8),
               LinearProgressIndicator(
@@ -152,7 +271,12 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
                   enabled: !busy && play.unlocked(mission, savedStars),
                   onTap: busy || !play.unlocked(mission, savedStars)
                       ? null
-                      : () => act(() => play.begin(mission, savedStars)),
+                      : () => act(() {
+                            if (play.begin(mission, savedStars)) {
+                              acknowledged = false;
+                              saveFailed = false;
+                            }
+                          }),
                 ),
               ),
             ),
@@ -167,7 +291,9 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
       Align(
         alignment: Alignment.centerLeft,
         child: TextButton.icon(
-          onPressed: busy ? null : () => act(play.backToMap),
+          onPressed: busy || (play.finished && !acknowledged)
+              ? null
+              : () => act(play.backToMap),
           icon: const Icon(Icons.arrow_back),
           label: Text(tr('life.map')),
         ),
@@ -175,7 +301,17 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
       Text(tr(mission.titleKey),
           style: Theme.of(context).textTheme.headlineMedium),
       const SizedBox(height: 12),
-      if (play.finished)
+      if (play.finished && !acknowledged) ...[
+        Semantics(
+          liveRegion: true,
+          child: Text(tr(saveFailed ? 'life.save_failed' : 'life.saving_star')),
+        ),
+        if (saveFailed)
+          FilledButton(
+            onPressed: busy ? null : _save,
+            child: Text(tr('life.retry_storage')),
+          ),
+      ] else if (play.finished)
         CelebrationFrame(
           key: ValueKey(mission.id),
           child: Card(
@@ -239,7 +375,7 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
               key: ValueKey('life-choice-${item.name}'),
               onPressed: busy || correct
                   ? null
-                  : () => act(() => play.choose(mission.id, index, item)),
+                  : () => _choose(mission.id, index, item),
               child: Row(
                 children: [
                   _itemArt(item, 38),

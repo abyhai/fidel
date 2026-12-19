@@ -1,5 +1,9 @@
 import 'dart:async';
 
+import 'package:fidel_kids/core/games/life_play.dart';
+import 'package:fidel_kids/core/games/life_play_rewards.dart';
+import 'package:fidel_kids/core/learning/learning_evidence_repository.dart';
+import 'package:fidel_kids/core/profiles/learning_archive.dart';
 import 'package:fidel_kids/core/profiles/child_profile.dart';
 import 'package:fidel_kids/core/profiles/learning_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -310,5 +314,115 @@ void registerLearningRepositoryContract({
       expect(report.accuracy, .5);
       expect((await repository.learningReport('two', now)).attempts, 0);
     }, skip: !supportsReopen);
+  });
+}
+
+/// The same durable reward contract runs against real SQLite and IndexedDB.
+void registerLifePlayRewardsContract({
+  required String backend,
+  required Future<LearningRepositoryFixture> Function() createFixture,
+}) {
+  group('$backend life play rewards', () {
+    late LearningRepositoryFixture fixture;
+    final one = ChildProfile(id: 'one', ageBand: AgeBand.preschool);
+    final two = ChildProfile(id: 'two', ageBand: AgeBand.toddler);
+    LifePlayRewardRepository rewards() =>
+        fixture.repository as LifePlayRewardRepository;
+
+    setUp(() async {
+      fixture = await createFixture();
+      await fixture.repository.replaceAll([one, two]);
+      await fixture.repository.selectActiveProfile(one.id);
+    });
+    tearDown(() => fixture.dispose());
+
+    test('atomic unique rewards survive reopen and unlock the next tier',
+        () async {
+      final start = await rewards().loadLifePlayRewards(one.id);
+      expect(start.rewards.stars, 0);
+      await expectLater(
+          rewards().completeLifePlayMission(start.binding, LifeMissionId.lunch),
+          throwsStateError);
+      final results = await Future.wait([
+        rewards()
+            .completeLifePlayMission(start.binding, LifeMissionId.breakfast),
+        rewards()
+            .completeLifePlayMission(start.binding, LifeMissionId.breakfast),
+      ]);
+      expect(results.map((r) => r.rewards.stars), [1, 1]);
+      await rewards()
+          .completeLifePlayMission(start.binding, LifeMissionId.greetings);
+      await rewards()
+          .completeLifePlayMission(start.binding, LifeMissionId.devices);
+      await fixture.reopen();
+      final reopened = await rewards().loadLifePlayRewards(one.id);
+      expect(reopened.binding, start.binding);
+      expect(reopened.rewards.stars, 3);
+      expect(reopened.fidelStars, 0);
+      final lunch = await rewards()
+          .completeLifePlayMission(reopened.binding, LifeMissionId.lunch);
+      expect(lunch.rewards.stars, 4);
+      final summary = await (fixture.repository as LearningEvidenceRepository)
+          .evidenceSummary(one.id);
+      expect(summary.activities, isEmpty);
+      expect(summary.progress, isEmpty);
+      expect(
+          (await fixture.repository.learningReport(one.id, DateTime.utc(2026)))
+              .attempts,
+          0);
+      expect(
+          await (fixture.repository as LearningArchiveRepository)
+              .retainedSessions(one.id),
+          isEmpty);
+    });
+
+    test('switch, delete and reused ID cannot inherit a stale binding',
+        () async {
+      final original = await rewards().loadLifePlayRewards(one.id);
+      await rewards()
+          .completeLifePlayMission(original.binding, LifeMissionId.breakfast);
+      await fixture.repository.selectActiveProfile(two.id);
+      await expectLater(
+          rewards().completeLifePlayMission(
+              original.binding, LifeMissionId.greetings),
+          throwsStateError);
+      expect((await rewards().loadLifePlayRewards(two.id)).rewards.stars, 0);
+      await fixture.repository.selectActiveProfile(one.id);
+      expect((await rewards().loadLifePlayRewards(one.id)).rewards.stars, 1);
+      await fixture.repository.replaceAll([two]);
+      await fixture.repository.replaceAll([one, two]);
+      await fixture.repository.selectActiveProfile(one.id);
+      final fresh = await rewards().loadLifePlayRewards(one.id);
+      expect(fresh.rewards.stars, 0);
+      expect(fresh.binding, isNot(original.binding));
+      await expectLater(
+          rewards().completeLifePlayMission(
+              original.binding, LifeMissionId.breakfast),
+          throwsStateError);
+    });
+
+    test('summary backup restores flags and invalidates old mission binding',
+        () async {
+      final archive = fixture.repository as LearningArchiveRepository;
+      final original = await rewards().loadLifePlayRewards(one.id);
+      final legacy =
+          LearningArchive.decode((await archive.exportArchive()).encode());
+      await rewards()
+          .completeLifePlayMission(original.binding, LifeMissionId.breakfast);
+      final backup =
+          LearningArchive.decode((await archive.exportArchive()).encode());
+      await rewards()
+          .completeLifePlayMission(original.binding, LifeMissionId.greetings);
+      await archive.restoreArchive(backup);
+      final restored = await rewards().loadLifePlayRewards(one.id);
+      expect(restored.rewards.completed, {LifeMissionId.breakfast});
+      expect(restored.binding, isNot(original.binding));
+      await expectLater(
+          rewards().completeLifePlayMission(
+              original.binding, LifeMissionId.greetings),
+          throwsStateError);
+      await archive.restoreArchive(legacy);
+      expect((await rewards().loadLifePlayRewards(one.id)).rewards.stars, 0);
+    });
   });
 }
