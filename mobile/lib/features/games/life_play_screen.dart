@@ -256,7 +256,8 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
                 avatar: Icon(_worldIcon(world), color: FidelColors.forest),
                 label: Text(tr('life.world.${world.name}')),
                 selected: selectedWorld == world,
-                onSelected: busy ? null : (_) => act(() => selectedWorld = world),
+                onSelected:
+                    busy ? null : (_) => act(() => selectedWorld = world),
               ),
           ],
         ),
@@ -271,7 +272,8 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
               _missionTile(mission, savedStars, busy),
           ],
         ] else ...[
-          for (final mission in lifeMissions.where((m) => m.world == selectedWorld))
+          for (final mission
+              in lifeMissions.where((m) => m.world == selectedWorld))
             _missionTile(mission, savedStars, busy),
         ],
       ];
@@ -293,9 +295,12 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(children: [
-              const Icon(Icons.emoji_events, color: FidelColors.primary, size: 32),
+              const Icon(Icons.emoji_events,
+                  color: FidelColors.primary, size: 32),
               const SizedBox(width: 8),
-              Expanded(child: Text(tr(badge), style: Theme.of(context).textTheme.titleLarge)),
+              Expanded(
+                  child: Text(tr(badge),
+                      style: Theme.of(context).textTheme.titleLarge)),
             ]),
             Text(tr('life.kitchen.recipes_done', [count, 9])),
             const SizedBox(height: 8),
@@ -356,9 +361,11 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(tr(mission.titleKey), style: Theme.of(context).textTheme.titleMedium),
+                    Text(tr(mission.titleKey),
+                        style: Theme.of(context).textTheme.titleMedium),
                     const SizedBox(height: 12),
-                    Text(tr(mission.parentRecipeKey), key: const ValueKey('life-parent-recipe-detail')),
+                    Text(tr(mission.parentRecipeKey),
+                        key: const ValueKey('life-parent-recipe-detail')),
                     const SizedBox(height: 12),
                     Text(tr('life.parent_note')),
                   ],
@@ -366,7 +373,8 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
               : GrownUpGate(
                   amharic: amharic,
                   onUnlocked: () {
-                    if (mounted && current && acknowledged) update(() => unlocked = true);
+                    if (mounted && current && acknowledged)
+                      update(() => unlocked = true);
                   },
                 ),
           actions: [
@@ -458,8 +466,10 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
             child: Column(
               children: [
                 MascotImage(mascot: _friend(mission.world), size: 76),
-                Text(counting
-                        ? tr(step.prompt, [mission.quantity!.first, mission.quantity!.more])
+                Text(
+                    counting
+                        ? tr(step.prompt,
+                            [mission.quantity!.first, mission.quantity!.more])
                         : tr(step.prompt),
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.titleLarge),
@@ -699,7 +709,8 @@ IconData _itemIcon(LifeItem item) => switch (item) {
       LifeItem.pasta ||
       LifeItem.peas ||
       LifeItem.chickpeas ||
-      LifeItem.potato => Icons.restaurant,
+      LifeItem.potato =>
+        Icons.restaurant,
       LifeItem.washhands => Icons.wash,
       LifeItem.mix => Icons.rice_bowl,
       LifeItem.serve => Icons.restaurant_menu,

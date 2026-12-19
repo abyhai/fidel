@@ -51,14 +51,18 @@ final class LifePlayRewards {
         (version != '1' && version != '2') ||
         values is! List ||
         values.length >
-            (version == '1' ? _originalMissions.length : LifeMissionId.values.length)) {
+            (version == '1'
+                ? _originalMissions.length
+                : LifeMissionId.values.length)) {
       throw const FormatException('Unsupported life play rewards');
     }
     final ids = <LifeMissionId>{};
     for (final value in values) {
       final id =
           LifeMissionId.values.where((id) => id.name == value).firstOrNull;
-      if (id == null || (version == '1' && !_originalMissions.contains(id)) || !ids.add(id)) {
+      if (id == null ||
+          (version == '1' && !_originalMissions.contains(id)) ||
+          !ids.add(id)) {
         throw const FormatException('Unknown or duplicate life play mission');
       }
     }

@@ -47,8 +47,14 @@ void main() {
         'completed': ['unknown']
       },
       {'version': '3', 'completed': []},
-      {'version': '1', 'completed': ['yogurtbowl']},
-      {'version': '2', 'completed': ['yogurtbowl', 'yogurtbowl']},
+      {
+        'version': '1',
+        'completed': ['yogurtbowl']
+      },
+      {
+        'version': '2',
+        'completed': ['yogurtbowl', 'yogurtbowl']
+      },
       {'version': '1', 'completed': [], 'answers': []},
     ]) {
       expect(() => LifePlayRewards.fromJson(json), throwsFormatException);
@@ -67,7 +73,9 @@ void main() {
           play.steps,
           hasLength(mission.meal == null || age == AgeBand.toddler
               ? 3
-              : age == AgeBand.preschool ? 5 : 6),
+              : age == AgeBand.preschool
+                  ? 5
+                  : 6),
         );
         for (final amharic in [false, true]) {
           final strings = FidelStrings(amharic);
@@ -80,8 +88,13 @@ void main() {
             expect(mission.quantity!.total, inInclusiveRange(2, 5));
           }
           for (final step in play.steps) {
-            expect(strings.message(step.prompt, step.prompt == 'life.kitchen.count'
-                ? [mission.quantity!.first, mission.quantity!.more] : const []), isNotEmpty);
+            expect(
+                strings.message(
+                    step.prompt,
+                    step.prompt == 'life.kitchen.count'
+                        ? [mission.quantity!.first, mission.quantity!.more]
+                        : const []),
+                isNotEmpty);
             expect(step.options.toSet(), hasLength(4));
             for (final item in step.options) {
               expect(strings.message('life.item.${item.name}'), isNotEmpty);
@@ -120,7 +133,11 @@ void main() {
     expect(play.stepIndex, 0);
     play.backToMap();
     expect(play.stars, 0);
-    for (final mission in lifeMissions.where((m) => const {LifeMissionId.breakfast, LifeMissionId.greetings, LifeMissionId.devices}.contains(m.id))) {
+    for (final mission in lifeMissions.where((m) => const {
+          LifeMissionId.breakfast,
+          LifeMissionId.greetings,
+          LifeMissionId.devices
+        }.contains(m.id))) {
       complete(play, mission);
     }
     expect(play.stars, 3);
@@ -128,7 +145,11 @@ void main() {
     expect(play.stars, 3);
     expect(play.unlocked(lunch, 0), isTrue);
     expect(play.unlocked(dinner, 0), isFalse);
-    for (final mission in lifeMissions.where((m) => const {LifeMissionId.lunch, LifeMissionId.sharing, LifeMissionId.robot}.contains(m.id))) {
+    for (final mission in lifeMissions.where((m) => const {
+          LifeMissionId.lunch,
+          LifeMissionId.sharing,
+          LifeMissionId.robot
+        }.contains(m.id))) {
       complete(play, mission);
     }
     expect(play.stars, 6);
@@ -146,20 +167,28 @@ void main() {
     final expanded = old.complete(LifeMissionId.pastalunch, 0);
     expect(expanded.stars, 4);
     expect(expanded.toJson()['version'], '2');
-    expect(LifePlayRewards.fromJson(expanded.toJson()).completed,
-        {LifeMissionId.breakfast, LifeMissionId.greetings, LifeMissionId.devices, LifeMissionId.pastalunch});
+    expect(LifePlayRewards.fromJson(expanded.toJson()).completed, {
+      LifeMissionId.breakfast,
+      LifeMissionId.greetings,
+      LifeMissionId.devices,
+      LifeMissionId.pastalunch
+    });
     expect(expanded.complete(LifeMissionId.pastalunch, 0), same(expanded));
-    expect(() => expanded.complete(LifeMissionId.lentilrice, 0), throwsStateError);
+    expect(
+        () => expanded.complete(LifeMissionId.lentilrice, 0), throwsStateError);
   });
 
   test('kitchen sequencing and counts are age-specific and recipe-bound', () {
     for (final meal in KitchenMeal.values) {
-      final recipes = lifeMissions.where((entry) => entry.meal == meal).toList();
+      final recipes =
+          lifeMissions.where((entry) => entry.meal == meal).toList();
       expect(recipes, hasLength(3));
       for (final recipe in recipes) {
-        expect(recipe.quantity!.item, isIn(recipe.steps.map((step) => step.correct)));
+        expect(recipe.quantity!.item,
+            isIn(recipe.steps.map((step) => step.correct)));
         expect(recipe.stepsFor(AgeBand.toddler), recipe.steps);
-        expect(recipe.stepsFor(AgeBand.preschool).first.correct, LifeItem.washhands);
+        expect(recipe.stepsFor(AgeBand.preschool).first.correct,
+            LifeItem.washhands);
         expect(recipe.stepsFor(AgeBand.preschool).last.correct, LifeItem.serve);
         final older = recipe.stepsFor(AgeBand.earlyReader);
         expect(older[4].correct.name, 'number${recipe.quantity!.total}');

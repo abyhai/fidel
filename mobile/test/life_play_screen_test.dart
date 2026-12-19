@@ -41,7 +41,11 @@ void main() {
     await tapLife(tester, find.byKey(const ValueKey('open-life-play')));
     await tapLife(tester, find.byKey(const ValueKey('life-mission-breakfast')));
     for (final item in [
-      LifeItem.washhands, LifeItem.oats, LifeItem.water, LifeItem.banana, LifeItem.serve
+      LifeItem.washhands,
+      LifeItem.oats,
+      LifeItem.water,
+      LifeItem.banana,
+      LifeItem.serve
     ]) {
       await tapLife(tester, find.byKey(ValueKey('life-choice-${item.name}')));
       if (item != LifeItem.serve) {
@@ -67,7 +71,11 @@ void main() {
     expect(find.text('Saved play stars: 1'), findsOneWidget);
     await tapLife(tester, find.byKey(const ValueKey('life-mission-breakfast')));
     for (final item in [
-      LifeItem.washhands, LifeItem.oats, LifeItem.water, LifeItem.banana, LifeItem.serve
+      LifeItem.washhands,
+      LifeItem.oats,
+      LifeItem.water,
+      LifeItem.banana,
+      LifeItem.serve
     ]) {
       await tapLife(tester, find.byKey(ValueKey('life-choice-${item.name}')));
       if (item != LifeItem.serve) {
@@ -100,7 +108,11 @@ void main() {
         .execute("CREATE TRIGGER fail_life BEFORE INSERT ON learning_summaries "
             "BEGIN SELECT RAISE(ABORT, 'synthetic write failure'); END");
     for (final item in [
-      LifeItem.washhands, LifeItem.oats, LifeItem.water, LifeItem.banana, LifeItem.serve
+      LifeItem.washhands,
+      LifeItem.oats,
+      LifeItem.water,
+      LifeItem.banana,
+      LifeItem.serve
     ]) {
       await tapLife(tester, find.byKey(ValueKey('life-choice-${item.name}')));
       if (item != LifeItem.serve) {
@@ -118,13 +130,15 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('early reader completes a new recipe, counts and opens gated recipe',
+  testWidgets(
+      'early reader completes a new recipe, counts and opens gated recipe',
       (tester) async {
     await tester.binding.setSurfaceSize(const Size(390, 844));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final repository = SqliteProfileRepository(sqlite3.openInMemory());
     addTearDown(repository.close);
-    final profile = ChildProfile(id: 'test-explorer', ageBand: AgeBand.earlyReader);
+    final profile =
+        ChildProfile(id: 'test-explorer', ageBand: AgeBand.earlyReader);
     await repository.completeSetup(
         InitialJourneySetup(profile: profile, language: AppLanguage.en));
     await tester.pumpWidget(journeyApp(repository,
@@ -134,17 +148,25 @@ void main() {
         )));
     await tester.pumpAndSettle();
     await tapLife(tester, find.byKey(const ValueKey('life-world-kindness')));
-    expect(find.byKey(const ValueKey('life-mission-greetings')), findsOneWidget);
+    expect(
+        find.byKey(const ValueKey('life-mission-greetings')), findsOneWidget);
     await tapLife(tester, find.byKey(const ValueKey('life-world-kitchen')));
-    await tapLife(tester, find.byKey(const ValueKey('life-mission-yogurtbowl')));
+    await tapLife(
+        tester, find.byKey(const ValueKey('life-mission-yogurtbowl')));
     for (final item in [
-      LifeItem.washhands, LifeItem.yogurt, LifeItem.banana, LifeItem.strawberry,
-      LifeItem.number2, LifeItem.serve,
+      LifeItem.washhands,
+      LifeItem.yogurt,
+      LifeItem.banana,
+      LifeItem.strawberry,
+      LifeItem.number2,
+      LifeItem.serve,
     ]) {
       if (item == LifeItem.number2) {
-        await tapLife(tester, find.byKey(const ValueKey('life-choice-number1')));
+        await tapLife(
+            tester, find.byKey(const ValueKey('life-choice-number1')));
         expect(find.text('Mission complete!'), findsNothing);
-        expect((await repository.evidenceSummary(profile.id)).lifePlay.stars, 0);
+        expect(
+            (await repository.evidenceSummary(profile.id)).lifePlay.stars, 0);
       }
       await tapLife(tester, find.byKey(ValueKey('life-choice-${item.name}')));
       if (item != LifeItem.serve) {
@@ -159,8 +181,12 @@ void main() {
     expect(find.byType(GrownUpGate), findsOneWidget);
     final detail = find.byKey(const ValueKey('life-parent-recipe-detail'));
     expect(detail, findsNothing);
-    final prompt = tester.widget<Text>(find.textContaining('Grown-ups: what is'));
-    final numbers = RegExp(r'\d+').allMatches(prompt.data!).map((m) => int.parse(m.group(0)!)).toList();
+    final prompt =
+        tester.widget<Text>(find.textContaining('Grown-ups: what is'));
+    final numbers = RegExp(r'\d+')
+        .allMatches(prompt.data!)
+        .map((m) => int.parse(m.group(0)!))
+        .toList();
     final solution = numbers[0] + numbers[1];
     await tester.tap(find.widgetWithText(OutlinedButton, '$solution'));
     await tester.pumpAndSettle();
@@ -195,7 +221,8 @@ void main() {
       await tester.pumpAndSettle();
       await tapLife(
           tester, find.byKey(const ValueKey('life-mission-breakfast')));
-      await tapLife(tester, find.byKey(const ValueKey('life-choice-washhands')));
+      await tapLife(
+          tester, find.byKey(const ValueKey('life-choice-washhands')));
       final next = find.byKey(const ValueKey('life-next'));
       await tapLife(tester, next);
       await tapLife(tester, find.byKey(const ValueKey('life-choice-rice')));

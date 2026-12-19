@@ -218,7 +218,8 @@ class _FoodPainter extends CustomPainter {
           _ => const Color(0xFF854A3C),
         };
         for (var i = 0; i < 12; i++) {
-          final width = item == LifeItem.beans || item == LifeItem.chickpeas ? 10.0 : 6.0;
+          final width =
+              item == LifeItem.beans || item == LifeItem.chickpeas ? 10.0 : 6.0;
           final height = item == LifeItem.rice ? 9.0 : 5.0;
           oval(12 + (i % 4) * 10.0, 19 + (i ~/ 4) * 7.0, width, height, color);
         }
@@ -256,7 +257,8 @@ class LifeKitchenPlate extends StatelessWidget {
                 for (final ingredient in ingredients)
                   LifeFoodArt(ingredient, size: 52),
                 if (ingredients.isEmpty)
-                  const Icon(Icons.restaurant, size: 44, color: Color(0xFF7895B1)),
+                  const Icon(Icons.restaurant,
+                      size: 44, color: Color(0xFF7895B1)),
               ],
             ),
           ),

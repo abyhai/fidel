@@ -379,22 +379,34 @@ void registerLifePlayRewardsContract({
     test('expanded kitchen flags preserve old stars across reopen and backup',
         () async {
       final original = await rewards().loadLifePlayRewards(one.id);
-      await rewards().completeLifePlayMission(original.binding, LifeMissionId.breakfast);
+      await rewards()
+          .completeLifePlayMission(original.binding, LifeMissionId.breakfast);
       final before = fixture.repository as LearningArchiveRepository;
-      final oldBackup = LearningArchive.decode((await before.exportArchive()).encode());
-      final newResult = await rewards().completeLifePlayMission(original.binding, LifeMissionId.yogurtbowl);
+      final oldBackup =
+          LearningArchive.decode((await before.exportArchive()).encode());
+      final newResult = await rewards()
+          .completeLifePlayMission(original.binding, LifeMissionId.yogurtbowl);
       expect(newResult.rewards.stars, 2);
       expect(newResult.rewards.toJson()['version'], '2');
-      final backup = LearningArchive.decode((await before.exportArchive()).encode());
+      final backup =
+          LearningArchive.decode((await before.exportArchive()).encode());
       await fixture.reopen();
       final reopened = await rewards().loadLifePlayRewards(one.id);
-      expect(reopened.rewards.completed, {LifeMissionId.breakfast, LifeMissionId.yogurtbowl});
-      expect((await rewards().completeLifePlayMission(reopened.binding, LifeMissionId.yogurtbowl)).rewards.stars, 2);
+      expect(reopened.rewards.completed,
+          {LifeMissionId.breakfast, LifeMissionId.yogurtbowl});
+      expect(
+          (await rewards().completeLifePlayMission(
+                  reopened.binding, LifeMissionId.yogurtbowl))
+              .rewards
+              .stars,
+          2);
       final archive = fixture.repository as LearningArchiveRepository;
       await archive.restoreArchive(oldBackup);
-      expect((await rewards().loadLifePlayRewards(one.id)).rewards.completed, {LifeMissionId.breakfast});
+      expect((await rewards().loadLifePlayRewards(one.id)).rewards.completed,
+          {LifeMissionId.breakfast});
       await archive.restoreArchive(backup);
-      expect((await rewards().loadLifePlayRewards(one.id)).rewards.completed, {LifeMissionId.breakfast, LifeMissionId.yogurtbowl});
+      expect((await rewards().loadLifePlayRewards(one.id)).rewards.completed,
+          {LifeMissionId.breakfast, LifeMissionId.yogurtbowl});
     });
 
     test('switch, delete and reused ID cannot inherit a stale binding',
