@@ -41,6 +41,11 @@ jobs:
           retention-days: 14
       - run: flutter pub get --enforce-lockfile
       - run: dart format --output=none --set-exit-if-changed lib test tool integration_test
+      - name: Show candidate formatting diff
+        if: failure()
+        run: |
+          dart format lib test tool integration_test
+          git diff -- lib test tool integration_test
       - run: flutter analyze
       - run: flutter test
       - name: Capture kitchen academy review screens
@@ -49,5 +54,13 @@ jobs:
         with:
           name: kitchen-preview-${{ github.sha }}
           path: mobile/build/kitchen-captures/*.png
+          if-no-files-found: error
+          retention-days: 14
+      - name: Capture kindness garden review screens
+        run: flutter test tool/capture_kindness_test.dart
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kindness-preview-${{ github.sha }}
+          path: mobile/build/kindness-captures/*.png
           if-no-files-found: error
           retention-days: 14

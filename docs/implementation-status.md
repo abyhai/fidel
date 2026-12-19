@@ -55,6 +55,10 @@ Fidel evidence. Saved stars unlock tiers, survive route exit, and participate
 in existing backup/deletion transactions. The kitchen expansion adds six dishes
 (nine total), age-specific three/five/six step play, visual counting, chef
 milestones and grown-up meal ideas without collecting new child data.
+The Kindness Garden expansion adds six original scenes (nine garden missions),
+2/3/4 age-sized session lengths, alternative kind responses, contextual branches,
+and flower rewards derived from saved flags. Nested ledger v3 keeps previous
+v1/v2 sets compatible; no new child data or assessed evidence.
 Exact-head CI, device/family playtest, reviewed bilingual content and further
 worlds remain follow-ups.
 

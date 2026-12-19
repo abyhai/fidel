@@ -46,7 +46,15 @@ void main() {
         'version': '1',
         'completed': ['unknown']
       },
-      {'version': '3', 'completed': []},
+      {'version': '4', 'completed': []},
+      {
+        'version': '2',
+        'completed': ['feelings']
+      },
+      {
+        'version': '3',
+        'completed': ['feelings', 'feelings']
+      },
       {
         'version': '1',
         'completed': ['yogurtbowl']
@@ -61,7 +69,7 @@ void main() {
     }
   });
 
-  test('fifteen missions have bilingual content and unique achievable choices',
+  test('all twenty-one missions have bilingual content and achievable choices',
       () {
     expect(lifeMissions.map((m) => m.id).toSet(), LifeMissionId.values.toSet());
     for (final age in AgeBand.values) {
@@ -71,11 +79,13 @@ void main() {
         expect(play.begin(mission, 6), isTrue);
         expect(
           play.steps,
-          hasLength(mission.meal == null || age == AgeBand.toddler
-              ? 3
-              : age == AgeBand.preschool
-                  ? 5
-                  : 6),
+          hasLength(mission.garden != null
+              ? (age == AgeBand.toddler ? 2 : age == AgeBand.preschool ? 3 : 4)
+              : mission.meal == null || age == AgeBand.toddler
+                  ? 3
+                  : age == AgeBand.preschool
+                      ? 5
+                      : 6),
         );
         for (final amharic in [false, true]) {
           final strings = FidelStrings(amharic);
@@ -96,9 +106,26 @@ void main() {
                         : const []),
                 isNotEmpty);
             expect(step.options.toSet(), hasLength(4));
-            for (final item in step.options) {
-              expect(strings.message('life.item.${item.name}'), isNotEmpty);
+            void checkScene(LifeStep candidate) {
+              expect(strings.message(candidate.prompt,
+                  candidate.prompt == 'life.kitchen.count'
+                      ? [mission.quantity!.first, mission.quantity!.more]
+                      : const []), isNotEmpty);
+              expect(candidate.options.toSet(), hasLength(4));
+              for (final item in candidate.options) {
+                expect(strings.message('life.item.${item.name}'), isNotEmpty);
+                if (candidate.scene != null) {
+                  expect(strings.message(candidate.consequenceKey(item)), isNotEmpty);
+                }
+              }
+              if (candidate.alternative != null) {
+                expect(candidate.options[2], candidate.alternative);
+                expect(candidate.accepts(candidate.alternative!), isTrue);
+                expect(candidate.accepts(candidate.options[1]), isFalse);
+              }
             }
+            checkScene(step);
+            if (step.alternateNext != null) checkScene(step.alternateNext!);
           }
         }
         for (var index = 0; index < play.steps.length; index++) {
@@ -111,7 +138,8 @@ void main() {
         expect(play.completed, isNot(contains(mission.id)));
         play.acceptSavedCompletions({...play.completed, mission.id});
       }
-      expect(play.stars, 15);
+      expect(play.stars, 21);
+      expect(play.gardenFlowers, 9);
       expect(play.kitchenRecipes, 9);
     }
   });
@@ -176,6 +204,77 @@ void main() {
     expect(expanded.complete(LifeMissionId.pastalunch, 0), same(expanded));
     expect(
         () => expanded.complete(LifeMissionId.lentilrice, 0), throwsStateError);
+  });
+
+  test('kindness v3 retains old-only versions and rejects future IDs in v2', () {
+    final original = LifePlayRewards.fromJson({
+      'version': '2',
+      'completed': ['breakfast', 'greetings', 'yogurtbowl'],
+    });
+    expect(original.toJson()['version'], '2');
+    final expanded = original.complete(LifeMissionId.feelings, 0);
+    expect(expanded.toJson()['version'], '3');
+    expect(LifePlayRewards.fromJson(expanded.toJson()).completed,
+        {...original.completed, LifeMissionId.feelings});
+    expect(expanded.complete(LifeMissionId.feelings, 0), same(expanded));
+    expect(() => LifePlayRewards.fromJson({
+      'version': '2', 'completed': ['breakfast', 'feelings'],
+    }), throwsFormatException);
+    expect(() => expanded.complete(LifeMissionId.inclusion, 0),
+        throwsStateError);
+  });
+
+  test('an alternative kind choice branches locally, never farms a reward', () {
+    final mission = lifeMissions.firstWhere((m) => m.id == LifeMissionId.inclusion);
+    final play = LifePlaySession(AgeBand.earlyReader);
+    expect(play.begin(mission, 5), isFalse);
+    expect(play.begin(mission, 6), isTrue);
+    expect(play.choose(mission.id, 0, LifeItem.ignore), isTrue);
+    expect(play.feedback, LifeFeedback.retry);
+    expect(play.lastChoice, LifeItem.ignore);
+    expect(play.stepIndex, 0);
+    expect(play.choose(mission.id, 0, LifeItem.checkin), isTrue);
+    expect(play.feedback, LifeFeedback.correct);
+    expect(play.lastChoice, LifeItem.checkin);
+    expect(play.stars, 0);
+    play.next();
+    expect(play.step!.prompt, 'life.garden.inclusion.branch');
+    expect(play.lastChoice, isNull);
+    expect(play.choose(mission.id, 1, LifeItem.playnearby), isTrue);
+    play.next();
+    for (var index = 2; index < play.steps.length; index++) {
+      expect(play.choose(mission.id, index, play.step!.correct), isTrue);
+      play.next();
+    }
+    expect(play.finished, isTrue);
+    expect(play.gardenFlowers, 0);
+    play.acceptSavedCompletions({mission.id});
+    expect(play.gardenFlowers, 1);
+    complete(play, mission);
+    expect(play.gardenFlowers, 1);
+    expect(play.steps[1].prompt, 'life.garden.inclusion2');
+    expect(LifePlaySession(AgeBand.toddler).gardenFlowers, 0);
+  });
+
+  test('both branching routes retain age-sized choices and complete', () {
+    for (final age in [AgeBand.preschool, AgeBand.earlyReader]) {
+      for (final mission in kindnessMissions.where(
+          (m) => m.steps.first.alternateNext != null)) {
+        final play = LifePlaySession(age);
+        expect(play.begin(mission, 6), isTrue);
+        expect(play.choose(mission.id, 0, mission.steps.first.alternative!),
+            isTrue);
+        play.next();
+        expect(play.step, mission.steps.first.alternateNext);
+        for (var index = 1; index < play.steps.length; index++) {
+          expect(play.choices, hasLength(play.choiceCount));
+          expect(play.choose(mission.id, index, play.step!.correct), isTrue);
+          play.next();
+        }
+        expect(play.finished, isTrue);
+        expect(play.stars, 0);
+      }
+    }
   });
 
   test('kitchen sequencing and counts are age-specific and recipe-bound', () {
