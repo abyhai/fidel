@@ -411,6 +411,16 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     final view = lifecycle.stamp();
     final catalog = ref.watch(gamePresentationCatalogProvider);
     final featured = catalog.featured;
+    final phone = MediaQuery.sizeOf(context).width < 600;
+    final shortcuts = LifeWorldShortcuts(
+      amharic: amharic,
+      legacyKitchenKey: true,
+      onOpen: lifecycle.blocked ||
+              storageBusy ||
+              ref.watch(activeChildProvider) == null
+          ? null
+          : (world) => _openLifePlay(view, world),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -420,16 +430,10 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         Text(tr('s_b4e24946b651'),
             style: const TextStyle(color: FidelColors.muted)),
         const SizedBox(height: 20),
-        LifeWorldShortcuts(
-          amharic: amharic,
-          legacyKitchenKey: true,
-          onOpen: lifecycle.blocked ||
-                  storageBusy ||
-                  ref.watch(activeChildProvider) == null
-              ? null
-              : (world) => _openLifePlay(view, world),
-        ),
-        const SizedBox(height: 20),
+        if (phone) ...[
+          shortcuts,
+          const SizedBox(height: 20),
+        ],
         Container(
           decoration: BoxDecoration(
               color: FidelColors.paper,
@@ -508,6 +512,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                 ? null
                 : (entry) => _openAdventure(entry, catalog, view)),
         const SizedBox(height: 24),
+        if (!phone) shortcuts,
       ],
     );
   }

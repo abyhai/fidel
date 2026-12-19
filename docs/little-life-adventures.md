@@ -123,8 +123,9 @@ remain acceptance gates.
 ## Technology Lab and mobile-first discovery
 
 Reviewed merged main `de955dcbc6baa6872062a42776bbbf48a4f936ec` (PR #69).
-Home and Play show three large mascot-led shortcuts for Kitchen, Kindness and
-Tech Lab before the existing activities. Each opens its world in a single tap;
+Home shows three large mascot-led shortcuts for Kitchen, Kindness and Tech Lab
+before the existing activities. Play shows them first on phones and after the
+assessed-game grid on wider screens to keep existing game discovery accessible. Each opens its world in a single tap;
 the next tap selects an unlocked mission. Compact world selectors, short
 bilingual labels, generous tap targets, responsive stacked cards at large text,
 and a compact saved-star header reduce unnecessary scrolling. Existing Fidel
