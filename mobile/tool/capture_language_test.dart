@@ -50,14 +50,12 @@ void main() {
       (AgeBand.earlyReader, false),
       (AgeBand.earlyReader, true),
     ]) {
-      await tester.binding.setSurfaceSize(
-          amharic && age == AgeBand.earlyReader
-              ? const Size(1024, 1000)
-              : const Size(390, 920));
+      await tester.binding.setSurfaceSize(amharic && age == AgeBand.earlyReader
+          ? const Size(1024, 1000)
+          : const Size(390, 920));
       final repository = SqliteProfileRepository(sqlite3.openInMemory());
       addTearDown(repository.close);
-      final profile =
-          ChildProfile(id: 'capture-word-explorer', ageBand: age);
+      final profile = ChildProfile(id: 'capture-word-explorer', ageBand: age);
       await repository.completeSetup(InitialJourneySetup(
           profile: profile,
           language: amharic ? AppLanguage.am : AppLanguage.en));

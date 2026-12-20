@@ -413,7 +413,8 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
               children: [
                 for (final mission in languageMissions)
                   Semantics(
-                    label: '${tr(mission.titleKey)} — ${tr(play.completed.contains(mission.id) ? 'life.star_earned' : 'life.words.not_collected')}',
+                    label:
+                        '${tr(mission.titleKey)} — ${tr(play.completed.contains(mission.id) ? 'life.star_earned' : 'life.words.not_collected')}',
                     child: ExcludeSemantics(
                       child: CircleAvatar(
                         key: ValueKey('life-word-sticker-${mission.id.name}'),

@@ -498,17 +498,18 @@ void registerLifePlayRewardsContract({
           throwsStateError);
     });
 
-    test('language expansion preserves v4 backups and restores v5 flags', () async {
+    test('language expansion preserves v4 backups and restores v5 flags',
+        () async {
       final original = await rewards().loadLifePlayRewards(one.id);
       await rewards()
           .completeLifePlayMission(original.binding, LifeMissionId.breakfast);
-      await rewards()
-          .completeLifePlayMission(original.binding, LifeMissionId.computerbuilder);
+      await rewards().completeLifePlayMission(
+          original.binding, LifeMissionId.computerbuilder);
       final archive = fixture.repository as LearningArchiveRepository;
       final v4 =
           LearningArchive.decode((await archive.exportArchive()).encode());
-      final expanded = await rewards().completeLifePlayMission(
-          original.binding, LifeMissionId.wordhome);
+      final expanded = await rewards()
+          .completeLifePlayMission(original.binding, LifeMissionId.wordhome);
       expect(expanded.rewards.stars, 3);
       expect(expanded.rewards.toJson()['version'], '5');
       final v5 =

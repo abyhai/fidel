@@ -64,14 +64,14 @@ void main() {
               scrollable: find.byType(Scrollable).last);
         }
         expect(choices, findsNWidgets(play.choiceCount));
-        expect(
-            find.descendant(of: cup, matching: find.text('ኩባያ')),
+        expect(find.descendant(of: cup, matching: find.text('ኩባያ')),
             age == AgeBand.preschool ? findsNothing : findsOneWidget);
         expect(find.descendant(of: cup, matching: find.text('Cup')),
             age == AgeBand.toddler ? findsOneWidget : findsNothing);
         await tap('life-choice-bed');
         expect(find.text(strings.message('life.retry')), findsOneWidget);
-        expect((await rewards.loadLifePlayRewards(profile.id)).rewards.stars, 0);
+        expect(
+            (await rewards.loadLifePlayRewards(profile.id)).rewards.stars, 0);
         if (age != AgeBand.toddler) {
           await tapLife(tester, find.text(strings.message('life.hint')));
           expect(find.text('Cup'), findsOneWidget);
@@ -81,7 +81,8 @@ void main() {
           if (i != 0) await tap('life-next');
           await tap('life-choice-${steps[i].correct.name}');
         }
-        expect(find.byKey(const ValueKey('life-word-collection')), findsOneWidget);
+        expect(
+            find.byKey(const ValueKey('life-word-collection')), findsOneWidget);
         final summary = await repository.evidenceSummary(profile.id);
         expect(summary.lifePlay.completed, {LifeMissionId.wordhome});
         expect(summary.lifePlay.toJson()['version'], '5');
@@ -94,7 +95,8 @@ void main() {
           if (i != 0) await tap('life-next');
           await tap('life-choice-${steps[i].correct.name}');
         }
-        expect((await rewards.loadLifePlayRewards(profile.id)).rewards.stars, 1);
+        expect(
+            (await rewards.loadLifePlayRewards(profile.id)).rewards.stars, 1);
         expect(tester.takeException(), isNull);
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pumpAndSettle();
@@ -108,7 +110,8 @@ void main() {
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final repository = SqliteProfileRepository(sqlite3.openInMemory());
     addTearDown(repository.close);
-    final profile = ChildProfile(id: 'word-reader', ageBand: AgeBand.earlyReader);
+    final profile =
+        ChildProfile(id: 'word-reader', ageBand: AgeBand.earlyReader);
     await repository.completeSetup(InitialJourneySetup(profile: profile));
     final binding = (await repository.loadLifePlayRewards(profile.id)).binding;
     for (final id in [
@@ -123,13 +126,11 @@ void main() {
     }
     await tester.pumpWidget(journeyApp(repository));
     await tester.pumpAndSettle();
-    Future<void> tap(String key) =>
-        tapLife(tester, find.byKey(ValueKey(key)));
+    Future<void> tap(String key) => tapLife(tester, find.byKey(ValueKey(key)));
     await tap('life-shortcut-language');
     await tap('life-mission-wordsentences');
     final cue = find.byKey(const ValueKey('life-word-prompt'));
-    expect(
-        find.descendant(of: cue, matching: find.text('ሲጠማኝ ____ እጠጣለሁ።')),
+    expect(find.descendant(of: cue, matching: find.text('ሲጠማኝ ____ እጠጣለሁ።')),
         findsOneWidget);
     expect(find.descendant(of: cue, matching: find.text('ውሃ')), findsNothing);
     await tap('life-choice-book');

@@ -250,8 +250,7 @@ void main() {
         throwsFormatException);
   });
 
-  test('language v5 preserves v4 flags and earns collections only on save',
-      () {
+  test('language v5 preserves v4 flags and earns collections only on save', () {
     final legacy = LifePlayRewards.fromJson({
       'version': '4',
       'completed': ['breakfast', 'feelings', 'computerbuilder'],
@@ -268,7 +267,8 @@ void main() {
       final play = LifePlaySession(age);
       final mission = languageMissions.first;
       expect(play.begin(mission, 0), isTrue);
-      final wrong = play.choices.firstWhere((item) => item != play.step!.correct);
+      final wrong =
+          play.choices.firstWhere((item) => item != play.step!.correct);
       expect(play.choose(mission.id, 0, wrong), isTrue);
       expect(play.feedback, LifeFeedback.retry);
       expect(play.languageCollections, 0);
