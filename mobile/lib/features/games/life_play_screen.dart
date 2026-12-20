@@ -21,9 +21,13 @@ import 'life_kindness_art.dart';
 /// Saves participation flags, never assessed answers or mastery.
 class LifePlayScreen extends ConsumerStatefulWidget {
   const LifePlayScreen(
-      {super.key, required this.profile, required this.amharic});
+      {super.key,
+      required this.profile,
+      required this.amharic,
+      this.initialWorld = LifeWorld.kitchen});
   final ChildProfile profile;
   final bool amharic;
+  final LifeWorld initialWorld;
 
   @override
   ConsumerState<LifePlayScreen> createState() => _LifePlayScreenState();
@@ -31,7 +35,7 @@ class LifePlayScreen extends ConsumerStatefulWidget {
 
 class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
   late final LifePlaySession play = LifePlaySession(widget.profile.ageBand);
-  LifeWorld selectedWorld = LifeWorld.kitchen;
+  late LifeWorld selectedWorld = widget.initialWorld;
   bool retired = false;
   bool loading = true;
   bool saving = false;
@@ -191,11 +195,11 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
                   : ListView(
                       key: ValueKey(
                           (play.mission?.id, play.stepIndex, play.finished)),
-                      padding: const EdgeInsets.all(20),
+                      padding: const EdgeInsets.all(12),
                       children: [
                         if (saved != null) ...[
                           _rewards(savedStars),
-                          const SizedBox(height: 16),
+                          const SizedBox(height: 8),
                         ],
                         if (loading || busy) Text(tr('life.wait_storage')),
                         if (loadFailed) ...[
@@ -222,7 +226,7 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
   Widget _rewards(int savedStars) => Card(
         color: FidelColors.sunbeam,
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(10),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -234,19 +238,12 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
                 ],
               ),
               Text(tr('life.saved_stars', [savedStars])),
-              Text(tr('life.reward_rule')),
-              const SizedBox(height: 8),
-              LinearProgressIndicator(
-                value:
-                    ((play.stars + savedStars) / 6).clamp(0.0, 1.0).toDouble(),
-              ),
             ],
           ),
         ),
       );
 
   List<Widget> _map(int savedStars, bool busy) => [
-        Text(tr('life.welcome'), style: Theme.of(context).textTheme.titleLarge),
         Wrap(
           spacing: 8,
           runSpacing: 8,
@@ -255,13 +252,16 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
               ChoiceChip(
                 key: ValueKey('life-world-${world.name}'),
                 avatar: Icon(_worldIcon(world), color: FidelColors.forest),
-                label: Text(tr('life.world.${world.name}')),
+                label: Text(tr('life.shortcut.${world.name}')),
                 selected: selectedWorld == world,
                 onSelected:
                     busy ? null : (_) => act(() => selectedWorld = world),
               ),
           ],
         ),
+        const SizedBox(height: 8),
+        Text(tr('life.world.${selectedWorld.name}'),
+            style: Theme.of(context).textTheme.titleLarge),
         if (selectedWorld == LifeWorld.kitchen) ...[
           const SizedBox(height: 12),
           _chefProgress(),
@@ -284,10 +284,18 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
               _missionTile(mission, savedStars, busy),
           ],
         ] else ...[
-          for (final mission
-              in lifeMissions.where((m) => m.world == selectedWorld))
-            _missionTile(mission, savedStars, busy),
+          _techProgress(),
+          for (var level = 1; level <= 3; level++) ...[
+            const SizedBox(height: 12),
+            Text(tr('life.level', [level]),
+                style: Theme.of(context).textTheme.titleLarge),
+            for (final mission in lifeMissions
+                .where((m) => m.world == selectedWorld && m.level == level))
+              _missionTile(mission, savedStars, busy),
+          ],
         ],
+        const SizedBox(height: 12),
+        Text(tr('life.reward_rule')),
       ];
 
   Widget _chefProgress() {
@@ -317,8 +325,6 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
             Text(tr('life.kitchen.recipes_done', [count, 9])),
             const SizedBox(height: 8),
             LinearProgressIndicator(value: count / 9),
-            const SizedBox(height: 8),
-            Text(tr('life.kitchen.milestones')),
           ],
         ),
       ),
@@ -341,18 +347,38 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(tr('life.garden.title'),
-                style: Theme.of(context).textTheme.titleLarge),
             Text(tr(badge)),
             const SizedBox(height: 8),
             Text(tr('life.garden.flowers', [count, 9]),
                 key: const ValueKey('life-garden-progress')),
             const SizedBox(height: 8),
             LifeGardenFlowers(count: count),
-            const SizedBox(height: 8),
-            Text(tr('life.garden.milestones')),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _techProgress() {
+    final count = play.technologyProjects;
+    final tier = count >= 9
+        ? 3
+        : count >= 6
+            ? 2
+            : count >= 3
+                ? 1
+                : 0;
+    return Card(
+      color: FidelColors.sky,
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(tr('life.tech.badge$tier'),
+              style: Theme.of(context).textTheme.titleLarge),
+          Text(tr('life.tech.projects', [count, 9])),
+          const SizedBox(height: 6),
+          LinearProgressIndicator(value: count / 9),
+        ]),
       ),
     );
   }
@@ -364,11 +390,13 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
           color: _worldColor(mission.world),
           child: ListTile(
             key: ValueKey('life-mission-${mission.id.name}'),
-            leading: mission.garden != null
-                ? Icon(kindnessThemeIcon(mission.garden!), size: 32)
-                : mission.meal == null
-                    ? Icon(_worldIcon(mission.world), size: 32)
-                    : _itemArt(mission.steps.first.correct, 42),
+            leading: mission.technology != null
+                ? Icon(_techIcon(mission.technology!), size: 32)
+                : mission.garden != null
+                    ? Icon(kindnessThemeIcon(mission.garden!), size: 32)
+                    : mission.meal == null
+                        ? Icon(_worldIcon(mission.world), size: 32)
+                        : _itemArt(mission.steps.first.correct, 42),
             title: Text(tr(mission.titleKey)),
             subtitle: Text(play.completed.contains(mission.id)
                 ? tr('life.star_earned')
@@ -484,8 +512,13 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
                   if (mission.world == LifeWorld.kitchen) _ingredients(mission),
                   if (mission.id == LifeMissionId.robot)
                     Center(child: _robotBoard(3)),
+                  if (play.program != null) _programBoard(play.program!),
+                  if (mission.technology == TechnologyTheme.assembly)
+                    _computer(mission),
                   if (mission.world != LifeWorld.kitchen &&
-                      mission.id != LifeMissionId.robot)
+                      mission.id != LifeMissionId.robot &&
+                      play.program == null &&
+                      mission.technology != TechnologyTheme.assembly)
                     Icon(_worldIcon(mission.world), size: 64),
                   if (mission.garden != null) ...[
                     Center(
@@ -515,6 +548,8 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
             ),
           ),
         )
+      else if (play.program != null)
+        ..._programControls(mission, busy)
       else ...[
         Text(tr('life.step_count', [index + 1, play.steps.length])),
         const SizedBox(height: 8),
@@ -526,7 +561,7 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
             padding: const EdgeInsets.all(16),
             child: Column(
               children: [
-                MascotImage(mascot: _friend(mission.world), size: 76),
+                MascotImage(mascot: _friend(mission.world), size: 52),
                 Text(
                     counting
                         ? tr(step.prompt,
@@ -544,6 +579,10 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
                   ),
                 if (mission.world == LifeWorld.kitchen) _ingredients(mission),
                 if (counting) _countPieces(mission.quantity!),
+                if (mission.technology == TechnologyTheme.assembly)
+                  _computer(mission),
+                if (mission.technology == TechnologyTheme.patterns)
+                  _pattern(step),
                 if (mission.id == LifeMissionId.robot)
                   _robotBoard(index + (correct ? 1 : 0)),
                 if (play.hinted ||
@@ -604,6 +643,231 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
             child: Text(tr('life.hint')),
           ),
       ],
+    ];
+  }
+
+  Widget _computer(LifeMission mission) {
+    final count = play.finished
+        ? play.steps.length
+        : play.stepIndex + (play.feedback == LifeFeedback.correct ? 1 : 0);
+    final parts = play.steps.map((step) => step.correct).toList();
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 6,
+          runSpacing: 6,
+          children: [
+            for (var i = 0; i < parts.length; i++)
+              Semantics(
+                label:
+                    '${itemName(parts[i])} — ${tr(i < count ? 'life.tech.placed' : 'life.tech.empty')}',
+                child: Container(
+                  key: ValueKey('life-part-${parts[i].name}'),
+                  width: 60,
+                  height: 60,
+                  decoration: BoxDecoration(
+                    color: i < count ? FidelColors.mint : Colors.white,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                        color:
+                            i < count ? FidelColors.forest : FidelColors.border,
+                        width: 2),
+                  ),
+                  child: Center(
+                      child: Icon(_itemIcon(parts[i]),
+                          size: 36,
+                          color: i < count
+                              ? FidelColors.forest
+                              : FidelColors.muted)),
+                ),
+              ),
+          ]),
+    );
+  }
+
+  Widget _pattern(LifeStep step) {
+    final a = step.options[1];
+    final b = step.options[2];
+    final c = step.correct;
+    final items =
+        widget.profile.ageBand == AgeBand.earlyReader && play.stepIndex >= 2
+            ? [a, b, c, a, b]
+            : [c, a, c, a];
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 6,
+          runSpacing: 6,
+          children: [
+            for (final item in items)
+              Semantics(label: itemName(item), child: _itemArt(item, 36)),
+            if (play.feedback == LifeFeedback.correct)
+              _itemArt(c, 36)
+            else
+              const Icon(Icons.help_outline, size: 36),
+          ]),
+    );
+  }
+
+  Widget _programBoard(TechRouteSession route) {
+    final plan = route.plan;
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 240),
+        child: Column(children: [
+          for (var row = 0; row < plan.size; row++)
+            Row(children: [
+              for (var col = 0; col < plan.size; col++)
+                Expanded(child: _robotCell(route, row, col)),
+            ]),
+        ]),
+      ),
+    );
+  }
+
+  Widget _robotCell(TechRouteSession route, int row, int col) {
+    final index = row * route.plan.size + col;
+    final robot = route.position == index;
+    final goal = route.plan.goal == index;
+    final blocked = route.plan.blocked.contains(index);
+    final key = robot && goal
+        ? 'life.tech.arrived'
+        : robot
+            ? 'life.tech.robot'
+            : goal
+                ? 'life.tech.goal'
+                : blocked
+                    ? 'life.tech.wall'
+                    : 'life.tech.empty';
+    return Semantics(
+      label: tr('life.tech.cell', [row + 1, col + 1, tr(key)]),
+      child: Container(
+        height: 46,
+        margin: const EdgeInsets.all(2),
+        decoration: BoxDecoration(
+          color: goal
+              ? FidelColors.sunbeam
+              : blocked
+                  ? FidelColors.pink
+                  : Colors.white,
+          border: Border.all(color: FidelColors.border),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Icon(
+            robot
+                ? Icons.smart_toy_rounded
+                : goal
+                    ? Icons.star_rounded
+                    : blocked
+                        ? Icons.block
+                        : Icons.circle_outlined,
+            color: FidelColors.forest),
+      ),
+    );
+  }
+
+  List<Widget> _programControls(LifeMission mission, bool busy) {
+    final route = play.program!;
+    return [
+      Card(
+        color: FidelColors.sky,
+        child: Padding(
+          padding: const EdgeInsets.all(10),
+          child: Column(children: [
+            Text(
+                tr(route.plan.debug
+                    ? 'life.tech.debug_instruction'
+                    : 'life.tech.route_instruction'),
+                textAlign: TextAlign.center),
+            const SizedBox(height: 8),
+            _programBoard(route),
+            const SizedBox(height: 6),
+            Text(tr('life.tech.program_count',
+                [route.commands.length, route.plan.solution.length])),
+            Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  for (final (i, command) in route.commands.indexed)
+                    Semantics(
+                        label:
+                            tr('life.tech.command', [i + 1, itemName(command)]),
+                        child: Chip(
+                            avatar: Icon(_itemIcon(command)),
+                            label: Text('${i + 1}'))),
+                ]),
+            if (widget.profile.ageBand == AgeBand.toddler)
+              Wrap(alignment: WrapAlignment.center, children: [
+                Text(tr('life.tech.model')),
+                for (final command in route.plan.solution)
+                  Semantics(
+                      label: itemName(command),
+                      child: Icon(_itemIcon(command), size: 24)),
+              ]),
+            Semantics(
+                liveRegion: true,
+                child: Text(tr('life.tech.route.${route.result.name}'),
+                    key: const ValueKey('life-route-feedback'),
+                    textAlign: TextAlign.center)),
+          ]),
+        ),
+      ),
+      const SizedBox(height: 8),
+      Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final command in route.plan.commands)
+              OutlinedButton(
+                key: ValueKey('life-command-${command.name}'),
+                style: OutlinedButton.styleFrom(
+                    minimumSize: const Size(56, 52),
+                    padding: const EdgeInsets.all(8)),
+                onPressed: busy || route.full
+                    ? null
+                    : () => act(() => route.add(command)),
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  Icon(_itemIcon(command), size: 26),
+                  Text(itemName(command)),
+                ]),
+              ),
+          ]),
+      Wrap(alignment: WrapAlignment.center, spacing: 8, children: [
+        TextButton.icon(
+            key: const ValueKey('life-program-undo'),
+            onPressed:
+                busy || route.commands.isEmpty ? null : () => act(route.undo),
+            icon: const Icon(Icons.undo),
+            label: Text(tr('life.tech.undo'))),
+        TextButton.icon(
+            key: const ValueKey('life-program-clear'),
+            onPressed:
+                busy || route.commands.isEmpty ? null : () => act(route.clear),
+            icon: const Icon(Icons.refresh),
+            label: Text(tr('life.tech.clear'))),
+      ]),
+      FilledButton.icon(
+        key: const ValueKey('life-program-run'),
+        onPressed: busy || !route.full
+            ? null
+            : () async {
+                if (!current ||
+                    saving ||
+                    play.finished ||
+                    !identical(play.program, route)) {
+                  return;
+                }
+                var success = false;
+                setState(() => success = play.runProgram(mission.id));
+                if (success) await _save();
+              },
+        icon: const Icon(Icons.play_arrow_rounded),
+        label: Text(tr('life.tech.run')),
+      ),
     ];
   }
 
@@ -827,4 +1091,19 @@ IconData _itemIcon(LifeItem item) => switch (item) {
       LifeItem.floor => Icons.horizontal_rule,
       LifeItem.shelf => Icons.menu_book,
       LifeItem.basket => Icons.shopping_basket,
+      LifeItem.storage => Icons.save_rounded,
+      LifeItem.processor => Icons.memory,
+      LifeItem.circle => Icons.circle,
+      LifeItem.square => Icons.square,
+      LifeItem.triangle => Icons.change_history,
+      LifeItem.diamond => Icons.diamond,
+    };
+
+IconData _techIcon(TechnologyTheme theme) => switch (theme) {
+      TechnologyTheme.assembly => Icons.monitor,
+      TechnologyTheme.roles => Icons.memory,
+      TechnologyTheme.patterns => Icons.category,
+      TechnologyTheme.route => Icons.smart_toy,
+      TechnologyTheme.debug => Icons.build_circle,
+      TechnologyTheme.citizenship => Icons.shield,
     };

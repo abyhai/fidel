@@ -35,7 +35,7 @@ dated quest list is retained. Lifetime stars, collectibles and badges are
 deterministic views of existing real `completedSessions` totals; there is no
 second assessed reward ledger or child financial data. All summaries cascade on learner
 deletion. Map views/companion reactions never create evidence or transmission.
-Little Life Adventures summary payload 4 adds a bounded set of at most twenty-one
+Little Life Adventures summary payload 4 adds a bounded set of at most twenty-seven
 stable completed mission IDs (one flag per mission), separate from assessed
 Fidel evidence. No timestamps, selections, free text, new personal identifiers
 or detailed life-play history. The flags remain until parent deletion, use
@@ -46,7 +46,7 @@ The original nested reward payload version 1 accepts nine IDs. Kitchen pack
 version 2 adds six stable IDs; the old-only set still serializes as version 1.
 Kindness pack version 3 adds six stable IDs; v1/v2 remain bounded to their original
 sets. Old-only flags still serialize as v1 or v2. A v2-only app cannot read
-new v3 flags. Scene choices, emotional labels and route branches are never stored
+new v3 flags. Nested v4 adds six technology IDs; v1/v2/v3 remain frozen, and earlier versions cannot read new v4 sets. Simulated robot programs are route-local; no real device/network commands. Scene choices, emotional labels and route branches are never stored
 or transmitted. Garden flowers and chef milestone labels are derived from saved flags and do not persist dates,
 quantities, recipe selections, grown-up interactions or anything additional.
 An app version that only understands nested version 1 cannot read a version 2

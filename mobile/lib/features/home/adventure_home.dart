@@ -11,6 +11,8 @@ import '../../core/design/fidel_theme.dart';
 import '../../core/design/mascot.dart';
 import '../../core/localization/fidel_strings.dart';
 import '../adventure/adventure_screen.dart';
+import '../../core/games/life_play.dart';
+import '../games/life_world_shortcuts.dart';
 
 class AdventureHome extends StatefulWidget {
   const AdventureHome(
@@ -20,13 +22,17 @@ class AdventureHome extends StatefulWidget {
       this.companion,
       this.onCompanionSelected,
       this.recommendation,
-      this.onRetryRecommendation});
+      this.onRetryRecommendation,
+      this.onOpenLifeWorld,
+      this.lifeWorldsEnabled = true});
   final FidelStrings strings;
   final ValueChanged<int> onSelect;
   final FidelMascot? companion;
   final ValueChanged<FidelMascot>? onCompanionSelected;
   final AsyncValue<HomeRecommendation?>? recommendation;
   final VoidCallback? onRetryRecommendation;
+  final void Function(BuildContext, LifeWorld)? onOpenLifeWorld;
+  final bool lifeWorldsEnabled;
 
   @override
   State<AdventureHome> createState() => _AdventureHomeState();
@@ -63,6 +69,14 @@ class _AdventureHomeState extends State<AdventureHome> {
           key: const PageStorageKey('adventure-home'),
           padding: EdgeInsets.fromLTRB(padding, wide ? 26 : 16, padding, 32),
           children: [
+            if (widget.onOpenLifeWorld != null) ...[
+              LifeWorldShortcuts(
+                  amharic: widget.strings.amharic,
+                  onOpen: widget.lifeWorldsEnabled
+                      ? (world) => widget.onOpenLifeWorld!(context, world)
+                      : null),
+              const SizedBox(height: 16),
+            ],
             _hero(context, wide),
             if (widget.recommendation != null) ...[
               const SizedBox(height: 22),

@@ -59,8 +59,32 @@ The Kindness Garden expansion adds six original scenes (nine garden missions),
 2/3/4 age-sized session lengths, alternative kind responses, contextual branches,
 and flower rewards derived from saved flags. Nested ledger v3 keeps previous
 v1/v2 sets compatible; no new child data or assessed evidence.
-Exact-head CI, device/family playtest, reviewed bilingual content and further
-worlds remain follow-ups.
+Technology expansion adds six projects (nine total), age-sized visual assembly,
+patterns, editable offline robot programs, debugging and digital citizenship.
+Home and Play expose direct mascot-led world shortcuts; mobile-first cards
+stack at large text. Nested reward v4 extends the bounded ledger without changing
+outer summary or storage schemas. Exact-head CI, physical device/family playtest,
+reviewed bilingual content and further worlds remain follow-ups.
+
+### PR #70 iOS simulator reliability
+
+The iOS job on the prior PR head `6897e3d` timed out twice in the Flutter
+integration step after successful Xcode builds, before the first named test
+was reported. [Second attempt](https://github.com/abyhai/fidel/actions/runs/50518592678/attempts/2).
+An earlier PR candidate passed the same 44-case native integration suite on
+iOS; the timeout alone does not establish the cause or prove app-test failure.
+The workflow now runs the three existing XCTest cases without parallel
+simulator clones, shuts down their device, and creates a dedicated fresh
+iPhone simulator using the reviewed iOS 26.2 runtime. Boot/readiness has its
+own bounded step; the original 15-minute Flutter test budget starts only
+after readiness. Verbose test output, boot logs and best-effort failure
+diagnostics are kept in the existing native artifact. Only the created
+integration device is deleted. No test filters, retries, relaxed assertions,
+SDK changes or ignored failures are introduced.
+
+Local YAML/bash syntax and mocked device lifecycle/failure propagation
+checks passed; the new head still requires real hosted iOS and all other
+required checks before integration.
 
 ## Next milestone and decisions
 
