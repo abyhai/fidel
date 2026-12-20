@@ -28,9 +28,13 @@ class LifeWorldShortcuts extends StatelessWidget {
             style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: 8),
         LayoutBuilder(builder: (context, box) {
-          final horizontal = box.maxWidth >= 270 &&
-              MediaQuery.textScalerOf(context).scale(16) <= 21;
-          final width = horizontal ? (box.maxWidth - 16) / 3 : box.maxWidth;
+          final normalText = MediaQuery.textScalerOf(context).scale(16) <= 21;
+          final columns = !normalText || box.maxWidth < 270
+              ? 1
+              : box.maxWidth >= 600
+                  ? 4
+                  : 2;
+          final width = (box.maxWidth - 8 * (columns - 1)) / columns;
           return Wrap(
             spacing: 8,
             runSpacing: 8,
@@ -44,7 +48,8 @@ class LifeWorldShortcuts extends StatelessWidget {
                   child: _WorldShortcut(
                     world: world,
                     label: strings.message('life.shortcut.${world.name}'),
-                    horizontal: horizontal,
+                    horizontal: columns == 4,
+                    compact: columns == 2,
                     onTap: onOpen == null ? null : () => onOpen!(world),
                   ),
                 ),
@@ -61,11 +66,13 @@ class _WorldShortcut extends StatelessWidget {
     required this.world,
     required this.label,
     required this.horizontal,
+    required this.compact,
     required this.onTap,
   });
   final LifeWorld world;
   final String label;
   final bool horizontal;
+  final bool compact;
   final VoidCallback? onTap;
 
   @override
@@ -74,23 +81,26 @@ class _WorldShortcut extends StatelessWidget {
       LifeWorld.kitchen => FidelColors.peach,
       LifeWorld.kindness => FidelColors.mint,
       LifeWorld.technology => FidelColors.sky,
+      LifeWorld.language => FidelColors.lavender,
     };
     final mascot = switch (world) {
       LifeWorld.kitchen => FidelMascot.buna,
       LifeWorld.kindness => FidelMascot.tera,
       LifeWorld.technology => FidelMascot.anbessa,
+      LifeWorld.language => FidelMascot.buna,
     };
     final icon = switch (world) {
       LifeWorld.kitchen => Icons.restaurant_rounded,
       LifeWorld.kindness => Icons.local_florist_rounded,
       LifeWorld.technology => Icons.smart_toy_rounded,
+      LifeWorld.language => Icons.auto_stories_rounded,
     };
     final art = Stack(
       alignment: Alignment.bottomRight,
       children: [
         ClipRRect(
           borderRadius: BorderRadius.circular(14),
-          child: MascotImage(mascot: mascot, size: 68),
+          child: MascotImage(mascot: mascot, size: compact ? 48 : 68),
         ),
         DecoratedBox(
           decoration:
@@ -126,10 +136,10 @@ class _WorldShortcut extends StatelessWidget {
                 ])
               : Row(children: [
                   art,
-                  const SizedBox(width: 10),
+                  SizedBox(width: compact ? 6 : 10),
                   Expanded(child: title),
-                  const Icon(Icons.play_arrow_rounded,
-                      size: 24, color: FidelColors.forest)
+                  Icon(Icons.play_arrow_rounded,
+                      size: compact ? 16 : 24, color: FidelColors.forest)
                 ]),
         ),
       ),

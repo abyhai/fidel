@@ -41,6 +41,12 @@ jobs:
           retention-days: 14
       - run: flutter pub get --enforce-lockfile
       - run: dart format --output=none --set-exit-if-changed lib test tool integration_test
+        id: format
+      - name: Report formatting diff on failure
+        if: failure() && steps.format.outcome == 'failure'
+        run: |
+          dart format lib test tool integration_test
+          git diff -- lib test tool integration_test
       - run: flutter analyze
       - run: flutter test
       - name: Capture kitchen academy review screens
@@ -65,5 +71,13 @@ jobs:
         with:
           name: technology-preview-${{ github.sha }}
           path: mobile/build/technology-captures/*.png
+          if-no-files-found: error
+          retention-days: 14
+      - name: Capture Amharic Word Safari review screens
+        run: flutter test tool/capture_language_test.dart
+      - uses: actions/upload-artifact@v4
+        with:
+          name: language-preview-${{ github.sha }}
+          path: mobile/build/language-captures/*.png
           if-no-files-found: error
           retention-days: 14

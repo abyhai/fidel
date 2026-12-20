@@ -5,6 +5,7 @@ import 'dart:async';
 
 import 'package:fidel_kids/core/design/mascot.dart';
 import 'package:fidel_kids/core/games/framework/game_registry.dart';
+import 'package:fidel_kids/core/games/life_play.dart';
 import 'package:fidel_kids/core/learning/durable_evidence.dart';
 import 'package:fidel_kids/core/learning/evidence_providers.dart';
 import 'package:fidel_kids/core/learning/learning_evidence.dart';
@@ -168,7 +169,12 @@ void main() {
     try {
       await fixture.pump(tester, const GameScreen(amharic: false));
       expect(find.text('Fidel Detective'), findsOneWidget);
-      expect(find.byType(MascotImage), findsNWidgets(4));
+      expect(
+          find.byType(MascotImage), findsNWidgets(1 + LifeWorld.values.length));
+      for (final world in LifeWorld.values) {
+        expect(find.byKey(ValueKey('life-shortcut-${world.name}')),
+            findsOneWidget);
+      }
       expect(
           tester
               .widget<MascotImage>(

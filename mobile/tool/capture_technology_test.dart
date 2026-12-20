@@ -108,7 +108,7 @@ void main() {
       final raw = find.byType(RawImage);
       final images = find.descendant(of: shortcuts, matching: raw);
       final shortcutImages = tester.widgetList<RawImage>(images);
-      expect(shortcutImages, hasLength(3));
+      expect(shortcutImages, hasLength(LifeWorld.values.length));
       expect(shortcutImages.every((image) => image.image != null), isTrue);
       final suffix = amharic ? 'am-tablet' : 'en-phone';
       await save('life-home-$suffix');

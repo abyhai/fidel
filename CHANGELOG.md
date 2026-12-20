@@ -1,5 +1,15 @@
 # Changelog
 
+## Buna’s Word Safari (unreleased)
+
+- Add six bilingual vocabulary collections with picture matching, Amharic
+  word-to-picture and picture-to-word play, plus four sentence clues.
+- Make all four worlds directly reachable with compact mobile-first shortcuts;
+  saved collection stickers and 2/4/6 milestones use existing play stars.
+- Freeze nested reward versions 1–4 and add v5; no extra child data or assessed
+  mastery. Add age/language, replay, backup and font-loaded capture regressions.
+- Draft translation and educator review, hosted CI and family/device QA remain.
+
 ## Technology Lab and mobile-first world entry (unreleased)
 - Add one-tap mascot-led Kitchen, Kindness and Tech Lab shortcuts to Home and Play.
 - Add six age-adapted tech missions, bounded editable robot programs and project badges.

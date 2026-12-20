@@ -5113,5 +5113,278 @@
     "placeholders": [],
     "am": "ሮቦቱን አስኪድ",
     "review": "draft"
+  },
+  "life.world.language": {
+    "en": "Buna’s Word Safari",
+    "placeholders": [],
+    "am": "የቡና የቃላት ጀብድ",
+    "review": "draft"
+  },
+  "life.shortcut.language": {
+    "en": "Words",
+    "placeholders": [],
+    "am": "ቃላት",
+    "review": "draft"
+  },
+  "life.mission.wordhome": {
+    "en": "Around the home",
+    "placeholders": [],
+    "am": "የቤት ዕቃዎች",
+    "review": "draft"
+  },
+  "life.mission.wordschool": {
+    "en": "School bag",
+    "placeholders": [],
+    "am": "የትምህርት ዕቃዎች",
+    "review": "draft"
+  },
+  "life.mission.wordmarket": {
+    "en": "Market basket",
+    "placeholders": [],
+    "am": "የገበያ ቅርጫት",
+    "review": "draft"
+  },
+  "life.mission.wordweather": {
+    "en": "Outside explorers",
+    "placeholders": [],
+    "am": "የውጭ ቃላት",
+    "review": "draft"
+  },
+  "life.mission.wordactions": {
+    "en": "Move and do",
+    "placeholders": [],
+    "am": "ተግባራት",
+    "review": "draft"
+  },
+  "life.mission.wordsentences": {
+    "en": "Finish the sentence",
+    "placeholders": [],
+    "am": "ዓረፍተ ነገሩን አጠናቅቅ",
+    "review": "draft"
+  },
+  "life.result.wordhome": {
+    "en": "You collected home words!",
+    "placeholders": [],
+    "am": "የቤት ቃላትን ሰብስበሃል!",
+    "review": "draft"
+  },
+  "life.result.wordschool": {
+    "en": "You collected school words!",
+    "placeholders": [],
+    "am": "የትምህርት ቃላትን ሰብስበሃል!",
+    "review": "draft"
+  },
+  "life.result.wordmarket": {
+    "en": "You filled your word basket!",
+    "placeholders": [],
+    "am": "የቃላት ቅርጫትህን ሞልተሃል!",
+    "review": "draft"
+  },
+  "life.result.wordweather": {
+    "en": "You found words outdoors!",
+    "placeholders": [],
+    "am": "የውጭ ቃላትን አግኝተሃል!",
+    "review": "draft"
+  },
+  "life.result.wordactions": {
+    "en": "You collected action words!",
+    "placeholders": [],
+    "am": "የተግባር ቃላትን ሰብስበሃል!",
+    "review": "draft"
+  },
+  "life.result.wordsentences": {
+    "en": "You explored everyday sentences!",
+    "placeholders": [],
+    "am": "የዕለት ተዕለት ዓረፍተ ነገሮችን ተለማምደሃል!",
+    "review": "draft"
+  },
+  "life.item.cup": {
+    "en": "Cup",
+    "placeholders": [],
+    "am": "ኩባያ",
+    "review": "draft"
+  },
+  "life.item.bed": {
+    "en": "Bed",
+    "placeholders": [],
+    "am": "አልጋ",
+    "review": "draft"
+  },
+  "life.item.door": {
+    "en": "Door",
+    "placeholders": [],
+    "am": "በር",
+    "review": "draft"
+  },
+  "life.item.chair": {
+    "en": "Chair",
+    "placeholders": [],
+    "am": "ወንበር",
+    "review": "draft"
+  },
+  "life.item.book": {
+    "en": "Book",
+    "placeholders": [],
+    "am": "መጽሐፍ",
+    "review": "draft"
+  },
+  "life.item.pencil": {
+    "en": "Pencil",
+    "placeholders": [],
+    "am": "እርሳስ",
+    "review": "draft"
+  },
+  "life.item.bag": {
+    "en": "Bag",
+    "placeholders": [],
+    "am": "ቦርሳ",
+    "review": "draft"
+  },
+  "life.item.ruler": {
+    "en": "Ruler",
+    "placeholders": [],
+    "am": "ማስመሪያ",
+    "review": "draft"
+  },
+  "life.item.sun": {
+    "en": "Sun",
+    "placeholders": [],
+    "am": "ፀሐይ",
+    "review": "draft"
+  },
+  "life.item.cloud": {
+    "en": "Cloud",
+    "placeholders": [],
+    "am": "ደመና",
+    "review": "draft"
+  },
+  "life.item.rain": {
+    "en": "Rain",
+    "placeholders": [],
+    "am": "ዝናብ",
+    "review": "draft"
+  },
+  "life.item.tree": {
+    "en": "Tree",
+    "placeholders": [],
+    "am": "ዛፍ",
+    "review": "draft"
+  },
+  "life.item.run": {
+    "en": "Run",
+    "placeholders": [],
+    "am": "መሮጥ",
+    "review": "draft"
+  },
+  "life.item.read": {
+    "en": "Read",
+    "placeholders": [],
+    "am": "ማንበብ",
+    "review": "draft"
+  },
+  "life.item.sleep": {
+    "en": "Sleep",
+    "placeholders": [],
+    "am": "መተኛት",
+    "review": "draft"
+  },
+  "life.item.drink": {
+    "en": "Drink",
+    "placeholders": [],
+    "am": "መጠጣት",
+    "review": "draft"
+  },
+  "life.words.picture": {
+    "en": "Choose its Amharic word.",
+    "placeholders": [],
+    "am": "የስዕሉን ቃል ምረጥ።",
+    "review": "draft"
+  },
+  "life.words.match": {
+    "en": "Find the same picture.",
+    "placeholders": [],
+    "am": "ተመሳሳይ ስዕል ፈልግ።",
+    "review": "draft"
+  },
+  "life.words.find_picture": {
+    "en": "Find the picture for this word.",
+    "placeholders": [],
+    "am": "የቃሉን ስዕል ፈልግ።",
+    "review": "draft"
+  },
+  "life.words.fill": {
+    "en": "Choose the missing word.",
+    "placeholders": [],
+    "am": "የጎደለውን ቃል ምረጥ።",
+    "review": "draft"
+  },
+  "life.words.sentence1": {
+    "en": "When I am thirsty, I drink ____.",
+    "placeholders": [],
+    "am": "ሲጠማኝ ____ እጠጣለሁ።",
+    "review": "draft"
+  },
+  "life.words.sentence2": {
+    "en": "I read a ____.",
+    "placeholders": [],
+    "am": "____ አነባለሁ።",
+    "review": "draft"
+  },
+  "life.words.sentence3": {
+    "en": "I write with a ____.",
+    "placeholders": [],
+    "am": "በ____ እጽፋለሁ።",
+    "review": "draft"
+  },
+  "life.words.sentence4": {
+    "en": "At night I sleep on a ____.",
+    "placeholders": [],
+    "am": "ማታ በ____ ላይ እተኛለሁ።",
+    "review": "draft"
+  },
+  "life.words.review": {
+    "en": "Your word stickers",
+    "placeholders": [],
+    "am": "የሰበሰብካቸው ቃላት",
+    "review": "draft"
+  },
+  "life.words.collections": {
+    "en": "Word collections: {p0} of {p1}",
+    "placeholders": [
+      "p0",
+      "p1"
+    ],
+    "am": "የቃላት ስብስቦች፦ {p0} ከ {p1}",
+    "review": "draft"
+  },
+  "life.words.not_collected": {
+    "en": "Not yet collected",
+    "placeholders": [],
+    "am": "ገና አልተሰበሰበም",
+    "review": "draft"
+  },
+  "life.words.badge0": {
+    "en": "Word explorer",
+    "placeholders": [],
+    "am": "ቃላት አሳሽ",
+    "review": "draft"
+  },
+  "life.words.badge1": {
+    "en": "Word collector",
+    "placeholders": [],
+    "am": "ቃላት ሰብሳቢ",
+    "review": "draft"
+  },
+  "life.words.badge2": {
+    "en": "Word adventurer",
+    "placeholders": [],
+    "am": "የቃላት ጀብደኛ",
+    "review": "draft"
+  },
+  "life.words.badge3": {
+    "en": "Word safari champion",
+    "placeholders": [],
+    "am": "የቃላት ጀግና",
+    "review": "draft"
   }
 }

@@ -10,7 +10,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { setTimeout as pause } from 'node:timers/promises';
-import { createBrowserUpdateFixture, observeFixtureResponse, failedInstallSettled } from './browser-update-fixture.mjs';
+import { createBrowserUpdateFixture, observeFixtureResponse, failedInstallSettled, publishedUpdateNeedsRequest } from './browser-update-fixture.mjs';
 import { createPreviewServer } from './serve-web.mjs';
 
 const options = Object.fromEntries(process.argv.slice(2).map((argument) => {
@@ -36,12 +36,14 @@ await mkdir(profile);
 const builds = Object.fromEntries(['A', 'B', 'failed'].map((version) => [version, createBrowserUpdateFixture(join(temporaryRoot, version), version, { legacyUrl: options.legacy === 'true' })]));
 const previewServers = Object.fromEntries(await Promise.all(Object.entries(builds).map(async ([version, build]) => [version, await createPreviewServer(build.directory)])));
 let serving = 'A';
+let publishedScriptRequested = false;
 const serverRequests = [];
 let pendingResponses = 0;
 let lastResponseAt = 0;
 const server = createServer((request, response) => {
   const url = new URL(request.url, 'http://localhost');
   const version = serving;
+  if (version === 'B' && url.pathname === '/fidel/flutter_service_worker.js') publishedScriptRequested = true;
   pendingResponses++;
   observeFixtureResponse(response, (outcome) => {
     pendingResponses--; lastResponseAt = Date.now();
@@ -186,8 +188,25 @@ try {
   serving = 'B';
   console.log(`${browserName}: testing waiting B with two active A tabs`);
   await evaluate(first, '(async()=>{const reg=await window.fixtureRegistration;await reg.update();})()');
-  for (const page of [first, second]) {
-    await waitFor(() => evaluate(page, '!!document.getElementById("fidel-update-advisory")'), 'B update notice');
+  // Explicit update() can join an automatic update that fetched the failed
+  // deployment just before publication. Wait for it to retire; request B only
+  // if no B script was requested. A genuine B install failure is not retried.
+  await waitFor(async () => {
+    const state = await evaluate(first, '(async()=>{const reg=await window.fixtureRegistration;return {active:reg.active?.state ?? null,installing:reg.installing?.state ?? null,waiting:reg.waiting?.state ?? null};})()');
+    if (state.waiting === 'installed') return true;
+    if (publishedUpdateNeedsRequest({ ...state, publishedScriptRequested })) {
+      console.log(`${browserName}: requesting published B after stale failed check`);
+      await evaluate(first, '(async()=>{const reg=await window.fixtureRegistration;await reg.update();})()');
+    }
+    return false;
+  }, 'published B worker installed');
+  assert.equal(publishedScriptRequested, true, 'The browser must request the published B worker');
+  const waitingCaches = await cacheNames(observer);
+  assert.equal(hasRevision(waitingCaches, builds.B.revision), true);
+  assert.equal(hasRevision(waitingCaches, builds.failed.revision), false);
+  assert.equal(hasRevision(waitingCaches, builds.A.revision), true);
+  for (const [index, page] of [first, second].entries()) {
+    await waitFor(() => evaluate(page, '!!document.getElementById("fidel-update-advisory")'), `B update notice in tab ${index + 1}`);
     assert.equal(await evaluate(page, '(async()=>{const reg=await window.fixtureRegistration;return reg.waiting?.state})()'), 'installed');
   }
   assert.deepEqual(await snapshot(first), firstBefore, 'Waiting B must not reload or alter A');
@@ -252,7 +271,7 @@ try {
       pageStates.push(await evaluate(page, `(async()=>{const reg=await navigator.serviceWorker.getRegistration('/fidel/');return {url:location.href,body:document.body.innerText,fixtureError:window.fixtureError,installStates:window.fixtureInstallStates,active:reg?.active?.state,installing:reg?.installing?.state,waiting:reg?.waiting?.state,resources:performance.getEntriesByType('resource').map(entry=>({name:entry.name,status:entry.responseStatus}))}})()`));
     } catch (diagnosticError) { pageStates.push({ error: diagnosticError.message }); }
   }
-  await writeFile(join(artifacts, 'failure.json'), JSON.stringify({ error: error.stack ?? error.message, serving, pageStates, serverRequests, workerErrors }, null, 2));
+  await writeFile(join(artifacts, 'failure.json'), JSON.stringify({ error: error.stack ?? error.message, serving, publishedScriptRequested, pageStates, serverRequests, workerErrors }, null, 2));
   console.error(error);
 } finally {
   if (cdp && !exited) { void cdp.send('Browser.close').catch(() => {}); await waitForExit(5000); }

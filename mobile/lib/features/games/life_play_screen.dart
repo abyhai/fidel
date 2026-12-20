@@ -35,6 +35,9 @@ class LifePlayScreen extends ConsumerStatefulWidget {
 
 class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
   late final LifePlaySession play = LifePlaySession(widget.profile.ageBand);
+  // A new mission, prompt or completion uses a new ListView key. Do not
+  // restore a previous prompt's scroll position from its route.
+  final _scroll = ScrollController(keepScrollOffset: false);
   late LifeWorld selectedWorld = widget.initialWorld;
   bool retired = false;
   bool loading = true;
@@ -50,6 +53,12 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) unawaited(_load());
     });
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
   }
 
   Future<LifePlayRewardRepository> _repository() async {
@@ -193,6 +202,8 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
                       child: Text(tr('life.learner_changed')),
                     )
                   : ListView(
+                      controller: _scroll,
+                      primary: false,
                       key: ValueKey(
                           (play.mission?.id, play.stepIndex, play.finished)),
                       padding: const EdgeInsets.all(12),
@@ -284,7 +295,10 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
               _missionTile(mission, savedStars, busy),
           ],
         ] else ...[
-          _techProgress(),
+          if (selectedWorld == LifeWorld.technology)
+            _techProgress()
+          else
+            _languageProgress(),
           for (var level = 1; level <= 3; level++) ...[
             const SizedBox(height: 12),
             Text(tr('life.level', [level]),
@@ -383,6 +397,58 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
     );
   }
 
+  Widget _languageProgress() {
+    final count = play.languageCollections;
+    final tier = count >= 6
+        ? 3
+        : count >= 4
+            ? 2
+            : count >= 2
+                ? 1
+                : 0;
+    return Card(
+      color: FidelColors.lavender,
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(tr('life.words.badge$tier'),
+                style: Theme.of(context).textTheme.titleLarge),
+            Text(tr('life.words.collections', [count, 6]),
+                key: const ValueKey('life-words-progress')),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (final mission in languageMissions)
+                  Semantics(
+                    label:
+                        '${tr(mission.titleKey)} — ${tr(play.completed.contains(mission.id) ? 'life.star_earned' : 'life.words.not_collected')}',
+                    child: ExcludeSemantics(
+                      child: CircleAvatar(
+                        key: ValueKey('life-word-sticker-${mission.id.name}'),
+                        backgroundColor: play.completed.contains(mission.id)
+                            ? FidelColors.sunbeam
+                            : Colors.white,
+                        child: Icon(
+                          _languageIcon(mission.language!),
+                          color: play.completed.contains(mission.id)
+                              ? FidelColors.primary
+                              : FidelColors.muted,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _missionTile(LifeMission mission, int savedStars, bool busy) =>
       Padding(
         padding: const EdgeInsets.only(top: 8),
@@ -394,9 +460,11 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
                 ? Icon(_techIcon(mission.technology!), size: 32)
                 : mission.garden != null
                     ? Icon(kindnessThemeIcon(mission.garden!), size: 32)
-                    : mission.meal == null
-                        ? Icon(_worldIcon(mission.world), size: 32)
-                        : _itemArt(mission.steps.first.correct, 42),
+                    : mission.language != null
+                        ? Icon(_languageIcon(mission.language!), size: 32)
+                        : mission.meal == null
+                            ? Icon(_worldIcon(mission.world), size: 32)
+                            : _itemArt(mission.steps.first.correct, 42),
             title: Text(tr(mission.titleKey)),
             subtitle: Text(play.completed.contains(mission.id)
                 ? tr('life.star_earned')
@@ -515,7 +583,9 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
                   if (play.program != null) _programBoard(play.program!),
                   if (mission.technology == TechnologyTheme.assembly)
                     _computer(mission),
+                  if (mission.language != null) _wordCollection(),
                   if (mission.world != LifeWorld.kitchen &&
+                      mission.language == null &&
                       mission.id != LifeMissionId.robot &&
                       play.program == null &&
                       mission.technology != TechnologyTheme.assembly)
@@ -562,13 +632,16 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
             child: Column(
               children: [
                 MascotImage(mascot: _friend(mission.world), size: 52),
-                Text(
-                    counting
-                        ? tr(step.prompt,
-                            [mission.quantity!.first, mission.quantity!.more])
-                        : tr(step.prompt),
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.titleLarge),
+                if (mission.language != null)
+                  _languagePrompt(mission, step)
+                else
+                  Text(
+                      counting
+                          ? tr(step.prompt,
+                              [mission.quantity!.first, mission.quantity!.more])
+                          : tr(step.prompt),
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.titleLarge),
                 if (step.scene != null)
                   KindnessSceneArt(
                     theme: step.scene!,
@@ -585,8 +658,9 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
                   _pattern(step),
                 if (mission.id == LifeMissionId.robot)
                   _robotBoard(index + (correct ? 1 : 0)),
-                if (play.hinted ||
-                    widget.profile.ageBand == AgeBand.toddler) ...[
+                if (mission.language == null &&
+                    (play.hinted ||
+                        widget.profile.ageBand == AgeBand.toddler)) ...[
                   if (step.scene != null) Text(tr('life.garden.model')),
                   _picture(step.correct),
                 ],
@@ -595,32 +669,35 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
           ),
         ),
         const SizedBox(height: 12),
-        for (final item in play.choices)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: OutlinedButton(
-              key: ValueKey('life-choice-${item.name}'),
-              onPressed: busy || correct
-                  ? null
-                  : () => _choose(mission.id, index, item),
-              child: Row(
-                children: [
-                  _itemArt(item, 38),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(itemName(item)),
-                        Text(otherName(item),
-                            style: Theme.of(context).textTheme.bodySmall),
-                      ],
+        if (mission.language != null)
+          _languageChoices(mission, index, busy || correct)
+        else
+          for (final item in play.choices)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: OutlinedButton(
+                key: ValueKey('life-choice-${item.name}'),
+                onPressed: busy || correct
+                    ? null
+                    : () => _choose(mission.id, index, item),
+                child: Row(
+                  children: [
+                    _itemArt(item, 38),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(itemName(item)),
+                          Text(otherName(item),
+                              style: Theme.of(context).textTheme.bodySmall),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-          ),
         Semantics(
           liveRegion: true,
           child: Text(tr(switch (play.feedback) {
@@ -639,12 +716,140 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
           )
         else if (widget.profile.ageBand != AgeBand.toddler && !play.hinted)
           TextButton(
-            onPressed: busy ? null : () => act(() => play.hinted = true),
+            onPressed: busy
+                ? null
+                : () {
+                    act(() => play.hinted = true);
+                    if (mission.language != null) {
+                      WidgetsBinding.instance.addPostFrameCallback((_) {
+                        if (mounted && _scroll.hasClients) _scroll.jumpTo(0);
+                      });
+                    }
+                  },
             child: Text(tr('life.hint')),
           ),
       ],
     ];
   }
+
+  String _amharicWord(LifeItem item) =>
+      FidelStrings(true).message('life.item.${item.name}');
+
+  String _englishWord(LifeItem item) =>
+      FidelStrings(false).message('life.item.${item.name}');
+
+  Widget _languagePrompt(LifeMission mission, LifeStep step) {
+    final age = widget.profile.ageBand;
+    final model = age == AgeBand.toddler ||
+        play.hinted ||
+        play.feedback == LifeFeedback.correct;
+    final sentence = age == AgeBand.earlyReader &&
+        mission.language == LanguageTheme.sentences;
+    return Column(
+      key: const ValueKey('life-word-prompt'),
+      children: [
+        Text(
+          tr(sentence
+              ? 'life.words.fill'
+              : switch (age) {
+                  AgeBand.toddler => 'life.words.match',
+                  AgeBand.preschool => 'life.words.find_picture',
+                  AgeBand.earlyReader => 'life.words.picture',
+                }),
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
+        const SizedBox(height: 8),
+        if (sentence) ...[
+          Text(FidelStrings(true).message(step.prompt),
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.titleLarge),
+          if (!amharic)
+            Text(FidelStrings(false).message(step.prompt),
+                textAlign: TextAlign.center),
+        ] else if (age == AgeBand.preschool)
+          Text(_amharicWord(step.correct),
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.headlineMedium)
+        else if (!model)
+          Semantics(
+            label: _englishWord(step.correct),
+            child: ExcludeSemantics(child: _wordArt(step.correct, 84)),
+          ),
+        if (model) _picture(step.correct),
+      ],
+    );
+  }
+
+  Widget _languageChoices(LifeMission mission, int index, bool disabled) {
+    final age = widget.profile.ageBand;
+    final wordsOnly = age == AgeBand.earlyReader;
+    return LayoutBuilder(builder: (context, box) {
+      final twoColumns = box.maxWidth >= 260 &&
+          MediaQuery.textScalerOf(context).scale(16) <= 21;
+      final width = twoColumns ? (box.maxWidth - 8) / 2 : box.maxWidth;
+      return Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (final item in play.choices)
+            SizedBox(
+              width: width,
+              child: OutlinedButton(
+                key: ValueKey('life-choice-${item.name}'),
+                style: OutlinedButton.styleFrom(
+                    minimumSize: const Size(0, 76),
+                    padding: const EdgeInsets.all(10)),
+                onPressed:
+                    disabled ? null : () => _choose(mission.id, index, item),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (!wordsOnly)
+                      Semantics(
+                        label: _englishWord(item),
+                        child: ExcludeSemantics(child: _wordArt(item, 48)),
+                      ),
+                    if (age != AgeBand.preschool)
+                      Text(_amharicWord(item),
+                          textAlign: TextAlign.center,
+                          style: Theme.of(context).textTheme.titleLarge),
+                    if (age == AgeBand.toddler)
+                      Text(_englishWord(item), textAlign: TextAlign.center),
+                  ],
+                ),
+              ),
+            ),
+        ],
+      );
+    });
+  }
+
+  Widget _wordCollection() => Column(
+        key: const ValueKey('life-word-collection'),
+        children: [
+          Text(tr('life.words.review'),
+              style: Theme.of(context).textTheme.titleLarge),
+          for (final step in play.steps)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Row(children: [
+                _wordArt(step.correct, 44),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(_amharicWord(step.correct),
+                          style: Theme.of(context).textTheme.titleLarge),
+                      Text(_englishWord(step.correct)),
+                    ],
+                  ),
+                ),
+              ]),
+            ),
+        ],
+      );
 
   Widget _computer(LifeMission mission) {
     final count = play.finished
@@ -888,7 +1093,10 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
         padding: const EdgeInsets.all(8),
         child: Column(
           children: [
-            _itemArt(item, 64),
+            if (play.mission?.language != null)
+              _wordArt(item, 64)
+            else
+              _itemArt(item, 64),
             Text(itemName(item)),
             Text(otherName(item)),
           ],
@@ -1001,18 +1209,21 @@ Color _worldColor(LifeWorld world) => switch (world) {
       LifeWorld.kitchen => FidelColors.peach,
       LifeWorld.kindness => FidelColors.pink,
       LifeWorld.technology => FidelColors.sky,
+      LifeWorld.language => FidelColors.lavender,
     };
 
 IconData _worldIcon(LifeWorld world) => switch (world) {
       LifeWorld.kitchen => Icons.restaurant,
       LifeWorld.kindness => Icons.favorite,
       LifeWorld.technology => Icons.smart_toy,
+      LifeWorld.language => Icons.auto_stories,
     };
 
 FidelMascot _friend(LifeWorld world) => switch (world) {
       LifeWorld.kitchen => FidelMascot.buna,
       LifeWorld.kindness => FidelMascot.tera,
       LifeWorld.technology => FidelMascot.anbessa,
+      LifeWorld.language => FidelMascot.buna,
     };
 
 Widget _itemArt(LifeItem item, double size) => LifeFoodArt.supports(item)
@@ -1097,6 +1308,22 @@ IconData _itemIcon(LifeItem item) => switch (item) {
       LifeItem.square => Icons.square,
       LifeItem.triangle => Icons.change_history,
       LifeItem.diamond => Icons.diamond,
+      LifeItem.cup => Icons.local_cafe,
+      LifeItem.bed => Icons.bed,
+      LifeItem.door => Icons.door_front_door,
+      LifeItem.chair => Icons.chair,
+      LifeItem.book => Icons.menu_book,
+      LifeItem.pencil => Icons.edit,
+      LifeItem.bag => Icons.backpack,
+      LifeItem.ruler => Icons.straighten,
+      LifeItem.sun => Icons.wb_sunny,
+      LifeItem.cloud => Icons.cloud,
+      LifeItem.rain => Icons.water_drop,
+      LifeItem.tree => Icons.park,
+      LifeItem.run => Icons.directions_run,
+      LifeItem.read => Icons.auto_stories,
+      LifeItem.sleep => Icons.bedtime,
+      LifeItem.drink => Icons.local_drink,
     };
 
 IconData _techIcon(TechnologyTheme theme) => switch (theme) {
@@ -1106,4 +1333,34 @@ IconData _techIcon(TechnologyTheme theme) => switch (theme) {
       TechnologyTheme.route => Icons.smart_toy,
       TechnologyTheme.debug => Icons.build_circle,
       TechnologyTheme.citizenship => Icons.shield,
+    };
+
+Widget _wordArt(LifeItem item, double size) {
+  final color = switch (item) {
+    LifeItem.sun || LifeItem.banana => FidelColors.sunbeam,
+    LifeItem.cloud || LifeItem.rain || LifeItem.water => FidelColors.sky,
+    LifeItem.tree || LifeItem.chair || LifeItem.book => FidelColors.mint,
+    LifeItem.carrot || LifeItem.tomato => FidelColors.peach,
+    LifeItem.bed || LifeItem.sleep || LifeItem.bag => FidelColors.lavender,
+    _ => FidelColors.pink,
+  };
+  return DecoratedBox(
+    decoration: BoxDecoration(
+      color: color,
+      borderRadius: BorderRadius.circular(16),
+    ),
+    child: Padding(
+      padding: const EdgeInsets.all(6),
+      child: _itemArt(item, size),
+    ),
+  );
+}
+
+IconData _languageIcon(LanguageTheme theme) => switch (theme) {
+      LanguageTheme.home => Icons.home_rounded,
+      LanguageTheme.school => Icons.school_rounded,
+      LanguageTheme.market => Icons.shopping_basket,
+      LanguageTheme.weather => Icons.wb_sunny,
+      LanguageTheme.actions => Icons.directions_run,
+      LanguageTheme.sentences => Icons.auto_stories,
     };
