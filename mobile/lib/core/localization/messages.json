@@ -3624,6 +3624,12 @@
     "am": "የቡና ትንሽ ምግብ አዘጋጅ",
     "review": "draft"
   },
+  "life.kitchen.choose": {
+    "en": "Pick a meal to make with Buna.",
+    "placeholders": [],
+    "am": "ከቡና ጋር የምታዘጋጀውን ምግብ ምረጥ።",
+    "review": "draft"
+  },
   "life.kitchen.chef.explorer": {
     "en": "Kitchen explorer",
     "placeholders": [],

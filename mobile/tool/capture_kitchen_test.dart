@@ -5,6 +5,7 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:fidel_kids/core/design/fidel_theme.dart';
+import 'package:fidel_kids/core/design/mascot.dart';
 import 'package:fidel_kids/core/games/life_play.dart';
 import 'package:fidel_kids/core/journey/journey_preferences.dart';
 import 'package:fidel_kids/core/profiles/child_profile.dart';
@@ -43,9 +44,45 @@ void main() {
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final directory = Directory('build/kitchen-captures')
       ..createSync(recursive: true);
-    for (final amharic in [false, true]) {
-      await tester.binding.setSurfaceSize(
-          amharic ? const Size(1024, 1000) : const Size(390, 920));
+    for (final sample in [
+      (
+        amharic: false,
+        size: const Size(390, 920),
+        suffix: 'en-phone',
+        scale: 1.0,
+        earned: false
+      ),
+      (
+        amharic: true,
+        size: const Size(1024, 1000),
+        suffix: 'am-tablet',
+        scale: 1.0,
+        earned: false
+      ),
+      (
+        amharic: true,
+        size: const Size(320, 900),
+        suffix: 'am-phone-2x',
+        scale: 2.0,
+        earned: false
+      ),
+      (
+        amharic: false,
+        size: const Size(1440, 1000),
+        suffix: 'en-desktop',
+        scale: 1.0,
+        earned: false
+      ),
+      (
+        amharic: false,
+        size: const Size(1440, 1000),
+        suffix: 'en-earned',
+        scale: 1.0,
+        earned: true
+      ),
+    ]) {
+      final amharic = sample.amharic;
+      await tester.binding.setSurfaceSize(sample.size);
       final repository = SqliteProfileRepository(sqlite3.openInMemory());
       addTearDown(repository.close);
       final profile =
@@ -53,6 +90,19 @@ void main() {
       await repository.completeSetup(InitialJourneySetup(
           profile: profile,
           language: amharic ? AppLanguage.am : AppLanguage.en));
+      if (sample.earned) {
+        final snapshot = await repository.loadLifePlayRewards(profile.id);
+        for (final mission in [
+          LifeMissionId.breakfast,
+          LifeMissionId.yogurtbowl,
+          LifeMissionId.avocadotoast,
+          LifeMissionId.greetings,
+          LifeMissionId.devices,
+          LifeMissionId.feelings
+        ]) {
+          await repository.completeLifePlayMission(snapshot.binding, mission);
+        }
+      }
       final key = GlobalKey();
       await tester.pumpWidget(RepaintBoundary(
           key: key,
@@ -61,11 +111,22 @@ void main() {
                   debugShowCheckedModeBanner: false,
                   theme: fidelTheme(),
                   builder: (context, child) => MediaQuery(
-                      data: MediaQuery.of(context)
-                          .copyWith(disableAnimations: true),
+                      data: MediaQuery.of(context).copyWith(
+                          disableAnimations: true,
+                          textScaler: TextScaler.linear(sample.scale)),
                       child: child!),
                   home: LifePlayScreen(profile: profile, amharic: amharic)))));
       await tester.pumpAndSettle();
+      final context = tester.element(find.byType(LifePlayScreen));
+      await tester.runAsync(() => Future.wait([
+            for (final mascot in FidelMascot.values)
+              precacheImage(
+                  AssetImage('assets/mascots/${mascot.name}.webp'), context),
+          ]));
+      await tester.pumpAndSettle();
+      final mascotImages = tester.widgetList<RawImage>(find.byType(RawImage));
+      expect(mascotImages, hasLength(5));
+      expect(mascotImages.every((image) => image.image != null), isTrue);
       Future<void> save(String name) async {
         expect(tester.takeException(), isNull);
         final boundary =
@@ -90,8 +151,19 @@ void main() {
         await tester.pumpAndSettle();
       }
 
-      final suffix = amharic ? 'am-tablet' : 'en-phone';
+      final suffix = sample.suffix;
       await save('kitchen-map-$suffix');
+      final breakfast = find.byKey(const ValueKey('kitchen-card-breakfast'));
+      if (breakfast.evaluate().isEmpty) {
+        await tester.scrollUntilVisible(breakfast, 180);
+      }
+      await tester.ensureVisible(breakfast);
+      await tester.pumpAndSettle();
+      await save('kitchen-collection-$suffix');
+      if (sample.scale > 1 || sample.size.width > 1200) {
+        await tester.pumpWidget(const SizedBox.shrink());
+        continue;
+      }
       await tap('life-mission-yogurtbowl');
       for (final item in [
         LifeItem.washhands,

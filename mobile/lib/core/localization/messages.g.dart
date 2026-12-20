@@ -743,6 +743,11 @@ const fidelMessages = <String, (String, String, int)>{
   "life.kitchen.chef.explorer": ("Kitchen explorer", "የወጥ ቤት አሳሽ", 0),
   "life.kitchen.chef.master": ("Buna’s kitchen champion", "የቡና ወጥ ቤት ሻምፒዮን", 0),
   "life.kitchen.chef.start": ("Buna’s little chef", "የቡና ትንሽ ምግብ አዘጋጅ", 0),
+  "life.kitchen.choose": (
+    "Pick a meal to make with Buna.",
+    "ከቡና ጋር የምታዘጋጀውን ምግብ ምረጥ።",
+    0
+  ),
   "life.kitchen.count": (
     "Count {p0}, then {p1} more. How many altogether?",
     "{p0} ቁራጮችና {p1} ተጨማሪ ቁራጮችን ቁጠር። በጠቅላላ ስንት ናቸው?",
