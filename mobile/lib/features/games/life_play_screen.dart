@@ -35,6 +35,9 @@ class LifePlayScreen extends ConsumerStatefulWidget {
 
 class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
   late final LifePlaySession play = LifePlaySession(widget.profile.ageBand);
+  // A new mission, prompt or completion uses a new ListView key. Do not
+  // restore a previous prompt's scroll position from its route.
+  final _scroll = ScrollController(keepScrollOffset: false);
   late LifeWorld selectedWorld = widget.initialWorld;
   bool retired = false;
   bool loading = true;
@@ -50,6 +53,12 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) unawaited(_load());
     });
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
   }
 
   Future<LifePlayRewardRepository> _repository() async {
@@ -193,6 +202,8 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
                       child: Text(tr('life.learner_changed')),
                     )
                   : ListView(
+                      controller: _scroll,
+                      primary: false,
                       key: ValueKey(
                           (play.mission?.id, play.stepIndex, play.finished)),
                       padding: const EdgeInsets.all(12),
@@ -705,7 +716,16 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
           )
         else if (widget.profile.ageBand != AgeBand.toddler && !play.hinted)
           TextButton(
-            onPressed: busy ? null : () => act(() => play.hinted = true),
+            onPressed: busy
+                ? null
+                : () {
+                    act(() => play.hinted = true);
+                    if (mission.language != null) {
+                      WidgetsBinding.instance.addPostFrameCallback((_) {
+                        if (mounted && _scroll.hasClients) _scroll.jumpTo(0);
+                      });
+                    }
+                  },
             child: Text(tr('life.hint')),
           ),
       ],

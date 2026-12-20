@@ -43,15 +43,37 @@ void main() {
                     amharic: amharic,
                     initialWorld: LifeWorld.language))));
         await tester.pumpAndSettle();
-        Future<void> tap(String key) =>
-            tapLife(tester, find.byKey(ValueKey(key)));
+        Future<void> reveal(Finder finder) async {
+          if (finder.evaluate().isEmpty) {
+            tester
+                .state<ScrollableState>(find.byType(Scrollable).last)
+                .position
+                .jumpTo(0);
+            await tester.pumpAndSettle();
+            if (finder.evaluate().isEmpty) {
+              await tester.scrollUntilVisible(finder, 160,
+                  scrollable: find.byType(Scrollable).last);
+            }
+          }
+          await tester.ensureVisible(finder);
+          await tester.pumpAndSettle();
+        }
+
+        Future<void> tap(String key) async {
+          final finder = find.byKey(ValueKey(key));
+          await reveal(finder);
+          await tester.tap(finder);
+          await tester.pumpAndSettle();
+        }
         await tap('life-mission-wordhome');
         final prompt = switch (age) {
           AgeBand.toddler => 'life.words.match',
           AgeBand.preschool => 'life.words.find_picture',
           AgeBand.earlyReader => 'life.words.picture',
         };
-        expect(find.text(strings.message(prompt)), findsOneWidget);
+        final promptText = find.text(strings.message(prompt));
+        await reveal(promptText);
+        expect(promptText, findsOneWidget);
         final choices = find.byWidgetPredicate((widget) =>
             widget is OutlinedButton &&
             widget.key is ValueKey<String> &&
@@ -59,22 +81,26 @@ void main() {
         final mission = languageMissions.first;
         final play = LifePlaySession(age)..begin(mission, 0);
         final cup = find.byKey(const ValueKey('life-choice-cup'));
-        if (cup.evaluate().isEmpty) {
-          await tester.scrollUntilVisible(cup, 160,
-              scrollable: find.byType(Scrollable).last);
-        }
+        await reveal(cup);
         expect(choices, findsNWidgets(play.choiceCount));
         expect(find.descendant(of: cup, matching: find.text('ኩባያ')),
             age == AgeBand.preschool ? findsNothing : findsOneWidget);
         expect(find.descendant(of: cup, matching: find.text('Cup')),
             age == AgeBand.toddler ? findsOneWidget : findsNothing);
         await tap('life-choice-bed');
-        expect(find.text(strings.message('life.retry')), findsOneWidget);
+        final retry = find.text(strings.message('life.retry'));
+        await reveal(retry);
+        expect(retry, findsOneWidget);
         expect(
             (await rewards.loadLifePlayRewards(profile.id)).rewards.stars, 0);
         if (age != AgeBand.toddler) {
-          await tapLife(tester, find.text(strings.message('life.hint')));
-          expect(find.text('Cup'), findsOneWidget);
+          final hint = find.text(strings.message('life.hint'));
+          await reveal(hint);
+          await tester.tap(hint);
+          await tester.pumpAndSettle();
+          final model = find.text('Cup');
+          await reveal(model);
+          expect(model, findsOneWidget);
         }
         final steps = mission.stepsFor(age);
         for (var i = 0; i < steps.length; i++) {
@@ -88,8 +114,10 @@ void main() {
         expect(summary.lifePlay.toJson()['version'], '5');
         expect(summary.activities, isEmpty);
         await tap('life-map');
-        expect(find.text(strings.message('life.words.collections', [1, 6])),
-            findsOneWidget);
+        final progress = find.byKey(const ValueKey('life-words-progress'));
+        await reveal(progress);
+        expect(tester.widget<Text>(progress).data,
+            strings.message('life.words.collections', [1, 6]));
         await tap('life-mission-wordhome');
         for (var i = 0; i < steps.length; i++) {
           if (i != 0) await tap('life-next');
