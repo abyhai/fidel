@@ -65,6 +65,7 @@ void main() {
           await tester.tap(finder);
           await tester.pumpAndSettle();
         }
+
         await tap('life-mission-wordhome');
         final prompt = switch (age) {
           AgeBand.toddler => 'life.words.match',

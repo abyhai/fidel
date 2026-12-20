@@ -169,8 +169,8 @@ void main() {
     try {
       await fixture.pump(tester, const GameScreen(amharic: false));
       expect(find.text('Fidel Detective'), findsOneWidget);
-      expect(find.byType(MascotImage),
-          findsNWidgets(1 + LifeWorld.values.length));
+      expect(
+          find.byType(MascotImage), findsNWidgets(1 + LifeWorld.values.length));
       for (final world in LifeWorld.values) {
         expect(find.byKey(ValueKey('life-shortcut-${world.name}')),
             findsOneWidget);
