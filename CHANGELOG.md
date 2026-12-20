@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-20 — Picture-led Kitchen gallery (unreleased)
+
+- Replace the Kitchen's small recipe rows with large, fully tappable illustrated
+  dishes, a Buna welcome and a saved-recipe sticker collection.
+- Add responsive meal grids and readable locked cards with explicit button
+  semantics; give world selectors companion pictures and a selected check.
+- Preserve all nine recipes, age-specific play, saved rewards and adult gates.
+  Add responsive/pointer/keyboard/semantics tests and decoded-font/art captures.
+
 ## 2026-12-20 — Responsive Home refinement (unreleased)
 
 - Bring illustrated learning choices ahead of progress panels; balance four

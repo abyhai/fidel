@@ -39,6 +39,14 @@ Short landscape and large-text layouts use bottom navigation with retained
 learning state. Existing direct Little Life shortcuts remain visible on phones.
 See [layout evidence and validation boundaries](responsive-home-layout.md).
 
+## Kitchen gallery follow-up
+
+The owner's 2026-12-20 Kitchen screenshot prompted a focused picture-led
+gallery: large original dish art, fully tappable cards, Buna's welcome, saved
+recipe stickers, readable lock states and companion-led world selectors.
+Age-specific play, recipe IDs, 3/6-star thresholds and reward transactions stay
+unchanged. See [Kitchen layout evidence](kitchen-layout-refinement.md).
+
 ## Current results and limitations
 
 - Explicit learner-switch foundation `cfd0183` passes 42 new in-memory SQLite cases, 93 existing lifecycle regressions and 473 native tests on its original base. Combined checkpoint `d6d99549` preserves all three API file hashes and passes 494 native/277 each actual browser tests, analysis, 154-file formatting, offline lock and a normal 41-asset release build. It does not yet register actual game owners or change selection UI; [exact boundaries](learner-switch-coordination.md). Hosted acceptance and actual live integration remain.

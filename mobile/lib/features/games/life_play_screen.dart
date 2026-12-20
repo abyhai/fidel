@@ -17,6 +17,7 @@ import '../../core/profiles/child_profile.dart';
 import '../../core/storage/profile_providers.dart';
 import 'life_food_art.dart';
 import 'life_kindness_art.dart';
+import 'kitchen_recipe_gallery.dart';
 
 /// Saves participation flags, never assessed answers or mastery.
 class LifePlayScreen extends ConsumerStatefulWidget {
@@ -195,7 +196,8 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
         body: SafeArea(
           child: Center(
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 760),
+              constraints:
+                  BoxConstraints(maxWidth: play.mission == null ? 1080 : 760),
               child: unavailable
                   ? Padding(
                       padding: const EdgeInsets.all(24),
@@ -206,7 +208,7 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
                       primary: false,
                       key: ValueKey(
                           (play.mission?.id, play.stepIndex, play.finished)),
-                      padding: const EdgeInsets.all(12),
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
                       children: [
                         if (saved != null) ...[
                           _rewards(savedStars),
@@ -234,56 +236,110 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
     );
   }
 
-  Widget _rewards(int savedStars) => Card(
-        color: FidelColors.sunbeam,
-        child: Padding(
-          padding: const EdgeInsets.all(10),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  const Icon(Icons.star_rounded, color: FidelColors.primary),
-                  const SizedBox(width: 8),
-                  Expanded(child: Text(tr('life.play_stars', [play.stars]))),
-                ],
-              ),
-              Text(tr('life.saved_stars', [savedStars])),
-            ],
-          ),
+  Widget _rewards(int savedStars) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+                child: Row(
+              children: [
+                const ExcludeSemantics(
+                    child: Icon(Icons.star_rounded,
+                        size: 20, color: FidelColors.primary)),
+                const SizedBox(width: 6),
+                Expanded(
+                    child: Text(tr('life.play_stars', [play.stars]),
+                        style: const TextStyle(fontSize: 12))),
+              ],
+            )),
+            const SizedBox(width: 16),
+            Expanded(
+                child: Text(tr('life.saved_stars', [savedStars]),
+                    style: const TextStyle(fontSize: 12))),
+          ],
         ),
       );
 
   List<Widget> _map(int savedStars, bool busy) => [
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final world in LifeWorld.values)
-              ChoiceChip(
-                key: ValueKey('life-world-${world.name}'),
-                avatar: Icon(_worldIcon(world), color: FidelColors.forest),
-                label: Text(tr('life.shortcut.${world.name}')),
-                selected: selectedWorld == world,
-                onSelected:
-                    busy ? null : (_) => act(() => selectedWorld = world),
-              ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        Text(tr('life.world.${selectedWorld.name}'),
-            style: Theme.of(context).textTheme.titleLarge),
+        LayoutBuilder(builder: (context, box) {
+          final columns = MediaQuery.textScalerOf(context).scale(16) > 21 ||
+                  box.maxWidth < 300
+              ? 1
+              : box.maxWidth >= 760
+                  ? 4
+                  : 2;
+          return Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final world in LifeWorld.values)
+                SizedBox(
+                    width: (box.maxWidth - 8 * (columns - 1)) / columns,
+                    child: Semantics(
+                        label: tr('life.shortcut.${world.name}'),
+                        checked: selectedWorld == world,
+                        enabled: !busy,
+                        button: true,
+                        inMutuallyExclusiveGroup: true,
+                        excludeSemantics: true,
+                        onTap: busy
+                            ? null
+                            : () => act(() => selectedWorld = world),
+                        child: ChoiceChip(
+                          key: ValueKey('life-world-${world.name}'),
+                          avatar: ExcludeSemantics(
+                              child: ClipOval(
+                                  child: MascotImage(
+                                      mascot: _friend(world),
+                                      size: 36,
+                                      fit: BoxFit.cover))),
+                          avatarBoxConstraints: const BoxConstraints.tightFor(
+                              width: 36, height: 36),
+                          label: Row(mainAxisSize: MainAxisSize.min, children: [
+                            Flexible(
+                                child: Text(tr('life.shortcut.${world.name}'),
+                                    style: const TextStyle(
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w800))),
+                            if (selectedWorld == world) ...[
+                              const SizedBox(width: 6),
+                              const ExcludeSemantics(
+                                  child: Icon(Icons.check_circle_rounded,
+                                      size: 18, color: FidelColors.primary)),
+                            ],
+                          ]),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 4),
+                          labelPadding: const EdgeInsets.symmetric(
+                              horizontal: 4, vertical: 10),
+                          selectedColor: _worldColor(world),
+                          showCheckmark: false,
+                          side: BorderSide(
+                              color: selectedWorld == world
+                                  ? FidelColors.primary
+                                  : FidelColors.border,
+                              width: selectedWorld == world ? 2 : 1),
+                          selected: selectedWorld == world,
+                          onSelected: busy
+                              ? null
+                              : (_) => act(() => selectedWorld = world),
+                        ))),
+            ],
+          );
+        }),
+        const SizedBox(height: 16),
         if (selectedWorld == LifeWorld.kitchen) ...[
-          const SizedBox(height: 12),
-          _chefProgress(),
-          for (final meal in KitchenMeal.values) ...[
-            const SizedBox(height: 20),
-            Text(tr('life.kitchen.meal.${meal.name}'),
-                style: Theme.of(context).textTheme.titleLarge),
-            for (final mission in lifeMissions.where((m) => m.meal == meal))
-              _missionTile(mission, savedStars, busy),
-          ],
+          KitchenWelcome(amharic: amharic, completed: play.completed),
+          KitchenRecipeGallery(
+              amharic: amharic,
+              completed: play.completed,
+              isUnlocked: (mission) => play.unlocked(mission, savedStars),
+              onOpen:
+                  busy ? null : (mission) => _openMission(mission, savedStars)),
         ] else if (selectedWorld == LifeWorld.kindness) ...[
+          Text(tr('life.world.${selectedWorld.name}'),
+              style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 12),
           _gardenProgress(),
           for (var level = 1; level <= 3; level++) ...[
@@ -295,6 +351,8 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
               _missionTile(mission, savedStars, busy),
           ],
         ] else ...[
+          Text(tr('life.world.${selectedWorld.name}'),
+              style: Theme.of(context).textTheme.titleLarge),
           if (selectedWorld == LifeWorld.technology)
             _techProgress()
           else
@@ -312,37 +370,18 @@ class _LifePlayScreenState extends ConsumerState<LifePlayScreen> {
         Text(tr('life.reward_rule')),
       ];
 
-  Widget _chefProgress() {
-    final count = play.kitchenRecipes;
-    final badge = count >= 9
-        ? 'life.kitchen.chef.master'
-        : count >= 6
-            ? 'life.kitchen.chef.builder'
-            : count >= 3
-                ? 'life.kitchen.chef.explorer'
-                : 'life.kitchen.chef.start';
-    return Card(
-      color: FidelColors.peach,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(children: [
-              const Icon(Icons.emoji_events,
-                  color: FidelColors.primary, size: 32),
-              const SizedBox(width: 8),
-              Expanded(
-                  child: Text(tr(badge),
-                      style: Theme.of(context).textTheme.titleLarge)),
-            ]),
-            Text(tr('life.kitchen.recipes_done', [count, 9])),
-            const SizedBox(height: 8),
-            LinearProgressIndicator(value: count / 9),
-          ],
-        ),
-      ),
-    );
+  void _openMission(LifeMission mission, int savedStars) {
+    if (!current ||
+        play.mission != null ||
+        !play.unlocked(mission, savedStars)) {
+      return;
+    }
+    act(() {
+      if (play.begin(mission, savedStars)) {
+        acknowledged = false;
+        saveFailed = false;
+      }
+    });
   }
 
   Widget _gardenProgress() {
