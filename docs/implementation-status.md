@@ -31,6 +31,14 @@ Phases 00–04 are accepted through PRs #23/#24/#25/#26/#28/#29/[#30](https://gi
 | 18 | Partial | All 43 real SQLite/UI integration cases pass on Android API35 and iOS18.5; 669 VM/377 each browser regressions and all required Phase18 checks pass. Physical-device, accessibility, educator and supervised beta evidence remain. | [Native QA architecture and matrix](native-integration-qa.md), [QA requirements](prompts/18-quality-assurance.md) |
 | 19 | Blocked | API36/Xcode26.3/SDK26.2 builds, 43-case native integration and unsigned AAB/device-app audits pass on the exact toolchain candidate. Signing, content/privacy/commerce/device evidence and owner release approval remain blocked. | [Toolchain and owner package](release-toolchain.md), [release requirements](prompts/19-commercial-release.md) |
 
+## Responsive Home layout follow-up
+
+Owner-requested review on 2026-12-20: learning cards precede progress panels,
+with four/two/one-column responsive layouts and a stacked large-text welcome.
+Short landscape and large-text layouts use bottom navigation with retained
+learning state. Existing direct Little Life shortcuts remain visible on phones.
+See [layout evidence and validation boundaries](responsive-home-layout.md).
+
 ## Current results and limitations
 
 - Explicit learner-switch foundation `cfd0183` passes 42 new in-memory SQLite cases, 93 existing lifecycle regressions and 473 native tests on its original base. Combined checkpoint `d6d99549` preserves all three API file hashes and passes 494 native/277 each actual browser tests, analysis, 154-file formatting, offline lock and a normal 41-asset release build. It does not yet register actual game owners or change selection UI; [exact boundaries](learner-switch-coordination.md). Hosted acceptance and actual live integration remain.

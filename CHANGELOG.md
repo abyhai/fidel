@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-20 — Responsive Home refinement (unreleased)
+
+- Bring illustrated learning choices ahead of progress panels; balance four
+  desktop cards, two tablet cards and full-width narrow/large-text choices.
+- Stack welcome text and artwork at large text; use bottom navigation in short
+  landscape windows while preserving retained learning state.
+- Add bilingual responsive regressions and actual bundled-font Flutter captures.
+
 ## Buna’s Word Safari (unreleased)
 
 - Add six bilingual vocabulary collections with picture matching, Amharic

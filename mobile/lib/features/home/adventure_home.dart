@@ -59,7 +59,8 @@ class _AdventureHomeState extends State<AdventureHome> {
   @override
   Widget build(BuildContext context) =>
       LayoutBuilder(builder: (context, constraints) {
-        final wide = constraints.maxWidth >= 720;
+        final largeText = MediaQuery.textScalerOf(context).scale(16) > 21;
+        final wide = constraints.maxWidth >= 720 && !largeText;
         final padding = constraints.maxWidth >= 1000
             ? 36.0
             : constraints.maxWidth >= 600
@@ -78,12 +79,6 @@ class _AdventureHomeState extends State<AdventureHome> {
               const SizedBox(height: 16),
             ],
             _hero(context, wide),
-            if (widget.recommendation != null) ...[
-              const SizedBox(height: 22),
-              _nextActivity(context),
-              const SizedBox(height: 18),
-              AdventureEntry(amharic: widget.strings.amharic),
-            ],
             const SizedBox(height: 24),
             Row(children: [
               const FidelIcon(FidelIconType.spark,
@@ -98,12 +93,17 @@ class _AdventureHomeState extends State<AdventureHome> {
             ]),
             const SizedBox(height: 16),
             LayoutBuilder(builder: (context, box) {
-              final columns = box.maxWidth >= 660 ? 3 : 2;
+              final columns = largeText || box.maxWidth < 300
+                  ? 1
+                  : box.maxWidth >= 1000
+                      ? 4
+                      : 2;
               final width = (box.maxWidth - (columns - 1) * 14) / columns;
               return Wrap(spacing: 14, runSpacing: 16, children: [
                 SizedBox(
                     width: width,
                     child: _WorldCard(
+                      key: const ValueKey('home-world-letters'),
                       title: tr('s_25749f51b5f7'),
                       worldName: tr('s_31c8e8df06e5'),
                       world: FidelWorld.mountain,
@@ -114,6 +114,7 @@ class _AdventureHomeState extends State<AdventureHome> {
                 SizedBox(
                     width: width,
                     child: _WorldCard(
+                      key: const ValueKey('home-world-games'),
                       title: tr('s_0e8aba9a1286'),
                       worldName: tr('s_90a83720e891'),
                       world: FidelWorld.market,
@@ -124,6 +125,7 @@ class _AdventureHomeState extends State<AdventureHome> {
                 SizedBox(
                     width: width,
                     child: _WorldCard(
+                      key: const ValueKey('home-world-words'),
                       title: tr('s_1a2016cbdb4f'),
                       worldName: tr('s_80cfddcbc917'),
                       world: FidelWorld.forest,
@@ -134,6 +136,7 @@ class _AdventureHomeState extends State<AdventureHome> {
                 SizedBox(
                     width: width,
                     child: _WorldCard(
+                      key: const ValueKey('home-world-treasure'),
                       title: tr('s_acb3e0c354de'),
                       worldName: tr('s_6e8bb117b1b1'),
                       world: FidelWorld.island,
@@ -146,6 +149,28 @@ class _AdventureHomeState extends State<AdventureHome> {
                     )),
               ]);
             }),
+            if (widget.recommendation != null) ...[
+              const SizedBox(height: 26),
+              LayoutBuilder(builder: (context, box) {
+                final practice = _nextActivity(context);
+                final trail = AdventureEntry(amharic: widget.strings.amharic);
+                return box.maxWidth >= 720 && !largeText
+                    ? Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                            Expanded(child: practice),
+                            const SizedBox(width: 16),
+                            Expanded(child: trail),
+                          ])
+                    : Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                            practice,
+                            const SizedBox(height: 16),
+                            trail,
+                          ]);
+              }),
+            ],
             const SizedBox(height: 26),
             _guideCard(context),
             const SizedBox(height: 22),
@@ -252,11 +277,10 @@ class _AdventureHomeState extends State<AdventureHome> {
                 : Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                        Row(children: [
-                          Expanded(
-                              child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
+                        if (MediaQuery.textScalerOf(context).scale(16) > 21)
+                          Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
                                 Text(tr('s_de6fea46c092'),
                                     style: const TextStyle(
                                         fontSize: 12,
@@ -266,16 +290,35 @@ class _AdventureHomeState extends State<AdventureHome> {
                                 Text(tr('s_ff842f34e2c9'),
                                     style: Theme.of(context)
                                         .textTheme
-                                        .headlineMedium
-                                        ?.copyWith(fontSize: 30)),
-                              ])),
-                          const SizedBox(width: 8),
-                          SizedBox(
-                              width: MediaQuery.sizeOf(context).width < 360
-                                  ? 106
-                                  : 136,
-                              child: _friendStage(large: false)),
-                        ]),
+                                        .headlineMedium),
+                                _friendStage(large: false),
+                              ])
+                        else
+                          Row(children: [
+                            Expanded(
+                                child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                  Text(tr('s_de6fea46c092'),
+                                      style: const TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w800,
+                                          color: FidelColors.primary)),
+                                  const SizedBox(height: 8),
+                                  Text(tr('s_ff842f34e2c9'),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .headlineMedium
+                                          ?.copyWith(fontSize: 30)),
+                                ])),
+                            const SizedBox(width: 8),
+                            SizedBox(
+                                width: MediaQuery.sizeOf(context).width < 360
+                                    ? 106
+                                    : 136,
+                                child: _friendStage(large: false)),
+                          ]),
                         const SizedBox(height: 12),
                         _greeting(),
                         const SizedBox(height: 14),
@@ -500,7 +543,8 @@ class _AdventureHomeState extends State<AdventureHome> {
 
 class _WorldCard extends StatefulWidget {
   const _WorldCard(
-      {required this.title,
+      {super.key,
+      required this.title,
       required this.worldName,
       required this.world,
       required this.mascot,

@@ -137,7 +137,11 @@ class _FidelKidsAppState extends ConsumerState<FidelKidsApp>
                   soundEnabled: preferences.soundEnabled, child: child!))),
       home:
           JourneyLanding(child: LayoutBuilder(builder: (context, constraints) {
-        final wide = constraints.maxWidth >= 900;
+        // The rail needs room for both its destinations and the encouragement
+        // card. Short landscape windows and large text use the bottom bar.
+        final wide = constraints.maxWidth >= 900 &&
+            constraints.maxHeight >= 600 &&
+            MediaQuery.textScalerOf(context).scale(16) <= 21;
         final stack = IndexedStack(
             key: journeyKey,
             index: selected,
