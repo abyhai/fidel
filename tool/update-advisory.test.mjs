@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { createServer, get } from 'node:http';
 import test from 'node:test';
 import { createUpdateNotice, observeWaitingUpdate, startUpdateAdvisory } from '../mobile/web/update_advisory.mjs';
-import { observeFixtureResponse, failedInstallSettled } from './browser-update-fixture.mjs';
+import { observeFixtureResponse, failedInstallSettled, publishedUpdateNeedsRequest } from './browser-update-fixture.mjs';
 
 test('historical redundant events cannot finish an active replacement install', () => {
   assert.equal(failedInstallSettled({ observed:'redundant', installing:'installing', waiting:null }), false);
@@ -12,6 +12,15 @@ test('historical redundant events cannot finish an active replacement install', 
   assert.equal(failedInstallSettled({ observed:null, installing:null, waiting:null }), false);
   assert.equal(failedInstallSettled({ observed:'redundant', installing:null, waiting:'installed' }), false);
   assert.equal(failedInstallSettled({ observed:'redundant', installing:null, waiting:null }), true);
+});
+
+test('retry only a settled stale update that never requested published B', () => {
+  const settled = { active:'activated', installing:null, waiting:null, publishedScriptRequested:false };
+  assert.equal(publishedUpdateNeedsRequest(settled), true);
+  assert.equal(publishedUpdateNeedsRequest({ ...settled, installing:'installing' }), false);
+  assert.equal(publishedUpdateNeedsRequest({ ...settled, waiting:'installed' }), false);
+  assert.equal(publishedUpdateNeedsRequest({ ...settled, active:null }), false);
+  assert.equal(publishedUpdateNeedsRequest({ ...settled, publishedScriptRequested:true }), false);
 });
 
 const scope = 'https://example.test/fidel/';

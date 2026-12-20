@@ -108,12 +108,19 @@ void main() {
           if (i != 0) await tap('life-next');
           await tap('life-choice-${steps[i].correct.name}');
         }
-        expect(
-            find.byKey(const ValueKey('life-word-collection')), findsOneWidget);
         final summary = await repository.evidenceSummary(profile.id);
         expect(summary.lifePlay.completed, {LifeMissionId.wordhome});
         expect(summary.lifePlay.toJson()['version'], '5');
         expect(summary.activities, isEmpty);
+        expect(
+            (await rewards.loadLifePlayRewards(profile.id)).rewards.stars, 1);
+        final collection = find.byKey(const ValueKey('life-word-collection'));
+        await reveal(collection);
+        expect(collection, findsOneWidget);
+        expect(find.descendant(of: collection, matching: find.text('Cup')),
+            findsOneWidget);
+        expect(find.descendant(of: collection, matching: find.text('ኩባያ')),
+            findsOneWidget);
         await tap('life-map');
         final progress = find.byKey(const ValueKey('life-words-progress'));
         await reveal(progress);

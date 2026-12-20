@@ -11,6 +11,13 @@ export function failedInstallSettled({ observed, installing, waiting }) {
   return observed === 'redundant' && installing === null && waiting === null;
 }
 
+// A browser-triggered check may have fetched the broken script just before
+// publication. Request B after that install retires, but never retry an
+// installation that actually received B: its failure must fail acceptance.
+export function publishedUpdateNeedsRequest({ active, installing, waiting, publishedScriptRequested }) {
+  return active === 'activated' && installing === null && waiting === null && !publishedScriptRequested;
+}
+
 // Cache.addAll may cancel sibling requests after one response fails. A cancelled
 // ServerResponse closes without finishing, but must still leave the pending set.
 export function observeFixtureResponse(response, onSettled) {
