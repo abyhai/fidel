@@ -498,6 +498,50 @@ void registerLifePlayRewardsContract({
           throwsStateError);
     });
 
+    test('language expansion preserves v4 backups and restores v5 flags', () async {
+      final original = await rewards().loadLifePlayRewards(one.id);
+      await rewards()
+          .completeLifePlayMission(original.binding, LifeMissionId.breakfast);
+      await rewards()
+          .completeLifePlayMission(original.binding, LifeMissionId.computerbuilder);
+      final archive = fixture.repository as LearningArchiveRepository;
+      final v4 =
+          LearningArchive.decode((await archive.exportArchive()).encode());
+      final expanded = await rewards().completeLifePlayMission(
+          original.binding, LifeMissionId.wordhome);
+      expect(expanded.rewards.stars, 3);
+      expect(expanded.rewards.toJson()['version'], '5');
+      final v5 =
+          LearningArchive.decode((await archive.exportArchive()).encode());
+      await fixture.reopen();
+      final reopened = await rewards().loadLifePlayRewards(one.id);
+      expect(reopened.rewards.completed, {
+        LifeMissionId.breakfast,
+        LifeMissionId.computerbuilder,
+        LifeMissionId.wordhome
+      });
+      expect(
+          (await rewards().completeLifePlayMission(
+                  reopened.binding, LifeMissionId.wordhome))
+              .rewards
+              .stars,
+          3);
+      final reopenedArchive = fixture.repository as LearningArchiveRepository;
+      await reopenedArchive.restoreArchive(v4);
+      final old = await rewards().loadLifePlayRewards(one.id);
+      expect(old.rewards.toJson()['version'], '4');
+      expect(old.rewards.stars, 2);
+      await reopenedArchive.restoreArchive(v5);
+      expect((await rewards().loadLifePlayRewards(one.id)).rewards.completed,
+          expanded.rewards.completed);
+      await fixture.repository.selectActiveProfile(two.id);
+      expect((await rewards().loadLifePlayRewards(two.id)).rewards.stars, 0);
+      await expectLater(
+          rewards().completeLifePlayMission(
+              original.binding, LifeMissionId.wordhome),
+          throwsStateError);
+    });
+
     test('switch, delete and reused ID cannot inherit a stale binding',
         () async {
       final original = await rewards().loadLifePlayRewards(one.id);

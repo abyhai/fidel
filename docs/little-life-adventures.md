@@ -162,10 +162,45 @@ isolation, direct Home destinations, narrow large-text shortcuts, robot editing
 and acknowledged reward replay, and actual bundled-font phone/tablet UI captures.
 Physical devices and supervised family usability remain separate acceptance.
 
+## Buna’s Word Safari — language expansion
+
+Reviewed merged main `e023d28d2c29d7cfc7a0ffb32287331526a86c44`
+([PR #70](https://github.com/abyhai/fidel/pull/70)); all five exact-head
+workflows passed, including [native validation](https://github.com/abyhai/fidel/actions/runs/50550119067).
+Word Safari is the first remaining-play-world slice. Home and Play offer
+four direct world shortcuts (two columns on ordinary phones, four on
+wide screens, stacked at large text); no new navigation tier.
+
+| Tier | Word collection | Vocabulary / challenge |
+| --- | --- | --- |
+| 1 | Around the home; School bag | Cup, bed, door, chair, book, pencil, bag, ruler |
+| 2 | Market basket; Outside explorers | Banana, carrot, tomato, bread, sun, cloud, rain, tree |
+| 3 | Move and do; Finish the sentence | Run, read, sleep, drink; four simple everyday sentence blanks |
+
+- Ages 2–3: two picture-led matches with a bilingual model; ages 4–5:
+  three Amharic-word-to-picture prompts with optional picture hints; ages
+  6–7: four picture-to-Amharic-word prompts, or sentence blanks in the
+  final collection. The English UI also shows the English sentence clue
+  without the missing answer. Correct choices reveal bilingual review;
+  final collection cards show all encountered words. No invented audio.
+- Word stickers and 2/4/6 collection milestones reflect acknowledged
+  completions only. No mastery claim, raw answer history or data transmission.
+  The content and Amharic wording are draft, pending native-speaker/educator
+  review. The existing recorded-audio approval gate is unchanged.
+- Nested reward v5 adds six IDs (33 total); v1–v4 remain frozen and
+  old-only sets serialize to the earliest compatible version. The existing
+  outer learner summary v4, backup envelope and database schemas are unchanged.
+  Older binaries cannot read new v5 flags; do not downgrade after earning
+  one. The same learner-binding, offline and atomic uniqueness guarantees apply.
+- Regression scope includes all 33 missions at all ages, older-version
+  rejection, native/browser archive restore, replay, narrow 200% text,
+  both languages, sentence answer concealment and rendered capture tests.
+  Actual hosted results, supervised family, device and human acceptance remain.
+
 ### Rewards and boundaries
 
 One unique mission completion earns one durable, learner-specific play star
-(maximum twenty-seven across the original, kitchen, kindness and technology packs). The repository acknowledges the save
+(maximum thirty-three across kitchen, kindness, technology and language packs). The repository acknowledges the save
 before the UI celebrates or increments the balance. A failed save is visible
 and retryable; retries and replay cannot grant duplicates. Levels 2 and 3
 open at combined saved Fidel adventure and play totals of 3 and 6. Previously
@@ -215,7 +250,7 @@ Future slices must keep IDs stable and advance the ledger version before adding 
    accessible alternatives, logical input/output and offline robot programs with
    ordered commands, obstacles, reset/debug, age-appropriate digital citizenship.
    No actual network, account creation, device settings or data entry for kids.
-5. **Remaining play worlds:** expandable authored mission packs; integrate reviewed
+5. **Remaining play worlds (Word Safari implemented; other slices pending):** expandable authored mission packs; integrate reviewed
    language/phonics, Memory Adventure, Balloon Pop, Magic Tracing (approved stroke
    references), Build a Fidel, counting, science, cultural mini-adventures and
    creative play. Preserve core Fidel literacy identity rather than replacing it.

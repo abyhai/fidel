@@ -2,9 +2,10 @@ import '../profiles/child_profile.dart';
 
 part 'life_kindness.dart';
 part 'life_technology.dart';
+part 'life_language.dart';
 
 /// Informal, picture-led play. These are not assessed curriculum items.
-enum LifeWorld { kitchen, kindness, technology }
+enum LifeWorld { kitchen, kindness, technology, language }
 
 enum LifeMissionId {
   breakfast,
@@ -34,6 +35,12 @@ enum LifeMissionId {
   robotroute,
   debugrobot,
   smartchoices,
+  wordhome,
+  wordschool,
+  wordmarket,
+  wordweather,
+  wordactions,
+  wordsentences,
 }
 
 enum LifeItem {
@@ -113,6 +120,22 @@ enum LifeItem {
   square,
   triangle,
   diamond,
+  cup,
+  bed,
+  door,
+  chair,
+  book,
+  pencil,
+  bag,
+  ruler,
+  sun,
+  cloud,
+  rain,
+  tree,
+  run,
+  read,
+  sleep,
+  drink,
 }
 
 final class LifeStep {
@@ -173,7 +196,12 @@ const kitchenServeStep = LifeStep('life.kitchen.serve', [
 
 final class LifeMission {
   const LifeMission(this.id, this.world, this.level, this.steps,
-      {this.meal, this.quantity, this.garden, this.olderStep, this.technology});
+      {this.meal,
+      this.quantity,
+      this.garden,
+      this.olderStep,
+      this.technology,
+      this.language});
   final LifeMissionId id;
   final LifeWorld world;
   final int level;
@@ -185,6 +213,7 @@ final class LifeMission {
   final KindnessTheme? garden;
   final LifeStep? olderStep;
   final TechnologyTheme? technology;
+  final LanguageTheme? language;
   bool get isProgram =>
       technology == TechnologyTheme.route ||
       technology == TechnologyTheme.debug;
@@ -195,7 +224,7 @@ final class LifeMission {
               debug: technology == TechnologyTheme.debug)
           .steps;
     }
-    if (garden != null || technology != null) {
+    if (garden != null || technology != null || language != null) {
       return List.unmodifiable([
         ...steps.take(age == AgeBand.toddler ? 2 : 3),
         if (age == AgeBand.earlyReader) olderStep!,
@@ -573,6 +602,7 @@ const lifeMissions = [
       quantity: KitchenQuantity(LifeItem.tomato, 1, 2)),
   ...kindnessMissions,
   ...technologyMissions,
+  ...languageMissions,
 ];
 
 enum LifeFeedback { ready, retry, correct }
@@ -596,6 +626,10 @@ final class LifePlaySession {
   int get technologyProjects => lifeMissions
       .where((entry) =>
           entry.world == LifeWorld.technology && _completed.contains(entry.id))
+      .length;
+  int get languageCollections => lifeMissions
+      .where((entry) =>
+          entry.world == LifeWorld.language && _completed.contains(entry.id))
       .length;
   TechRouteSession? _program;
   TechRouteSession? get program => _program;

@@ -86,6 +86,18 @@ Local YAML/bash syntax and mocked device lifecycle/failure propagation
 checks passed; the new head still requires real hosted iOS and all other
 required checks before integration.
 
+### Word Safari language play
+
+Merged PR #70 is `e023d28d`; all five workflows passed on its exact PR head
+`528d926`, including the isolated iOS simulator job. Word Safari adds six
+collections, age-specific picture/word selection and contextual sentence
+completion, direct 2x2 phone shortcuts, bilingual review and saved
+sticker milestones. The nested life-play ledger is now v5 (33 flags);
+v1–v4, the outer summary/database/backup formats, and assessed evidence
+remain unchanged. See [the play roadmap](little-life-adventures.md).
+Draft content review, full hosted CI, physical-device and family usability
+acceptance remain pending; math/science and culture/creative play are next.
+
 ## Next milestone and decisions
 
 The [native maintenance assessment](native-maintenance-plan.md) records the

@@ -35,7 +35,7 @@ dated quest list is retained. Lifetime stars, collectibles and badges are
 deterministic views of existing real `completedSessions` totals; there is no
 second assessed reward ledger or child financial data. All summaries cascade on learner
 deletion. Map views/companion reactions never create evidence or transmission.
-Little Life Adventures summary payload 4 adds a bounded set of at most twenty-seven
+Little Life Adventures summary payload 4 adds a bounded set of at most thirty-three
 stable completed mission IDs (one flag per mission), separate from assessed
 Fidel evidence. No timestamps, selections, free text, new personal identifiers
 or detailed life-play history. The flags remain until parent deletion, use

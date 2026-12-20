@@ -28,7 +28,7 @@ void main() {
     expect(railUnselected.fontFamilyFallback, contains('NotoSansEthiopic'));
   });
 
-  testWidgets('phone home opens all three worlds in one visible tap',
+  testWidgets('phone home opens all four worlds in one visible tap',
       (tester) async {
     await tester.binding.setSurfaceSize(const Size(390, 844));
     addTearDown(() => tester.binding.setSurfaceSize(null));

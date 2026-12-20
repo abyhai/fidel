@@ -46,7 +46,15 @@ void main() {
         'version': '1',
         'completed': ['unknown']
       },
-      {'version': '5', 'completed': []},
+      {'version': '6', 'completed': []},
+      {
+        'version': '4',
+        'completed': ['wordhome']
+      },
+      {
+        'version': '5',
+        'completed': ['wordhome', 'wordhome']
+      },
       {
         'version': '3',
         'completed': ['computerbuilder']
@@ -78,7 +86,7 @@ void main() {
   });
 
   test(
-      'all twenty-seven missions have bilingual content and achievable choices',
+      'all thirty-three missions have bilingual content and achievable choices',
       () {
     expect(lifeMissions.map((m) => m.id).toSet(), LifeMissionId.values.toSet());
     for (final age in AgeBand.values) {
@@ -88,7 +96,9 @@ void main() {
         expect(play.begin(mission, 6), isTrue);
         expect(
           play.steps,
-          hasLength(mission.garden != null || mission.technology != null
+          hasLength(mission.garden != null ||
+                  mission.technology != null ||
+                  mission.language != null
               ? (age == AgeBand.toddler
                   ? 2
                   : age == AgeBand.preschool
@@ -165,7 +175,8 @@ void main() {
         expect(play.completed, isNot(contains(mission.id)));
         play.acceptSavedCompletions({...play.completed, mission.id});
       }
-      expect(play.stars, 27);
+      expect(play.stars, 33);
+      expect(play.languageCollections, 6);
       expect(play.technologyProjects, 9);
       expect(play.gardenFlowers, 9);
       expect(play.kitchenRecipes, 9);
@@ -237,6 +248,35 @@ void main() {
               'completed': ['debugrobot']
             }),
         throwsFormatException);
+  });
+
+  test('language v5 preserves v4 flags and earns collections only on save',
+      () {
+    final legacy = LifePlayRewards.fromJson({
+      'version': '4',
+      'completed': ['breakfast', 'feelings', 'computerbuilder'],
+    });
+    expect(legacy.toJson()['version'], '4');
+    final expanded = legacy.complete(LifeMissionId.wordhome, 0);
+    expect(expanded.toJson()['version'], '5');
+    expect(LifePlayRewards.fromJson(expanded.toJson()).completed,
+        {...legacy.completed, LifeMissionId.wordhome});
+    expect(expanded.complete(LifeMissionId.wordhome, 0), same(expanded));
+    expect(() => expanded.complete(LifeMissionId.wordsentences, 0),
+        throwsStateError);
+    for (final age in AgeBand.values) {
+      final play = LifePlaySession(age);
+      final mission = languageMissions.first;
+      expect(play.begin(mission, 0), isTrue);
+      final wrong = play.choices.firstWhere((item) => item != play.step!.correct);
+      expect(play.choose(mission.id, 0, wrong), isTrue);
+      expect(play.feedback, LifeFeedback.retry);
+      expect(play.languageCollections, 0);
+      complete(play, mission);
+      expect(play.languageCollections, 1);
+      complete(play, mission);
+      expect(play.languageCollections, 1);
+    }
   });
 
   test('stars unlock tiers, retries are gentle, and replays do not farm stars',

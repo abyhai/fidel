@@ -34,8 +34,19 @@ const _kindnessMissions = {
   LifeMissionId.repair,
 };
 
+const _technologyMissions = {
+  ..._kindnessMissions,
+  LifeMissionId.computerbuilder,
+  LifeMissionId.inputoutput,
+  LifeMissionId.patternlab,
+  LifeMissionId.robotroute,
+  LifeMissionId.debugrobot,
+  LifeMissionId.smartchoices,
+};
+
 /// Version 1 retains the original nine IDs; version 2 adds the kitchen pack.
 /// Version 3 adds six kindness scenes; version 4 adds six tech projects.
+/// Version 5 adds six language collections.
 /// No answers, dates, history, profile names or assessed skills are stored here.
 final class LifePlayRewards {
   LifePlayRewards([Iterable<LifeMissionId> completed = const []])
@@ -64,7 +75,9 @@ final class LifePlayRewards {
                 ? '2'
                 : completed.every(_kindnessMissions.contains)
                     ? '3'
-                    : '4',
+                    : completed.every(_technologyMissions.contains)
+                        ? '4'
+                        : '5',
         'completed': [
           for (final id in LifeMissionId.values)
             if (completed.contains(id)) id.name,
@@ -78,7 +91,8 @@ final class LifePlayRewards {
       '1' => _originalMissions,
       '2' => _kitchenMissions,
       '3' => _kindnessMissions,
-      '4' => LifeMissionId.values.toSet(),
+      '4' => _technologyMissions,
+      '5' => LifeMissionId.values.toSet(),
       _ => null,
     };
     if (json.length != 2 ||
