@@ -1,5 +1,12 @@
 # Changelog
 
+## Downloadable development browser preview (unreleased)
+
+- Retain the finalized normal Flutter web build in a short-lived CI artifact
+  with a source SHA, loopback-only launch server, and Windows start command.
+- No Flutter SDK is needed to run the compiled package; Node 22+ is required.
+  No public deployment or release approval is implied.
+
 ## Buna’s Word Safari (unreleased)
 
 - Add six bilingual vocabulary collections with picture matching, Amharic

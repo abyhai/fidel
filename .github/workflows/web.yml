@@ -58,6 +58,26 @@ jobs:
         working-directory: mobile
       - name: Finalize production offline assets
         run: node tool/prepare-web-offline.mjs --build=mobile/build/web
+      - name: Package the real browser preview for local launch
+        if: matrix.browser == 'chrome'
+        shell: pwsh
+        run: |
+          $package = 'mobile/build/browser-preview'
+          New-Item -ItemType Directory -Force -Path $package | Out-Null
+          Copy-Item -Recurse -LiteralPath 'mobile/build/web' -Destination "$package/web"
+          Copy-Item -LiteralPath 'tool/serve-web.mjs','tool/launch-browser-preview.mjs','tool/start-browser-preview.cmd' -Destination $package
+          Copy-Item -LiteralPath 'tool/browser-preview-package.txt' -Destination "$package/README.txt"
+          git rev-parse HEAD | Out-File -Encoding ascii "$package/source-sha.txt"
+          if (!(Test-Path "$package/web/main.dart.js") -or !(Test-Path "$package/web/flutter_service_worker.js")) {
+            throw 'Finalized production preview is missing.'
+          }
+      - uses: actions/upload-artifact@v4
+        if: matrix.browser == 'chrome'
+        with:
+          name: fidel-kids-browser-preview-${{ github.sha }}
+          path: mobile/build/browser-preview/
+          retention-days: 7
+          if-no-files-found: error
       - name: Build isolated smoke entry
         run: flutter build web --release --web-renderer html --base-href /fidel/ --no-web-resources-cdn --target tool/browser_smoke.dart --output build/web-smoke
         working-directory: mobile

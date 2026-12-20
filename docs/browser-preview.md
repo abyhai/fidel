@@ -38,6 +38,21 @@ Open `http://127.0.0.1:4872/fidel/`. Keep the same port to keep the same storage
 
 The pinned Flutter service-worker template assumes an origin-root path. The reviewed finalizer verifies its expected template and asset hashes before generating a worker scoped to the actual base path. It caches the full local build before activating, normalizes navigation queries to the cached index and isolates its caches by scope/build. It never touches learning records. The first load must finish downloading assets online before offline use. A future build activates only after a successful complete install. Existing tabs can keep the earlier version active; close all tabs for this preview and reopen it to adopt a waiting update. The worker does not force a reload during a learning activity. Offline behavior applies to the installed preview assets and currently implemented activities, not to absent pronunciation recordings or future network features.
 
+## Downloadable local preview
+
+The Chrome job of Flutter browser validation packages the finalized normal
+release entry (not the smoke entry), a source SHA, the reviewed loopback server
+and a Windows launch command into the short-lived
+`fidel-kids-browser-preview-<checkout-sha>` Actions artifact. Extract the
+whole ZIP, use Node 22+, then double-click `start-browser-preview.cmd` on
+Windows or run `node launch-browser-preview.mjs` from the extracted folder.
+The launcher opens the default browser on Windows only after the server
+binds to `127.0.0.1:4872`; otherwise open
+`http://127.0.0.1:4872/fidel/` manually. Stop with Ctrl+C.
+No Flutter installation, public hosting, or production child-data collection
+is required. This developer build does not imply release acceptance; also
+review the workflow's final status and use demonstration learners.
+
 ## Automated browser checks
 
 Run the IndexedDB contract and failure tests from `mobile`:

@@ -1,5 +1,10 @@
 # Implementation status
 
+Browser preview delivery: the Chrome validation job now has a proposed
+short-lived downloadable normal release-build artifact and loopback launcher
+([instructions](browser-preview.md)). CI artifact validation is pending;
+this does not change application code or release gates.
+
 The owner authorized integrating the post-Phase11 review stack with the
 [responsive adventure layout](adventure-map-layout.md). The earlier accepted
 main baseline was `a87b85e10beb5e491395b6397dcba88513657130`.

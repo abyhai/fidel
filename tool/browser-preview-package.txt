@@ -1,0 +1,26 @@
+FIDEL KIDS — LOCAL DEVELOPMENT PREVIEW
+====================================
+
+This is the actual compiled Flutter application, not the design prototype.
+The source revision is recorded in source-sha.txt.
+
+WINDOWS
+1. Extract the entire ZIP to a folder (do not run inside the ZIP).
+2. Install Node.js 22 or later if it is not already installed.
+3. Double-click start-browser-preview.cmd.
+4. Your browser should open http://127.0.0.1:4872/fidel/.
+   If it does not, open that address manually in Chrome or Edge.
+5. Leave the console window open while playing; use Ctrl+C to stop.
+
+MAC / LINUX
+With Node.js 22 or later, open a terminal in the extracted folder, run
+node launch-browser-preview.mjs
+and open http://127.0.0.1:4872/fidel/ in a supported browser.
+
+UPDATES AND PRIVACY
+Use the same address and browser profile on subsequent launches to keep
+local IndexedDB progress. Close all Fidel preview tabs before reopening to
+adopt a waiting offline update. Do not clear site data unless you want to
+remove local records. Use demonstration learners, not real child names.
+The server binds only to loopback. No public deployment or release approval
+is implied. No Flutter installation is needed to run this compiled build.
