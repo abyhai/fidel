@@ -1,9 +1,12 @@
+import io
+import plistlib
 import struct
+import tarfile
 import unittest
 import tempfile
 import zipfile
 from pathlib import Path
-from tool.audit_native_artifacts import android_inventory, elf_alignments
+from tool.audit_native_artifacts import android_inventory, elf_alignments, ios_inventory
 
 
 def fixture(bits=64, alignment=16384, endian="<"):
@@ -53,6 +56,29 @@ class ElfAuditTest(unittest.TestCase):
         for data in [b"not ELF", fixture()[:80], bytes(256)]:
             with self.assertRaises(ValueError):
                 elf_alignments(data)
+
+
+class IosAuditTest(unittest.TestCase):
+    def test_device_metadata_includes_minimum_and_privacy_inventory(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'device.tar.gz'
+            with tarfile.open(path, 'w:gz') as archive:
+                for name, data in [
+                    ('Runner.app/Info.plist', {'CFBundleIdentifier': 'com.fidelkids.app',
+                                              'MinimumOSVersion': '13.0', 'UIDeviceFamily': [1, 2]}),
+                    ('Runner.app/Frameworks/Example.framework/PrivacyInfo.xcprivacy',
+                     {'NSPrivacyTracking': False, 'NSPrivacyAccessedAPITypes': []}),
+                ]:
+                    content = plistlib.dumps(data)
+                    member = tarfile.TarInfo(name)
+                    member.size = len(content)
+                    archive.addfile(member, io.BytesIO(content))
+            report = ios_inventory(path, device=True)
+            self.assertEqual(report['bundle']['MinimumOSVersion'], '13.0')
+            self.assertEqual(report['bundle']['UIDeviceFamily'], [1, 2])
+            self.assertEqual(len(report['privacyManifests']), 1)
+            self.assertFalse(report['privacyManifests'][0]['tracking'])
+            self.assertIn('Unsigned device-app', report['limit'])
 
 
 if __name__ == "__main__":

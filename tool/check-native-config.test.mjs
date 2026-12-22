@@ -8,7 +8,7 @@ import test from 'node:test';
 import { checkNativeConfig, pngHeader } from './check-native-config.mjs';
 
 const repository = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const excluded = /(?:^|\/)(?:build|Pods|\.gradle|\.symlinks|xcuserdata|ephemeral)(?:\/|$)|(?:^|\/)(?:local\.properties|Generated\.xcconfig|flutter_export_environment\.sh|[^/]+\.iml)$/;
+const excluded = /(?:^|\/)(?:build|Pods|\.gradle|\.symlinks|xcuserdata|ephemeral)(?:\/|$)|(?:^|\/)(?:local\.properties|key\.properties|[^/]+\.(?:jks|keystore|p12|p8|mobileprovision)|Generated\.xcconfig|flutter_export_environment\.sh|[^/]+\.iml)$/;
 function files(directory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const path = join(directory, entry.name);
@@ -97,7 +97,7 @@ test('Android custom backup overrides cannot silently replace the approved defau
 
 test('unapproved identities and minimums fail', () => fixture(({ mutate, check }) => {
   mutate('mobile/android/app/build.gradle', (text) => text.replaceAll('com.fidelkids.app', 'com.example.app').replace('minSdk = 21', 'minSdk = 19'));
-  mutate('mobile/ios/Runner.xcodeproj/project.pbxproj', (text) => text.replaceAll('com.fidelkids.app', 'com.example.app').replaceAll('IPHONEOS_DEPLOYMENT_TARGET = 12.0;', 'IPHONEOS_DEPLOYMENT_TARGET = 11.0;'));
+  mutate('mobile/ios/Runner.xcodeproj/project.pbxproj', (text) => text.replaceAll('com.fidelkids.app', 'com.example.app').replaceAll('IPHONEOS_DEPLOYMENT_TARGET = 13.0;', 'IPHONEOS_DEPLOYMENT_TARGET = 11.0;'));
   const errors = check().errors.join('\n');
   assert.match(errors, /namespace/); assert.match(errors, /minimum SDK/); assert.match(errors, /approved app\/test IDs/); assert.match(errors, /deployment targets/);
 }));
@@ -177,3 +177,12 @@ test('invalid PNG headers fail before interpreting dimensions', () => {
   assert.deepEqual(pngHeader(header), { width: 168, height: 168, colorType: 2 });
   assert.equal(createHash('sha256').update(header).digest('hex').length, 64);
 });
+
+test('iOS minimums must remain aligned at the reviewed iOS 13 floor', () => fixture(({ mutate, check }) => {
+  mutate('mobile/ios/Podfile', text => text.replace("platform :ios, '13.0'", "platform :ios, '12.0'"));
+  mutate('mobile/ios/Flutter/AppFrameworkInfo.plist', text => text.replace('<string>13.0</string>', '<string>12.0</string>'));
+  const errors = check().errors.join('\n');
+  assert.match(errors, /Podfile minimum must match iOS 13\.0/);
+  assert.match(errors, /Framework minimum must match iOS 13\.0/);
+  assert.match(errors, /Podfile checksum differs/);
+}));

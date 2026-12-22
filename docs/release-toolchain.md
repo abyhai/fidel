@@ -37,7 +37,9 @@ the observations. The decoded [release manifest](evidence/phases12-19/android-re
 reports minimum21/target36, backup enabled, no debug flag and no internet
 permission. Official bundletool1.18.3, verified against its published SHA256,
 validated the bundle. [Declared device/framework minimums](evidence/phases12-19/ios-release-minimums.json)
-remain iOS12; physical older-OS support is not established by metadata.
+were iOS12 in this historical artifact; physical older-OS support is not
+established by metadata. The [private beta preparation](mobile-store-beta.md)
+raises the candidate floor to iOS 13.0; actual new artifacts must confirm it.
 The SDK's native integration-test framework is also bundled by Flutter3.27;
 [its actual scope](native-integration-qa.md) is recorded rather than claiming
 that a dev dependency is automatically absent from release.

@@ -34,3 +34,8 @@ Runner/GeneratedPluginRegistrant.*
 !default.mode2v3
 !default.pbxuser
 !default.perspectivev3
+
+# Owner-controlled signing material must never be committed.
+**/*.p8
+**/*.p12
+**/*.mobileprovision

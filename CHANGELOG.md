@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-22 — Private mobile beta preparation (unreleased)
+
+- Align the iOS deployment floor at 13.0 and verify packaged device metadata;
+  preserve the reviewed CocoaPods dependency versions and native test gates.
+- Add optional owner-local Android upload signing without committed keys or
+  debug release signing; ordinary CI still audits unsigned release bundles.
+- Add independent iPad simulator integration coverage and a private
+  TestFlight/Play Internal Testing runbook with physical device test matrix.
+- Signed deliverables, account access, hosted validation, privacy review and
+  physical-device testing remain open; no store upload or release approved.
+
 ## 2026-12-20 — Picture-led Kitchen gallery (unreleased)
 
 - Replace the Kitchen's small recipe rows with large, fully tappable illustrated
