@@ -47,6 +47,14 @@ recipe stickers, readable lock states and companion-led world selectors.
 Age-specific play, recipe IDs, 3/6-star thresholds and reward transactions stay
 unchanged. See [Kitchen layout evidence](kitchen-layout-refinement.md).
 
+## Private mobile beta preparation
+
+The [mobile store beta runbook](mobile-store-beta.md) tracks the latest
+pending design candidate, optional local Android upload signing, iOS 13
+deployment configuration and a separate iPad integration job. Signed
+artifacts, developer-account access, hosted checks for this change, consent
+and physical-device acceptance remain pending. All release gates are unchanged.
+
 ## Current results and limitations
 
 - Explicit learner-switch foundation `cfd0183` passes 42 new in-memory SQLite cases, 93 existing lifecycle regressions and 473 native tests on its original base. Combined checkpoint `d6d99549` preserves all three API file hashes and passes 494 native/277 each actual browser tests, analysis, 154-file formatting, offline lock and a normal 41-asset release build. It does not yet register actual game owners or change selection UI; [exact boundaries](learner-switch-coordination.md). Hosted acceptance and actual live integration remain.

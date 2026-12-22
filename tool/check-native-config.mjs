@@ -98,10 +98,10 @@ export function checkNativeConfig({ root = process.cwd(), candidatePaths } = {})
   require(identifiers.length === 6 && identifiers.filter((id) => id === 'com.fidelkids.app').length === 3
     && identifiers.filter((id) => id === 'com.fidelkids.app.RunnerTests').length === 3, 'All iOS configurations must use approved app/test IDs');
   const minimums = [...project.matchAll(/IPHONEOS_DEPLOYMENT_TARGET\s*=\s*([^;]+);/g)].map((match) => match[1]);
-  require(minimums.length >= 3 && minimums.every((version) => version === '12.0'), 'iOS deployment targets must be 12.0');
+  require(minimums.length >= 3 && minimums.every((version) => version === '13.0'), 'iOS deployment targets must be 13.0');
   require(!/DEVELOPMENT_TEAM\s*=\s*[^;\s]+/.test(project) && !/PROVISIONING_PROFILE(?:_SPECIFIER)?\s*=\s*[^;\s]+/.test(project), 'Do not commit signing identities or provisioning profiles');
   const podFile = read('mobile/ios/Podfile');
-  require(/platform :ios, '12\.0'/.test(podFile), 'Podfile minimum must match iOS 12.0');
+  require(/platform :ios, '13\.0'/.test(podFile), 'Podfile minimum must match iOS 13.0');
   const podLock = read('mobile/ios/Podfile.lock');
   require(/^COCOAPODS: 1\.17\.0\s*$/m.test(podLock), 'CocoaPods lock must use the reviewed 1.17.0 producer');
   require(/^PODFILE CHECKSUM: [a-f0-9]{40}\s*$/m.test(podLock), 'CocoaPods lock must contain its resolved Podfile checksum');
@@ -111,7 +111,7 @@ export function checkNativeConfig({ root = process.cwd(), candidatePaths } = {})
     .map((match) => match[1].replace(/^(["'])(.*)\1$/, '$2'));
   require(podPaths.every((path) => !/^(?:\/|[A-Za-z]:|~)/.test(path)
     && !path.includes('\\') && !path.split('/').includes('..')), 'CocoaPods sources must use portable project-relative paths');
-  require(/<key>MinimumOSVersion<\/key>\s*<string>12\.0<\/string>/.test(read('mobile/ios/Flutter/AppFrameworkInfo.plist')), 'Framework minimum must match iOS 12.0');
+  require(/<key>MinimumOSVersion<\/key>\s*<string>13\.0<\/string>/.test(read('mobile/ios/Flutter/AppFrameworkInfo.plist')), 'Framework minimum must match iOS 13.0');
   const storyboard = read('mobile/ios/Runner/Base.lproj/LaunchScreen.storyboard');
   require(/image="LaunchImage"/.test(storyboard) && /name="LaunchImage" width="168" height="168"/.test(storyboard), 'iOS launch image must be the centered 168-point mark');
   require(/<color key="backgroundColor" red="0\.9647058824" green="0\.9843137255" blue="1" alpha="1"/.test(storyboard), 'iOS launch palette must match Fidel sky background');
@@ -153,7 +153,7 @@ export function checkNativeConfig({ root = process.cwd(), candidatePaths } = {})
   candidatePaths ??= execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '--', 'mobile/android', 'mobile/ios'], { cwd: root, encoding: 'utf8' }).trim().split(/\r?\n/).filter(Boolean);
   for (const path of candidatePaths) {
     const normalized = path.replaceAll('\\', '/');
-    require(!/(?:^|\/)(?:local\.properties|key\.properties|Generated\.xcconfig|flutter_export_environment\.sh|[^/]+\.iml|[^/]+\.(?:jks|keystore|p12|mobileprovision|xcuserstate))$|\/(?:Pods|build|\.gradle|\.symlinks|xcuserdata)\//.test(normalized), `Do not commit generated/private native files: ${normalized}`);
+    require(!/(?:^|\/)(?:local\.properties|key\.properties|Generated\.xcconfig|flutter_export_environment\.sh|[^/]+\.iml|[^/]+\.(?:jks|keystore|p12|p8|mobileprovision|xcuserstate))$|\/(?:Pods|build|\.gradle|\.symlinks|xcuserdata)\//.test(normalized), `Do not commit generated/private native files: ${normalized}`);
     if (!/\.(?:gradle|properties|xml|plist|pbxproj|xcconfig|kt|swift|sh)$/.test(normalized)) continue;
     const source = read(path);
     require(!/(?:[A-Za-z]:[\\/](?:Users|fidel)[\\/]|\/Users\/[^/\s]+\/|\/home\/[^/\s]+\/)/.test(source), `Machine-specific path in ${normalized}`);

@@ -5,6 +5,23 @@ plugins {
     id "dev.flutter.flutter-gradle-plugin"
 }
 
+// Optional owner-controlled upload signing. Hosted validation has no key file
+// and continues to produce an unsigned release bundle. Never fall back to
+// debug signing for release. Paths resolve relative to mobile/android.
+def uploadProperties = new Properties()
+def uploadPropertiesFile = rootProject.file("key.properties")
+if (uploadPropertiesFile.exists()) {
+    uploadPropertiesFile.withInputStream { uploadProperties.load(it) }
+    ["storeFile", "storePassword", "keyAlias", "keyPassword"].each { name ->
+        if (!uploadProperties.getProperty(name)?.trim()) {
+            throw new GradleException("Incomplete local upload signing configuration: ${name}")
+        }
+    }
+    if (!rootProject.file(uploadProperties.getProperty("storeFile")).isFile()) {
+        throw new GradleException("Local upload keystore not found")
+    }
+}
+
 android {
     namespace = "com.fidelkids.app"
     compileSdk = 36
@@ -28,10 +45,22 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (uploadPropertiesFile.exists()) {
+            release {
+                storeFile = rootProject.file(uploadProperties.getProperty("storeFile"))
+                storePassword = uploadProperties.getProperty("storePassword")
+                keyAlias = uploadProperties.getProperty("keyAlias")
+                keyPassword = uploadProperties.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // Production signing is deliberately unconfigured. Debug builds
-            // use only the Android plugin's local development key.
+            if (uploadPropertiesFile.exists()) {
+                signingConfig = signingConfigs.release
+            }
         }
     }
 }

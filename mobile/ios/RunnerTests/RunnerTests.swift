@@ -52,6 +52,7 @@ class RunnerTests: XCTestCase {
       "UIInterfaceOrientationLandscapeRight",
     ]))
     XCTAssertEqual(Set(try XCTUnwrap(info["UIDeviceFamily"] as? [Int])), Set([1, 2]))
+    XCTAssertEqual(info["MinimumOSVersion"] as? String, "13.0")
   }
 
 }

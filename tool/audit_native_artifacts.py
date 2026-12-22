@@ -85,7 +85,7 @@ def ios_inventory(path, *, device=False):
             if member.name.endswith("Runner.app/Info.plist"):
                 if bundle is not None:
                     raise ValueError("Duplicate Runner metadata")
-                bundle = {key: data.get(key) for key in ["CFBundleIdentifier", "CFBundleShortVersionString", "CFBundleVersion", "DTXcode", "DTSDKName", "UIDeviceFamily", "NSAppTransportSecurity"]}
+                bundle = {key: data.get(key) for key in ["CFBundleIdentifier", "CFBundleShortVersionString", "CFBundleVersion", "DTXcode", "DTSDKName", "MinimumOSVersion", "UIDeviceFamily", "NSAppTransportSecurity"]}
                 bundle["usageDescriptions"] = {key: value for key, value in data.items() if key.startswith("NS") and key.endswith("UsageDescription")}
             else:
                 privacy.append({"path": member.name,

@@ -225,7 +225,7 @@ jobs:
           tar -czf build/native-validation/ios/unsigned-device-app.tar.gz -C build/ios/iphoneos Runner.app
           shasum -a 256 build/native-validation/ios/unsigned-device-app.tar.gz > build/native-validation/ios/release-device.sha256.txt
           python3 ../tool/audit_native_artifacts.py --ios-device=build/native-validation/ios/unsigned-device-app.tar.gz > build/native-validation/ios/release-artifact-audit.json
-          python3 -c 'import json; report=json.load(open("build/native-validation/ios/release-artifact-audit.json"))["iosDevice"]; assert report["bundle"]["CFBundleIdentifier"] == "com.fidelkids.app"; assert report["bundle"]["DTSDKName"].startswith("iphoneos26.")'
+          python3 -c 'import json; report=json.load(open("build/native-validation/ios/release-artifact-audit.json"))["iosDevice"]; assert report["bundle"]["CFBundleIdentifier"] == "com.fidelkids.app"; assert report["bundle"]["DTSDKName"].startswith("iphoneos26."); assert report["bundle"]["MinimumOSVersion"] == "13.0"; assert set(report["bundle"]["UIDeviceFamily"]) == {1, 2}'
       - name: Record structured native test results
         if: always()
         shell: bash
@@ -267,5 +267,116 @@ jobs:
           path: |
             mobile/ios/Podfile.lock
             mobile/build/native-validation/ios/
+          if-no-files-found: error
+          retention-days: 7
+
+  ipad:
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+      COCOAPODS_DISABLE_STATS: 'true'
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.27.4'
+          channel: stable
+      - run: bash tool/bootstrap_native.sh
+      - name: Record and verify the native toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/native-validation/ipad
+          git rev-parse HEAD > build/native-validation/ipad/source-sha.txt
+          flutter --version --machine > build/native-validation/ipad/flutter-version.json
+          xcodebuild -version | tee build/native-validation/ipad/xcode-version.txt
+          xcodebuild -version | grep -Fx 'Xcode 26.3'
+          xcrun --sdk iphoneos --show-sdk-version | tee build/native-validation/ipad/device-sdk-version.txt
+          grep -E '^26\.' build/native-validation/ipad/device-sdk-version.txt
+          pod --version | tee build/native-validation/ipad/cocoapods-version.txt
+          test "$(pod --version)" = '1.17.0'
+          ruby --version > build/native-validation/ipad/ruby-version.txt
+          sw_vers > build/native-validation/ipad/macos-version.txt
+          xcrun simctl list devices available --json > build/native-validation/ipad/simulators.json
+      - name: Resolve the reviewed CocoaPods lock
+        shell: bash
+        run: |
+          set -euo pipefail
+          git ls-files --error-unmatch ios/Podfile.lock >/dev/null
+          (cd ios && pod install --deployment) 2>&1 | tee build/native-validation/ipad/pod-install.log
+      - name: Prepare a clean iOS 26.2 Flutter integration simulator
+        id: prepare_flutter_simulator
+        timeout-minutes: 8
+        shell: bash
+        run: |
+          set -euo pipefail
+          runtime=com.apple.CoreSimulator.SimRuntime.iOS-26-2
+          device_type="$(node -e 'const fs=require("node:fs");const data=JSON.parse(fs.readFileSync("build/native-validation/ipad/simulators.json","utf8"));const device=(data.devices[process.argv[1]]??[]).find(d=>d.isAvailable&&d.name.startsWith("iPad"));if(!device?.deviceTypeIdentifier)throw new Error("Reviewed iOS 26.2 iPad device type unavailable");process.stdout.write(device.deviceTypeIdentifier);' "$runtime")"
+          device_id="$(xcrun simctl create "Fidel iPad integration-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" "$device_type" "$runtime")"
+          printf '%s\n' "$device_id" > build/native-validation/ipad/flutter-test-device.txt
+          xcrun simctl boot "$device_id"
+          xcrun simctl bootstatus "$device_id" -b 2>&1 | tee build/native-validation/ipad/flutter-simulator-boot.log
+          flutter devices --machine > build/native-validation/ipad/flutter-test-devices.json
+          node -e 'const fs=require("node:fs");if(!JSON.parse(fs.readFileSync("build/native-validation/ipad/flutter-test-devices.json","utf8")).some(d=>d.id===process.argv[1]&&d.isSupported))throw new Error("Dedicated simulator is not visible to Flutter");' "$device_id"
+      - name: Test real SQLite contracts and assessed UI on the iPad simulator
+        id: flutter_integration
+        timeout-minutes: 15
+        shell: bash
+        run: |
+          set -euo pipefail
+          device_id="$(cat build/native-validation/ipad/flutter-test-device.txt)"
+          # Keep the full suite and its original failure semantics. Verbose
+          # startup output distinguishes install, launch, and VM-service stalls.
+          flutter --verbose test integration_test/native_learning_test.dart --device-id="$device_id" --no-pub --reporter expanded 2>&1 | tee build/native-validation/ipad/learning-integration.log
+      - name: Capture Flutter simulator diagnostics on failure
+        if: always() && steps.flutter_integration.outcome != 'success'
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          set -euo pipefail
+          device_file=build/native-validation/ipad/flutter-test-device.txt
+          if [[ ! -f "$device_file" ]]; then exit 0; fi
+          device_id="$(cat "$device_file")"
+          xcrun simctl list devices --json > build/native-validation/ipad/flutter-simulator-final-state.json
+          # Best-effort diagnostics only; the failed test step remains failed.
+          xcrun simctl spawn "$device_id" log show --last 10m --style compact --predicate 'process == "Runner" OR process == "SpringBoard" OR process == "runningboardd"' > build/native-validation/ipad/flutter-simulator-system.log 2>&1 || echo "Simulator system log unavailable"
+      - name: Remove the dedicated Flutter simulator
+        if: always()
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          set -euo pipefail
+          device_file=build/native-validation/ipad/flutter-test-device.txt
+          if [[ ! -f "$device_file" ]]; then exit 0; fi
+          device_id="$(cat "$device_file")"
+          state="$(xcrun simctl list devices --json | node -e 'let text="";process.stdin.on("data",c=>text+=c);process.stdin.on("end",()=>{const d=Object.values(JSON.parse(text).devices).flat().find(d=>d.udid===process.argv[1]);process.stdout.write(d?.state??"Missing");});' "$device_id")"
+          case "$state" in
+            Missing) exit 0 ;;
+            Shutdown) ;;
+            *) xcrun simctl shutdown "$device_id" ;;
+          esac
+          xcrun simctl delete "$device_id"
+
+      - name: Verify native source and dependency lock stayed unchanged
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/native-validation/ipad
+          git diff --binary -- ios pubspec.lock > build/native-validation/ipad/source-diff.patch
+          git diff --exit-code -- ios pubspec.lock
+          git ls-files --error-unmatch ios/Podfile.lock >/dev/null
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fidel-kids-ipad-integration-${{ github.sha }}
+          path: mobile/build/native-validation/ipad/
           if-no-files-found: error
           retention-days: 7
